@@ -5,20 +5,6 @@ Depends on: 01, 02, 03a, 05, 07, 08, 08a, 12, 13, 15 · Feeds: 05, 06, 09, 11, 1
 ## Purpose
 When and how each part of ValleyOpus opens up: every apparatus, tool, Table upgrade, Lab tier, NPC, hint channel, ley node and story beat, mapped to its source (a workshop room, an NPC, a skill level, a base-game milestone or a discovery), on both the Community Center and Joja routes. It also defines the **derelict workshop's rooms and bundles**. The map serves pillar 4 (wonder first, then scale: Spring is hand work and discovery, Summer brings Tobin's lines), the discovery pillar (unlocks open *means*, never recipes, so knowledge still comes from experimenting), and doc 02's pacing targets: a diligent player sees most of the mod in Year 1 and all of it by the end of Year 2, with no calendar gate anywhere.
 
-## Decisions locked
-- **Soft start** (Charles, doc 02): 2 days after the Community Center opens, the first entry into Town between 6:00am and 3:00pm; Oriel walks the player to the workshop behind the CC. It never fires straight after the CC-opening cutscene; it waits for the next Town entry with the other conditions met (Charles, 2026-10-20).
-- **Letters arrive overnight** (Charles, 2026-10-20): as vanilla mail does, a letter comes the next morning. What a scene's follow-up letter would say belongs in the scene itself, so the intro sends no welcome letter.
-- **One-screen workshop** (Charles, 2026-10-20): the workshop is one map that fits on one screen; its rooms are areas of it, not separate maps (§2).
-- **No hard calendar gates** (Charles, doc 01): every unlock is gated by progress (a bundle, a skill level, friendship, a base-game milestone, a discovery). Recurring conditions (weekday, weather, season, moon) are allowed because they come round again. Seasons in this doc are the **expected pace for a diligent player**, never a requirement.
-- **Discovery over shopping** (Charles, doc 01): automation only runs discovered recipes, and **no unlock grants a recipe**. Unlocks give apparatus, tools, places, people and hints; the recipes themselves are learned by experimenting (doc 07). *One exception (Charles, 2026-10-18): Alchemy professions and skill levels may grant new recipes that change no existing setup, and nothing on the critical path may depend on one (doc 05 §3, §5).*
-- **Workshop bundles** (P3, Charles): they take vanilla items and mod substances; early bundles are all vanilla; they never ask for a ✋ item (doc 15 §10).
-- **Both routes** (doc 08): the workshop sits under the CC on both routes; no unlock names a CC-only flag (docs 12 and 13 already rely on this).
-- **Power baselines** (Charles, 2026-10-16): early and mid-game unlocks are paced so products stay at or below vanilla; the late tier is benchmarked against SVE (doc 15).
-- **The v0.1 defaults** (Charles, 2026-10-17): the seven rooms with the "any one room" tier rule, the Athanor as an intro gift, the bundle currency by tier, Tier 3 recipes requiring the Great Work, product crafting recipes learned from their defining substance, the Lightning Coil letter after a storm (granted with the room as the fallback if Winter proves a problem), and no automatic fast start on a late install.
-- **Recipe uniqueness and the environment rule** (Charles, 2026-10-16; doc 13 §1a): unlocks never add a recipe, so they can't create a collision; an unlock that is itself gated by weather (the Lightning Coil letter) only delays, it never changes what a line makes. A gated automated recipe **waits idle** on days its condition isn't met (Charles, 2026-10-17; doc 13 §1a), so an unlock schedule never has to plan around wasted inputs.
-- **Selling and contracts** (Charles, 2026-10-17; doc 06 v0.6, doc 15 §6): every shop pays the shipping price, so an NPC arrival opens a **place to sell**, never a better price. Dr. Sorenson's contracts pay more than shipping **or** give a significant non-monetary reward, and an unlock may be that reward (§4).
-- **Element** (Charles, 2026-10-17; doc 03a): the umbrella term for Primes, substances and anything derived from them; this doc uses it wherever a rule covers all of them.
-
 ## Player-facing spec
 
 ### The shape of a playthrough
@@ -208,12 +194,3 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 
 ## Balance hooks
 Doc 06 reads the map as a **pace report**, and the sweep also runs the **bundle critical-path check** (§3): for each bundle slot, the earliest unlock set that makes it reachable must be available when the slot's room opens. The pace report covers, for each season at a diligent pace, which recipes are reachable, the gold per tile-day of the best reachable route against the vanilla machines a player has by then (kegs and jars early), the Aether a player can gather against what that season's content asks for, and the number of hand actions per day the season's setups need (doc 16's quarter-day budget). Placeholders to tune: bundle contents and rewards, apparatus crafting costs, Hesper's heart threshold for the Ley Tap, Lark's discovery count, and skill-level unlocks.
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
-- `[blocks-content]` **Lightning Coil in Winter:** the Coil comes by letter after the next storm (approved). If a Cistern restored in Winter feels too slow in play, the fallback is to grant it with the room. *Owner: balance pass.*
-- `[blocks-content]` **Contract-reward list:** optional extras only (approved); which extras and curios is content. *Owner: doc 20.*
-- `[blocks-content]` **Bundle contents, rewards and NPC arrival scenes.** *Owner: doc 20 and the sweep.*
-- `[blocks-content]` **Tier IV's stretch** was set against a Fall Quarry bridge; on the CC route the bridge usually comes in Winter, so the Tier IV bundles need recalibrating (Metals of the Week already has its vanilla fallback). *Owner: balance pass.*
-- `[blocks-content]` **Trinkets in Fall Y1** (§8): vanilla's trinket slot opens only with Combat Mastery, so the first trinkets can't be worn when §8 hands them out. *Owner: Charles (doc 15 §5).*
-- `[2.0]` Arcane logistics (Hesper's teaching) and forging unlocks; prestige perks.

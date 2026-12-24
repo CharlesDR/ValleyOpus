@@ -119,3 +119,219 @@ Every default once listed here is confirmed and written into its owning doc. **C
 - **D23 · Compiling: confirmed** (Charles, 2026-10-19): a Remote Control session on Charles's computer compiles and zips each test build (doc 22 §2). Since 2026-10-22 the cloud can also compile-check the mod against game DLLs copied from his PC (never committed), so a compile error shows up before the hand-off; the test zip is still made on his PC.
 - **D24 · Batches: confirmed** (Charles, 2026-10-19): three batches to build 1: foundation and spikes, the bench and the line, the workshop (doc 22 §3).
 - **D25 · Automate: decided** (Charles, 2026-10-19, option B after spike S2's desk check): Automate's own generic handler runs our machines, with no factory and no patch on Automate; our staging layer enforces discovery and recipe memory, and locked outputs are held outside the machine slot until collected by hand (doc 09 §9, doc 13 §6.3). Automate can't show a staged altar as busy.
+
+### From doc 01: guiding answers (2026-10-13)
+
+Charles's direction on the areas that were open stubs in v0.5. The other docs were revised against these in the v0.6 pass; follow-up questions are in doc 10.
+
+#### Tone and feel
+- The tone of the mod can be dark in a "rated PG" sort of way. Dark alchemy should feel spooky and ominous but not grotesque; ghosts and skeletons are okay but blood and gore is not. It should be close to the Vanilla Stardew thematic tone (which includes ghosts, zombies, skeletons, etc).
+- Humour should be mostly gentle whimsy with some characters occasionally getting sassy in cutscenes. Slapstick should be reserved for the characters it fits particularly well.
+- Homunculi and living transmutation should only include plants as subjects. Immortality is on the table thematically for worldbuilding purposes (as an aspirational goal) but not for gameplay mechanics. Homunculi/transmutation of animals and people is explicitly forbidden, and the Wizard enforces the ban.
+- *Relaxed slightly (Charles, 2026-10-17):* **animal infusions** may change how a farm animal lives or what it gives, never what it is, under the guard rails in doc 15 §7a.
+- After a big day of Alchemy, the player should feel accomplished, and frequently they should feel clever for having worked out a tricky solution.
+
+#### Target player and complexity ceiling
+- Both cozy players and factory enthusiasts should enjoy this mod, but unlocking all of the secrets of Alchemy requires dedication and hard work. Diligent pursuit will be needed to unlock everything; automation is heavily encouraged after the first tier of recipes.
+- Optimization-minded players will likely want a spreadsheet or wiki. High complexity is okay since we have many mechanisms for discovering clues about next steps.
+- No upper bound on simultaneous conditions for now; the number of conditions to be met should naturally increase as the player advances through the mod. However, simultaneous condition tuning is a likely place we may need to balance around later on in development.
+
+#### Pacing and the daily loop
+- Mid-game, Alchemy should take about 1/4 of your day if you are heavily invested in it.
+- A diligent player chasing progress should be able to discover most things in Year 1 and everything by the end of Year 2, but it may require some insider knowledge from prior playthroughs to do so. Most players won't unlock everything until about year 4, but not because of any hard time-gating steps.
+- Alchemy is a new activity and will naturally compete for the player's time against other content, but it shouldn't be intentionally taking up time for no reason.
+
+#### Automation scale and the Automate dependency
+- Automate is expected but technically optional.
+- A late game Alchemy setup producing all of the endgame items should spread through multiple top tier Lab buildings. One of each specialized T3 Lab building should be more than enough space for a setup for each item in the mod.
+- Gifts, quest items, and capstones should always be handmade, either through crafting recipes or, preferably, through the Ritual mechanic.
+
+#### Endgame and capstones
+- The last achievement should be a mixture of powerful items, story conclusions, and some aesthetic changes to the world.
+- 1.0 will have a definitive "Finished" state, but we will design a long-tail without a defined endpoint for 2.0.
+- Capstones should change the Valley and/or its residents in visible ways, but we need to maintain compatibility when designing how that works.
+
+#### Place in the world
+- Vanilla and SVE NPCs should be fully integrated into Alchemy with dialogue, gift tastes, events, etc. Notable inclusions to have a unique perspective on Alchemy would be Gunther, Abigail, Maru, Emily, the Wizard, Witch (Alecto), Sofia, Krobus, the Dwarf, and Andy.
+- The mod can add onto Vanilla and SVE lore, but in careful ways that don't contradict any established facts or undercut existing characterizations.
+- Alchemy as a craft is a respected discipline, but the public knows that dark Alchemical magics were once a problem for public safety, so there is a bit of wariness when Alchemists start working on the more esoteric subjects.
+
+#### Combat and exploration
+- Alchemy should provide useful consumables and passive effects, but no more impactful than the Trinkets added from Combat Mastery.
+- Ginger Island, the Volcano, Skull Cavern and Mr. Qi's content is all fair game for Alchemy to tweak or draw from.
+- Some intriguing new Alchemy-related areas would be nice to add, if we can find compatibility-friendly places to hide them.
+
+#### Extensibility and the modding ecosystem
+- Other modders should be able to add Primes, substances, apparatus or recipes through Content Patcher in 1.0.
+- Beyond SVE, players of the mods Alecto, RSV, and East Scarp should find some fun Alchemy tie-ins. Other mods to be added in 2.0.
+
+#### What success looks like
+- 1.0 will be a success if it is technically polished, with satisfying gameplay loops and a fun experience.
+- What we are calling 1.0 will serve as a public beta, but I expect to do a lot of polish before that happens.
+- After 1.0 we will maintain the mod with game updates, bug fixes, new content, and implementing translations.
+
+### From doc 03b: carrying alchemy items, the options (2026-10-13)
+
+| Option | How it works | Pros | Cons |
+|---|---|---|---|
+| **A. Reagent Satchel** (recommended) | a one-slot tool that holds every ValleyOpus substance; auto-collects on pickup; hand-loading a machine pulls from it | one inventory slot for the whole mod; familiar "bag" pattern; Automate is unaffected because chests still work | C# UI work; must handle multiplayer and item-grab menus |
+| **B. Farm Essence Reservoir** | Primes aren't items at all: they're farm-wide fluid quantities (like Alchemy Factory liquids), drawn by apparatus inside Labs | zero inventory cost for Primes; strong flavour | needs a custom Automate integration; less tactile; breaks "item in, item out" |
+| **C. Items only, aggressive pruning** | everything is a normal stackable item, kept to the budget | simplest; maximum compatibility | still costs slots in play |
+
+**Decided (Charles, 2026-10-13): A + rules 1–4**, keeping B as a possible later addition for Primes inside Laboratories.
+
+### From doc 08a: how the cast's genders were assigned (2026-10-13)
+
+**Gender assignment:** two were fixed by Charles's direction (the Mentor is female; the Glassblower is Sandy's *nephew*). The other nine were shuffled with a cryptographic RNG into a split that makes 11 humans come out as near 50/50 as possible. The result is **6 female, 5 male**. The Familiars are spirits and have no gender.
+
+**Trope check:** after assignment, one combination leaned on a stereotype: the Reagent Hunter came out male with a "scarred, gruff" characterization. Charles approved Ivo as written (2026-10-13). The rest read as counter-trope or neutral.
+
+### From doc 05 · Skill & Professions: Decisions locked, as last written
+
+- **SpaceCore custom skill**, working name **Alchemy**; internal ID `CharlesDR.ValleyOpus_Alchemy`; the display name is still deferred (doc 10).
+- **Vanilla-speed curve** (Charles, P4): level 10 arrives around late Year 1, and level 10 never means everything is discovered.
+- **Perks only add, never forbid**, and every combination of the six professions is safe (doc 01, Walk of Life).
+- **Combat cap** (Charles, doc 01): no perk pushes a combat preparation past a Combat Mastery trinket.
+- **Skill levels give capacity, tools and conveniences** (doc 14 §6; odd levels picked in the content pass, approved 2026-10-18), **and may also grant recipes** (Charles, 2026-10-18), under the critical-path guard in §3.
+- **Perks may lower costs and grant new recipes, but never change an existing setup** (Charles, 2026-10-18). Profession and level recipes are the one exception to doc 14's "no unlock grants a recipe".
+- **Automated output gives reduced XP, not none** (Charles, 2026-10-18), as vanilla crab pots still give Fishing XP.
+- **Recipes granted by a profession give no discovery XP** (Charles, 2026-10-18).
+- **Each of the six professions grants one signature recipe** (Charles, 2026-10-18), on its own inputs and adjacency so no existing setup changes.
+- **No perk duplicates a vanilla profession** (Charles, doc 15 §3a): no sell-price perk, because our products are Artisan Goods and Artisan already applies (doc 15 §6).
+- **No prestige in 1.0**; "Ultimate Mastery" perks are 2.0.
+
+### From doc 07 · Discovery & the Codex: Decisions locked, as last written
+
+- **Who it's for** (Charles, doc 01): both cozy players and factory builders; unlocking every secret takes dedication; high complexity is fine because the hint layers make everything reachable in-game; **feeling clever is the goal**.
+- **Pace** (Charles, doc 01): a diligent player discovers most entries in Year 1 and all by the end of Year 2; most players take until about Year 4. Nothing is time-gated.
+- **Table inputs** (Charles, R2): two, three after a workshop unlock; input count is data.
+- **Discovery gates automation** (Charles, doc 04 v0.4): automation can't make discoveries and requires them.
+- **A Table discovery unlocks only that recipe** (Charles, 2026-10-16, default confirmed). **Conditional:** revisit in the balance pass if completing the codex turns out too obnoxious (open questions).
+- **Celebration tiers, residue divination, codex depth, the per-farm secret and the shared farm codex** (approved v0.4).
+- **Hand-made-only entries count only hand-made crafts** (Charles, doc 01).
+
+### From doc 09 · Technical Architecture: Decisions locked, as last written
+
+Carried from earlier versions of this doc and from the owning docs; nothing here is reopened without an entry in the [decision log](../archive/decisions.md).
+- **Targets:** Stardew Valley 1.6.15, SMAPI 4.x; Windows, macOS and Linux; Android is not a 1.0 target. Recipe and tag reading is isolated so the 1.7 migration is cheap (doc 12).
+- **Unique ID** `CharlesDR.ValleyOpus`; every ID is prefixed `CharlesDR.ValleyOpus_` (Charles, 2026-10-13).
+- **IDs are stable names that carry no order**; ordering lives in separately spaced sort keys (Charles, 2026-10-18; §11).
+- **Required dependencies:** SMAPI, Content Patcher, SpaceCore. **Optional:** Automate (first-class, never required), GMCM, Better Crafting, the four 1.0 tie-ins. **Avoid:** Producer Framework Mod, Json Assets (1.6 makes them unnecessary).
+- **Safe to uninstall** (S3): vanilla object types only, no custom item or object subclasses; state in `modData`, host save data and per-player global inventories; a "prepare for removal" command (doc 17 §6).
+- **One C# resolver** behind every apparatus's `Data/Machines` `OutputMethod`, fed by a staging tray (Charles, 2026-10-16; doc 13 §6).
+- **Automate runs our machines through its own generic `Data/Machines` handler** (Charles, 2026-10-19, D25, after spike S2's desk check): no Automate factory and no patch on Automate. Every rule we need is enforced in our staging layer and in vanilla methods (doc 13 §6.3).
+- **Directional chaining is ours**, runs without Automate, and sits behind an item-route interface that 2.0 arcane logistics can replace or extend (S2).
+- **i18n from the first build** (S4); **controller and split-screen** required for 1.0, with groundwork and code review every build and in-game tests deferred until Charles can run them (U1; doc 17 §8b).
+- **Testing from the first commit:** pure engine logic in a plain C# test project on every push, one `[ValleyOpus]` log prefix, at most four test configurations per build with SVE among them, `TESTING.md` in every test build (Charles, 2026-10-18; doc 11 §6).
+- **Satchel contents** in a 1.6 global inventory per player (Charles, 2026-10-19; doc 17 §4).
+- **Vanilla first, then widely used frameworks** (Charles, 2026-10-19): where the base game or a widely used framework (such as SpaceCore) already has a system, we use it instead of building our own, so other mods that change that system also change our content (§1a).
+
+### From doc 12 · Recipe & Process Model: Decisions locked, as last written
+
+- **R1 · Quality is vanilla quality** (Charles, 2026-10-13). Nigredo, Albedo, Citrinitas and Rubedo are quality 0, 1, 2 and 4. No parallel quality system. The stage names are internal design terms: in game, quality is shown as "base quality" and the vanilla silver, gold and iridium stars (Charles, 2026-10-18; doc 16 §2).
+- **R2 · Input count is data** (Charles, 2026-10-13). The Experiment Table holds two inputs, then three after a workshop unlock; a recipe's inputs are a list of any length, so four or more can be added later without rework.
+- **R3 · Recipes are fixed for every farm**, except the per-farm secret recipe (Charles, 2026-10-13).
+- **R4 · Primes are carried items**, kept in the Reagent Satchel (Charles, 2026-10-13).
+- **A1 · Recipes name operations, not machines** (Charles, 2026-10-13). A recipe says which *operation* and *apparatus kind* it needs; doc 13 decides which BigCraftable or arrangement (a vessel plus a heat source, catalyst or neighbour) provides that operation. That is what lets the machine count drop while every operation stays reachable.
+- **A2 · Condition variants** (Charles, 2026-10-13): a variant that makes a **named product** is its own recipe and codex entry; any other variant is a quality or yield bonus on the same recipe.
+- **Automation only runs discovered recipes** and never makes discoveries (Charles, v0.4 of doc 04). Undiscovered output is locked in the machine until unloaded by hand.
+- **Hand-made-only flag** (Charles, doc 01 and doc 04 v0.7): such recipes refuse Automate and chaining entirely, staging included.
+- **Latin-first naming** (Charles, 2026-10-14, doc 03a): every material record carries a Latin display name and an English gloss as separate i18n keys.
+- **Content packs add Primes, substances and recipes** through Content Patcher in 1.0 (Charles, doc 01). The Tier 1 grid is derived from the Prime list, never fixed at eight.
+- **Condition counts grow by tier, with no upper bound** (Charles, doc 01); stacking is a balance risk the sweep reports (doc 06).
+- **Primes carry no quality** (Charles, 2026-10-16, default confirmed). An input's quality raises decomposition yield instead.
+- **A Table discovery unlocks only that recipe** on apparatus, not other routes to the same item (Charles, 2026-10-16, default confirmed). **Conditional:** revisit in the balance pass if completing the codex turns out too obnoxious.
+- **One C# resolver behind `Data/Machines` `OutputMethod`** (Charles, 2026-10-16, default confirmed). The details (caching, Automate and Lookup Anything visibility, locked outputs) settle in doc 13.
+
+### From doc 13 · Apparatus Catalog: Decisions locked, as last written
+
+- **A1 · Operations stay, BigCraftables shrink** (Charles, 2026-10-13). Doc 04's tables are a list of operations; this doc is the machine list.
+- **Recipes name operations and apparatus kinds, never machines** (doc 12, A1). Specialists and vanilla machines are the only exceptions.
+- **One C# resolver behind `Data/Machines` `OutputMethod`** (Charles, 2026-10-16). Details settled below (§6).
+- **Automation classes** (doc 04 v0.7): engineered and minor arcane run unattended; altars and the circle are staged by Automate and triggered by hand; hand-made-only recipes are fully manual, staging included.
+- **Directional chaining** (S2): West in, East out, South chest second, works without Automate, built behind an item-route interface.
+- **Aether stays arcane** (doc 03a v0.7): no engineered apparatus runs a recipe with Aether among its direct inputs.
+
+### From doc 14 · Unlock Map & Workshop Bundles: Decisions locked, as last written
+
+- **Soft start** (Charles, doc 02): 2 days after the Community Center opens, the first entry into Town between 6:00am and 3:00pm; Oriel walks the player to the workshop behind the CC. It never fires straight after the CC-opening cutscene; it waits for the next Town entry with the other conditions met (Charles, 2026-10-20).
+- **Letters arrive overnight** (Charles, 2026-10-20): as vanilla mail does, a letter comes the next morning. What a scene's follow-up letter would say belongs in the scene itself, so the intro sends no welcome letter.
+- **One-screen workshop** (Charles, 2026-10-20): the workshop is one map that fits on one screen; its rooms are areas of it, not separate maps (§2).
+- **No hard calendar gates** (Charles, doc 01): every unlock is gated by progress (a bundle, a skill level, friendship, a base-game milestone, a discovery). Recurring conditions (weekday, weather, season, moon) are allowed because they come round again. Seasons in this doc are the **expected pace for a diligent player**, never a requirement.
+- **Discovery over shopping** (Charles, doc 01): automation only runs discovered recipes, and **no unlock grants a recipe**. Unlocks give apparatus, tools, places, people and hints; the recipes themselves are learned by experimenting (doc 07). *One exception (Charles, 2026-10-18): Alchemy professions and skill levels may grant new recipes that change no existing setup, and nothing on the critical path may depend on one (doc 05 §3, §5).*
+- **Workshop bundles** (P3, Charles): they take vanilla items and mod substances; early bundles are all vanilla; they never ask for a ✋ item (doc 15 §10).
+- **Both routes** (doc 08): the workshop sits under the CC on both routes; no unlock names a CC-only flag (docs 12 and 13 already rely on this).
+- **Power baselines** (Charles, 2026-10-16): early and mid-game unlocks are paced so products stay at or below vanilla; the late tier is benchmarked against SVE (doc 15).
+- **The v0.1 defaults** (Charles, 2026-10-17): the seven rooms with the "any one room" tier rule, the Athanor as an intro gift, the bundle currency by tier, Tier 3 recipes requiring the Great Work, product crafting recipes learned from their defining substance, the Lightning Coil letter after a storm (granted with the room as the fallback if Winter proves a problem), and no automatic fast start on a late install.
+- **Recipe uniqueness and the environment rule** (Charles, 2026-10-16; doc 13 §1a): unlocks never add a recipe, so they can't create a collision; an unlock that is itself gated by weather (the Lightning Coil letter) only delays, it never changes what a line makes. A gated automated recipe **waits idle** on days its condition isn't met (Charles, 2026-10-17; doc 13 §1a), so an unlock schedule never has to plan around wasted inputs.
+- **Selling and contracts** (Charles, 2026-10-17; doc 06 v0.6, doc 15 §6): every shop pays the shipping price, so an NPC arrival opens a **place to sell**, never a better price. Dr. Sorenson's contracts pay more than shipping **or** give a significant non-monetary reward, and an unlock may be that reward (§4).
+- **Element** (Charles, 2026-10-17; doc 03a): the umbrella term for Primes, substances and anything derived from them; this doc uses it wherever a rule covers all of them.
+
+### From doc 15 · Products & Outside Uses: Decisions locked, as last written
+
+- **P1 · Product families** (Charles, 2026-10-13): consumables, fertilizers, combat preparations, sellable compounds and gifts in 1.0. Tool and weapon forging is 2.0. **Added (Charles, 2026-10-17):** a sixth family, **animal infusions** (§7a).
+- **P2 · Effects** (Charles, 2026-10-13; widened 2026-10-16): vanilla buff stats plus custom effects, through an **extensible** effect system. The 2–3 cap is **suspended** (Charles, 2026-10-16) until the scale of the effect list is dialled in; more feedback on the list is coming. Charles approved the thematic-effect catalogue for 1.0 on 2026-10-17 (§3a), and **every custom effect is tiered**, weak for early items and strong for late items and capstones.
+- **Defaults approved** (Charles, 2026-10-17): every default this doc proposed that Charles owns is confirmed: Smaltum kept (§9); Second Wind, Cleanse and Glow kept; Caput Mortuum as fertilizer without a weed tradeoff, and refusing decomposition; the Artisan category; the three gift products; Pulvis Pyrius making vanilla bombs; trinket upgrades at the altar; the SVE top end applying with or without SVE, under the trinket cap. Defaults owned by later docs are settled there.
+- **Element** (Charles, 2026-10-17): Charles's umbrella term for Primes, substances and anything derived from them. "Prime" and "substance" still name those specific things.
+- **P3 · Bundles** (Charles, 2026-10-13): workshop bundles take both vanilla items and mod substances; early bundles are all vanilla.
+- **Economy caps** (doc 06, approved): early alchemy earns **below** kegs, jars and dehydrators; mid-game reaches par on its best routes; heavy late investment with every perk reaches **at most 150%** of the best comparable vanilla machine. Compared on gold per tile-day and value-add per ingredient cost, at default settings.
+- **Residue** (doc 03a, approved): Caput Mortuum has minor uses and a very low price; late, it becomes the source of Prima Materia.
+- **Hand-made only** (Charles, doc 01 and doc 10 #3): gifts, quest items and capstones are hand-made. Products made mainly for gifting are ✋; any other item can still be gifted.
+- **Power baselines** (Charles, 2026-10-16): early- and mid-game product power is benchmarked against **vanilla**; the **top end** (late game) is benchmarked against **SVE's consumables and equipment**. The SVE ceiling applies whether or not SVE is installed, so a player without SVE gets the same items. **Prices** follow the same pattern (§6).
+- **Combat cap** (Charles, doc 01): no combat preparation, trinket or ring is more impactful than a Combat Mastery trinket.
+- **Plants only, relaxed for animal infusions** (Charles, doc 01; relaxed 2026-10-17): no product transmutes or animates an animal or a person. Charles relaxed this slightly for **animal infusions**, under the five guard rails in §7a: an infusion changes how an animal lives or what it gives, never what it is.
+- **Control premium** (Charles, 2026-10-16): an effect that depends on something the player can't control (weekday, weather, season, moon) is about ×1.5 the size of an always-on effect of the same tier, since the player has to plan to get the full benefit (placeholder).
+- **Latin first** (Charles, 2026-10-14): every product is a material and follows doc 03a's naming rule. Effects, trinkets, rings and furniture are not materials and take plain English working names, like vanilla buffs and the Gloam Lantern.
+- **Recipe uniqueness and the environment rule** (Charles, 2026-10-16; doc 13 §1a): every product recipe here names its neighbour states, no two share apparatus, state and inputs, and weather or calendar only gates or adds a Bonus to an automatable recipe. On a day the gate isn't met, the machine **waits idle** (Charles, 2026-10-17): it refuses inputs and resumes later, so nothing is consumed and no residue is made. Power is never an input (doc 13 §5).
+- **Selling pays the shipping price everywhere** (Charles, 2026-10-17): as in vanilla, any shop that buys an item pays its shipping price. There is no per-vendor pricing.
+- **Drinks over food** (Charles, 2026-10-17): content lists carry more drinks than foods, since vanilla has many good foods and few drinks. Every food we add carries at least one of our custom effects, so it sits on a different axis from vanilla and SVE food.
+- **Alternate recipes for vanilla items** (Charles, 2026-10-17): never cost more than the vanilla recipe. A discount above about 10% needs a reason, such as crafted ingredients or extra steps: higher effort for a better ratio is the accepted trade.
+
+### From doc 16 · UX & Interface: Decisions locked, as last written
+
+Everything below was already decided elsewhere; this doc gathers it and adds no rule that contradicts it.
+- **Controller and split-screen are required for 1.0** (Charles, U1): every custom menu is fully playable on a gamepad, with per-screen state. **Groundwork first, in-game tests later** (Charles, 2026-10-18, widened to online co-op on 2026-10-19): Charles can't test controller, split-screen or online co-op play for a while, so every build lays the groundwork (snapping IDs, per-screen state, no mouse-only actions) from the first menu and code review checks it, while their in-game tests are deferred until he can run them (§16; doc 17 §8b owns the rotation). All three stay 1.0 requirements.
+- **GMCM holds hints, celebrations and economy knobs** (Charles, U3). Balance targets apply at the defaults.
+- **Clock freeze** (Charles, doc 01): any mandatory animation that stops the player acting freezes the in-game clock; optional ones skip with one press. With farmhands connected, celebrations become non-blocking overlays or stay under about one second (doc 07).
+- **Three celebration tiers** (toast, hold-up, codex flourish), the anticipation beat, feedback styles by apparatus kind and the toast-frequency option (approved, doc 07).
+- **Chaining is learnable by looking** (Charles, 2026-10-16; doc 13 §7): direction on the sprites, live links, a chain overlay, tooltips naming links, and Tobin's lesson.
+- **Recipe memory is visible** on the machine and in its tooltip, with a pin mark (doc 13 §6a).
+- **The codex is the recipe browser in 1.0**; Lookup Anything recipe rules are 2.0 (Charles, 2026-10-16).
+- **The Table's crowded line**: a three-item load containing a defined pair fails as usual and adds "something here is feeling crowded" (Charles, 2026-10-18; doc 07).
+- **Finch's curiosity hint never shows in his shop tooltip**, only once the item is owned (Charles, 2026-10-17; doc 07 layer 4). This doc enforces it (§9).
+- **Inventory sort order**: base Primes first, then substances by tier, then endgame Elements, alphabetical within groups (Charles, 2026-10-18; doc 03b rule 5). Every list in our own menus uses the same order.
+- **Quarter-day time share** without busywork (Charles, doc 02): this doc sets the budget and the levers that meet it (§17).
+- **No late-install fast start** (Charles, 2026-10-18): GMCM offers no option to skip ahead; every save, however late it installs the mod, plays from the soft start (doc 14 §9).
+- **Quality uses vanilla words and stars** (Charles, 2026-10-18): screens say "base quality" and show the silver, gold and iridium star icons, never the Latin stage names (§2).
+- **This doc's defaults, confirmed** (Charles, 2026-10-18): level 2's extra Satchel tab adds capacity, a second page of type slots (§4); staged items can be taken back from the tray until the recipe completes (§5); recipe-memory icons draw only with the overlay by default (§5, §15); the codex keeps every seen hint on a Notes page (§7); the overlay and codex keys start unbound, since the Satchel covers both (§15).
+- **i18n from the first build** (S4): no player-facing string is hard-coded or baked into a sprite.
+- **Reagent Satchel** behaviour (doc 03b, Charles 2026-10-13 and 2026-10-18): tooltip contents, chest-style grid with tabs, auto-collect of reagents only, the picker filtered to a machine's valid inputs.
+
+### From doc 17 · Multiplayer, Saves & Compatibility: Decisions locked, as last written
+
+- **Multiplayer:** one shared codex per farm; all discoveries are shared (Charles, 2026-10-13). Controller and split-screen are required for 1.0 (U1).
+- **Safe to uninstall** (S3, Charles, 2026-10-13): the save loads and plays without the mod and mod content is lost; Labs simply disappear; the workshop entrance does nothing; a "prepare for removal" command exists. Labs are stripped out of the farm on every save so removal can't crash a save (§6; Charles, 2026-10-19, option C).
+- **Slice saves carry forward** with a schema version from day one (Charles, 2026-10-18, doc 11).
+- **Item IDs** are stable strings that never change and carry no order; ordering lives in separately spaced sort keys (Charles, 2026-10-18, doc 09).
+- **Whose perks apply:** hand loads use the loader's perks; chain and Automate loads use the machine's owner, the player who placed it (Charles, 2026-10-18, doc 05 §6).
+- **Hourglass of Mercury** does nothing with farmhands connected, since the clock is shared (doc 15).
+- **1.0 tie-ins:** SVE, Alecto the Witch, Ridgeside Village and East Scarp (U2, widened). **SVE installed is a test configuration from the very first build** (Charles, 2026-10-18, doc 11 §6).
+- **Satchel storage: one bag per player**, a 1.6 global inventory keyed by the owning player (Charles, 2026-10-19; §4).
+- **Testing:** at most four test configurations per build; test 1 is chaining only, without Automate (Charles, 2026-10-18).
+- **Host economy settings, version mismatch, newer saves and test rotation** (§3c, §3e, §5d, §8b): proposed here, confirmed by Charles on 2026-10-19 (doc 10 D11–D14).
+
+### From doc 18 · Laboratory & Familiars: Decisions locked, as last written
+
+- **Three tiers** (Charles, 2026-10-13): T1 starts from the Shed's floor, T2 from the Big Shed's, and **T3 is 50% larger than T2** and more expensive.
+- **Three tiles wider for a central aisle** (Charles, 2026-10-18): T1 and T2 are each 3 tiles wider than the Shed and Big Shed, and T3 keeps T2's width, so every tier has a central aisle from front to back.
+- **Small, escalating bonuses** (Charles, 2026-10-13): T1 and T2 give small bonuses to apparatus inside, enough to choose a Lab over a Shed for alchemy but not to replace Sheds for anything else; T3 gives a modestly stronger version of the same bonus.
+- **Familiars at T3 only; one per Lab; a Familiar bonds to one Lab** (Charles, 2026-10-13), so at most four Labs per farm are specialized and further Labs still work without one. Assigning a Familiar **is** the lateral specialization.
+- **Unique floorplans and aesthetic touches** (Charles, 2026-10-13): every tier has its own shape (alcoves, pillars, a hearth wall, a dais) that encourages creative automation, and décor that takes no working floor.
+- **Without the mod, Labs simply disappear** (Charles, S3); no conversion to Sheds, so sizes are free choices.
+- **Unlocks** (doc 14, approved): T1 at Robin's after the Furnace Room, T2 after the Sanctum, T3 and Familiar bonding after the Great Work Chamber.
+- **Late-game space** (Charles, doc 01): four T3 Labs, one per Familiar, hold a setup for every item with room to spare, and one Lab does not hold everything.
+- **Built-in features count** (Charles, 2026-10-18): hearth tiles give the *Heated* neighbour state and alcove tiles are always dark (§2a).
+- **Condensation rule 2 is final** (Charles, 2026-10-18): no modifier blocks; the room and range-2 conditions give those bonuses (§2b).
+- **Lab tier and Familiar are Bonus only** in ValleyOpus's own recipes (Charles, 2026-10-18; §1a): no product needs a Lab.
+- **Familiars specialize by operation** (Charles, 2026-10-18; §3), not by the Primes in a recipe's output.
+- **Perk rules apply** (doc 05): Lab and Familiar bonuses are variables in doc 05's combine table; they add, then clamp, and never change which recipe a machine runs.

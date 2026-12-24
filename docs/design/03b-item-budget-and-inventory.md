@@ -14,15 +14,6 @@ This responds to Charles's warning: be careful creating new items, especially mo
 
 5. **Inventory sort order** (Charles, 2026-10-18): vanilla Organize and the common sort mods put alchemy items in this order: **base Primes first, then substances by tier, then endgame Elements last**, alphabetical within each group. The sort keys behind it follow doc 09's ID rule (stable string IDs with no order; separately spaced sort keys). **Spike S11 (B1) settled the key:** those sorters sort by the item's internal `Name`, so each item's internal Name is `CharlesDR.ValleyOpus_<sortkey>_<Latin>` with spaced numeric sort keys: Primes in the 1000 block, Tier 1 substances 2100, Tier 2 2200, Caput Mortuum 2500, endgame Elements 9000 (doc 09 §11). Display names come from i18n. Item IDs stay `CharlesDR.ValleyOpus_<LatinPascal>` (e.g. `CharlesDR.ValleyOpus_FlammaViva`), permanent from build `alpha.2`. Consumable and fertilizer products sit in other vanilla categories (Artisan −26, Fertilizer −19), so they sort with those categories, not with reagents.
 
-## Carrying alchemy items: options
-| Option | How it works | Pros | Cons |
-|---|---|---|---|
-| **A. Reagent Satchel** (recommended) | a one-slot tool that holds every ValleyOpus substance; auto-collects on pickup; hand-loading a machine pulls from it | one inventory slot for the whole mod; familiar "bag" pattern; Automate is unaffected because chests still work | C# UI work; must handle multiplayer and item-grab menus |
-| **B. Farm Essence Reservoir** | Primes aren't items at all: they're farm-wide fluid quantities (like Alchemy Factory liquids), drawn by apparatus inside Labs | zero inventory cost for Primes; strong flavour | needs a custom Automate integration; less tactile; breaks "item in, item out" |
-| **C. Items only, aggressive pruning** | everything is a normal stackable item, kept to the budget | simplest; maximum compatibility | still costs slots in play |
-
-**Decided (Charles, 2026-10-13): A + rules 1–4**, keeping B as a possible later addition for Primes inside Laboratories.
-
 ## Reagent Satchel spec (draft)
 Inspired by Minecraft's bundle (hover to see contents), with a proper menu.
 - **Seeing contents:** hovering the satchel shows a tooltip listing its contents with counts. Right-click (or the use-tool button) opens a chest-style grid with tabs (Essences, Substances, Products). The icon shows a fill state and a count badge.

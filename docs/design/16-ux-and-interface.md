@@ -5,25 +5,6 @@ Depends on: 01, 02, 03b, 04, 05, 07, 11, 12, 13, 14, 15, 18 · Feeds: 09 (the ar
 ## Purpose
 Every screen, prompt, tooltip and in-world indicator the player meets, and the input model that ties them together. The goal is a mod that is **learnable by looking**: the first evening is playable without a wiki, chaining is understood from the machines themselves, and a heavily invested mid-game day stays near a quarter of the player's time with no busywork. It serves the approachability pillar (gentle failure, readable hints, clock freeze), discovery over shopping (the codex as the recipe browser and the record of every find), internal consistency (one look and one set of verbs for every apparatus) and U1 (controller and split-screen). Multiplayer sync, save storage and the compatibility test matrix are doc 17's; this doc only says what each player sees.
 
-## Decisions locked
-Everything below was already decided elsewhere; this doc gathers it and adds no rule that contradicts it.
-- **Controller and split-screen are required for 1.0** (Charles, U1): every custom menu is fully playable on a gamepad, with per-screen state. **Groundwork first, in-game tests later** (Charles, 2026-10-18, widened to online co-op on 2026-10-19): Charles can't test controller, split-screen or online co-op play for a while, so every build lays the groundwork (snapping IDs, per-screen state, no mouse-only actions) from the first menu and code review checks it, while their in-game tests are deferred until he can run them (§16; doc 17 §8b owns the rotation). All three stay 1.0 requirements.
-- **GMCM holds hints, celebrations and economy knobs** (Charles, U3). Balance targets apply at the defaults.
-- **Clock freeze** (Charles, doc 01): any mandatory animation that stops the player acting freezes the in-game clock; optional ones skip with one press. With farmhands connected, celebrations become non-blocking overlays or stay under about one second (doc 07).
-- **Three celebration tiers** (toast, hold-up, codex flourish), the anticipation beat, feedback styles by apparatus kind and the toast-frequency option (approved, doc 07).
-- **Chaining is learnable by looking** (Charles, 2026-10-16; doc 13 §7): direction on the sprites, live links, a chain overlay, tooltips naming links, and Tobin's lesson.
-- **Recipe memory is visible** on the machine and in its tooltip, with a pin mark (doc 13 §6a).
-- **The codex is the recipe browser in 1.0**; Lookup Anything recipe rules are 2.0 (Charles, 2026-10-16).
-- **The Table's crowded line**: a three-item load containing a defined pair fails as usual and adds "something here is feeling crowded" (Charles, 2026-10-18; doc 07).
-- **Finch's curiosity hint never shows in his shop tooltip**, only once the item is owned (Charles, 2026-10-17; doc 07 layer 4). This doc enforces it (§9).
-- **Inventory sort order**: base Primes first, then substances by tier, then endgame Elements, alphabetical within groups (Charles, 2026-10-18; doc 03b rule 5). Every list in our own menus uses the same order.
-- **Quarter-day time share** without busywork (Charles, doc 02): this doc sets the budget and the levers that meet it (§17).
-- **No late-install fast start** (Charles, 2026-10-18): GMCM offers no option to skip ahead; every save, however late it installs the mod, plays from the soft start (doc 14 §9).
-- **Quality uses vanilla words and stars** (Charles, 2026-10-18): screens say "base quality" and show the silver, gold and iridium star icons, never the Latin stage names (§2).
-- **This doc's defaults, confirmed** (Charles, 2026-10-18): level 2's extra Satchel tab adds capacity, a second page of type slots (§4); staged items can be taken back from the tray until the recipe completes (§5); recipe-memory icons draw only with the overlay by default (§5, §15); the codex keeps every seen hint on a Notes page (§7); the overlay and codex keys start unbound, since the Satchel covers both (§15).
-- **i18n from the first build** (S4): no player-facing string is hard-coded or baked into a sprite.
-- **Reagent Satchel** behaviour (doc 03b, Charles 2026-10-13 and 2026-10-18): tooltip contents, chest-style grid with tabs, auto-collect of reagents only, the picker filtered to a machine's valid inputs.
-
 ## Player-facing spec
 
 ### The principles every screen follows
@@ -326,8 +307,3 @@ The UI adds no save data and no CP asset of its own; it reads the assets of docs
 - **Hand actions per day** and minutes in alchemy locations (§17), from the slice report, against the quarter-day target.
 - **Divination costs** are shown, not set, here (doc 07, doc 06).
 - Placeholders: the notice merge window (about 2 seconds), the Satchel level 2 increment (+12 types), the stack cap of three notices, particle caps.
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).
-- `[blocks-content]` **Art and sound** for icons, overlay shapes and the anticipation beat. *Owner: doc 21.*
-- `[2.0]` Lookup Anything recipe rules (doc 13 §6.6).

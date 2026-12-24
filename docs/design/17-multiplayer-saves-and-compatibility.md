@@ -5,18 +5,6 @@ Depends on: 03b, 05, 07, 09, 11, 12, 13, 14, 15, 18 · Feeds: 09 (the architectu
 ## Purpose
 ValleyOpus adds a lot of state to a farm: a shared codex, unlocks, machine trays, Satchels, Familiars, skill data. This doc says, for **every piece of that state**, where it lives, who may change it, how it reaches the other players, what happens when the mod is removed, and how it survives an update. It also sets the compatibility test matrix. It serves the multiplayer-safe and safe-to-uninstall promises (doc 01, S3) and Charles's rule that slice saves carry forward (doc 11). It owns no screens: anything players see here is specified by doc 16.
 
-## Decisions locked
-- **Multiplayer:** one shared codex per farm; all discoveries are shared (Charles, 2026-10-13). Controller and split-screen are required for 1.0 (U1).
-- **Safe to uninstall** (S3, Charles, 2026-10-13): the save loads and plays without the mod and mod content is lost; Labs simply disappear; the workshop entrance does nothing; a "prepare for removal" command exists. Labs are stripped out of the farm on every save so removal can't crash a save (§6; Charles, 2026-10-19, option C).
-- **Slice saves carry forward** with a schema version from day one (Charles, 2026-10-18, doc 11).
-- **Item IDs** are stable strings that never change and carry no order; ordering lives in separately spaced sort keys (Charles, 2026-10-18, doc 09).
-- **Whose perks apply:** hand loads use the loader's perks; chain and Automate loads use the machine's owner, the player who placed it (Charles, 2026-10-18, doc 05 §6).
-- **Hourglass of Mercury** does nothing with farmhands connected, since the clock is shared (doc 15).
-- **1.0 tie-ins:** SVE, Alecto the Witch, Ridgeside Village and East Scarp (U2, widened). **SVE installed is a test configuration from the very first build** (Charles, 2026-10-18, doc 11 §6).
-- **Satchel storage: one bag per player**, a 1.6 global inventory keyed by the owning player (Charles, 2026-10-19; §4).
-- **Testing:** at most four test configurations per build; test 1 is chaining only, without Automate (Charles, 2026-10-18).
-- **Host economy settings, version mismatch, newer saves and test rotation** (§3c, §3e, §5d, §8b): proposed here, confirmed by Charles on 2026-10-19 (doc 10 D11–D14).
-
 ## Player-facing spec
 Most of this doc is invisible when it works. What players notice:
 - **Co-op just works.** Anyone can discover, and everyone's codex fills at once. Unlocks, bundles, Labs and Familiars belong to the farm. Each player has their own skill, perks, buffs and Satchel.
@@ -233,9 +221,3 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 
 ## Balance hooks
 None directly. Two settings touch balance: the host's economy values rule in multiplayer (§3c), so doc 06's targets hold for everyone; and owner perks on automated loads stay on when the owner is offline (§2e), so the late-game cap is measured with perks always on.
-
-## Open questions
-None `[blocks-arch]`; every default is confirmed (doc 10). Test items above are verified in the builds, not here.
-- `[blocks-content]` **Familiar meeting places, ley-node sites, hidden-area entrances and Hesper's spot** join the touchpoint register when they're chosen. *Owner: docs 04, 08, 18, 20.*
-- `[blocks-content]` **Which fertilizer mod and which machine-harvesting mod** stand in for their kind in configuration 8; picked from the Nexus ranking when the configuration is first used. *Owner: the test plan.*
-- `[2.0]` Integration packs beyond the four tie-ins join the pool as configurations of their own.

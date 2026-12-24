@@ -7,15 +7,6 @@ v0.7: retrofitted to the doc 00 template; adopts doc 12's discovery keys and Cha
 ## Purpose
 **Learning and unlocking through experimentation** (approved principle). The game invites players to try things and celebrates every new discovery with a pleasing animation, popup or toast. Discovery is also the gate on automation, so it serves pillar 4 (wonder first, then scale) and pillar 1 (the codex shows both routes to a result side by side).
 
-## Decisions locked
-- **Who it's for** (Charles, doc 01): both cozy players and factory builders; unlocking every secret takes dedication; high complexity is fine because the hint layers make everything reachable in-game; **feeling clever is the goal**.
-- **Pace** (Charles, doc 01): a diligent player discovers most entries in Year 1 and all by the end of Year 2; most players take until about Year 4. Nothing is time-gated.
-- **Table inputs** (Charles, R2): two, three after a workshop unlock; input count is data.
-- **Discovery gates automation** (Charles, doc 04 v0.4): automation can't make discoveries and requires them.
-- **A Table discovery unlocks only that recipe** (Charles, 2026-10-16, default confirmed). **Conditional:** revisit in the balance pass if completing the codex turns out too obnoxious (open questions).
-- **Celebration tiers, residue divination, codex depth, the per-farm secret and the shared farm codex** (approved v0.4).
-- **Hand-made-only entries count only hand-made crafts** (Charles, doc 01).
-
 ## Player-facing spec
 
 ### Who it's for
@@ -112,9 +103,3 @@ Entries gain a lore line at 1, 10 and 50 crafted, with a progress pip toward the
 
 ## Balance hooks
 Doc 06 reads discovery pace from this data: hints per recipe, divination costs, XP per discovery and per tried combination, and the number of recipes reachable before each unlock. The sweep reports how many recipes a player must make separately for codex completion (the Table-unlock revisit) and how many non-Table recipes have only one hint.
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
-- `[blocks-content]` **Table unlock scope, balance revisit** (from doc 12): only that recipe for now; if codex completion is too obnoxious, options are letting a Table discovery also unlock the same output's twin route, or a cheaper divination for already-known items. *Owner: doc 06 balance pass / Charles.*
-- `[blocks-content]` **Hint wording and counts** per recipe. *Owner: doc 20.*
-- `[blocks-content]` **Choosing a divination target** (Hints, item 3): doc 16 §10's panel lets the player pick the target, and its cost may scale with distance; sos.3 draws one at random at a flat price. On a card to Charles (2026-11-11); the review's default is to choose, priced by distance. *Owner: Charles.*

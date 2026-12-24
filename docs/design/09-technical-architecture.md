@@ -5,21 +5,6 @@ Depends on: 00, 01, 03, 03a, 03b, 04, 05, 07, 11, 12, 13, 14, 15, 16, 17, 18 · 
 ## Purpose
 This is the architecture plan the critical path (doc 00) gates on. It turns the shapes fixed in docs 03–18 into one buildable design: which projects and packs exist, which code runs where and when, how data flows from Content Patcher rows into the game, how state is saved and synced, which framework and Harmony touchpoints we take on, and which risks the first build must prove. It serves the multiplayer-safe, safe-to-uninstall and extensible promises (doc 01) and Charles's rule of testing from the first commit (doc 11 §6). **It adds no gameplay rules.** Where this doc and an owning doc disagree on a rule, the owning doc wins and this doc is corrected; where they disagree on how something is built, this doc wins.
 
-## Decisions locked
-Carried from earlier versions of this doc and from the owning docs; nothing here is reopened without an entry in the [decision log](../archive/decisions.md).
-- **Targets:** Stardew Valley 1.6.15, SMAPI 4.x; Windows, macOS and Linux; Android is not a 1.0 target. Recipe and tag reading is isolated so the 1.7 migration is cheap (doc 12).
-- **Unique ID** `CharlesDR.ValleyOpus`; every ID is prefixed `CharlesDR.ValleyOpus_` (Charles, 2026-10-13).
-- **IDs are stable names that carry no order**; ordering lives in separately spaced sort keys (Charles, 2026-10-18; §11).
-- **Required dependencies:** SMAPI, Content Patcher, SpaceCore. **Optional:** Automate (first-class, never required), GMCM, Better Crafting, the four 1.0 tie-ins. **Avoid:** Producer Framework Mod, Json Assets (1.6 makes them unnecessary).
-- **Safe to uninstall** (S3): vanilla object types only, no custom item or object subclasses; state in `modData`, host save data and per-player global inventories; a "prepare for removal" command (doc 17 §6).
-- **One C# resolver** behind every apparatus's `Data/Machines` `OutputMethod`, fed by a staging tray (Charles, 2026-10-16; doc 13 §6).
-- **Automate runs our machines through its own generic `Data/Machines` handler** (Charles, 2026-10-19, D25, after spike S2's desk check): no Automate factory and no patch on Automate. Every rule we need is enforced in our staging layer and in vanilla methods (doc 13 §6.3).
-- **Directional chaining is ours**, runs without Automate, and sits behind an item-route interface that 2.0 arcane logistics can replace or extend (S2).
-- **i18n from the first build** (S4); **controller and split-screen** required for 1.0, with groundwork and code review every build and in-game tests deferred until Charles can run them (U1; doc 17 §8b).
-- **Testing from the first commit:** pure engine logic in a plain C# test project on every push, one `[ValleyOpus]` log prefix, at most four test configurations per build with SVE among them, `TESTING.md` in every test build (Charles, 2026-10-18; doc 11 §6).
-- **Satchel contents** in a 1.6 global inventory per player (Charles, 2026-10-19; doc 17 §4).
-- **Vanilla first, then widely used frameworks** (Charles, 2026-10-19): where the base game or a widely used framework (such as SpaceCore) already has a system, we use it instead of building our own, so other mods that change that system also change our content (§1a).
-
 ## Player-facing spec
 None of its own. Players meet this architecture only through what docs 07, 13, 16 and 17 already specify: machines that behave like vanilla machines, co-op that just works, saves that survive updates and removal, and other mods left intact.
 
@@ -358,7 +343,3 @@ This whole doc. In short: `Data/Machines` with `OutputMethod`, custom GSQs, `Dat
 
 ## Balance hooks
 Every number lives in data the sweep can rewrite (doc 00, "what deliberately waits"), and the sweep runs on the engine itself (§12), so its numbers always match the game's. The GMCM economy knobs edit `Decomposition/Settings` and the other economy rows, with the host's values ruling in multiplayer (doc 17 §3c).
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).
-- `[2.0]` Arcane logistics as a second `IItemRoute`; content-pack professions; Lookup Anything recipe rules (doc 13 §6.6).

@@ -5,22 +5,6 @@ Depends on: 01, 03, 03a, 03b, 04, 07 · Feeds: 03/03a (data shape, apparatus col
 ## Purpose
 One model for everything that turns items into other items: decomposition into Primes, combination at the Experiment Table, apparatus and ritual recipes, quality stages, conditions, residue, and the discovery state that gates automation. Every other system reads or writes it, so this doc fixes its **shape**; names, numbers and exact recipes stay content. It serves pillar 1 (mechanical and arcane routes are two kinds of recipe over the same data), pillar 2 (everything decomposes by context tag), pillar 4 (discovery is keyed per recipe, and automation only runs discovered ones), and the extensibility promise in doc 01 (content packs add Primes, substances and recipes as rows, never code).
 
-## Decisions locked
-- **R1 · Quality is vanilla quality** (Charles, 2026-10-13). Nigredo, Albedo, Citrinitas and Rubedo are quality 0, 1, 2 and 4. No parallel quality system. The stage names are internal design terms: in game, quality is shown as "base quality" and the vanilla silver, gold and iridium stars (Charles, 2026-10-18; doc 16 §2).
-- **R2 · Input count is data** (Charles, 2026-10-13). The Experiment Table holds two inputs, then three after a workshop unlock; a recipe's inputs are a list of any length, so four or more can be added later without rework.
-- **R3 · Recipes are fixed for every farm**, except the per-farm secret recipe (Charles, 2026-10-13).
-- **R4 · Primes are carried items**, kept in the Reagent Satchel (Charles, 2026-10-13).
-- **A1 · Recipes name operations, not machines** (Charles, 2026-10-13). A recipe says which *operation* and *apparatus kind* it needs; doc 13 decides which BigCraftable or arrangement (a vessel plus a heat source, catalyst or neighbour) provides that operation. That is what lets the machine count drop while every operation stays reachable.
-- **A2 · Condition variants** (Charles, 2026-10-13): a variant that makes a **named product** is its own recipe and codex entry; any other variant is a quality or yield bonus on the same recipe.
-- **Automation only runs discovered recipes** and never makes discoveries (Charles, v0.4 of doc 04). Undiscovered output is locked in the machine until unloaded by hand.
-- **Hand-made-only flag** (Charles, doc 01 and doc 04 v0.7): such recipes refuse Automate and chaining entirely, staging included.
-- **Latin-first naming** (Charles, 2026-10-14, doc 03a): every material record carries a Latin display name and an English gloss as separate i18n keys.
-- **Content packs add Primes, substances and recipes** through Content Patcher in 1.0 (Charles, doc 01). The Tier 1 grid is derived from the Prime list, never fixed at eight.
-- **Condition counts grow by tier, with no upper bound** (Charles, doc 01); stacking is a balance risk the sweep reports (doc 06).
-- **Primes carry no quality** (Charles, 2026-10-16, default confirmed). An input's quality raises decomposition yield instead.
-- **A Table discovery unlocks only that recipe** on apparatus, not other routes to the same item (Charles, 2026-10-16, default confirmed). **Conditional:** revisit in the balance pass if completing the codex turns out too obnoxious.
-- **One C# resolver behind `Data/Machines` `OutputMethod`** (Charles, 2026-10-16, default confirmed). The details (caching, Automate and Lookup Anything visibility, locked outputs) settle in doc 13.
-
 ## Player-facing spec
 The model is invisible; the player meets it through four touchpoints:
 1. **Decomposing.** Any item goes into a decomposing apparatus and comes out as a few Prime items plus a little Caput Mortuum. The same item always gives the same profile; better apparatus or routes shift the yield and residue, not the profile.
@@ -175,9 +159,3 @@ No new items are created by this doc; every row's output already exists in doc 0
 
 ## Balance hooks
 Doc 06 metrics read straight from this data: GPTD and value per tile and per ingredient use recipe inputs, outputs, times and quality caps; arcane recipes are averaged over a week of conditions. Placeholders to tune in the sweep: `k`, `e`, `QualityBonus`, `Threshold`, `ExchangeRatio`, per-apparatus yield and residue rates, quality caps, Bonus condition sizes, ready times, and residue amounts. The sweep also reports days-per-year per recipe (condition stacking), Prime source diversity from the tag table, and the all-six-professions quality clamp.
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
-- `[blocks-content]` **Table unlock scope, balance revisit:** Charles approved "only that recipe" on condition it's revisited in the balance pass if codex completion feels too obnoxious (options in doc 07). *Owner: doc 06 balance pass.*
-- `[blocks-content]` **Where darkness holds outside a Lab** (raised by doc 18, 2026-10-18): darkness is the Required condition of every putrefaction recipe (§4, doc 13 §3), and doc 18 only guarantees a Lab's dark alcove tiles. Night outdoors, caves and unlit rooms need a definition. On a card to Charles (2026-11-11); the adversarial review's default is that only the mod's painted dark tiles count (Lab alcoves; sos.3 also paints the restored Undercroft), and the tooltip names where they are. *Owner: doc 12.*
-- `[2.0]` Four-plus Table inputs need no model change. A Potion Craft–style brew map would add a new operation with its own resolver, plugged in beside this one.

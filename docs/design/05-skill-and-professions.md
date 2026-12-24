@@ -5,19 +5,6 @@ Depends on: 01, 02, 04, 06, 12, 13, 14, 15 · Feeds: 06, 09, 11, 16, 17, 18
 ## Purpose
 The Alchemy skill rewards the player for doing alchemy by hand and paces the two disciplines: level 5 picks a side (Tobin's engineered lines or Oriel's grand rituals) and level 10 deepens it or bridges to the other side. It serves pillar 1 (two separate axes, with the interesting choices where they meet), discovery over shopping (levels open means, never recipes), and the safety rules for Walk of Life resets. XP is one progression track among several: discovery, the codex, workshop restoration and NPC hearts keep going after level 10.
 
-## Decisions locked
-- **SpaceCore custom skill**, working name **Alchemy**; internal ID `CharlesDR.ValleyOpus_Alchemy`; the display name is still deferred (doc 10).
-- **Vanilla-speed curve** (Charles, P4): level 10 arrives around late Year 1, and level 10 never means everything is discovered.
-- **Perks only add, never forbid**, and every combination of the six professions is safe (doc 01, Walk of Life).
-- **Combat cap** (Charles, doc 01): no perk pushes a combat preparation past a Combat Mastery trinket.
-- **Skill levels give capacity, tools and conveniences** (doc 14 §6; odd levels picked in the content pass, approved 2026-10-18), **and may also grant recipes** (Charles, 2026-10-18), under the critical-path guard in §3.
-- **Perks may lower costs and grant new recipes, but never change an existing setup** (Charles, 2026-10-18). Profession and level recipes are the one exception to doc 14's "no unlock grants a recipe".
-- **Automated output gives reduced XP, not none** (Charles, 2026-10-18), as vanilla crab pots still give Fishing XP.
-- **Recipes granted by a profession give no discovery XP** (Charles, 2026-10-18).
-- **Each of the six professions grants one signature recipe** (Charles, 2026-10-18), on its own inputs and adjacency so no existing setup changes.
-- **No perk duplicates a vanilla profession** (Charles, doc 15 §3a): no sell-price perk, because our products are Artisan Goods and Artisan already applies (doc 15 §6).
-- **No prestige in 1.0**; "Ultimate Mastery" perks are 2.0.
-
 ## Player-facing spec
 - The skill appears in the skills page like a vanilla skill, with its own icon and level-up screen. Each level-up names what it opened (a Satchel tab, a Lens upgrade).
 - **XP comes mostly from hand alchemy:** discovering things, collecting by hand, triggering rituals, assaying and failed experiments. Automated setups still give some XP, but less than doing the work by hand. A failed Table attempt still gives a little XP, so experimenting never feels wasted.
@@ -134,9 +121,3 @@ In 1.0 the six profession rows are fixed, but every perk value and XP amount is 
 
 ## Balance hooks
 Doc 06 reads: XP per day at a diligent pace against the L5 and L10 targets; gold per tile-day with and without each profession; the all-six case against the 150% ceiling; the hand-time share of a Mystic altar setup with and without the trigger radius. Placeholders: every XP amount, every perk value, the speed clamp.
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
-- `[blocks-content]` **The six signature recipes** (§4): design one per profession in the content pass, each with inputs and adjacency that overlap no existing recipe. *Owner: content pass.*
-- `[blocks-content]` **Odd-level conveniences** (levels 1, 3, 7, 9; §3): picked in the content pass. *Owner: content pass.*
-- `[2.0]` Prestige / Ultimate Mastery perks; content-pack professions.

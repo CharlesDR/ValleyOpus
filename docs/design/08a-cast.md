@@ -2,7 +2,7 @@
 
 Parent doc: [08-narrative-and-npcs.md](08-narrative-and-npcs.md).
 
-## How names and genders were chosen
+## Naming rules and the cast
 **Naming rules (Charles):**
 1. No names that read as references to characters in other media or to real people.
 2. No two names that sound alike: every cast member has a distinct initial, and no two share a rhythm or ending.
@@ -10,10 +10,6 @@ Parent doc: [08-narrative-and-npcs.md](08-narrative-and-npcs.md).
 4. Names fit Stardew's world with a quiet alchemical undertone.
 
 Names also avoid vanilla and SVE NPC names (e.g. Robin, Maru, Marnie, Morgan, Victor, Sophia).
-
-**Gender assignment:** two were fixed by Charles's direction (the Mentor is female; the Glassblower is Sandy's *nephew*). The other nine were shuffled with a cryptographic RNG into a split that makes 11 humans come out as near 50/50 as possible. The result is **6 female, 5 male**. The Familiars are spirits and have no gender.
-
-**Trope check:** after assignment, one combination leaned on a stereotype: the Reagent Hunter came out male with a "scarred, gruff" characterization. Charles approved Ivo as written (2026-10-13). The rest read as counter-trope or neutral.
 
 | # | Role | Name | Gender | Undertone |
 |---|---|---|---|---|

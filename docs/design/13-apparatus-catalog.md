@@ -5,14 +5,6 @@ Depends on: 01, 02, 03, 03a, 04, 12 · Feeds: 05, 06, 07, 09, 14, 15, 16, 17, 18
 ## Purpose
 Every machine the player places, what operations it offers, how it is fed and automated, and how arrangements of a few machines replace the ~25 single-purpose stations proposed in doc 04. The catalog serves pillar 1 (Tobin's engineered line and Oriel's arcane line offer the same operations by different means), pillar 4 (every apparatus asks doc 12's one resolver, so discovery gates automation in one place) and Charles's A1 goal: **fewer BigCraftables, every operation still reachable, and layouts that reward thought**. It also settles doc 12's open `[blocks-arch]` resolver details.
 
-## Decisions locked
-- **A1 · Operations stay, BigCraftables shrink** (Charles, 2026-10-13). Doc 04's tables are a list of operations; this doc is the machine list.
-- **Recipes name operations and apparatus kinds, never machines** (doc 12, A1). Specialists and vanilla machines are the only exceptions.
-- **One C# resolver behind `Data/Machines` `OutputMethod`** (Charles, 2026-10-16). Details settled below (§6).
-- **Automation classes** (doc 04 v0.7): engineered and minor arcane run unattended; altars and the circle are staged by Automate and triggered by hand; hand-made-only recipes are fully manual, staging included.
-- **Directional chaining** (S2): West in, East out, South chest second, works without Automate, built behind an item-route interface.
-- **Aether stays arcane** (doc 03a v0.7): no engineered apparatus runs a recipe with Aether among its direct inputs.
-
 ## Player-facing spec
 - **A small set of vessels that change with their neighbours.** A player learns about a dozen machines, then learns what each does beside a Boiler, a Lightning Coil, a kindled Athanor or in darkness. Hover tooltips list the operations an apparatus currently offers and which neighbour enables each one; undiscovered neighbour effects show "?" (doc 07).
 - **Loading.** Clicking an apparatus while holding the Satchel opens a picker of the discovered recipes it can run now; picking one loads all of that recipe's inputs at once. Holding a single item and clicking adds it to the apparatus's **staging tray**. The apparatus starts as soon as the tray exactly matches a recipe it can run; if a longer recipe on the same apparatus could still follow, it waits for an empty-hand click to seal it.
@@ -202,12 +194,3 @@ Recipes keep `ApparatusKinds` and `ApparatusIds` as doc 12 defines; an apparatus
 Doc 06 metrics per apparatus: GPTD per tile including its share of power and chest tiles; Boiler `MaxConsumers` and duration (the Factorio ratio); Coil storm charge rate and overclock size; Athanor heat range; decomposition `YieldMultiplier`, `ResidueRate` and `Concentration` per decomposer; Ley Tap units per day; Circle batch size. All placeholders.
 
 **Decomposition is quick** (Charles, 2026-10-20): breaking items into Elements is a basic step done constantly, so neither decomposer may feel slow. Placeholder times: Athanor 30 minutes, Calcinator 10 (build sos.2's numbers, down from 120 and 30); the sweep tunes them. Whether the Calcinator should also arrive earlier is a balance-pass question (doc 10). The sweep also reports machines per endgame setup against §9.
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
-- `[blocks-content]` **Fresh machine and automation** (§6a): a machine takes nothing from automation until set once by hand *(default, kept for now)*. Charles wants to playtest how it feels before locking it (2026-10-18). *Owner: Charles, after playtesting.*
-- `[blocks-content]` **Chaining visual aids** (§7) and the recipe-memory icon (§6a): controls and behaviour are specced in doc 16 §5–§6; the art is doc 21's. *Owner: doc 21.*
-- `[blocks-content]` **Fuel for lines that chain without Automate:** a Boiler refuels itself only from its own South chest (§7), but in doc 18's Vapor spine its South tile is its Vat, so those Boilers are refuelled by hand (doc 18 §2b(a)). A fuel route that fits the 3-row line is proposed in the ideas backlog (adversarial review, 2026-11-11). *Owner: doc 13.*
-- `[blocks-content]` **Same-input mode switches** (§1): §1 describes them, but the sos.3 base content has none (only a test fixture). Ship one in the base pack, or reword §1 so it doesn't promise one (adversarial review, 2026-11-11). *Owner: doc 13 and the content pass.*
-- `[2.0]` Display-only `Data/Machines` rules that mirror our recipes, so Lookup Anything can list them (Charles, 2026-10-16).
-- `[2.0]` A flower-fed **trickle** (a Prime from a planted bed, no input) would be a world tap placed in a garden; arcane logistics replaces chaining through the item-route interface; blended late-game machines are designed with the capstones.

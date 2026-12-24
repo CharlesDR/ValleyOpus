@@ -5,21 +5,6 @@ Depends on: 01, 02, 03a, 05, 06, 08a, 12, 13, 14, 15 · Feeds: 06, 09, 11, 16, 1
 ## Purpose
 The Laboratory is alchemy's home building: a Shed-like building from Robin that makes ValleyOpus apparatus inside it a little better, gives each tier a floorplan worth designing a layout for, and at Tier 3 takes a bonded **Familiar**, an elemental spirit that turns the Lab into a specialist room. It serves pillar 1 (layouts that reward thought: West-to-East chains, power clusters, a ritual corner), the "feel clever" player-experience pillar (each floorplan is a small puzzle, not an empty rectangle), and doc 01's late-game scale target (one T3 Lab per Familiar is more than enough room for everything). Labs are never required: every apparatus works anywhere (doc 02).
 
-## Decisions locked
-- **Three tiers** (Charles, 2026-10-13): T1 starts from the Shed's floor, T2 from the Big Shed's, and **T3 is 50% larger than T2** and more expensive.
-- **Three tiles wider for a central aisle** (Charles, 2026-10-18): T1 and T2 are each 3 tiles wider than the Shed and Big Shed, and T3 keeps T2's width, so every tier has a central aisle from front to back.
-- **Small, escalating bonuses** (Charles, 2026-10-13): T1 and T2 give small bonuses to apparatus inside, enough to choose a Lab over a Shed for alchemy but not to replace Sheds for anything else; T3 gives a modestly stronger version of the same bonus.
-- **Familiars at T3 only; one per Lab; a Familiar bonds to one Lab** (Charles, 2026-10-13), so at most four Labs per farm are specialized and further Labs still work without one. Assigning a Familiar **is** the lateral specialization.
-- **Unique floorplans and aesthetic touches** (Charles, 2026-10-13): every tier has its own shape (alcoves, pillars, a hearth wall, a dais) that encourages creative automation, and décor that takes no working floor.
-- **Without the mod, Labs simply disappear** (Charles, S3); no conversion to Sheds, so sizes are free choices.
-- **Unlocks** (doc 14, approved): T1 at Robin's after the Furnace Room, T2 after the Sanctum, T3 and Familiar bonding after the Great Work Chamber.
-- **Late-game space** (Charles, doc 01): four T3 Labs, one per Familiar, hold a setup for every item with room to spare, and one Lab does not hold everything.
-- **Built-in features count** (Charles, 2026-10-18): hearth tiles give the *Heated* neighbour state and alcove tiles are always dark (§2a).
-- **Condensation rule 2 is final** (Charles, 2026-10-18): no modifier blocks; the room and range-2 conditions give those bonuses (§2b).
-- **Lab tier and Familiar are Bonus only** in ValleyOpus's own recipes (Charles, 2026-10-18; §1a): no product needs a Lab.
-- **Familiars specialize by operation** (Charles, 2026-10-18; §3), not by the Primes in a recipe's output.
-- **Perk rules apply** (doc 05): Lab and Familiar bonuses are variables in doc 05's combine table; they add, then clamp, and never change which recipe a machine runs.
-
 ## Player-facing spec
 - **Building one.** Robin's menu lists *Laboratory* once the Furnace Room is restored. It builds like a Shed (same 7×3 footprint, two days), then upgrades in place to T2 and T3 like Shed → Big Shed. Robin's description names the bonus ("Apparatus inside work a little faster").
 - **Inside.** Each tier is a room with character: shelves of glassware and star charts on the walls, a **hearth** set into the north wall, a shuttered **dark alcove**, and from T2 a raised **ritual dais** and stub pillars where Robin knocked through the old wall. The décor sits on wall tiles, so all floor is working floor.
@@ -226,12 +211,3 @@ Because the bonding rite is hand-made only, an environmental Variant may decorat
 
 ## Balance hooks
 Doc 06 reads: per-tier speed and quality chance against the phase targets (T2 + L5 at par; T3 + Familiar + L10 + all six professions under the 150% ceiling), Familiar signatures as cost reductions in GPTD, Robin's costs against the Shed and Big Shed, and the §2c space check with real machine counts once content exists. Placeholders: every bonus number, every cost, the Familiar numbers.
-
-## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
-- `[blocks-content]` Familiar meeting places, gift lists and heart events. *Owner: doc 20.*
-- `[blocks-content]` Every bonus, cost and Familiar number. *Owner: the sweep.*
-- `[blocks-content]` **Hearth corner** (§2b(b)): redraw the layout or move T1's hearth tiles so both hearth Alembics can chain East with their chests outside line 1's power row (adversarial review, 2026-11-11). *Owner: doc 18.*
-- `[2.0]` Familiars from tie-in packs; Familiar heart perks; more Lab specializations (doc 10).
-
-Where darkness holds outside a Lab is now a doc 12 open question.
