@@ -1,6 +1,5 @@
 # 14 · Unlock Map & Workshop Bundles
 
-Status: **DRAFT v0.6a** (2026-11-11) · Readiness: ready for architecture (Charles approved every default on 2026-10-17; no `[blocks-arch]` item is left open)
 Depends on: 01, 02, 03a, 05, 07, 08, 08a, 12, 13, 15 · Feeds: 05, 06, 09, 11, 16, 17, 18, 19, 20
 
 ## Purpose
@@ -211,21 +210,10 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 Doc 06 reads the map as a **pace report**, and the sweep also runs the **bundle critical-path check** (§3): for each bundle slot, the earliest unlock set that makes it reachable must be available when the slot's room opens. The pace report covers, for each season at a diligent pace, which recipes are reachable, the gold per tile-day of the best reachable route against the vanilla machines a player has by then (kegs and jars early), the Aether a player can gather against what that season's content asks for, and the number of hand actions per day the season's setups need (doc 16's quarter-day budget). Placeholders to tune: bundle contents and rewards, apparatus crafting costs, Hesper's heart threshold for the Ley Tap, Lark's discovery count, and skill-level unlocks.
 
 ## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the change log.
+Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
 - `[blocks-content]` **Lightning Coil in Winter:** the Coil comes by letter after the next storm (approved). If a Cistern restored in Winter feels too slow in play, the fallback is to grant it with the room. *Owner: balance pass.*
 - `[blocks-content]` **Contract-reward list:** optional extras only (approved); which extras and curios is content. *Owner: doc 20.*
 - `[blocks-content]` **Bundle contents, rewards and NPC arrival scenes.** *Owner: doc 20 and the sweep.*
 - `[blocks-content]` **Tier IV's stretch** was set against a Fall Quarry bridge; on the CC route the bridge usually comes in Winter, so the Tier IV bundles need recalibrating (Metals of the Week already has its vanilla fallback). *Owner: balance pass.*
 - `[blocks-content]` **Trinkets in Fall Y1** (§8): vanilla's trinket slot opens only with Combat Mastery, so the first trinkets can't be worn when §8 hands them out. *Owner: Charles (doc 15 §5).*
 - `[2.0]` Arcane logistics (Hesper's teaching) and forging unlocks; prestige perks.
-
-## Change log
-- **v0.6a (2026-11-11):** docs cleanup sweep, from the 2026-11-11 adversarial review: §3's Tier IV row no longer expects the Quarry bridge by Fall on the CC route (the Crafts Room needs Winter forage), and recalibrating Tier IV is an open question; §2 says what *Pace* means (the season a room is restored; from Tier II on it opens late in the season before), so it no longer reads as a clash with §3; the critical-path check is a review by hand until the sweep tooling exists; trinkets in Fall Y1 are an open question (Combat Mastery slot).
-- **v0.6 (2026-10-21):** docs cleanup sweep: Charles's sink-or-swim feedback (2026-10-20) moved here from the to-do list: the soft start never fires straight after the CC-opening cutscene; letters arrive overnight, so the intro sends no welcome letter; the workshop is one screen whose rooms are areas, with a room's bundles appearing only once it opens; bundle rewards stay hidden until done; the Curator's name is revealed in a cutscene, never a letter; Finch's wagon stands out in the world, never in the workshop.
-- **v0.5 (2026-10-19):** B2 docs update: workshop entrance warp at Town 53,9 behind the CC (spike S13 passed, vanilla and SVE); never the CC's front door (Charles).
-- **v0.4a (2026-10-19):** pre-gate cleanup sweep: the Great Work Chamber keeps stage names as bundle titles only (Charles, 2026-10-19); Spring Aether yield follows source rarity (doc 03).
-- **v0.4a (2026-10-18), Charles's answer:** no late-install fast start, not even as a GMCM option; the open question is closed.
-- **v0.4 (2026-10-18):** cleanup sweep: "(proposal)" dropped from §2 and §3 (Charles approved them in v0.2); §6's skill table now points to doc 05 §3, which owns it; the Familiar row follows doc 18 §4; doc 07's hint channels now carry their unlock sources; settled open questions removed.
-- **v0.3 (2026-10-17):** follows doc 15 v0.6 (PR #11): gated automated recipes wait idle; shops pay the shipping price, so NPCs open places to sell, not prices; Sorenson's contracts may reward an optional unlock (new `Contract` source); "Element" used for the umbrella term. Charles approved the contract-reward rule; "curio" defined; bundles checked against the critical path (Electrum and the dark twins replaced); bundles rebuilt on Charles's stretch rule (a tools, a progress and a gathering bundle per room, against the player's likely state), and the Great Work Chamber gains a Rubedo bundle (25 in all).
-- **v0.2 (2026-10-17):** Charles approved every default; doc 02's jungle ley node, doc 13's unlock column and the README updated to match.
-- **v0.1 (2026-10-17):** first draft: unlock kinds, "unlocks open means, never recipes", seven workshop rooms in four tiers plus the Great Work Chamber, 24 bundles with a currency rule per tier, NPC arrivals, base-game gates on both routes, skill-level proposals, Aether as the pacing valve, the Year 1 reachability table and the data shape.

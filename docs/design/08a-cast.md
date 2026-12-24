@@ -1,7 +1,6 @@
 # 08a · Cast
 
-Status: **APPROVED** (2026-10-13). The apprentice was renamed from Wren to Lark to avoid a Sunberry Village clash. v0.6 pass: fixed Dr. Sorenson's first name in the table (Ulla, as decided), which an earlier rename had overwritten. Cleanup sweep (2026-10-18): the trope check is closed (Ivo approved as written) and the Familiars follow doc 18. Cleanup sweep (2026-10-21): Finch's wagon stands out in the world and the Curator's reveal is a cutscene (Charles, 2026-10-20).
-Parent doc: [08-narrative-and-npcs.md](08-narrative-and-npcs.md). This replaces the v0.1 candidate list.
+Parent doc: [08-narrative-and-npcs.md](08-narrative-and-npcs.md).
 
 ## How names and genders were chosen
 **Naming rules (Charles):**

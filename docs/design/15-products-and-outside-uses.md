@@ -1,6 +1,5 @@
 # 15 · Products & Outside Uses
 
-Status: **DRAFT v0.8a** (2026-11-11) · Readiness: ready for architecture (Charles approved every default he owns on 2026-10-17; no `[blocks-arch]` item is open)
 Depends on: 01, 03, 03a, 03b, 05, 06, 07, 12, 13 · Feeds: 03a, 03b, 05, 06, 14, 16, 17, 19, 20
 
 ## Purpose
@@ -295,7 +294,7 @@ New items this doc adds to the census: 3 gifts, 2–3 décor Furniture pieces, a
 Doc 06 metrics: value-add measured end to end from raw inputs; gold per tile-day for each production route to a product; quality-weighted at realistic quality. Placeholders to tune in the sweep: markup bands, `Flat`, Primes' prices, metal prices, residue price, every effect's size and duration, fertilizer numbers, Mors's radius, bomb yields, contract prices. The sweep also reports each consumable against its tier's benchmark (vanilla early and mid, SVE late), each combat item against the trinket benchmark, and the all-six-professions ceiling.
 
 ## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the change log.
+Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
 - `[blocks-content]` **Effect and infusion carriers:** which item carries each Prime's bonus, and the recipes for the new items (Midas Draught, Hourglass, the worn and placed items, Brimstone Egg, Golden Fleece). *Owner: doc 03a content pass / doc 14.*
 - `[blocks-content]` **Giant's Catalyst and Divining Rod** are approved but have no rows yet. *Owner: content pass.*
 - `[blocks-content]` **Effect count:** the 2–3 cap stays suspended until the scale is settled; the approved catalogue (§3a) is the 1.0 list for now. The registry handles any number, so this is content, not shape. *Owner: Charles.*
@@ -305,15 +304,3 @@ Every open item across the docs is also collected in [doc 10](10-roadmap-and-ope
 - `[blocks-content]` **Terra Viva on sprinkled tiles** (§4): water retention does nothing on sprinkled tiles, so there it is plain Quality Fertilizer. A second axis that still works there is proposed in the ideas backlog (adversarial review, 2026-11-11). *Owner: Charles.*
 - `[blocks-content]` **Trinket slot** (§5): vanilla's trinket slot opens only with Combat Mastery, but doc 14 §8 hands out the first trinkets in Fall Y1. The review's default: the weak tier ships as rings, and vanilla's Mastery gate stays (adversarial review, 2026-11-11). *Owner: Charles.*
 - `[2.0]` Forging uses of Orichalcum, Electrum and Magma; custom-effect bombs; brew-map potions; Phlogiston in arcane logistics.
-
-## Change log
-- **v0.8a (2026-11-11):** docs cleanup sweep: three open questions from the 2026-11-11 adversarial review (drinks and Coffee, Terra Viva on sprinkled tiles, the trinket slot).
-- **v0.8 (2026-10-19):** B2 docs update: spike S16 showed the Blacksmith bonus doesn't reach our bars by category; Charles chose option A, a Harmony postfix on the `valleyopus_metal_bar` tag.
-- **v0.7 (2026-10-18), Charles's answers:** Satchel auto-collect of reagents only is confirmed.
-- **v0.7 (2026-10-18):** cleanup sweep: the "Prime and famous-substance bonuses wait for picks" question is closed, since Charles approved them with the catalogue (v0.5) and they are in §3a; Satchel auto-collect is listed with the defaults awaiting Charles.
-- **v0.6 (2026-10-17):** Charles's review: every default he owns approved; "Element" as the umbrella term; selling pays the shipping price everywhere, so per-vendor pricing is gone and Sorenson's contracts must pay more than shipping or give a non-monetary reward; price benchmarks follow the consumables pattern; more drinks than foods, with every food carrying a custom effect; the cost rule for alternate vanilla recipes; Tailwind loses its grass part and its strong tier adds horse speed (approved); Rebis Amulet's strong window moves to noon–3pm and dusk; Ouroboros wording; the infusion table fixed; the environment rule's wrong-day behaviour is waiting idle.
-- **v0.5 (2026-10-17):** Charles approved the thematic-effect catalogue (all but the long list): consumable effects, one bonus per Prime, worn and placed items, capstone tiers, and twelve animal infusions, which close the dead-end audit. Balance rules for indirect boosters and profession overlap added.
-- **v0.4 (2026-10-17):** animal infusions added as a sixth family, under Charles's five guard rails, which relax the plants-only rule; the control premium; planetary numbers updated to the ideas backlog.
-- **v0.3 (2026-10-16):** P2's cap suspended until the effect list's scale is settled; Charles's seven tiered effects (Fixative, Volatile, Lunar Dream, Undine's Gift, Vial Pendant, Smouldering Censer, Planetary Influence on a weak and a capstone ring); effects gain weak and strong tiers.
-- **v0.2 (2026-10-16):** Charles's power baselines: vanilla for early and mid game, SVE's consumables and equipment for the top end.
-- **v0.1 (2026-10-16):** first draft: families and typed uses, the effect registry on vanilla buffs with three custom effects, fertilizer sidegrades, combat items under the trinket cap, derived prices with end-to-end value-add, buyers, gifts, vanilla-system materials, Smaltum confirmed as dye and décor, and a dead-end audit of doc 03a.

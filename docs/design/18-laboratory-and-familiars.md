@@ -1,6 +1,5 @@
 # 18 · Laboratory & Familiars
 
-Status: **DRAFT v0.3c** (2026-11-18) · Readiness: ready for architecture (no `[blocks-arch]` item open; the remaining questions are content)
 Depends on: 01, 02, 03a, 05, 06, 08a, 12, 13, 14, 15 · Feeds: 06, 09, 11, 16, 17, 20, 21
 
 ## Purpose
@@ -229,19 +228,10 @@ Because the bonding rite is hand-made only, an environmental Variant may decorat
 Doc 06 reads: per-tier speed and quality chance against the phase targets (T2 + L5 at par; T3 + Familiar + L10 + all six professions under the 150% ceiling), Familiar signatures as cost reductions in GPTD, Robin's costs against the Shed and Big Shed, and the §2c space check with real machine counts once content exists. Placeholders: every bonus number, every cost, the Familiar numbers.
 
 ## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the change log.
+Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
 - `[blocks-content]` Familiar meeting places, gift lists and heart events. *Owner: doc 20.*
 - `[blocks-content]` Every bonus, cost and Familiar number. *Owner: the sweep.*
 - `[blocks-content]` **Hearth corner** (§2b(b)): redraw the layout or move T1's hearth tiles so both hearth Alembics can chain East with their chests outside line 1's power row (adversarial review, 2026-11-11). *Owner: doc 18.*
 - `[2.0]` Familiars from tie-in packs; Familiar heart perks; more Lab specializations (doc 10).
 
 Where darkness holds outside a Lab is now a doc 12 open question.
-
-## Change log
-- **v0.3c (2026-11-18):** docs cleanup sweep: the dark alcove no longer says doc 12 defines darkness outside a Lab; that definition is still an open question there.
-- **v0.3b (2026-11-11):** docs cleanup sweep: §2b(a)'s South chests feed the Vats only, since each Boiler's South tile is its Vat (doc 13 §7); the hearth corner (§2b(b)) is marked not buildable as drawn and listed as an open question (both found by the 2026-11-11 adversarial review).
-- **v0.3a (2026-10-21):** docs cleanup sweep: tech-hook risks follow the B1 spike results (S3 replaced by stripping Labs on save, S17 passed).
-- **v0.3 (2026-10-19):** B2 docs update: Labs are stripped into save data on every save and restored after; a reinstall after play without the mod returns the Lab's contents in chests (Charles, option C; doc 17 §6).
-- **Cleanup sweep (2026-10-18):** settled open questions removed; the darkness-outside-a-Lab item moved to doc 12's open questions.
-- **v0.2 (2026-10-18):** T1 costs more and needs Saxum (Charles); every tier 3 tiles wider for a central aisle, and the Undine also appears in snow (Charles). Floorplans redrawn so each tier fits full-width Tobin lines with aisles and walkways round them and the hearths reachable (§2d); Sylph signature is now a small daily charge chance in any weather; the Undine meets the player at the forest pond (Charles). A met but unbonded Familiar waits in the workshop under the CC (Charles). Charles also answered all four cards: built-in hearths and alcoves count as neighbours, condensation rule 2 is final, Lab tier and Familiar are Bonus only, and Familiars specialize by operation. Readiness: ready for architecture.
-- **v0.1 (2026-10-18):** first draft: three tiers with costs and bonuses, nested floorplans with hearths, alcoves, a dais and a colonnade, draft process layouts that test doc 13's rule 2, the space check on real floor areas, four Familiars specialized by operation, meeting, bonding by hand-made rite, release and bond hearts, data shape and tech hooks.

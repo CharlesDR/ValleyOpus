@@ -1,6 +1,6 @@
 # 01 · Vision & Pillars
 
-Status: **DRAFT v0.8** (2026-10-18). v0.8: the guiding star's flower example follows doc 13 (a flower Bonus on existing apparatus, not new machines). v0.7: internal consistency added as a core principle, and the inventory rule loosened to adventure-area drops only (Charles's full review). v0.6: Charles answered every guiding-area stub, and the other docs were revised to match (doc 10 lists the follow-up questions). v0.5: stub sections for guiding areas that still need Charles's direction (see "Open guiding areas"). v0.4: Lore & Worldbuilding pillar, the guiding star, the clock-freeze rule and the discovery gate on automation (Charles's feedback on the inspiration research). Sources: the startup context transcript, Charles's answers, and [research](../research/comparators-and-concepts.md).
+Sources: the startup context transcript, Charles's answers, and [research](../research/comparators-and-concepts.md).
 
 ## Vision
 ValleyOpus brings **alchemy and automation** to Stardew Valley in a way that feels native to the valley: mechanical ingenuity and Hermetic magic are two different ways of working the world, and the interesting choices happen where they meet. It should feel like *wonder you can industrialize, a little, at a price*, never "a medieval sweatshop simulator" (the Alchemy Factory warning).

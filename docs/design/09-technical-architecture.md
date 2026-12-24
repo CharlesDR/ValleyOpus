@@ -1,13 +1,12 @@
 # 09 · Technical Architecture
 
-Status: **DRAFT v1.1a** (2026-10-21) · Readiness: the architecture plan, approved (v1.0 merged as PR #19, v1.1 with B2 as PR #22; every gate decision is made, no `[blocks-arch]` item is open)
 Depends on: 00, 01, 03, 03a, 03b, 04, 05, 07, 11, 12, 13, 14, 15, 16, 17, 18 · Feeds: execution planning, every build, 19, 20, 21
 
 ## Purpose
 This is the architecture plan the critical path (doc 00) gates on. It turns the shapes fixed in docs 03–18 into one buildable design: which projects and packs exist, which code runs where and when, how data flows from Content Patcher rows into the game, how state is saved and synced, which framework and Harmony touchpoints we take on, and which risks the first build must prove. It serves the multiplayer-safe, safe-to-uninstall and extensible promises (doc 01) and Charles's rule of testing from the first commit (doc 11 §6). **It adds no gameplay rules.** Where this doc and an owning doc disagree on a rule, the owning doc wins and this doc is corrected; where they disagree on how something is built, this doc wins.
 
 ## Decisions locked
-Carried from earlier versions of this doc and from the owning docs; nothing here is reopened without a change-log entry.
+Carried from earlier versions of this doc and from the owning docs; nothing here is reopened without an entry in the [decision log](../archive/decisions.md).
 - **Targets:** Stardew Valley 1.6.15, SMAPI 4.x; Windows, macOS and Linux; Android is not a 1.0 target. Recipe and tag reading is isolated so the 1.7 migration is cheap (doc 12).
 - **Unique ID** `CharlesDR.ValleyOpus`; every ID is prefixed `CharlesDR.ValleyOpus_` (Charles, 2026-10-13).
 - **IDs are stable names that carry no order**; ordering lives in separately spaced sort keys (Charles, 2026-10-18; §11).
@@ -363,16 +362,3 @@ Every number lives in data the sweep can rewrite (doc 00, "what deliberately wai
 ## Open questions
 Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).
 - `[2.0]` Arcane logistics as a second `IItemRoute`; content-pack professions; Lookup Anything recipe rules (doc 13 §6.6).
-
-## Change log
-- **v1.1a (2026-10-21):** docs cleanup sweep: marked approved (PRs #19 and #22 merged); one-time XP keys in §5f follow §6; the board's rationale drops sealed doors (Charles's vanilla-style board, doc 16 §10); §14 summarizes the B1 spike results.
-- **v1.1 (2026-10-19):** B2 docs update: B1 spike results (S3 replaced by stripping Labs on every save, S11 sort keys in internal `Name`, S13 warp at Town 53,9, S16 Blacksmith patch 9, Charles's option A); `{{ModId}}` in the base pack; trays, Satchels and locked outputs as global inventories; XP keys in the farmer's `modData`.
-- **v1.0a (2026-10-19):** Charles chose option B for spike S2 (D25): Automate's generic handler runs our machines; the Automate factory is dropped; Harmony patches 7 and 8 added; §5a, §5d, §9 and the S2 row follow.
-- **v1.0a (2026-10-19):** Charles's vanilla-first rule (§1a) with an audit of every area; Sorenson's contracts become vanilla special orders; machine timing keeps vanilla `ReadyTimeModifiers` (spike S19); D22: Charles kept Familiars on their own bond points.
-- **v1.0 (2026-10-19):** rewritten as the architecture plan at the gate: the engine and adapter split with one module per owning doc, the repository layout (a game-free engine so CI can test it), the data pipeline (our registries as CP-filled assets, a validator, a compiler that adds computed fields to authored vanilla rows), the staging, neighbour, routing, farm-state and UI designs, the runtime event table, performance budgets, integrations, the framework choices (our own bundle board, chosen by Charles as D20; our own Familiar renderer as D21, both chosen by Charles), the risk register as first-build spikes with fallbacks, and the Harmony patch list. Integration targets and Charles's ID rules carried over.
-- **v0.6c (2026-10-19):** pre-gate cleanup sweep: testing from the first commit (doc 11 §6) and the deferred in-game co-op, split-screen and controller tests (doc 17 §8b).
-- **v0.6b (2026-10-19):** Satchel storage, multiplayer sync, saves and the test matrix follow doc 17.
-- **v0.6 (2026-10-18):** machines, Automate and Lookup Anything follow doc 13 §6; Familiar state follows doc 18; NPC count follows doc 08a; Charles's item ID and sort-key rules.
-- **v0.5 (2026-10-14):** integration and compatibility targets from Charles's top-80 export.
-- **v0.4 (2026-10-13):** content-pack extensibility, three more 1.0 tie-ins, villager integration, the hand-made-only flag and compatibility-safe world changes (doc 01).
-- **v0.3 (2026-10-13):** requirements from the Part 4 decisions.

@@ -1,6 +1,6 @@
 # 06 · Economy & Balance
 
-Status: **DRAFT v0.6** (2026-10-17). v0.6: selling pays the shipping price everywhere; contracts pay more than shipping or give a non-monetary reward; price benchmarks follow the consumables pattern; the cost rule for alternate vanilla recipes (Charles's doc 15 review). v0.5: value-add is measured end to end along a chain, and prices derive from inputs by tier markup (doc 15 §6); effect rules from Charles's thematic-effect review (tiers, control premium, indirect boosters, no profession overlap). v0.4: time-share and combat benchmarks, condition stacking as a balance risk, and the late-game Lab sizing check (Charles's guiding answers, doc 01). v0.3: economy knobs in GMCM; targets hold at defaults (doc 00, U3). Benchmarks are to be computed in the balance sweep; the targets below are approved policy.
+Benchmarks are to be computed in the balance sweep; the targets below are approved policy.
 
 ## Metrics (approved: compare on both)
 For any production setup (a machine plus its required neighbours and support):

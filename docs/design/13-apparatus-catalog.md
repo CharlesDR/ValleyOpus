@@ -1,6 +1,5 @@
 # 13 · Apparatus Catalog
 
-Status: **DRAFT v0.7b** (2026-11-11) · Readiness: ready for architecture (Charles confirmed the power, Electrum/Rebis and Ectoplasm defaults on 2026-10-18; no `[blocks-arch]` item is left open)
 Depends on: 01, 02, 03, 03a, 04, 12 · Feeds: 05, 06, 07, 09, 14, 15, 16, 17, 18
 
 ## Purpose
@@ -205,25 +204,10 @@ Doc 06 metrics per apparatus: GPTD per tile including its share of power and che
 **Decomposition is quick** (Charles, 2026-10-20): breaking items into Elements is a basic step done constantly, so neither decomposer may feel slow. Placeholder times: Athanor 30 minutes, Calcinator 10 (build sos.2's numbers, down from 120 and 30); the sweep tunes them. Whether the Calcinator should also arrive earlier is a balance-pass question (doc 10). The sweep also reports machines per endgame setup against §9.
 
 ## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the change log.
+Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are removed from this list; their outcomes are in the sections above and the [decision log](../archive/decisions.md).
 - `[blocks-content]` **Fresh machine and automation** (§6a): a machine takes nothing from automation until set once by hand *(default, kept for now)*. Charles wants to playtest how it feels before locking it (2026-10-18). *Owner: Charles, after playtesting.*
 - `[blocks-content]` **Chaining visual aids** (§7) and the recipe-memory icon (§6a): controls and behaviour are specced in doc 16 §5–§6; the art is doc 21's. *Owner: doc 21.*
 - `[blocks-content]` **Fuel for lines that chain without Automate:** a Boiler refuels itself only from its own South chest (§7), but in doc 18's Vapor spine its South tile is its Vat, so those Boilers are refuelled by hand (doc 18 §2b(a)). A fuel route that fits the 3-row line is proposed in the ideas backlog (adversarial review, 2026-11-11). *Owner: doc 13.*
 - `[blocks-content]` **Same-input mode switches** (§1): §1 describes them, but the sos.3 base content has none (only a test fixture). Ship one in the base pack, or reword §1 so it doesn't promise one (adversarial review, 2026-11-11). *Owner: doc 13 and the content pass.*
 - `[2.0]` Display-only `Data/Machines` rules that mirror our recipes, so Lookup Anything can list them (Charles, 2026-10-16).
 - `[2.0]` A flower-fed **trickle** (a Prime from a planted bed, no input) would be a world tap placed in a garden; arcane logistics replaces chaining through the item-route interface; blended late-game machines are designed with the capstones.
-
-## Change log
-- **v0.7b (2026-11-11):** docs cleanup sweep: two open questions from the 2026-11-11 adversarial review (fuel for lines that chain without Automate; same-input mode switches).
-- **v0.7a (2026-10-21):** docs cleanup sweep: decomposition must be quick (Charles, 2026-10-20), with placeholder times in Balance hooks (moved from the to-do list).
-- **v0.7 (2026-10-19):** B2 docs update: trays are per-machine global inventories and the locked-output store is named (`CharlesDR.ValleyOpus_LockedOutputs`); D25 wording: no Automate integration code, a patched `AttemptAutoLoad` marks automated loads.
-- **v0.6c (2026-10-19):** Charles chose option B for spike S2 (D25): Automate runs our apparatus through its generic handler; locked outputs move to a locked-output store when they finish (§6.3, §6.5).
-- **v0.6b (2026-10-19):** Charles confirmed the fresh-machine default (§6a).
-- **v0.6a (2026-10-18):** the chaining visual aids are specced in doc 16; only their art stays open (doc 21).
-- **v0.6 (2026-10-18), Charles's answers:** the power-inputs rule, Electrum and Rebis as a counterpart pair, and Ectoplasm hand-made only are confirmed; the fresh-machine default stays until playtesting.
-- **v0.6 (2026-10-18):** cleanup sweep: unlock columns marked as doc 14's approved sources; §9 points to doc 18 §2c's re-check; settled open questions removed and the four remaining defaults grouped for Charles; doc 04's tables and doc 09's Automate plan now point here.
-- **v0.5 (2026-10-17):** the unlock column follows doc 14 (Charles approved): Oriel gives one Athanor at the intro, rooms supply the rest.
-- **v0.4 (2026-10-16):** Charles's extension: uncontrollable conditions only gate or bonus automatable recipes, never vary their output. Neighbour state comes from arrangement, not charge. The tension with gentle failure is logged as a follow-up.
-- **v0.3 (2026-10-16):** Charles's uniqueness rule (§1a): neighbour states are mutually exclusive and named by every recipe, there is no "any adjacency", and no two recipes share apparatus, state and inputs. Crossed power runs nothing, and overclock is a state, not a blanket bonus.
-- **v0.2 (2026-10-16):** Charles's review: rule 2 marked provisional; automated machines run their remembered or pinned recipe, never a "best" one (§6a); Lookup Anything display rules moved to 2.0; chaining visual-aid requirements (§7).
-- **v0.1 (2026-10-16):** first draft: condensation rules, seven behaviour classes, 14 BigCraftables plus the Circle Sigil, power and heat as conditions, the resolver details for `OutputMethod`, Automate and caching, chaining with multi-input recipes, and the four-T3-Lab check.

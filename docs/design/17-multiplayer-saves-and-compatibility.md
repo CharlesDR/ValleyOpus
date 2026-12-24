@@ -1,6 +1,5 @@
 # 17 · Multiplayer, Saves & Compatibility
 
-Status: **DRAFT v0.2a** (2026-10-21) · Readiness: ready for architecture
 Depends on: 03b, 05, 07, 09, 11, 12, 13, 14, 15, 18 · Feeds: 09 (the architecture plan), 11 (the slice's test plan), 16 (what the menus must respect), 20
 
 ## Purpose
@@ -240,12 +239,3 @@ None `[blocks-arch]`; every default is confirmed (doc 10). Test items above are 
 - `[blocks-content]` **Familiar meeting places, ley-node sites, hidden-area entrances and Hesper's spot** join the touchpoint register when they're chosen. *Owner: docs 04, 08, 18, 20.*
 - `[blocks-content]` **Which fertilizer mod and which machine-harvesting mod** stand in for their kind in configuration 8; picked from the Nexus ranking when the configuration is first used. *Owner: the test plan.*
 - `[2.0]` Integration packs beyond the four tie-ins join the pool as configurations of their own.
-
-## Change log
-- **v0.2a (2026-10-21):** docs cleanup sweep: configuration 3 tests Automate's generic handler (D25), not a factory; Finch's wagon joins the touchpoint register (Charles, 2026-10-20).
-- **v0.2 (2026-10-19):** B2 docs update: Labs stripped into save data on every save and restored after (Charles, option C), replacing S3's fallback, with Lab contents returned in chests on a reinstall after play without the mod; workshop warp at Town 53,9 (S13); trays and locked outputs as global inventories; XP keys in the farmer's `modData`; Automate per D25.
-- **v0.1e (2026-10-19):** Charles widened the deferral to online co-op: co-op, split-screen and controller get groundwork checked by code review every build; configuration 4's in-game runs are deferred; carry-forward uses a solo save.
-- **v0.1d (2026-10-19):** Charles confirmed D11–D14; they move to Decisions locked.
-- **v0.1c (2026-10-19):** controller and split-screen get groundwork checked by code review in every build; their in-game tests are deferred (Charles, provisional); configuration 4 tests online co-op.
-- **v0.1b (2026-10-19):** Charles chose one Satchel bag per player (§4); it moves from default D10 to Decisions locked.
-- **v0.1 (2026-10-18):** first draft: the state register, multiplayer rules, sync protocol, Satchel storage (global inventory per player, default), save envelope and migration, uninstall command, compatibility rules with the touchpoint register, and the eight-configuration test pool with its rotation.

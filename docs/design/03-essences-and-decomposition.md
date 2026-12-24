@@ -1,6 +1,6 @@
 # 03 · Essences & Decomposition
 
-Status: **DRAFT v0.4b** (2026-10-22). v0.4b: docs cleanup sweep: the item tooltip's Element row follows Charles's decision (icons for farm-discovered Elements, units once assayed; doc 16 §11). v0.4a: pre-gate cleanup sweep: Aether yield follows source rarity (Charles, from doc 11). v0.4: the **data shape** of decomposition (tag → Prime weights, category defaults, overrides, the yield formula and its settings), matching doc 12 §2. v0.3: content packs can add Primes, late-game sources (Ginger Island, Volcano, Skull Cavern), and the 1.0 tie-in mods (Charles's guiding answers, doc 01). Full substance list: [03a-substances-catalog.md](03a-substances-catalog.md) · Item rules: [03b-item-budget-and-inventory.md](03b-item-budget-and-inventory.md).
+Full substance list: [03a-substances-catalog.md](03a-substances-catalog.md) · Item rules: [03b-item-budget-and-inventory.md](03b-item-budget-and-inventory.md).
 
 ## The eight Primes (approved)
 Ignis, Aqua, Terra, Aer (elements) · Sal, Sulphur, Mercurius (tria prima) · **Aether** (rare).

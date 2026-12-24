@@ -1,6 +1,6 @@
 # 04 · Machines, Rituals, Adjacency & Automation
 
-Status: **DRAFT v0.8a** (2026-10-19). v0.8a: Automate runs our apparatus through its own handler (D25). v0.8: cleanup sweep: the machine tables, adjacency examples and flower-fed apparatus now point to doc 13, which owns the machine list; ley-node examples follow doc 14 (nodes yield Primes); the Ritual Circle is the Circle Sigil arrangement. v0.7: hand-made-only recipes are fully manual, staging included (Charles). v0.6: Automate is expected but optional, automation is encouraged after Tier 1, hand-made-only products, late-game scale across T3 Labs, the combat cap, and late-game ley nodes (Charles's guiding answers, doc 01). v0.5: directional chaining replaces arcane logistics in 1.0 (S2), and fewer BigCraftables for the same operations (A1). v0.4: discovery gate on automation, flower-fed arcane apparatus, Gloam Lanterns and late-game blended machines. v0.3: Charles's automation model replaces attunement decay. Names are working names. Display names may overlap other alchemy mods; IDs must not.
+Names are working names. Display names may overlap other alchemy mods; IDs must not.
 
 ## Two ways of working (the core axis, voiced by Tobin and Oriel)
 | | **Engineered lines** ⚙︎ (Tobin) | **Grand rituals** ✦ (Oriel) |
