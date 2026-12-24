@@ -8,7 +8,7 @@ Version notes for the design docs, finished work and retired docs. Git history a
 - Dated and attributed tags stripped from the design text (docs 01–09, 12–18).
 - Every doc split into Product and Technical parts with its section numbers kept; doc 09 is all Technical.
 - Doc 01 rebuilt as the opening: purpose, principles, out of scope, releases (from doc 10's version scope) and a glossary.
-- [plan.md](../plan.md) created with open questions Q1–Q39, from the per-doc and doc 10 open-question lists and from the rows marked candidate, proposal or default; each hole is marked in place as "Undecided: …, see Qn". Doc 10 keeps only Charles's action items and upcoming tasks; its open questions and version scope moved out.
+- [plan.md](../plan.md) created with open questions Q1–Q39 (Charles answered Q1, the order of the principles, in the same PR), from the per-doc and doc 10 open-question lists and from the rows marked candidate, proposal or default; each hole is marked in place as "Undecided: …, see Qn". Doc 10 keeps only Charles's action items and upcoming tasks; its open questions and version scope moved out.
 - Doc 09 §15 became the supported-versions register.
 - History sentences taken out of the design text, as written:
   - 03: "Two v0.2 additions widen sources without adding items."

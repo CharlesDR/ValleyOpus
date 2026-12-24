@@ -8,6 +8,7 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2026-12-24** · Q1 answered: the principles in doc 01 rank as tie-breakers in this order: compatibility, don't invalidate other content, internal consistency, approachability, the design pillars, lore and worldbuilding, the guiding star, the inventory and balance rules (Charles's card).
 - **2026-12-24** · Rejected (recorded from doc 03a): the "Rust Slimes" idea, feeding residue to a Slime Hutch, because it would transmute a living creature, which the plants-only rule forbids.
 - **2026-12-24** · The docs follow the design-doc-control skill: a Design (Product and Technical parts), Status, Plan and this Archive. Charles approved the migration map as written: same files and section numbers, stale project-file copies deleted, PR #27 merged first.
 - **2026-12-24** · During the migration, everything merged to main counts as approved, except rows marked candidate, proposal, default or pending, which become open questions for Charles (Charles's card). Doc 03a's "candidate list" header is dropped.

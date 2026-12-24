@@ -14,7 +14,28 @@ ValleyOpus brings **alchemy and automation** to Stardew Valley in a way that fee
 **What success looks like.** 1.0 is technically polished, with satisfying gameplay loops and a fun experience. It is maintained after release: game updates, bug fixes, new content and translations.
 
 ### Principles
-These settle trade-offs when two goals pull against each other. Undecided: their order as tie-breakers, see [Q1](../plan.md#q1).
+When two goals pull against each other, the earlier principle wins:
+1. **Compatibility:** saves and other mods never break (Compatibility stance, below).
+2. **Don't invalidate other content** (player-experience pillar 2).
+3. **Internal consistency.**
+4. **Approachability** (player-experience pillar 3).
+5. **The four design pillars.**
+6. **Lore and worldbuilding.**
+7. **The guiding star.**
+8. **The inventory and balance rules.**
+
+#### Compatibility stance
+- **Vanilla first, then widely used frameworks.** Where the base game or a widely used framework (such as SpaceCore or Content Patcher) already has a system, ValleyOpus uses it instead of its own, so other mods that change that system (a friendship-gain tweak, say) also change our content (doc 09 §1a).
+- Tag-first inputs and flavored outputs, so most content mods work on day one.
+- Append to vanilla data, never overwrite it.
+- Must work without Walk of Life. Under WoL resets, every combination of our professions must coexist safely.
+- Other Stardew alchemy mods (Alchemy of the Valley, Alchemistry, Alchemist's Valley): **distinct IDs, no planned compatibility**. Players choose one or the other. Overlapping display names are acceptable.
+- Multiplayer-safe code, but a solo player can experience everything.
+
+#### Player-experience pillars
+1. **Reasons from outside the mod.** Outputs matter to the rest of the game: food, buffs, money, tools, fertilizer, combat aids.
+2. **Don't invalidate other content.** Alchemy can earn money, but not eclipse kegs, jars and dehydrators (see doc 06 for the caps).
+3. **Approachability.** Failure is gentle (residue, not ruin). Hints are sprinkled through flavour text, letters, NPCs and in-world objects to point at the next milestone. **Any mandatory animation that stops the player acting freezes the in-game clock**, so celebrations never eat daylight (doc 07 covers multiplayer).
 
 #### Internal consistency
 **Internal consistency is critical.** Naming schemes, elemental affinities, machine behaviour, UI patterns and every other established pattern must hold across the whole mod. **Deviations from an established pattern must be intentional and carefully thought out**, and each one is written down with its reason in the doc that makes it. Before adding anything new, check it against the patterns already set: how similar things are named, which Prime they align with, how comparable machines load, run, chain and report.
@@ -24,11 +45,6 @@ These settle trade-offs when two goals pull against each other. Undecided: their
 2. **Everything decomposes.** Any item from any mod breaks down into the eight Primes by its context tags. That's both the fantasy and the compatibility engine.
 3. **Sidegrades over upgrades.** New apparatus open different routes (Satisfactory alternates), not faster copies of old ones. Tradeoffs span several axes (Opus Magnum's cost, cycles and area).
 4. **Discovery over shopping.** Players learn and unlock by **experimenting** (Zaikin, Wizardry's Analyze). Each discovery is celebrated with an animation, popup or toast, and recorded in a shared farm codex. **Automation never makes discoveries and requires them in order to function** (doc 07).
-
-#### Player-experience pillars
-1. **Reasons from outside the mod.** Outputs matter to the rest of the game: food, buffs, money, tools, fertilizer, combat aids.
-2. **Don't invalidate other content.** Alchemy can earn money, but not eclipse kegs, jars and dehydrators (see doc 06 for the caps).
-3. **Approachability.** Failure is gentle (residue, not ruin). Hints are sprinkled through flavour text, letters, NPCs and in-world objects to point at the next milestone. **Any mandatory animation that stops the player acting freezes the in-game clock**, so celebrations never eat daylight (doc 07 covers multiplayer).
 
 #### Lore & Worldbuilding pillar
 1. **No real-world names in the mod**: no real people, texts or places, and no names borrowed from other media (characters, creatures, items, coined terms). Real sources live in the research files as inspiration only; in-mod things get our own names. Generic alchemical terms (salamander, ouroboros, alembic, Caput Mortuum) are fine.
@@ -45,14 +61,6 @@ Inventory space is precious. Few new monster drops or mine finds, and a Reagent 
 - **No single-source bottlenecks.** Every Prime has at least 3 independent sources across activities (Ignis must not mean "only spicy crops").
 - **A mix of quick wins and long goals.** No sharp pain points.
 - **Only moderate departures from typical Stardew priorities.** The mod rewards what players already do, but provides reasons to do things that would be underwhelming in the base game.
-
-#### Compatibility stance
-- **Vanilla first, then widely used frameworks.** Where the base game or a widely used framework (such as SpaceCore or Content Patcher) already has a system, ValleyOpus uses it instead of its own, so other mods that change that system (a friendship-gain tweak, say) also change our content (doc 09 §1a).
-- Tag-first inputs and flavored outputs, so most content mods work on day one.
-- Append to vanilla data, never overwrite it.
-- Must work without Walk of Life. Under WoL resets, every combination of our professions must coexist safely.
-- Other Stardew alchemy mods (Alchemy of the Valley, Alchemistry, Alchemist's Valley): **distinct IDs, no planned compatibility**. Players choose one or the other. Overlapping display names are acceptable.
-- Multiplayer-safe code, but a solo player can experience everything.
 
 ### Out of scope
 - **Living transmutation of animals or people**, in any release (doc 08). Animal infusions change how a farm animal lives or what it gives, never what it is (doc 15 §7a).

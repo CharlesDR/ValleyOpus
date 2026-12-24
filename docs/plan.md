@@ -8,10 +8,6 @@ The prioritized list (Now, Next, Later, with PL ids) and Status are built in the
 
 Each question says what is open, the options, the recommendation, who settles it and what it blocks. Ids are never reused.
 
-<a id="q1"></a>**Q1 · The order of the principles.** Doc 01's principles have no order as tie-breakers.
-Recommendation: 1 compatibility stance (saves and other mods never break), 2 don't invalidate other content, 3 internal consistency, 4 approachability, 5 the four design pillars, 6 lore and worldbuilding, 7 the guiding star, 8 the inventory and balance rules.
-Settles it: Charles. Blocks: nothing now; it settles future trade-offs. Marked in: doc 01 Principles.
-
 <a id="q2"></a>**Q2 · Where darkness holds outside a Lab.** Darkness is Required for every putrefaction recipe, and doc 18 only guarantees a Lab's dark alcove tiles.
 Options: (a) only the mod's painted dark tiles count (Lab alcoves, the restored Undercroft), and the tooltip names where they are; (b) also the Mines and unlit buildings at night; (c) also night outdoors and caves.
 Recommendation: (a), the adversarial review's overview. Settles it: Charles (on a card). Blocks: putrefaction recipe content. Marked in: doc 12 §4.
