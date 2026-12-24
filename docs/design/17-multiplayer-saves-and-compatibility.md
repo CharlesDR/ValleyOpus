@@ -77,16 +77,16 @@ All messages go through SMAPI's multiplayer API, filtered to our mod ID, and car
 
 **b. Unlocks, bundles, Familiars, Satchel capacity.** The same request → delta → snapshot pattern, one message type per subject. Bundle slots accept a deposit only once the host confirms it, so two players can't fill the same slot twice.
 
-**c. Economy settings.** Prices, yields and the caps behind doc 06's balance targets must be identical for everyone, so **the host's economy values rule** while farmhands are connected (sent in a `ConfigSync` message on connect and when the host changes them). A farmhand's own economy values are kept but unused until they host. Personal preferences stay local. *(Charles, 2026-10-19, D11.)*
+**c. Economy settings.** Prices, yields and the caps behind doc 06's balance targets must be identical for everyone, so **the host's economy values rule** while farmhands are connected (sent in a `ConfigSync` message on connect and when the host changes them). A farmhand's own economy values are kept but unused until they host. Personal preferences stay local. *(D11)*
 
 **d. Use locks.** `LockRequest`, `LockGrant`, `LockRelease`, keyed by location and tile; a lock dies with its holder's connection.
 
-**e. Version handshake.** On connect, the farmhand's client sends its mod version and schema version. *(Charles, 2026-10-19, D12.)*
+**e. Version handshake.** On connect, the farmhand's client sends its mod version and schema version. *(D12)*
 - **Same schema version:** everything works; a different patch version is only logged.
 - **Farmhand without ValleyOpus:** the host's chat shows a one-line notice that this player sees mod items as Error Items and can't use them; nothing else changes. Both players' saves stay safe, because a farmhand's client never writes host save data.
 - **Different schema version:** both players get the notice, and the host ignores that farmhand's requests (no discoveries, bundles or unlocks recorded from them) until versions match. Their hand actions still work on objects, as vanilla allows.
 
-### 4 · Satchel storage (decided by Charles, 2026-10-19)
+### 4 · Satchel storage
 Each player's Satchel contents live in a **1.6 global inventory keyed by the owning player**: `CharlesDR.ValleyOpus_Satchel_<UniqueMultiplayerID>`. Charles chose this over the alternatives below.
 - **Why a global inventory, not the item's `modData`:** vanilla saves the real items (stack, quality, their own `modData`) with no custom serializer, syncs them team-wide, and offers a mutex for safe access. `modData` holds only strings, so every item would need our own serializer, and a bug in it loses the whole bag.
 - **Why keyed by player, not by satchel item:** the contents can't be orphaned. If a Satchel is trashed, lost or replaced through doc 11's replacement recipe, the next Satchel the same player holds opens the same contents. A second Satchel in one inventory opens the same bag, so duplicates hold nothing extra. Satchels can't be trashed or shipped while their bag holds anything.
@@ -110,7 +110,7 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 
 **c. What forces a schema bump:** renaming or removing a field, changing a key's meaning, or changing how a record is keyed. Adding an optional field with a default doesn't.
 
-**d. A save from a newer build** than the installed mod knows (a downgrade): the mod loads in **read-only mode**: it reads what it understands, never writes host save data or migrates objects, and shows one HUD line saying this save was made with a newer ValleyOpus. *(Charles, 2026-10-19, D13.)* The player is never left with a half-migrated save.
+**d. A save from a newer build** than the installed mod knows (a downgrade): the mod loads in **read-only mode**: it reads what it understands, never writes host save data or migrates objects, and shows one HUD line saying this save was made with a newer ValleyOpus. *(D13)* The player is never left with a half-migrated save.
 
 **e. IDs never change.** Items, recipes, unlocks, Primes and every other row keep their string IDs for good (doc 09). If a rename is ever unavoidable, an `IdAliases` asset maps the old ID to the new one; the one-time sweep in §5b rewrites items in inventories, chests and machines, and the codex keys. Aliases are a last resort, not a tool for tidying names.
 
@@ -127,7 +127,7 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 5. **Our fertilizer:** offers to clear it from tiles, only if the test in §8 shows an unknown fertilizer ID misbehaves.
 6. **A report** in the log and on screen: what was moved where, and what stays (machines become Error Items, Furniture becomes Error Items, codex and unlock data are ignored).
 
-**Labs are stripped on every save** (Charles, 2026-10-19, option C). Before each save the host takes every ValleyOpus building (Labs) off the farm and serializes it, contents included, into the envelope's `StrippedBuildings` with `StrippedAtDay`; it restores them right after saving and on load. The saved farm never holds a building the game can't load, so removing the mod can't crash a save or leave an Error building. This replaces spike S3's original fallback ("prepare for removal also removes emptied Labs").
+**Labs are stripped on every save**. Before each save the host takes every ValleyOpus building (Labs) off the farm and serializes it, contents included, into the envelope's `StrippedBuildings` with `StrippedAtDay`; it restores them right after saving and on load. The saved farm never holds a building the game can't load, so removing the mod can't crash a save or leave an Error building. This replaces spike S3's original fallback ("prepare for removal also removes emptied Labs").
 
 **Without the command**, removal is still safe, only lossier: worn items become Error Items; tray, Satchel and locked-output contents stay in the save, unreachable.
 
@@ -142,8 +142,8 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 
 | Touchpoint | Map | Owning doc | Check |
 |---|---|---|---|
-| Workshop entrance behind the Community Center: warp at Town tile **53,9** (spike S13 passed, vanilla and SVE). Rule (Charles): behind the CC or a side stairwell, never the CC's front door | Town | 08, 14 | SVE's Town edits (slice test 2, passed in B1); RSV and East Scarp Town edits, if any |
-| Finch's wagon: out in the world, never in the workshop, at a spot open with and without SVE (Charles, 2026-10-20). Build sos.2 puts it in Cindersap Forest beside the travelling cart's spot | to choose | 08a, 14 | SVE's edits at the chosen spot, before it's fixed |
+| Workshop entrance behind the Community Center: warp at Town tile **53,9** (spike S13 passed, vanilla and SVE). Rule: behind the CC or a side stairwell, never the CC's front door | Town | 08, 14 | SVE's Town edits (slice test 2, passed in B1); RSV and East Scarp Town edits, if any |
+| Finch's wagon: out in the world, never in the workshop, at a spot open with and without SVE. Build sos.2 puts it in Cindersap Forest beside the travelling cart's spot | to choose | 08a, 14 | SVE's edits at the chosen spot, before it's fixed |
 | Undine's meeting spot at the forest pond | Forest | 18 | SVE's Forest edits |
 | Other Familiars' meeting places | to come | 18, 20 | when chosen |
 | Ley-node sites (6–10) | various | 04, 14 | each site when placed; tie-in nodes go in their own mod's areas |
@@ -172,10 +172,10 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 | 7 | + the dialogue and NPC stack: Canon-Friendly Dialogue Expansion, Miss Coriel's Unique Courtship Responses, Romanceable Rasmodia | solo | dialogue keys, Wizard content |
 | 8 | + legacy and resource mods: Producer Framework Mod, Json Assets, Item Extensions, Skull Cavern Elevator, a popular fertilizer mod, a machine-harvesting mod | solo | decomposition of their items, fertilizer patches, third-party extractors and locked outputs |
 
-**b. Rotation.** *(Charles, 2026-10-19, D14.)*
+**b. Rotation.** *(D14)*
 - **Every build** includes an SVE configuration (2, 4 or 5) and repeats the remove-and-reload check in one of its configurations.
 - **Every build after the slice** loads a played save from the previous build (the remove-and-reload save or any solo configuration's), so save carry-forward is tested each time.
-- **Online co-op, split-screen and controller** (Charles, 2026-10-19: he can't test them for a while): every build lays the groundwork (host authority and the sync protocol §2–3, gamepad navigation in every custom menu, `PerScreen<T>` state, per-screen toasts and overlays §2i), and code review checks it on every build, with unit tests where the logic allows (snapshot/delta merge, lock handling, the version handshake). **In-game runs of configuration 4 are deferred** for the first few builds and start once Charles can run them. All three stay 1.0 requirements (U1, doc 01).
+- **Online co-op, split-screen and controller** (he can't test them for a while): every build lays the groundwork (host authority and the sync protocol §2–3, gamepad navigation in every custom menu, `PerScreen<T>` state, per-screen toasts and overlays §2i), and code review checks it on every build, with unit tests where the logic allows (snapshot/delta merge, lock handling, the version handshake). **In-game runs of configuration 4 are deferred** for the first few builds and start once Charles can run them. All three stay 1.0 requirements (U1, doc 01).
 - A configuration whose area the build changed is picked first; one untouched for three builds is picked next.
 - **A release candidate** (1.0 beta and each update after it) covers all eight across its last two builds.
 
@@ -213,7 +213,7 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 ## Tech hooks
 - **SMAPI:** `Helper.Data.ReadSaveData`/`WriteSaveData` (host only), `Helper.Multiplayer.SendMessage` and `ModMessageReceived`, `PeerConnected` (the version handshake), `GetConnectedPlayer(id).GetMod` (peer mod info), `PerScreen<T>` for split-screen, `Saving`/`SaveLoaded`/`DayStarted` for migration and mirroring.
 - **Vanilla 1.6:** `modData` on objects, buildings, animals and items; `FarmerTeam` global inventories and their mutexes for the Satchel; `mailReceived` and `craftingRecipes` per farmer; the shared clock (`Game1.shouldTimePass`, never forced for others).
-- **Automate:** runs on the host. Its generic machine handler runs our machines through `Data/Machines`, so ValleyOpus ships no Automate integration code (Charles, D25); a patched `AttemptAutoLoad` marks loads as automated so our staging layer still sees every one, and locked outputs move to `CharlesDR.ValleyOpus_LockedOutputs` (doc 13 §6).
+- **Automate:** runs on the host. Its generic machine handler runs our machines through `Data/Machines`, so ValleyOpus ships no Automate integration code (D25); a patched `AttemptAutoLoad` marks loads as automated so our staging layer still sees every one, and locked outputs move to `CharlesDR.ValleyOpus_LockedOutputs` (doc 13 §6).
 - **SpaceCore:** per-farmer skill data and its own sync.
 - **Unit tests:** every migration step, the envelope round trip, the snapshot/delta merge, and the alias sweep run in the plain C# test project (doc 11 §6).
 - **Risks:** global-inventory behaviour with farmhands and chest mods; the building-removal test; Error Item round trips on reinstall; the hand-load and chain race; message volume when many `tried:` keys arrive at once (batch them per tick).

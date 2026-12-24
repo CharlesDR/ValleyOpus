@@ -9,7 +9,7 @@ What leaves the mod. Every alchemical item either feeds another recipe or does s
 - **Six exits.** A product is eaten or drunk, spread on tilled soil, used in combat, sold, given, or used as a material in a vanilla system (a dye, a fuel, an alternate crafting recipe). The tooltip and codex entry show a **Uses** line for each ("Drink: Speed +1, 4 min" · "Dye: strong blue" · "Sold at Agnes's"), so the player never has to guess why an item exists.
 - **Familiar handling.** Every exit uses a vanilla verb: eat from the toolbar, place fertilizer on hoed dirt, ship in the bin, give with the gift button, drop into a dye pot. The one new verb is **Apply** (right-click a non-edible product to apply its effect, used by coatings and Phoenix Ash), which shows the same prompt as eating.
 - **Buffs look vanilla.** Alchemical effects appear in the buff bar with an icon, a timer and a tooltip, including the three custom ones.
-- **Where products go.** The Reagent Satchel auto-collects **reagents** (Primes and inputs). Finished products whose main use is outside the mod (food, fertilizer, combat, gifts) go to the main inventory, where the player uses them; the player can still put them in the Satchel by hand (Charles, 2026-10-18; doc 03b).
+- **Where products go.** The Reagent Satchel auto-collects **reagents** (Primes and inputs). Finished products whose main use is outside the mod (food, fertilizer, combat, gifts) go to the main inventory, where the player uses them; the player can still put them in the Satchel by hand (doc 03b).
 - **Failure state:** none new. A product can't be used wrongly; fertilizer follows vanilla's one-per-tile rule, and an Apply item says why it can't be applied (no weapon equipped).
 
 ## Rules & systems
@@ -49,7 +49,7 @@ One registry, used by consumables, Apply items, trinkets, rings and any pack:
 - **Extensible.** A content pack adds effects by adding rows that reuse an existing handler with new parameters. A C# mod registers a new handler through our API (doc 09). A row naming an unknown handler is disabled with a SMAPI warning.
 - **Passive effects** (trinkets, rings) use the same rows: while the item is worn, its effects are applied as an unending buff that ends when it is unequipped.
 
-**The first three custom effects** (kept, Charles 2026-10-17, alongside the catalogue in §3a):
+**The first three custom effects** (kept, alongside the catalogue in §3a):
 | Effect | Does | Carried by | Why custom |
 |---|---|---|---|
 | **Second Wind** | while active, the next time health hits zero the player stays up at low health instead of passing out; the buff ends and leaves a vanilla Weakness debuff for the rest of the day | Cinis Phoenicis (Apply) | vanilla has no death softening; the Weakness debuff is the tradeoff doc 03a asks for |
@@ -58,10 +58,10 @@ One registry, used by consumables, Apply items, trinkets, rings and any pack:
 
 Everything else uses vanilla stats: Speed, Defense, Attack, Immunity, MaxStamina, MagneticRadius, the skill levels, Luck, and the 1.6 multipliers (attack, crit chance, crit power, weapon speed, knockback).
 
-### 3a · Tiered effects (Charles, 2026-10-16; catalogue approved 2026-10-17)
+### 3a · Tiered effects
 - **One effect, two tiers.** Each custom effect row has a numeric **strength** and an optional **augmentation** (a secondary effect). The **weak tier** uses a low strength and no augmentation and goes on early items (an early ring, a Tier 1 drink). The **strong tier** raises the strength and adds the augmentation, and goes on late items and capstones. Packs can add tiers as rows.
-- **Balance rules** (Charles, 2026-10-16 and 17; doc 06): the weak tier is benchmarked against vanilla items of its stage, the strong tier against SVE's late consumables and equipment, and both stay under the combat cap (§5). Effects gated by something the player can't control get the **control premium**. **Indirect boosters** (effects that speed other machines rather than produce) use looser rules, and several in one area never stack: a machine takes only the strongest in range. **No effect duplicates a vanilla profession** (a flower-quality bonus was cut because Botanist already makes forage iridium).
-- **The catalogue** below is approved for 1.0 (Charles, 2026-10-17). Every number is a placeholder for the sweep; the ideas backlog keeps the brainstorm notes. Feasibility follows the backlog's key: **L** is light C# on the handler path, **H** needs a Harmony patch on vanilla behaviour.
+- **Balance rules** (doc 06): the weak tier is benchmarked against vanilla items of its stage, the strong tier against SVE's late consumables and equipment, and both stay under the combat cap (§5). Effects gated by something the player can't control get the **control premium**. **Indirect boosters** (effects that speed other machines rather than produce) use looser rules, and several in one area never stack: a machine takes only the strongest in range. **No effect duplicates a vanilla profession** (a flower-quality bonus was cut because Botanist already makes forage iridium).
+- **The catalogue** below is approved for 1.0. Every number is a placeholder for the sweep; the ideas backlog keeps the brainstorm notes. Feasibility follows the backlog's key: **L** is light C# on the handler path, **H** needs a Harmony patch on vanilla behaviour.
 
 **Effects carried by consumables**
 | Effect | Carrier | Weak tier | Strong tier adds | Feas. |
@@ -106,7 +106,7 @@ Everything else uses vanilla stats: Speed, Defense, Attack, Immunity, MaxStamina
 
 **Capstone tiers.** **Transmutation** (Lapis Philosophorum: 5% chance a picked-up item comes out one quality higher; strong 15%, and mined ore can come out one metal higher) and the strong tiers of Dissolution and the Ring of the Seven are capstone effects. Doc 19 places them; the rows live here.
 
-**Kept for the content pass** (approved, not yet given rows): Giant's Catalyst and Divining Rod from the first shortlist. Salamander Skin, Quicksilver Hands and Mandrake Sprout are already folded into Kindled, Wednesday and the Radicula.
+**Kept for the content pass** (not yet given rows): Giant's Catalyst and Divining Rod from the first shortlist. Salamander Skin, Quicksilver Hands and Mandrake Sprout are already folded into Kindled, Wednesday and the Radicula.
 
 **Planetary Influence.** One effect whose buff on any day comes from that day's planet, matching the planetary weekdays the recipes already use (doc 03a). The weak ring, the **Planetary Band**, is an early ring of cheap metal. The strong ring, the **Ring of the Seven**, is a hand-made capstone ring of all seven metals plus Aether. It is a worn item, not a recipe, so the environment rule for automated recipes doesn't apply.
 | Day | Planet · metal | Weak ring | Strong ring adds |
@@ -126,7 +126,7 @@ The numbers include the control premium, since the buff depends on the weekday. 
 - **Sidegrades, not upgrades** (pillar 3, doc 03a): an alchemical fertilizer may match a vanilla tier on one axis and add a second axis vanilla can't combine, but it never beats Deluxe Fertilizer, Hyper Speed-Gro or Deluxe Retaining Soil on their own axis. Vanilla allows one fertilizer per tile, so combining axes is the whole appeal.
 - **Fertilizer profile.** A fertilizer use carries three numbers: `QualityLevel` (vanilla 0–3), `SpeedBoost` (vanilla 0.10–0.33) and `WaterRetention` (vanilla 0.33–1). Our C# handler answers vanilla's three fertilizer queries for our item IDs from this data, so packs can add fertilizers as rows.
 - **1.0 rows** (placeholders):
-  - **Caput Mortuum**: quality level 1 at a reduced chance (below Basic Fertilizer). The "slight weed growth" tradeoff in doc 03a is dropped (approved): residue is cheap enough that it needs no drawback, and the weed hook costs a farm-spawn patch.
+  - **Caput Mortuum**: quality level 1 at a reduced chance (below Basic Fertilizer). The "slight weed growth" tradeoff in doc 03a is dropped: residue is cheap enough that it needs no drawback, and the weed hook costs a farm-spawn patch.
   - **Terra Viva**: quality level 2 (Quality Fertilizer) **plus** 33% water retention (Basic Retaining Soil). It competes with Deluxe Fertilizer without beating its quality.
 - **Field treatment: Mors** (Death) clears weeds in a small radius (placeholder 2 tiles) when used on the ground; crops, trees and placed objects are untouched (doc 03a: "weed-killing"). It never kills a planted crop, so it can't be used against the plants-only rule's spirit.
 - Fertilizers are ordinary production goods: automatable, bundle-eligible, contract-eligible.
@@ -142,16 +142,16 @@ The numbers include the control premium, since the buff depends on the weekday. 
 
 ### 6 · Sellables and prices
 - **Every product has a price; most are derived.** Default rule: `Price = round(Markup × Σ input prices + Flat)`, computed at load from the product's **reference recipe** (the recipe flagged as such, else the cheapest route). A row may pin a fixed `Price` instead (metals, gifts, residue). Primes' prices come from doc 03's equivalent-exchange rule, so every chain starts below the price of what was decomposed.
-- **Benchmarks** (Charles, 2026-10-17): the same pattern as consumables: vanilla machines and goods for early and mid game, and the top end set by what's possible with vanilla plus SVE.
+- **Benchmarks**: the same pattern as consumables: vanilla machines and goods for early and mid game, and the top end set by what's possible with vanilla plus SVE.
 - **Markup bands** (placeholders, tuned in the sweep): Tier 1 about ×1.2, Tier 2 about ×1.4, Tier 3 and capstones not priced for profit. **The arcane line earns through quality, not markup:** both lines share a band, and arcane apparatus reach higher quality, which vanilla's quality price multipliers (×1.25, ×1.5, ×2) turn into money. That keeps pillar 1 (mechanical is bulk, arcane is quality) visible in the price.
 - **Chains are measured end to end.** Markups compound along a chain, so value-add is measured from the raw vanilla inputs that were decomposed to the final product, never per step. A short chain is the early game; mid-game par comes from quality, Lab bonuses, perks and speed (gold per tile-day), not from higher markups; the 150% ceiling is checked with every perk and Lab bonus stacked (doc 05's all-six test). For orientation (vanilla formulas, verified in the sweep): a Keg makes about ×3 the fruit price, a Preserves Jar about ×2 + 50, a Dehydrator about ×1.5 per fruit.
-- **Category** (approved): sellable compounds, consumables, gifts and dyes use the vanilla **Artisan Goods** category, so the Artisan profession applies to them exactly as it does to wine and jelly. That keeps the comparison with kegs fair, and doc 06's caps already count it. Primes, intermediates and residue use a category no vanilla profession boosts. Metals use the metal-bar category like Copper or Gold Bars and carry the tag `valleyopus_metal_bar`.
-- **Professions on our items** (spike S16, B1): in game the Artisan and Gemologist bonuses apply to our items by category, but the **Blacksmith bonus does not**: vanilla keys it to specific bar item IDs. Build 1 ships no metal bars, so nothing is lost yet. **Decided (Charles, 2026-10-19, option A):** a small Harmony postfix applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (doc 09 §14, patch 9). Options considered: A, the postfix on the tag (chosen); B, no bonus; C, fold the premium into the base price.
-- **Where to sell.** The shipping bin buys everything, and every shop that buys an item pays its **shipping price**, as in vanilla (Charles, 2026-10-17). Shops are places to sell, never price levers:
+- **Category**: sellable compounds, consumables, gifts and dyes use the vanilla **Artisan Goods** category, so the Artisan profession applies to them exactly as it does to wine and jelly. That keeps the comparison with kegs fair, and doc 06's caps already count it. Primes, intermediates and residue use a category no vanilla profession boosts. Metals use the metal-bar category like Copper or Gold Bars and carry the tag `valleyopus_metal_bar`.
+- **Professions on our items** (spike S16, B1): in game the Artisan and Gemologist bonuses apply to our items by category, but the **Blacksmith bonus does not**: vanilla keys it to specific bar item IDs. Build 1 ships no metal bars, so nothing is lost yet. **Decided:** a small Harmony postfix applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (doc 09 §14, patch 9). Options considered: A, the postfix on the tag (chosen); B, no bonus; C, fold the premium into the base price.
+- **Where to sell.** The shipping bin buys everything, and every shop that buys an item pays its **shipping price**, as in vanilla. Shops are places to sell, never price levers:
   - **Finch** buys Primes and substances and sells rare reagents, a valve for bottlenecks.
   - **Agnes** buys the planetary metals and certifies Electrum and Orichalcum. The metals' prices are benchmarked between vanilla bars (placeholders: Stannum near Copper-to-Iron, Plumbum near Iron, Argentum between Iron and Gold).
 - **Dr. Sorenson's contracts.** Players are cash-motivated, so a bulk contract must offer **a higher unit price than shipping**, or a significant non-monetary reward: a story step, an unlock or a unique item. A contract never pays less than the bin. Contracts accept automated output (doc 10 #2) and count toward doc 06's caps. They are vanilla **special orders** (`Data/SpecialOrders`) with Sorenson as the requester and **their own order type**, posted on **Sorenson's own board in the Cistern** (not the town board), so special-order mods and the vanilla quest UI handle them (doc 09 §1a, Charles's vanilla-first rule).
-- **Residue:** Caput Mortuum sells for a token price (placeholder 2g), the lowest of any mod item. Its value is its uses: fertilizer, Smaltum, ballast in apparatus recipes, hint divination (doc 07) and, late, Prima Materia. It **refuses decomposition** (approved): it is what decomposition leaves, and decomposing it would loop.
+- **Residue:** Caput Mortuum sells for a token price (placeholder 2g), the lowest of any mod item. Its value is its uses: fertilizer, Smaltum, ballast in apparatus recipes, hint divination (doc 07) and, late, Prima Materia. It **refuses decomposition**: it is what decomposition leaves, and decomposing it would loop.
 
 ### 7 · Gifts and quest items
 - **Any item can be gifted.** Gift tastes for every vanilla and tie-in villager are content (doc 20); this doc sets each product's **default taste** (most alchemy is a neutral gift, Primes and residue a dislike).
@@ -162,10 +162,10 @@ The numbers include the control premium, since the buff depends on the weekday. 
   Each recipe has its own input set, so none collides with an existing recipe (doc 13 §1a). The night condition is allowed because the ritual is hand-triggered.
 - **Quest items** (Ectoplasm, and any story delivery doc 08 adds) are ✋ and are only asked for by story quests. Contracts, bounties and workshop bundles never ask for a ✋ item.
 
-### 7a · Animal infusions (Charles, 2026-10-17)
-A one-time item fed to a farm animal the same way as **Golden Animal Crackers**; the animal keeps the effect permanently. Charles wants infusions that make animals do or produce things they usually don't, drawing on natural, elemental and magical materials, as long as the flavour fits. The rows below are approved (2026-10-17); numbers are placeholders.
+### 7a · Animal infusions
+A one-time item fed to a farm animal the same way as **Golden Animal Crackers**; the animal keeps the effect permanently. Charles wants infusions that make animals do or produce things they usually don't, drawing on natural, elemental and magical materials, as long as the flavour fits. The rows below are approved; numbers are placeholders.
 
-**Guard rails** (Charles, 2026-10-17; these are what relax the plants-only rule):
+**Guard rails** (these are what relax the plants-only rule):
 1. An infusion changes **how an animal lives or what it gives**, never **what it is**: no change of species, body, size or mind, and nothing is created or animated.
 2. It is a **tonic, not a transformation**: flavour text speaks of health, vigour and attunement.
 3. **One infusion per animal**, in its own slot, separate from the Crackers, so the two stack. A **Panacea** washes it out, so the choice is reversible.
@@ -174,7 +174,7 @@ A one-time item fed to a farm animal the same way as **Golden Animal Crackers**;
 
 - **Benchmark.** Infusions stack with the Crackers, so produce gains count toward doc 06's caps, including the animal goods that then go into kegs and jars. Early and mid-game infusions are compared with vanilla animal upkeep and the Rancher and Coopmaster professions; strong-tier ones with SVE's late animal items.
 
-**The 1.0 infusions** (Charles, 2026-10-17; each one gives a use to a substance that had none, per his direction to make animals do or produce things they usually don't):
+**The 1.0 infusions** (each one gives a use to a substance that had none, per his direction to make animals do or produce things they usually don't):
 
 | Infusion | From | Animals | Weak tier | Strong tier adds | Feas. |
 |---|---|---|---|---|---|
@@ -201,7 +201,7 @@ New items: Brimstone Egg and the Golden Fleece. Iron Stomach, Vellus Aureum, Pro
 - **Alternate crafting recipes for vanilla items.** Pulvis Pyrius → Bombs and Mega Bombs; **Tempestas** + Hardwood → a vanilla **Rain Totem** (doc 03a: "links to rain totems"). These add crafting recipes, never change vanilla ones, and follow the cost rule in Decisions locked: never dearer than vanilla, and a discount above about 10% only for a more complex route.
 - **Vanilla seeds** from seed transmutation (doc 03a) leave the mod as ordinary seeds.
 
-### 9 · Smaltum: confirmed (Charles, 2026-10-17)
+### 9 · Smaltum: confirmed
 Doc 03a v0.8 asked this doc to confirm Smaltum (Caput Mortuum + Calx) or cut it. **Kept**, because it now has two outside uses that cost no C#:
 1. a **strong blue dye** (§8), the classical use of smalt, pairing with Cinnabaris red as a pigment family;
 2. the ingredient of a small **glazed décor set** (2–3 crafted Furniture pieces, such as a glazed urn, a glazed planter and a glazed-tile rug), which lets a residue pile end up in the house.

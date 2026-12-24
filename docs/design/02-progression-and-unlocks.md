@@ -1,17 +1,17 @@
 # 02 · Progression & Unlocks
 
-## Soft start (approved; doc 14 owns the details)
-- **Trigger:** 2 days after the Community Center opens, the first time the player enters **Town** between **6:00am and 3:00pm**, never straight after the CC-opening cutscene (Charles, 2026-10-20; doc 14).
+## Soft start (doc 14 owns the details)
+- **Trigger:** 2 days after the Community Center opens, the first time the player enters **Town** between **6:00am and 3:00pm**, never straight after the CC-opening cutscene (doc 14).
 - **Content:** a short cutscene with **Oriel** (a new NPC), deliberately unlike the usual "letter from the Wizard" opening. She walks the player **behind the Community Center** to the **derelict workshop** in its basement, and mentions **Tobin** as someone who could help get it running.
 - **Spec later:** the exact flag, conditions (rain? festival days? SVE's Town map), dialogue and gifts are deferred to the cutscene/content design pass.
 - **Implementation note:** "CC opens" means the vanilla event where Lewis shows the Community Center. Verify the event ID and record the day it fires in a mail flag. A festival on the trigger day defers the cutscene to the next eligible day.
 
-## Pacing targets (Charles, doc 01)
+## Pacing targets (doc 01)
 - **A diligent player** chasing progress discovers **most things in Year 1** and **everything by the end of Year 2**. Doing it that fast may need insider knowledge from an earlier playthrough, and that's fine.
 - **A typical player** finishes around **Year 4**, because of how much there is to do, **not because of time gates**.
 - **No hard calendar gates.** Every unlock is gated by progress: a workshop bundle, skill level, friendship, a base-game milestone, or a discovery. Recurring conditions (planetary weekday, weather, season, moon phase) are allowed, since they come round again. No content may require "Year 2" or later as such.
-- **Time share:** a heavily invested mid-game player (the top tenth: one who strongly prioritizes alchemy over other activities, Charles 2026-10-18; doc 16 §17) spends about **a quarter of their day** on alchemy. Alchemy competes for time naturally, as any new activity does, but never asks for busywork (walking back and forth, repeated menus, waiting with nothing to do). Doc 16 (UX) budgets hand actions against this.
-- **Escalating conditions.** The number of conditions a recipe needs grows as the player advances (approved: Tier 1 needs none or one, Tier 2 one or two, Tier 3 and capstones two or more). There's no hard upper bound for now; condition stacking is flagged as a likely place to rebalance later (doc 06).
+- **Time share:** a heavily invested mid-game player (the top tenth: one who strongly prioritizes alchemy over other activities, doc 16 §17) spends about **a quarter of their day** on alchemy. Alchemy competes for time naturally, as any new activity does, but never asks for busywork (walking back and forth, repeated menus, waiting with nothing to do). Doc 16 (UX) budgets hand actions against this.
+- **Escalating conditions.** The number of conditions a recipe needs grows as the player advances (Tier 1 needs none or one, Tier 2 one or two, Tier 3 and capstones two or more). There's no hard upper bound for now; condition stacking is flagged as a likely place to rebalance later (doc 06).
 - **Automation is encouraged after the first tier.** Spring is hand work and discovery. From Summer, Tobin's engineered lines make automating discovered Tier 1 recipes the natural next step (doc 04).
 
 ## Two places, two jobs
@@ -44,19 +44,19 @@ Stages follow the seven operations of the Magnum Opus. Each row's unlocks come m
 - **Mr. Qi** (proposal) → a few Qi special orders that ask for alchemical feats, paid in Qi Gems, plus a hard late recipe that uses Qi Beans or Radioactive Ore.
 
 ## The finished state and the long tail
-- **1.0 has a definitive finished state** (Charles): completing the Great Work. It concludes the main story (Cyprian's unfinished Opus, doc 08), awards the capstone items and leaves visible, permanent changes in the valley.
+- **1.0 has a definitive finished state**: completing the Great Work. It concludes the main story (Cyprian's unfinished Opus, doc 08), awards the capstone items and leaves visible, permanent changes in the valley.
 - **After finishing, 1.0 still offers** codex depth tiers, NPC heart events, the secret recipe re-roll, rare-condition recipes (special weekday and weather combos, Hesper's celestial events) and integration content for installed mods. None of it is required, and none of it reopens the story.
 - **2.0 adds an endless long tail** with no defined endpoint (prestige perks, the brew map, new arcs).
 
 ## Laboratory (designed in doc 18)
 [Doc 18](18-laboratory-and-familiars.md) owns the Laboratory: tiers, costs, bonuses, floorplans and Familiars. The parts this curve depends on:
-- A Shed-like building from Robin with three tiers. **Machines work anywhere**; a Lab makes ValleyOpus apparatus inside it a little better but is never required, and Lab tier is a Bonus condition only, so no product needs a Lab (Charles, 2026-10-18). Players may build several.
+- A Shed-like building from Robin with three tiers. **Machines work anywhere**; a Lab makes ValleyOpus apparatus inside it a little better but is never required, and Lab tier is a Bonus condition only, so no product needs a Lab. Players may build several.
 - **Pace:** T1 after the Furnace Room (Spring), T2 after the Sanctum (Fall), T3 and Familiar bonding after the Great Work Chamber (Year 2 at a diligent pace; doc 14).
 - **Familiars** specialize one T3 Lab each, so at most four Labs per farm are specialized; further Labs still work without one.
-- **Late-game scale (Charles, doc 01):** one T3 Lab per Familiar (four) is more than enough room for a setup producing every item, and one Lab does not hold everything (checked in doc 18 §2c).
+- **Late-game scale (doc 01):** one T3 Lab per Familiar (four) is more than enough room for a setup producing every item, and one Lab does not hold everything (checked in doc 18 §2c).
 - **Without the mod installed:** Labs simply disappear (doc 00, S3).
 
-## Capstones (approved direction; design deferred)
+## Capstones (design deferred)
 Multiple capstones in different areas (farming, combat, exploration, economy, automation), each with tradeoffs. Candidate hosts: Ivo (combat), Hesper (exploration), Dr. Sorenson (economy), Tobin (automation), Oriel and Cyprian (the Lapis Philosophorum). Seeds are in doc 03a.
 
 Direction from Charles (doc 01):

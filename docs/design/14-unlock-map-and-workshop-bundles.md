@@ -36,18 +36,18 @@ An **unlock** is one farm-wide flag plus the things it grants. Kinds:
 | **Story** | an event or quest line | the Great Work |
 | **Feature** | a mechanic switched on | Sorenson's contracts, Qi orders |
 
-**Contract rewards.** A Sorenson contract can grant an unlock as its non-monetary reward (doc 15 §6). Only **optional extras** are given this way (a décor set, a second Satchel picker pin, a Lab cosmetic, a contract-only curio), never an apparatus, Lab tier or story step on the main path, so a player who skips contracts loses nothing the rest of the map needs (Charles, 2026-10-17).
+**Contract rewards.** A Sorenson contract can grant an unlock as its non-monetary reward (doc 15 §6). Only **optional extras** are given this way (a décor set, a second Satchel picker pin, a Lab cosmetic, a contract-only curio), never an apparatus, Lab tier or story step on the main path, so a player who skips contracts loses nothing the rest of the map needs.
 
 **Curio** (term): a collectible keepsake with **no gameplay effect**, placed as Furniture or kept on a shelf, whose value is story and display, like vanilla's Prize Machine trophies. Each Sorenson curio is a piece of her Joja past (an early "synthetic essence" vial, a redacted lab notebook) with a line of lore on hover. A curio is not a hint item: Finch's weekly **curiosity** (doc 07) is a different thing, a stock item whose flavour text hints at a recipe.
 
-**Recipes are never unlocked.** A recipe becomes *reachable* when (a) an apparatus kind that runs it is unlocked, (b) its inputs can be obtained and (c) its Required conditions can be met; it becomes *known* only through discovery (doc 07), and *automatable* only through `recipe:` (doc 12 §10). The one exception is story order: Tier 3 recipes carry a `RequiresUnlock` of **the Great Work** *(approved)*, so the capstones can't be stumbled on before the story reaches them. No other recipe carries an unlock requirement.
+**Recipes are never unlocked.** A recipe becomes *reachable* when (a) an apparatus kind that runs it is unlocked, (b) its inputs can be obtained and (c) its Required conditions can be met; it becomes *known* only through discovery (doc 07), and *automatable* only through `recipe:` (doc 12 §10). The one exception is story order: Tier 3 recipes carry a `RequiresUnlock` of **the Great Work**, so the capstones can't be stumbled on before the story reaches them. No other recipe carries an unlock requirement.
 
-**Crafting recipes for products** (trinkets, rings, décor, the alternate Bomb and Rain Totem recipes; doc 12 §9 `Craft`) are learned when their **defining substance is discovered** (its `item:` key): discovering Pulvis Pyrius teaches the Bomb and Mega Bomb recipes, discovering Smaltum teaches the glazed décor set *(approved)*. Apparatus and tool recipes are the only crafting recipes that come from unlocks.
+**Crafting recipes for products** (trinkets, rings, décor, the alternate Bomb and Rain Totem recipes; doc 12 §9 `Craft`) are learned when their **defining substance is discovered** (its `item:` key): discovering Pulvis Pyrius teaches the Bomb and Mega Bomb recipes, discovering Smaltum teaches the glazed décor set. Apparatus and tool recipes are the only crafting recipes that come from unlocks.
 
 ### 2 · The workshop's rooms
 Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal order, plus the sealed Great Work chamber. Each room's motif is the operation the matching season introduces; it doesn't mean the operation was unavailable before (the Alembic dissolves from day one).
 
-**One screen** (Charles, 2026-10-20): the workshop is one map that fits on one screen, and each room is an area of it. Like the CC's rooms, a room's bundles appear in the workshop only once the room is open, so neither the map nor the board spells out the order (doc 16 §10). For now the map is one big rectangle; a more interesting floor plan comes later.
+**One screen**: the workshop is one map that fits on one screen, and each room is an area of it. Like the CC's rooms, a room's bundles appear in the workshop only once the room is open, so neither the map nor the board spells out the order (doc 16 §10). For now the map is one big rectangle; a more interesting floor plan comes later.
 
 | Tier | Room | Motif | Host | Opens when | Pace (diligent) | Unlocks on restoration |
 |---|---|---|---|---|---|---|
@@ -59,18 +59,18 @@ Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal orde
 | III | **Undercroft** | Fermentation | the Witch | any Tier II room | Fall | the Witch's letter and hut visit; **Gloam Lantern** recipe; Shades catalysts in recipes become usable; her dark-twin hints |
 | IV | **Observatory** | Distillation | Hesper | any Tier III room | Winter | Hesper's star rituals and celestial-event hints; the **farm-secret** almanac thread (doc 07); the remaining valley ley nodes revealed |
 | IV | **Crystal Vault** | Coagulation | the Curator | any Tier III room | Winter | **Circle Sigil** recipe; Robin mentions a larger Lab (T3 groundwork, flavour only) |
-| ★ | **Great Work Chamber** | the Opus | the Curator → Cyprian | all seven rooms | late Winter Y1 → Year 2 | the Curator revealed as **Cyprian** in a cutscene, never a letter (Charles, 2026-10-20); the **Great Work** quest (Tier 3 recipes reachable); **Laboratory T3** at Robin's; **Familiar** bonding (doc 18) |
+| ★ | **Great Work Chamber** | the Opus | the Curator → Cyprian | all seven rooms | late Winter Y1 → Year 2 | the Curator revealed as **Cyprian** in a cutscene, never a letter; the **Great Work** quest (Tier 3 recipes reachable); **Laboratory T3** at Robin's; **Familiar** bonding (doc 18) |
 
 *Pace* is the season a diligent player works on and restores the room. From Tier II on, a room opens late in the season before, once a room of the tier below is restored (§3 lists what the player has at that point): Tier II opens in late Spring and is restored in Summer.
 
 **Why "any one" between tiers:** it keeps pillar 1's choice real. A player drawn to rituals can restore the Library, then the Sanctum, and leave the Cistern for later; a factory builder can go Cistern then Undercroft. The finale still needs all seven, so nobody skips a side for good.
 
-**Why the Athanor is a gift at the intro** *(Charles, 2026-10-17; doc 13 updated)*: decomposition is the first verb of the mod, and without a decomposer the Table has nothing to combine. Oriel's own old Athanor makes the first evening playable; its crafting recipe still comes with the Furnace Room, so a second one is the room's reward.
+**Why the Athanor is a gift at the intro** *(doc 13)*: decomposition is the first verb of the mod, and without a decomposer the Table has nothing to combine. Oriel's own old Athanor makes the first evening playable; its crafting recipe still comes with the Furnace Room, so a second one is the room's reward.
 
 ### 3 · Workshop bundles
 Three bundles per room, four in the Great Work Chamber, CC-style: each slot is an ingredient spec from doc 12 §3, so tags work ("any Spring forage", "any Tier 1 Ignis substance"), and a bundle may need N of M slots. That makes 25 bundles. Contents are placeholders for doc 20 and the sweep; what is fixed here is the **stretch rule** and the **currency rule** per tier.
 
-**Stretch rule** (Charles, 2026-10-17): every bundle is completable with what is unlocked when its room opens (the critical-path rule below), but it should be a **challenge at that point**, pushing the player to use the tools they already have to their limit rather than wait for the next ones. Each room's three bundles therefore follow one pattern:
+**Stretch rule**: every bundle is completable with what is unlocked when its room opens (the critical-path rule below), but it should be a **challenge at that point**, pushing the player to use the tools they already have to their limit rather than wait for the next ones. Each room's three bundles therefore follow one pattern:
 1. **A tools bundle** that asks the newest apparatus for something at its edge: a discovery puzzle (an arrangement the player hasn't tried), volume that rewards a small automated line, or a quality stage just inside the apparatus's cap.
 2. **A progress bundle** tied to base-game progress expected at that point: the next band of the Mines, a skill level's tool, the season's harder crops or fish.
 3. **A gathering bundle** of the room's theme, the easiest of the three, so every room starts with a foothold.
@@ -95,12 +95,12 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | IV | same | Crystal Vault | *Fixed Salts*: Sal Fixum ×10, Mercurius Fixus at silver, Gelum ×5 | *Gems*: Diamond, Emerald, Vitreus ×10 | *Metals of the Week*: 2 of 3: Argentum or Stannum or Plumbum, Gold Bar ×5, Iron Bar ×10 |
 | ★ | mostly mod products at a stage | Great Work Chamber | *Nigredo*: each dark twin ×3 · *Albedo*: any 5 different Tier 2 at silver · *Citrinitas*: any 3 different Tier 2 at gold · *Rubedo*: one Tier 2 at iridium (altar) | | |
 
-- **Rewards** per bundle are small and useful, like the CC's: a stack of a Prime-rich vanilla item, an extra apparatus, a fertilizer stack. The room's unlocks are the main reward. A bundle's reward stays hidden until the bundle is complete, as in vanilla (Charles, 2026-10-20; doc 16 §10).
+- **Rewards** per bundle are small and useful, like the CC's: a stack of a Prime-rich vanilla item, an extra apparatus, a fertilizer stack. The room's unlocks are the main reward. A bundle's reward stays hidden until the bundle is complete, as in vanilla (doc 16 §10).
 - **Never ✋.** Bundles ask only for automatable items, and accept automated output (doc 10 #2).
-- **Critical-path rule** (Charles, 2026-10-17): every slot must be makeable with what is unlocked **when its room opens**, never with something the room itself (or a later room) unlocks. Checked against §2 and §4, the v0.3 list broke this twice, now fixed: the Sanctum asked for Electrum, which needs Argentum from the Quarry Crucible (a bridge-gated specialist), and the Undercroft asked for Mors and Venenum, the dark twins the Witch teaches only once the Undercroft is restored. A bundle may ask for something whose source is a base-game gate only through an "N of M" choice with a vanilla fallback (Metals of the Week). The sweep re-runs this check whenever bundles or unlocks change (balance hooks); until the sweep tooling exists (doc 10, upcoming tasks), the check is a review by hand, as the v0.3 check was.
+- **Critical-path rule**: every slot must be makeable with what is unlocked **when its room opens**, never with something the room itself (or a later room) unlocks. Checked against §2 and §4, the v0.3 list broke this twice, now fixed: the Sanctum asked for Electrum, which needs Argentum from the Quarry Crucible (a bridge-gated specialist), and the Undercroft asked for Mors and Venenum, the dark twins the Witch teaches only once the Undercroft is restored. A bundle may ask for something whose source is a base-game gate only through an "N of M" choice with a vanilla fallback (Metals of the Week). The sweep re-runs this check whenever bundles or unlocks change (balance hooks); until the sweep tooling exists (doc 10, upcoming tasks), the check is a review by hand, as the v0.3 check was.
 - **Never a single source.** A slot names a tag or "any of" wherever possible, so one bad harvest or one undiscovered route can't stall a room.
-- **Metals of the Week** depends on the Quarry bridge (Quarry Crucible). It gives a "2 of 3" choice with a vanilla fallback slot *(approved)*, so a player who hasn't repaired the bridge can still finish the Crystal Vault.
-- **The final room** asks for the four colour stages themselves, a rehearsal of the Great Work: the Rubedo bundle is the first time most players push a product to iridium. The four bundle titles keep the stage names as lore names (Charles, 2026-10-19: they name stages of the Work, not a quality); their slot text shows quality the vanilla way, "base quality" and the silver, gold and iridium stars (doc 16 §2).
+- **Metals of the Week** depends on the Quarry bridge (Quarry Crucible). It gives a "2 of 3" choice with a vanilla fallback slot, so a player who hasn't repaired the bridge can still finish the Crystal Vault.
+- **The final room** asks for the four colour stages themselves, a rehearsal of the Great Work: the Rubedo bundle is the first time most players push a product to iridium. The four bundle titles keep the stage names as lore names (they name stages of the Work, not a quality); their slot text shows quality the vanilla way, "base quality" and the silver, gold and iridium stars (doc 16 §2).
 - **Stretch, not grind.** Counts stay in the range a diligent player reaches in about a week of the season's normal play (placeholders for the sweep). A slot that needs more than that is a design bug, not a challenge.
 
 ### 4 · NPC arrivals and their unlocks
@@ -109,7 +109,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | **Oriel** | soft-start cutscene | ritual and concept advice (hint channel); spends part of her week at the workshop from the Furnace Room on |
 | **The Curator** | in the workshop from the start | the bundle board; workshop-lore hints; revealed as Cyprian at the Great Work Chamber, in a cutscene |
 | **Tobin** | the day after the Furnace Room | Calcinator; the Cistern's machines; machine and layout tips (hint channel); the Lightning Coil letter |
-| **Finch** | the week after the Furnace Room | his weekly route: sells rare reagents, buys surplus, stocks a curiosity hint (doc 07). His wagon stands out in the world, never in the workshop, at a spot that is open with and without SVE (Charles, 2026-10-20; doc 17 §7a) |
+| **Finch** | the week after the Furnace Room | his weekly route: sells rare reagents, buys surplus, stocks a curiosity hint (doc 07). His wagon stands out in the world, never in the workshop, at a spot that is open with and without SVE (doc 17 §7a) |
 | **Ivo** | the Guild, once the Furnace Room is restored and the Guild is open | bounties (vanilla loot); his Pulvis Pyrius hints wait for the Table's third slot |
 | **Hesper** | the Library | visiting days, the weekly almanac; **Ley Tap** recipe at 2 hearts; Observatory content |
 | **Dr. Sorenson** | the Cistern | bulk contracts that pay above shipping or reward an optional unlock (doc 15 §6, §1 above); her Joja arc runs through the Great Work |
@@ -158,7 +158,7 @@ A typical player covers the same map more slowly, finishing around Year 4 (doc 0
 ### 9 · Edge cases
 - **Multiplayer:** unlocks are **farm-wide**, stored with the shared farm codex in host save data and mirrored to every player as mail flags for Content Patcher conditions; a farmhand who joins later receives them on connect. Crafting recipes from unlocks are granted to every player, including late joiners. Bundles are shared, like the CC's.
 - **Joja route:** nothing in this doc reads a CC-only flag; the workshop and its bundles work the same; Sorenson's arc carries more weight (doc 08).
-- **Late install** (the mod added to an existing save): the soft start fires on the next eligible Town entry, however late; base-game gates already met apply at once. Nothing is skipped automatically, and there is no optional GMCM fast start either (Charles, 2026-10-18; doc 16).
+- **Late install** (the mod added to an existing save): the soft start fires on the next eligible Town entry, however late; base-game gates already met apply at once. Nothing is skipped automatically, and there is no optional GMCM fast start either (doc 16).
 - **SVE and tie-ins:** our gates read vanilla milestone flags, not CC bundle contents, so SVE's remixed bundles don't matter. The workshop entrance warp is at Town tile **53,9**, behind the CC; spike S13 passed there for both vanilla and SVE (doc 17 §7a). Charles's rule: the entrance is behind the CC or a side stairwell, never the CC's front door. Tie-in mods add ley nodes and hints, never rooms, in 1.0.
 - **Festivals:** a restoration scene or NPC arrival due on a festival day moves to the next day, like the soft start.
 - **Removed packs:** an unlock row from a removed pack is kept but hidden, as discovery keys are (doc 12).
@@ -186,7 +186,7 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 
 ## Tech hooks
 - **Flags and conditions:** our `VALLEYOPUS_UNLOCKED <Id>` GSQ, plus the mirrored mail flags, so plain CP data (Robin's `Data/Buildings` `BuildCondition`, shop entries, `Data/Characters` `UnlockConditions`, events, dialogue) can test an unlock without C#.
-- **Bundles:** our own bundle menu, not Unlockable Bundles (Charles, 2026-10-19; doc 09 §10). Its progress lives in host save data with the rest of farm state.
+- **Bundles:** our own bundle menu, not Unlockable Bundles (doc 09 §10). Its progress lives in host save data with the rest of farm state.
 - **Crafting recipes** are per player in vanilla: a C# day-start and on-connect pass grants every unlocked recipe to every player.
 - **Base-game gates:** vanilla mail flags and world state for the CC and Joja milestones (to verify, doc 10), wrapped in one GSQ per gate so routes never leak into data.
 - **The workshop map:** the rooms are areas of one screen-sized map that change on restoration (CP map patches keyed on our flags), like the CC's rooms (§2).

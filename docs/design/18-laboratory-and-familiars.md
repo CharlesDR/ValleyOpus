@@ -10,7 +10,7 @@ The Laboratory is alchemy's home building: a Shed-like building from Robin that 
 - **Inside.** Each tier is a room with character: shelves of glassware and star charts on the walls, a **hearth** set into the north wall, a shuttered **dark alcove**, and from T2 a raised **ritual dais** and stub pillars where Robin knocked through the old wall. The décor sits on wall tiles, so all floor is working floor.
 - **Seeing the bonus.** An apparatus inside a Lab shows a small Lab mark on hover with its tier bonus ("Laboratory II: 15% faster, 10% chance of a better stage"). The chain overlay (doc 13 §7) tints hearth-heated and dark tiles so the player spots them while planning.
 - **Upgrading keeps everything where it is.** Each tier's floorplan contains the previous one at the same coordinates (§2), so an upgrade never moves or drops a machine.
-- **Familiars.** Once the Great Work Chamber opens, Cyprian tells of four elemental spirits. Each waits somewhere fitting its element (§4). After meeting one, the spirit comes to the workshop under the CC and stays there until the player has a T3 Lab for it (Charles, 2026-10-18). The player then bonds it in a T3 Lab with a hand-made offering ritual at a Ritual Altar there. The Familiar then lives in that Lab, wanders between the machines it favours (which sparkle while boosted), and can be greeted daily and given small gifts. Its name and element show on the Lab's door when hovered from outside.
+- **Familiars.** Once the Great Work Chamber opens, Cyprian tells of four elemental spirits. Each waits somewhere fitting its element (§4). After meeting one, the spirit comes to the workshop under the CC and stays there until the player has a T3 Lab for it. The player then bonds it in a T3 Lab with a hand-made offering ritual at a Ritual Altar there. The Familiar then lives in that Lab, wanders between the machines it favours (which sparkle while boosted), and can be greeted daily and given small gifts. Its name and element show on the Lab's door when hovered from outside.
 - **Failure state:** none. A Lab never stops a machine working, a fifth T3 Lab simply has no Familiar, and releasing a Familiar (§4) is free and keeps its friendship.
 
 ## Rules & systems
@@ -24,14 +24,14 @@ Numbers are placeholders for the sweep (doc 06); the shape is the proposal.
 | **T2 · Long Bench** | 20×12 + alcove (≈242) | Sanctum (Fall) | 25,000g, 550 Wood, 300 Stone, 20 Vitrum, 10 Saxum | 2 days, upgrade of T1 | Speed +15%; 10% chance of +1 step |
 | **T3 · Great Hall** | 20×18 + two alcoves (≈364) | Great Work Chamber (Year 2) | 60,000g, 200 Hardwood, 30 Saxum, 10 Iridium Bar, 1 Quinta Essentia | 3 days, upgrade of T2 | Speed +20%; 15% chance of +1 step; **one Familiar** (§3) |
 
-- **Costs.** T1 costs clearly more than a Shed (15,000g and 300 Wood), so it is never the obvious pick for kegs or storage (Charles, 2026-10-18). Its **10 Saxum** (Terra + Terra, Living Stone: a Tier 1 Element made on the starter Retort) ties the building to alchemy: the player must have started the craft to build one. Everything else is vanilla, so it is still buildable in Spring. T2 asks for Tier 1 and 2 Elements the player makes by Fall (Saxum is already "construction material for Lab upgrades" in doc 03a). T3 asks for a Quinta Essentia, so it follows the Aether supply.
+- **Costs.** T1 costs clearly more than a Shed (15,000g and 300 Wood), so it is never the obvious pick for kegs or storage. Its **10 Saxum** (Terra + Terra, Living Stone: a Tier 1 Element made on the starter Retort) ties the building to alchemy: the player must have started the craft to build one. Everything else is vanilla, so it is still buildable in Spring. T2 asks for Tier 1 and 2 Elements the player makes by Fall (Saxum is already "construction material for Lab upgrades" in doc 03a). T3 asks for a Quinta Essentia, so it follows the Aether supply.
 - **What the bonus touches.** Only ValleyOpus apparatus of the Engineered, Minor arcane and ritual kinds (doc 13 §3). Specialists (Experiment Table, Quarry Crucible, Ley Tap) take no Lab bonus, as they take no perks (doc 05). Vanilla machines inside a Lab (kegs, jars) get nothing, which is what keeps a Lab from replacing a Shed.
 - **Speed** joins doc 05's Speed variable (add, total at most +50%). **The quality chance** joins the Quality steps variable: rolled once at load, in the condition snapshot (doc 12 §3), then clamped at the recipe's cap like every other step. No Lab bonus raises a cap.
 - **Several Labs.** Players may build as many as they like (doc 02); each gives its own bonus to the apparatus inside it. Nothing stacks across buildings.
 - **Mid-game target.** Doc 06 sets "Lab T2 + L5 profession" as roughly par with vanilla on alchemy's best routes, so the T2 numbers are the ones the sweep tunes first.
 
 ### 1a · What a Lab never does
-- **It never selects a recipe.** In ValleyOpus's own data, Lab tier and Familiar are **Bonus conditions only**: never Required, never a Variant (Charles, 2026-10-18). That keeps doc 02's promise that machines work anywhere, and it means moving a line from a Shed into a Lab only ever speeds it up. Content packs may still use the Lab GSQs (§Tech hooks) as they like; the validator does not forbid it.
+- **It never selects a recipe.** In ValleyOpus's own data, Lab tier and Familiar are **Bonus conditions only**: never Required, never a Variant. That keeps doc 02's promise that machines work anywhere, and it means moving a line from a Shed into a Lab only ever speeds it up. Content packs may still use the Lab GSQs (§Tech hooks) as they like; the validator does not forbid it.
 - **It never changes a neighbour state when its tier or Familiar changes.** Upgrading, bonding or releasing never flips a machine from one recipe to another (doc 13 §1a). The only built-in features that touch neighbour states are fixed parts of the floorplan (§2), present from the moment the tier is built.
 
 ### 2 · Floorplans
@@ -106,7 +106,7 @@ The new hall adds a **fourth line** of 6 + 11 (rows 13–15, walkways 12 and 16)
 ### 2a · Built-in features
 These are part of the map, not items, so they don't break doc 03b's purpose rule.
 - **Hearth** (2 per hearth wall): a heat source for the floor tiles directly beside it, so a machine there is in its *Heated* state (doc 13 §1a), exactly as beside a kindled Athanor. It is plain heat only: never Vapor, Fulgur or Flamma Viva, so it can't power a Vat or calcine Cinis Phoenicis. Theurgist's "near a kindled Athanor" perk doesn't count it.
-- **Dark alcove**: its tiles always meet the darkness condition, even with lamps elsewhere in the room. Putrefaction recipes (doc 12 §7) can therefore run there, by hand or automated, without the Lab being *required* for them, because darkness must also hold somewhere outside a Lab. Where it holds is an open question owned by doc 12 (on a card to Charles, 2026-11-11).
+- **Dark alcove**: its tiles always meet the darkness condition, even with lamps elsewhere in the room. Putrefaction recipes (doc 12 §7) can therefore run there, by hand or automated, without the Lab being *required* for them, because darkness must also hold somewhere outside a Lab. Where it holds is an open question owned by doc 12 (on a card to Charles).
 - **Pillars and the shrine** only block tiles, and never sit in a line row or a walkway's only path. **The dais** is ordinary floor; it just shows where a Circle fits.
 
 ### 2b · Draft process layouts (revisiting doc 13's condensation rule 2)
@@ -126,7 +126,7 @@ Every side of every Vat is already spoken for: West and East by the chain, South
 
 **(c) Ritual corner** (T2 dais): the Circle Sigil on the dais, the altar at its centre, catalysts on its four points, and a Boiler beside the altar for Perpetuum Mobile (doc 13 §5). Walkway row 4 and the gaps between the stub pillars give access for hand-triggering.
 
-**Finding:** the crowding Charles foresaw is real. Every neighbour slot of an automated machine is already a chaining, chest or power slot, so modifier blocks would mostly be in the way. The bonuses a modifier block would have given now come from the **room** (Lab tier, Familiar, hearth, alcove) and from **range-2 conditions** such as flowers in Garden Pots, which use no adjacent side. **Decided** (Charles, 2026-10-18): rule 2 is final, so there are no modifier blocks.
+**Finding:** the crowding Charles foresaw is real. Every neighbour slot of an automated machine is already a chaining, chest or power slot, so modifier blocks would mostly be in the way. The bonuses a modifier block would have given now come from the **room** (Lab tier, Familiar, hearth, alcove) and from **range-2 conditions** such as flowers in Garden Pots, which use no adjacent side. **Decided**: rule 2 is final, so there are no modifier blocks.
 
 ### 2c · Space check (doc 13 §9, re-run on real floorplans)
 - Floor per tier: T1 ≈130, T2 ≈242, T3 ≈364 tiles (each 3 tiles wider than the vanilla Shed's 11×9 and Big Shed's 17×12, per the Stardew wiki; pillars and features counted). Keeping the aisles and walkways clear, a T3 Lab works out to about **330 usable tiles**.
@@ -134,7 +134,7 @@ Every side of every Vat is already spoken for: West and East by the chain, South
 - **One T3 Lab can't hold everything** (330 < 450) ✓. **Two hold it** (660), and **four** (1,320) are more than enough, with room for scale and decoration ✓.
 - **Per Familiar** (§3): the operations split roughly Ignis ~15 machines, Aqua ~20, Aer ~20, Terra ~20 plus the altars. At ~5 tiles each plus one Circle, the largest share is about 125–150 tiles, half a T3 Lab ✓.
 
-### 2d · Lines and access (Charles, 2026-10-18)
+### 2d · Lines and access
 Every floorplan must fit a horizontal Tobin line (doc 13 §7: West to East, power North, chests South) **and** leave room to walk all the way round it, with the hearths at the back reachable while the Lab is in use. The plans above are drawn to that rule:
 | Tier | Lines (3 rows each: power, machines, chests) | Walkways | Hearth access |
 |---|---|---|---|
@@ -148,13 +148,13 @@ Every floorplan must fit a horizontal Tobin line (doc 13 §7: West to East, powe
 ### 3 · Familiars
 Four elemental spirits from Paracelsus (doc 08a): no gender, not villagers, one per T3 Lab, farm-wide unique.
 
-**Specialization by operation** (Charles, 2026-10-18). Each Familiar favours the operations of its element, the classical reading of the seven operations of the Magnum Opus. In its Lab, every recipe whose operation is one of these (on any apparatus kind, altars included; the Experiment Table excepted) gains **Speed +10%** and **+10% chance of +1 quality step**, on top of the T3 bonus and inside doc 05's clamps. Each also has one **signature** that lowers a cost or adds a convenience, never a new neighbour state.
+**Specialization by operation**. Each Familiar favours the operations of its element, the classical reading of the seven operations of the Magnum Opus. In its Lab, every recipe whose operation is one of these (on any apparatus kind, altars included; the Experiment Table excepted) gains **Speed +10%** and **+10% chance of +1 quality step**, on top of the T3 bonus and inside doc 05's clamps. Each also has one **signature** that lowers a cost or adds a convenience, never a new neighbour state.
 
 | Familiar | Element | Favoured operations | Signature (in its Lab) |
 |---|---|---|---|
 | **Salamander** | Ignis | Calcination, decomposition | Calcinators burn 50% less fuel (multiplies with Engineer; still at least one fuel per stated interval) |
 | **Undine** | Aqua | Dissolution, Fermentation (putrefaction included) | Boiler charges last 50% longer |
-| **Sylph** | Aer | Separation, Distillation | each Lightning Coil inside has a small daily chance (placeholder 15%) to gain a charge, in any weather (Charles, 2026-10-18) |
+| **Sylph** | Aer | Separation, Distillation | each Lightning Coil inside has a small daily chance (placeholder 15%) to gain a charge, in any weather |
 | **Gnome** | Terra | Conjunction, Coagulation | catalysts (Sal Fixum, Mercurius Fixus, Shades) have a 25% chance not to be consumed |
 
 So a Salamander Lab is the decomposition house, an Undine Lab the cellar of vats and putrefaction, a Sylph Lab the still-room of vapours and lightning, and a Gnome Lab the forge of unions and salts. Ritual Altars and Circles benefit in whichever Lab they stand, by their recipe's operation.
@@ -164,11 +164,11 @@ So a Salamander Lab is the decomposition house, an Undine Lab the cellar of vats
 ### 4 · Meeting, bonding and release
 1. **Opening.** The Great Work Chamber scene (doc 14 ★) has Cyprian name the four spirits. Each then appears at its place *(proposal; places are content, doc 20)*. Meeting needs no Lab:
    - Salamander: the Mines' lava floors (80+) or the Volcano.
-   - Undine: the Cindersap Forest pond on a rainy or snowy morning (Charles, 2026-10-18: not the Mountain, which already hosts the Sylph).
+   - Undine: the Cindersap Forest pond on a rainy or snowy morning (not the Mountain, which already hosts the Sylph).
    - Sylph: the Mountain on a windy day (falling leaves or petals) or in a storm.
    - Gnome: the Quarry (after the bridge) or the Mines' 40–79 floors.
    All are recurring conditions, never calendar gates (doc 14). Meeting is a short event and a codex page.
-   **After meeting, the spirit waits in the workshop** (Charles, 2026-10-18): it moves into the Great Work Chamber under the CC and lingers there, unbonded, until a T3 Lab has room for it. The player can greet and gift it there, so bond hearts can grow before bonding. The workshop works on both routes (doc 14), so this does too.
+   **After meeting, the spirit waits in the workshop**: it moves into the Great Work Chamber under the CC and lingers there, unbonded, until a T3 Lab has room for it. The player can greet and gift it there, so bond hearts can grow before bonding. The workshop works on both routes (doc 14), so this does too.
 2. **Bonding** is a **hand-made ritual** (✋, doc 12 §9) on a Ritual Altar **inside the T3 Lab** that will host the spirit: **Anima** (the offering doc 03a already names) plus the element's pure pair: Ros Maialis (Undine), Saxum (Gnome), Pneuma (Sylph). Flamma Viva is power, never an item (doc 13 §5), so the Salamander's rite is Anima + Fire Quartz with a **Required Flamma Viva**: a kindled Athanor beside the altar. Triggering it binds the Familiar to that Lab. This is the "attuned in Mystic rituals" of doc 08a; any player can perform it, Mystic or not (perks never forbid).
 3. **Release** is free: interact with the shrine and confirm. The Familiar goes back to the workshop and can be bonded again elsewhere with a new offering. Demolishing a Lab releases its Familiar. Moving a Lab with Robin keeps the bond.
 4. **Bond hearts** (0–5): +1 point per daily greeting and per liked gift (Tier 1 substances of its element). Heart events at 1, 3 and 5 (doc 20); 5 hearts adds a shrine décor variant and a lore page. **Hearts give no power**: the full Lab bonus applies from the day of bonding, so no one grinds friendship for throughput.
@@ -181,7 +181,7 @@ Because the bonding rite is hand-made only, an environmental Variant may decorat
 - **SVE and tie-in mods:** farm maps change, but buildings place normally. Tie-in packs may add Familiars only in 2.0 (the four are the 1.0 set; the data allows more, uniqueness is per Familiar).
 - **Automate:** a Lab is an ordinary location; Automate links chests and machines inside it as in a Shed. Bonuses are applied in the resolver at load (doc 13 §6), so automated loads get them too.
 - **Walk of Life:** no profession touches Labs or Familiars, so resets change nothing here.
-- **Uninstall (S3; Charles, 2026-10-19, option C):** on every save the host strips Labs out of the farm into the mod's save data and restores them right after saving and on load (doc 17 §6), so removing the mod can never crash a save or leave an Error building. If the mod is reinstalled on a save played without it, the Lab stays gone, but everything that was inside it (machines, chests and their contents, items) is put into chests beside the farmhouse. "Prepare for removal" still offers to empty every Lab into chests outside first. Familiar state is mod save data and simply goes unused. This replaces S3's original fallback ("prepare for removal also removes emptied Labs").
+- **Uninstall:** on every save the host strips Labs out of the farm into the mod's save data and restores them right after saving and on load (doc 17 §6), so removing the mod can never crash a save or leave an Error building. If the mod is reinstalled on a save played without it, the Lab stays gone, but everything that was inside it (machines, chests and their contents, items) is put into chests beside the farmhouse. "Prepare for removal" still offers to empty every Lab into chests outside first. Familiar state is mod save data and simply goes unused. This replaces S3's original fallback ("prepare for removal also removes emptied Labs").
 
 ## Data shape
 | Table | Kind | Fields |
@@ -204,7 +204,7 @@ Because the bonding rite is hand-made only, an environmental Variant may decorat
 - **Buildings:** 1.6 `Data/Buildings` with `BuildingToUpgrade` and `IndoorMap`; upgrading swaps the map on the same indoor location, so objects keep their tiles (nested floorplans make that safe). **Verify early:** that an upgrade with a different indoor map keeps all placed objects, as Shed → Big Shed does.
 - **Lab GSQs:** `CharlesDR.ValleyOpus_IN_LAB <minTier>` and `CharlesDR.ValleyOpus_LAB_FAMILIAR <id>` (docs 09, 12), so CP data and other packs can read them.
 - **Resolver:** at load, reads the location's building tier (`CustomFields`) and Familiar, and adds their perk rows to the perk service (doc 05) along with the player's perks. Neighbour-state tests (doc 13) also read map tile properties, so a hearth tile counts as a heat source and an alcove tile as dark. **This is the one architecture change** this doc asks of doc 13: neighbour sources can be map tiles as well as objects.
-- **Familiars:** our own light C# renderer, a non-colliding sprite that wanders between favoured machines (Charles, 2026-10-19; doc 09 §10), not Custom Companions. Greeting and gifting are interaction handlers, not a villager friendship record.
+- **Familiars:** our own light C# renderer, a non-colliding sprite that wanders between favoured machines (doc 09 §10), not Custom Companions. Greeting and gifting are interaction handlers, not a villager friendship record.
 - **Sylph signature:** a day-start roll per Lightning Coil in a Sylph Lab, adding one charge on a hit, in any weather.
 - **Risks:** hover cost of the Lab mark in large Labs (shared with doc 13's power-link tooltip); stripping Labs on every save (doc 17 §6; S3 is re-checked on the real Lab in B3); Robin's menu ordering with SVE's extra buildings (S17 passed in B1: the Lab comes last).
 - **1.7:** `Data/Buildings` is stable in the 1.7 notes we track; no other migration expected.

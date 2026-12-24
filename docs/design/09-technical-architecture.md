@@ -27,13 +27,13 @@ Three rules hold everywhere:
 2. **One entry point per question.** "Can this item go in here?", "what does this tray make?", "is this discovered?", "what is this perk's total?" each have exactly one implementation, used by hand loading, the Satchel picker, chaining, Automate, the codex and tooltips alike (doc 12 §12).
 3. **Vanilla shapes at rest.** Everything saved is a vanilla object, a `modData` string, a vanilla global inventory or our host save envelope. Nothing we save needs our code to deserialize except the envelope, which is plain JSON.
 
-### 1a · Vanilla first, then widely used frameworks (Charles, 2026-10-19)
+### 1a · Vanilla first, then widely used frameworks
 **Rule.** Before any subsystem builds its own mechanism, it uses, in this order: (1) a base-game system or data asset, (2) a widely used framework we already depend on (SpaceCore, Content Patcher), (3) a widely used optional framework, and only then (4) our own code. The goal is compatibility: a mod that changes friendship gains, gift tastes, machine speed, prices, buffs, quests or skill XP should change ours too. Our own code is allowed only where nothing standard fits, and the reason is recorded in the table below. A new subsystem adds its row here first.
 
 | Area | What we use | Status |
 |---|---|---|
 | Villager friendship, gifts, heart events | vanilla `Data/Characters`, `Data/NPCGiftTastes`, events with friendship preconditions | vanilla (docs 08, 08a, 20) |
-| Familiar bonds and hearts | own bond points (doc 18 §4) | own (Charles, 2026-10-19, D22): Familiars are spirits, not villagers, and their hearts give no power |
+| Familiar bonds and hearts | own bond points (doc 18 §4) | own (D22): Familiars are spirits, not villagers, and their hearts give no power |
 | Skill, XP, professions, level-up | SpaceCore | framework |
 | Machines, timers, ready bubble, collection | `Data/Machines` with `OutputMethod` | vanilla; our minutes are the base, and vanilla `ReadyTimeModifiers` (ours empty, other mods' kept) apply on top (spike S19) |
 | Crafting recipes and learning | `Data/CraftingRecipes`, each farmer's `craftingRecipes` | vanilla |
@@ -186,7 +186,7 @@ Doc 17 owns the rules; this is how they are built.
 - **The state register is the checklist.** Every row of doc 17 §1 maps to exactly one owner module above; a system that adds state adds its row there first.
 - **The envelope** `CharlesDR.ValleyOpus/Farm` is read on the host at save load and written on `Saving`, with the previous version kept as `Backup_v<N>`. Migrations are engine functions over plain JSON, unit-tested on fixtures from the previous build. A save from a newer build switches the mod to **read-only mode** (doc 17 §5d): every `FarmState` write is refused at one gate.
 - **Global inventories** hold item state with full fidelity (flavour, quality, `modData`): a per-machine tray `CharlesDR.ValleyOpus_Tray_<guid>` (guid in the machine's `modData` `CharlesDR.ValleyOpus/Tray`), a per-player Satchel `CharlesDR.ValleyOpus_Satchel_<multiplayerId>`, and `CharlesDR.ValleyOpus_LockedOutputs`. One-time XP keys live in each farmer's own `modData` `CharlesDR.ValleyOpus/XpKeys`, so they travel with the farmhand (doc 17 §1).
-- **Labs are stripped on every save:** on `Saving` the host serializes every ValleyOpus building into the envelope's `StrippedBuildings` (with `StrippedAtDay`) and removes it from the farm, then restores it on `Saved` and on load, so the saved farm never holds a building the game can't load (doc 17 §6; Charles, option C).
+- **Labs are stripped on every save:** on `Saving` the host serializes every ValleyOpus building into the envelope's `StrippedBuildings` (with `StrippedAtDay`) and removes it from the farm, then restores it on `Saved` and on load, so the saved farm never holds a building the game can't load (doc 17 §6).
 - **Object `modData`** uses the `CharlesDR.ValleyOpus/` prefix and a per-object schema entry; one accessor class reads and writes it, migrating lazily, plus the one-time sweep at the first day start after an upgrade.
 - **Messages** are small records in the engine (so the merge logic is tested), sent by `Net` through SMAPI's multiplayer API and filtered to our mod ID. Bursts of `tried:` keys are batched per tick (doc 17 risks).
 - **Who runs what in multiplayer:** the host runs farm state, chaining, power ticks, Automate and migrations; every client runs its own player's hand actions, menus, buffs, Satchel and mail-flag mirroring.
@@ -218,7 +218,7 @@ Placeholders until the slice measures them (doc 11 §4's report logs resolver ti
 |---|---|---|
 | **SpaceCore** (required) | `Skills.RegisterSkill`; per-farmer skill data and its sync | SMAPI won't load us; the manifest names the minimum version |
 | **Content Patcher** (required) | our packs and every content pack | same |
-| **Automate** | no code (Charles, 2026-10-19, D25): its generic `Data/Machines` handler runs our apparatus. It loads through vanilla's auto-load, one item per pass, so `TryStage` enforces discovery, recipe memory, waiting idle and hand-made-only refusal; locked outputs leave the machine slot the moment they finish (patch 8), so Automate never sees them; staged-but-untriggered altars read as *empty* to Automate and refuse its loads (doc 13 §6.3) | chaining and hand work cover everything (doc 04) |
+| **Automate** | no code (D25): its generic `Data/Machines` handler runs our apparatus. It loads through vanilla's auto-load, one item per pass, so `TryStage` enforces discovery, recipe memory, waiting idle and hand-made-only refusal; locked outputs leave the machine slot the moment they finish (patch 8), so Automate never sees them; staged-but-untriggered altars read as *empty* to Automate and refuse its loads (doc 13 §6.3) | chaining and hand work cover everything (doc 04) |
 | **GMCM** | API: per-player options, host economy knobs, the "prepare for removal" button (doc 16 §15) | config file only |
 | **Better Crafting** | its public API: the Satchel as an extra ingredient source; hand-made-only recipes listed normally | vanilla crafting menu |
 | **Lookup Anything** | nothing: it reads our machines as `Data/Machines` machines (doc 13 §6.6) | n/a |
@@ -229,14 +229,14 @@ Every optional integration is looked up once at launch, version-checked, and iso
 ### 10 · Framework choices made at the gate
 | Choice | Default or decision | Alternative | Why the default |
 |---|---|---|---|
-| **Bundle menu** (doc 14, doc 16 §10) | **our own bundle board** (chosen by Charles, 2026-10-19, D20) | Unlockable Bundles | the board needs Element silhouettes with hints, the divination panel and host-confirmed deposits, and bundle progress belongs in our envelope with the rest of farm state. UB would save the slot UI but bring its own state, sync and layout, plus a dependency. |
-| **Familiar sprites** (doc 18) | **our own light renderer** (chosen by Charles, 2026-10-19, D21): a non-colliding sprite that wanders between favoured machines in its Lab or the workshop | Custom Companions | four sprites in known rooms is little code; greeting, gifts and bonding are our own handlers in either case, so the framework would add a dependency for the drawing alone. |
+| **Bundle menu** (doc 14, doc 16 §10) | **our own bundle board** (D20) | Unlockable Bundles | the board needs Element silhouettes with hints, the divination panel and host-confirmed deposits, and bundle progress belongs in our envelope with the rest of farm state. UB would save the slot UI but bring its own state, sync and layout, plus a dependency. |
+| **Familiar sprites** (doc 18) | **our own light renderer** (D21): a non-colliding sprite that wanders between favoured machines in its Lab or the workshop | Custom Companions | four sprites in known rooms is little code; greeting, gifts and bonding are our own handlers in either case, so the framework would add a dependency for the drawing alone. |
 | Ring effects (doc 15) | our own equip and unequip hooks (§13) | a ring framework | only a couple of rings in 1.0 |
 | Extra Machine Configs | not used | — | the resolver covers every case doc 13 lists |
 
 ### 11 · IDs, sort keys and naming
 - Every item, recipe, unlock, Prime and row ID is a **stable name** (`CharlesDR.ValleyOpus_<LatinPascal>`, e.g. `CharlesDR.ValleyOpus_FlammaViva`) that never changes and carries no order; IDs are permanent from build `alpha.2`. Renames go through `IdAliases` only as a last resort (doc 17 §5e).
-- **Ordering numbers live separately and are spaced at every level** (Charles, 2026-10-18): for example groups by 1000, tiers by 100, items by 10, so a new item fits anywhere without reassigning anything.
+- **Ordering numbers live separately and are spaced at every level**: for example groups by 1000, tiers by 100, items by 10, so a new item fits anywhere without reassigning anything.
 - **Inventory sort order** (doc 03b rule 5, doc 11): Primes first, then substances by tier, then endgame Elements, alphabetical within groups. **Spike S11 settled the key:** vanilla Organize and the sort mods sort by the item's internal `Name`, so each item's internal Name is `CharlesDR.ValleyOpus_<sortkey>_<Latin>` with spaced numeric sort keys:
 
 | Group | Sort-key block |
@@ -260,7 +260,7 @@ Doc 11 §6 and doc 17 §8 own the test plan; this is where the pieces live.
 - **Code review checklist** every build: controller neighbour IDs and default components in every menu, no static per-player state, host-only writes to farm state, every Harmony patch in the §13 list.
 
 ### 13 · Extensibility for other modders
-- **Content packs** add Primes, substances, apparatus, recipes and every other registry row through Content Patcher in 1.0 (Charles). Registries are documented public assets with a `FormatVersion`; the Tier 1 grid and codex layout are derived, so a new Prime needs no code (doc 12).
+- **Content packs** add Primes, substances, apparatus, recipes and every other registry row through Content Patcher in 1.0. Registries are documented public assets with a `FormatVersion`; the Tier 1 grid and codex layout are derived, so a new Prime needs no code (doc 12).
 - **C# mods** get a small public API: register an effect handler, query discovery and unlock state, and ask the resolver what an item makes on an apparatus. Content-pack professions are 2.0 (doc 05).
 - **Discovery keys** are namespaced, so removing a pack hides its entries and reinstalling restores them (doc 12 §10).
 - We ship a short content-pack guide and an example pack, which is the test fixture pack minus its deliberate errors.
@@ -272,12 +272,12 @@ The gate can't run the game, so every platform question below becomes a spike in
 |---|---|---|---|
 | S1 | Our staging layer calling the vanilla output path with `probe`, and `OutputMethod` returning the resolver's match | 11, 13 | set the held object and minutes ourselves; vanilla still draws and collects |
 | S2 | **Decided by desk check and Charles (D25):** Automate's generic handler runs our machines (its default factory claims every `Data/Machines` object first, and no option skips one). In game: its loads reach `TryStage`, multi-input trays fill across passes, and locked outputs never reach its chests | 11, 13 | a held-out output Automate still takes: move it out earlier (at `OutputMethod` time); trays that never fill: chaining-only lines for multi-input recipes and a note in the guide |
-| S3 | A building with missing data dropped cleanly on load (S3); Error Items of our BigCraftables turning back into machines on reinstall | 09, 17 | **Failed in B1; replaced in B2** (Charles, option C): Labs are stripped into save data on every save and restored after (§6, doc 17 §6). The original fallback ("prepare for removal also removes emptied Labs") is dropped |
+| S3 | A building with missing data dropped cleanly on load (S3); Error Items of our BigCraftables turning back into machines on reinstall | 09, 17 | **Failed in B1; replaced in B2**: Labs are stripped into save data on every save and restored after (§6, doc 17 §6). The original fallback ("prepare for removal also removes emptied Labs") is dropped |
 | S4 | A Lab upgrade with a different indoor map keeping every placed object | 18 | nested floorplans keep coordinates; else move objects across in code at upgrade |
 | S5 | The vanilla hold-up pausing the clock in single player | 07, 16 | a single-player-only postfix on the time-pass check |
 | S6 | Controller snapping in the codex's triangular grid | 16 | explicit neighbour IDs per cell instead of auto-snapping |
 | S7 | The smallest split-screen viewport at default zoom | 16 | a compact layout for small viewports |
-| S8 | The bundle board fitting our needs (decided by §10) | 14, 16 | n/a once §10 is answered |
+| S8 | The bundle board fitting our needs (§10) | 14, 16 | n/a once §10 is answered |
 | S9 | Overlay and tooltip frame time in a full T3 Lab | 13, 16, 18 | lower the particle cap; draw arrows only for the hovered chain |
 | S10 | Rugs (Furniture) under a BigCraftable, in either placement order | 13 | the Sigil becomes a floor-placed object the altar sits beside |
 | S11 | What vanilla Organize and the common sort mods key on | 03b, 11 | **Passed in B1:** they key on internal `Name`; sort keys go there (§11) |
@@ -285,7 +285,7 @@ The gate can't run the game, so every platform question below becomes a spike in
 | S13 | The Town warp with and without SVE | 11, 17 | **Passed in B1** at Town tile 53,9 behind the CC, vanilla and SVE (§5h) |
 | S14 | SpaceCore registration, level-up, banking XP past level 4; SpaceCore XP and 1.6 Mastery; Walk of Life seeing SpaceCore professions | 05, 11 | our own cap on displayed levels; the documented default (no Mastery XP) |
 | S15 | A custom buff handler on the vanilla `Data/Buffs` path; the fertilizer queries for our IDs; other fertilizer mods patching the same methods | 15 | per-tick buff checks; patch priority and a compatibility note |
-| S16 | Category numbers and the professions they trigger (Artisan, Blacksmith for bars); dye context-tag names | 15 | **Partly passed in B1:** Artisan and Gemologist apply by category; Blacksmith does not (vanilla keys it to specific bar IDs). Charles chose option A (2026-10-19): patch 9 (doc 15) |
+| S16 | Category numbers and the professions they trigger (Artisan, Blacksmith for bars); dye context-tag names | 15 | **Partly passed in B1:** Artisan and Gemologist apply by category; Blacksmith does not (vanilla keys it to specific bar IDs). Charles chose option A: patch 9 (doc 15) |
 | S17 | Robin's menu ordering with SVE's extra buildings | 18 | accept the order; mention it in the guide |
 | S18 | Hover cost of power links and the Lab mark in large Labs | 13, 18 | computed on hovered-tile change only (already the plan) |
 | S20 | The vanilla special-orders board menu showing only our `OrderType` when opened from our tile action | 09 §1a, 15 | a small board menu of our own over the same vanilla special-order data |
@@ -300,11 +300,11 @@ The gate can't run the game, so every platform question below becomes a spike in
 6. S5's fallback, only if the spike needs it;
 7. a prefix and postfix on vanilla's machine auto-load (`Object.AttemptAutoLoad`), for our machines only: marks the load as automated (Automate and hoppers; D25);
 8. a postfix on vanilla's machine timer (`Object.minutesElapsed`), for our machines only: a locked output that just finished moves into the locked-output store before any automation can collect it (D25);
-9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (Charles, 2026-10-19, option A after S16; doc 15). Build 1 ships no metal bars.
+9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (option A after S16; doc 15). Build 1 ships no metal bars.
 A new patch is added to this list before it is written.
 
 ### 15 · Integration and compatibility targets
-Chosen from Charles's export of the 80 most-downloaded Stardew mods (2026-10-14). The test configurations they join are doc 17 §8's.
+Chosen from Charles's export of the 80 most-downloaded Stardew mods. The test configurations they join are doc 17 §8's.
 
 **Content tie-ins (1.0), one CP integration pack each:** **Stardew Valley Expanded** (new items to map as sources, late-game locations for specialty reagents, Town edits near the workshop entrance), **Ridgeside Village** (NPCs, items, a location for a ley node or tie-in event), **East Scarp** (an area, NPCs, tie-in lines and sources), **Alecto the Witch** (Charles's pick for the Witch's storyline; the Witch's content switches to Alecto when installed, and stays the unnamed vanilla Witch otherwise).
 
@@ -321,7 +321,7 @@ Chosen from Charles's export of the 80 most-downloaded Stardew mods (2026-10-14)
 | **Skull Cavern Elevator** | changes how fast players reach late-area reagents |
 | **Item Extensions**, **Producer Framework Mod**, **Json Assets** | their items decompose through tags and category defaults; we never depend on them |
 
-**Villagers (Charles):** every vanilla and SVE villager gets alchemy dialogue, gift tastes and, where it fits, events, all as appended CP data conditioned on our flags and fully translated (doc 20). New NPCs (11, doc 08a) get SVE-aware schedules. **World changes** from capstones go only on places we own or tiles no common mod edits (doc 17 §7a).
+**Villagers:** every vanilla and SVE villager gets alchemy dialogue, gift tastes and, where it fits, events, all as appended CP data conditioned on our flags and fully translated (doc 20). New NPCs (11, doc 08a) get SVE-aware schedules. **World changes** from capstones go only on places we own or tiles no common mod edits (doc 17 §7a).
 
 ## Data shape
 This doc adds **no registry and no saved state**; every asset and state row belongs to the doc named in §3 and doc 17 §1. It adds three build-level records:
