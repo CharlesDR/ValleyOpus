@@ -5,7 +5,7 @@ Depends on: 00, 01, 03, 03a, 03b, 04, 05, 07, 11, 12, 13, 14, 15, 16, 17, 18 · 
 ## Technical
 
 ### Purpose
-This is the architecture plan the critical path (doc 00) gates on. It turns the shapes fixed in docs 03–18 into one buildable design: which projects and packs exist, which code runs where and when, how data flows from Content Patcher rows into the game, how state is saved and synced, which framework and Harmony touchpoints we take on, and which risks the first build must prove. It serves the multiplayer-safe, safe-to-uninstall and extensible promises (doc 01) and Charles's rule of testing from the first commit (doc 11 §6). **It adds no gameplay rules.** Where this doc and an owning doc disagree on a rule, the owning doc wins and this doc is corrected; where they disagree on how something is built, this doc wins.
+This doc turns the shapes fixed in docs 03–18 into one buildable design: which projects and packs exist, which code runs where and when, how data flows from Content Patcher rows into the game, how state is saved and synced, which framework and Harmony touchpoints we take on, and which risks the first build must prove. It serves the multiplayer-safe, safe-to-uninstall and extensible promises (doc 01) and Charles's rule of testing from the first commit (doc 11 §6). **It adds no gameplay rules.** Where this doc and an owning doc disagree on a rule, the owning doc wins and this doc is corrected; where they disagree on how something is built, this doc wins.
 
 ### Player-facing spec
 None of its own. Players meet this architecture only through what docs 07, 13, 16 and 17 already specify: machines that behave like vanilla machines, co-op that just works, saves that survive updates and removal, and other mods left intact.
@@ -160,7 +160,7 @@ TryStage ─► engine: does item extend the tray toward a recipe runnable here,
 ```
 Vanilla then runs the timer, ready bubble, sprite frames and collection. The resolver re-validates the tray at match time, which settles the hand-load and chain race (doc 17 §2d): an item that no longer fits goes back to its loader or drops at the machine, never deleted.
 
-**b. Neighbours and conditions.** At load time (and at trigger time for rituals) the adapter builds one **context snapshot**: the apparatus's neighbour state from adjacent power and heat sources and heat tiles, condition facts (darkness tiles, flowers within range 2, ley node, Lab tier and Familiar, weekday, weather, season, moon, time), and the loading player. The engine evaluates every condition from that snapshot only, so the same snapshot gives the same answer on every screen and in tests. Where darkness holds outside a Lab is still open (doc 10); its definition will be a condition record plus at most one new snapshot fact, not a new subsystem.
+**b. Neighbours and conditions.** At load time (and at trigger time for rituals) the adapter builds one **context snapshot**: the apparatus's neighbour state from adjacent power and heat sources and heat tiles, condition facts (darkness tiles, flowers within range 2, ley node, Lab tier and Familiar, weekday, weather, season, moon, time), and the loading player. The engine evaluates every condition from that snapshot only, so the same snapshot gives the same answer on every screen and in tests. Where darkness holds outside a Lab is undecided ([Q2](../plan.md#q2)); its definition will be a condition record plus at most one new snapshot fact, not a new subsystem.
 
 **c. Machine runtime.** Each location keeps an index of its ValleyOpus objects, built at save load and kept current through SMAPI's object-list events. Power sources tick on the host on time change, in game time (Vapor durations, Fulgur charges, the Sylph's day-start roll). A gated machine on a wrong day **waits idle**: its `TryStage` refuses everything with the waiting reason (doc 12 §4).
 
@@ -268,7 +268,7 @@ Doc 11 §6 and doc 17 §8 own the test plan; this is where the pieces live.
 - We ship a short content-pack guide and an example pack, which is the test fixture pack minus its deliberate errors.
 
 #### 14 · Risk register and spikes
-The gate can't run the game, so every platform question below becomes a spike in the first build, run before the code that depends on it. Each has a fallback, so no answer forces a redesign. Items doc 10 asked to "verify at the gate" are S5–S9. Results live in `TESTING.md`'s spike table; in B1 (`alpha.1`) S1, S2, S5, S12 (solo), S14, S17 and S19 passed, and S3, S11, S13 and S16 went as their rows say.
+The gate can't run the game, so every platform question below becomes a spike in the first build, run before the code that depends on it. Each has a fallback, so no answer forces a redesign. S5–S9 are the gate checks from docs 16 and 17. Results live in `TESTING.md`'s spike table; in B1 (`alpha.1`) S1, S2, S5, S12 (solo), S14, S17 and S19 passed, and S3, S11, S13 and S16 went as their rows say.
 
 | # | Risk or question | Raised by | Fallback if the spike fails |
 |---|---|---|---|
@@ -305,8 +305,23 @@ The gate can't run the game, so every platform question below becomes a spike in
 9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (option A after S16; doc 15). Build 1 ships no metal bars.
 A new patch is added to this list before it is written.
 
-#### 15 · Integration and compatibility targets
-Chosen from Charles's export of the 80 most-downloaded Stardew mods. The test configurations they join are doc 17 §8's.
+#### 15 · Dependencies and compatibility targets
+**Supported versions.** The manifests state the minimums. When a dependency changes, the checks that cover it go back to "not run" and the Plan gets a re-check item.
+
+| Dependency | Kind | Supported | How it was checked | What breaks if it changes |
+|---|---|---|---|---|
+| Stardew Valley | game | 1.6.15 on Windows, macOS and Linux; Android is not a 1.0 target | the B1 spike runs (§14) on Charles's PC (clean, with SVE, with Automate); macOS and Linux not verified | data assets (`Data/Machines`, `Data/Buildings`, context tags) and every Harmony patch target (§14). Recipe and tag reading is isolated so the 1.7 migration stays cheap (doc 12; 1.7 notes under Tech hooks) |
+| SMAPI | required | 4.x (`MinimumApiVersion` 4.0.0) | the B1 spike runs | the C# mod's events, save data, multiplayer messages and `PerScreen<T>` |
+| Content Patcher | required | 2.4.0 or later | the B1 spike runs | the content packs' format and tokens (`{{ModId}}`, `{{i18n:…}}`; §4) |
+| SpaceCore | required | 1.25.0 or later | the B1 spike runs | the skill, professions and level-up menu (doc 05) |
+| Automate | optional, first-class, never required | no minimum stated | the B1 spike run with Automate installed | our machines run through its generic `Data/Machines` handler (§9); a change there can stop Automate feeding them |
+| GMCM, Lookup Anything, Better Crafting | optional | no minimum stated | not verified | their integrations (§9) |
+| SVE, Ridgeside Village, East Scarp, Alecto the Witch | optional tie-ins | no minimum stated | SVE in the B1 spike run with SVE installed; the other three not verified | their integration packs (below) and the touchpoint register (doc 17 §7a) |
+| Producer Framework Mod, Json Assets | avoided | — | — | nothing: 1.6 makes them unnecessary, and their items decompose through tags like any other (doc 17 §7c) |
+
+The mod's unique ID is `CharlesDR.ValleyOpus`, and every ID it adds carries the `CharlesDR.ValleyOpus_` prefix (§11).
+
+**Compatibility targets.** Chosen from Charles's export of the 80 most-downloaded Stardew mods. The test configurations they join are doc 17 §8's.
 
 **Content tie-ins (1.0), one CP integration pack each:** **Stardew Valley Expanded** (new items to map as sources, late-game locations for specialty reagents, Town edits near the workshop entrance), **Ridgeside Village** (NPCs, items, a location for a ley node or tie-in event), **East Scarp** (an area, NPCs, tie-in lines and sources), **Alecto the Witch** (Charles's pick for the Witch's storyline; the Witch's content switches to Alecto when installed, and stays the unnamed vanilla Witch otherwise).
 
@@ -344,4 +359,4 @@ This whole doc. In short: `Data/Machines` with `OutputMethod`, custom GSQs, `Dat
 **1.7:** `Data/ContextTags` and data-model crafting recipes touch only `Catalog` (tag reading) and the data compiler's crafting step; our registries, the engine and the save envelope don't change. Any 1.7 change to saved state ships as a normal migration step (doc 17).
 
 ### Balance hooks
-Every number lives in data the sweep can rewrite (doc 00, "what deliberately waits"), and the sweep runs on the engine itself (§12), so its numbers always match the game's. The GMCM economy knobs edit `Decomposition/Settings` and the other economy rows, with the host's values ruling in multiplayer (doc 17 §3c).
+Every number lives in data the sweep can rewrite (doc 06), and the sweep runs on the engine itself (§12), so its numbers always match the game's. The GMCM economy knobs edit `Decomposition/Settings` and the other economy rows, with the host's values ruling in multiplayer (doc 17 §3c).

@@ -18,7 +18,7 @@ The Laboratory is alchemy's home building: a Shed-like building from Robin that 
 ### Rules & systems
 
 #### 1 · Tiers, costs and bonuses
-Numbers are placeholders for the sweep (doc 06); the shape is the proposal.
+The balance sweep (doc 06) sets the numbers. Undecided: the shape of the tier bonuses, see [Q37](../plan.md#q37).
 
 | Tier | Floor (§2) | Source (doc 14) | Robin's cost (placeholder) | Build | Bonus to ValleyOpus apparatus inside |
 |---|---|---|---|---|---|
@@ -101,7 +101,7 @@ The knocked-through rows give the "long bench": **two Tobin lines** (rows 5–7 
 ```
 The new hall adds a **fourth line** of 6 + 11 (rows 13–15, walkways 12 and 16) and a back strip (row 17) along the south wall with a second hearth, two buttress pillars that make small bays for Alembic and Athanor clusters or Garden Pots, and the **Familiar's shrine**, where the bonded spirit rests. A second dark alcove opens off the east aisle. Floor grows from 240 to 360 tiles before features (the 50% rule).
 
-**Exterior.** All tiers keep the Shed's 7×3 footprint; the sprite grows taller and grander per tier, as the Big Shed's does *(default)*. 1.6 building skins give each tier one or two exterior styles.
+**Exterior.** All tiers keep the Shed's 7×3 footprint; the sprite grows taller and grander per tier, as the Big Shed's does (Undecided, see [Q38](../plan.md#q38)). 1.6 building skins give each tier one or two exterior styles.
 
 **Aesthetic touches** (doc 21 lists the art): wall shelves of jars and glassware, star charts, hanging herbs, a stained-glass window with seasonal light, a brass orrery in T3, and the shrine's element-coloured glow. Floors and wallpaper can be changed as in a Shed. Dr. Sorenson's optional contract reward (doc 14) is an alternate interior set, a sterile white-tile "clean room", as a cosmetic only.
 
@@ -129,6 +129,8 @@ Every side of every Vat is already spoken for: West and East by the chain, South
 **(c) Ritual corner** (T2 dais): the Circle Sigil on the dais, the altar at its centre, catalysts on its four points, and a Boiler beside the altar for Perpetuum Mobile (doc 13 §5). Walkway row 4 and the gaps between the stub pillars give access for hand-triggering.
 
 **Finding:** the crowding Charles foresaw is real. Every neighbour slot of an automated machine is already a chaining, chest or power slot, so modifier blocks would mostly be in the way. The bonuses a modifier block would have given now come from the **room** (Lab tier, Familiar, hearth, alcove) and from **range-2 conditions** such as flowers in Garden Pots, which use no adjacent side. **Decided**: rule 2 is final, so there are no modifier blocks.
+
+Undecided: how the Vapor spine's Boilers refuel without Automate, see [Q8](../plan.md#q8). Undecided: how the hearth corner is redrawn so it can be built on T1, see [Q10](../plan.md#q10).
 
 #### 2d · Lines and access
 Every floorplan must fit a horizontal Tobin line (doc 13 §7: West to East, power North, chests South) **and** leave room to walk all the way round it, with the hearths at the back reachable while the Lab is in use. The plans above are drawn to that rule:
@@ -158,7 +160,7 @@ So a Salamander Lab is the decomposition house, an Undine Lab the cellar of vats
 *Alternative considered:* boosting recipes whose output contains the Familiar's Prime. It reads closer to "machines of its element" (doc 08a), but most substances are pairs of Primes, so every Lab would boost a scattered quarter of everything and specialization would blur. By operation, a player can plan a Lab around one Familiar.
 
 #### 4 · Meeting, bonding and release
-1. **Opening.** The Great Work Chamber scene (doc 14 ★) has Cyprian name the four spirits. Each then appears at its place *(proposal; places are content, doc 20)*. Meeting needs no Lab:
+1. **Opening.** The Great Work Chamber scene (doc 14 ★) has Cyprian name the four spirits. Each then appears at its place (Undecided: the places, see [Q39](../plan.md#q39); doc 20 writes them). Meeting needs no Lab:
    - Salamander: the Mines' lava floors (80+) or the Volcano.
    - Undine: the Cindersap Forest pond on a rainy or snowy morning (not the Mountain, which already hosts the Sylph).
    - Sylph: the Mountain on a windy day (falling leaves or petals) or in a storm.

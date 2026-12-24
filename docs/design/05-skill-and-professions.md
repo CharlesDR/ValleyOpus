@@ -8,7 +8,7 @@ Depends on: 01, 02, 04, 06, 12, 13, 14, 15 · Feeds: 06, 09, 11, 16, 17, 18
 The Alchemy skill rewards the player for doing alchemy by hand and paces the two disciplines: level 5 picks a side (Tobin's engineered lines or Oriel's grand rituals) and level 10 deepens it or bridges to the other side. It serves pillar 1 (two separate axes, with the interesting choices where they meet), discovery over shopping (levels open means, never recipes), and the safety rules for Walk of Life resets. XP is one progression track among several: discovery, the codex, workshop restoration and NPC hearts keep going after level 10.
 
 ### Player-facing spec
-- The skill appears in the skills page like a vanilla skill, with its own icon and level-up screen. Each level-up names what it opened (a Satchel tab, a Lens upgrade).
+- The skill appears in the skills page like a vanilla skill, with its own icon and level-up screen. Undecided: its display name (working name **Alchemy**), see [Q15](../plan.md#q15). Each level-up names what it opened (a Satchel tab, a Lens upgrade).
 - **XP comes mostly from hand alchemy:** discovering things, collecting by hand, triggering rituals, assaying and failed experiments. Automated setups still give some XP, but less than doing the work by hand. A failed Table attempt still gives a little XP, so experimenting never feels wasted.
 - **Level 5:** choose **Mechanist** (engineered) or **Mystic** (arcane). **Level 10:** choose a deepening perk or a bridge perk under the level 5 choice.
 - **Bridges are physical:** each bridge perk rewards putting the two disciplines side by side on the farm (a Boiler beside an altar, engineered machines around a kindled Athanor), so mixing shows up in layouts, not only in numbers. That feeds doc 18's floorplans and doc 04's blended moments.
@@ -31,7 +31,7 @@ Hand collection and rituals are the full-rate repeatable sources, and both cost 
 #### 2 · Curve and pace
 Vanilla thresholds (100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000). Pace targets for a diligent player (doc 02): **level 5 in early Summer** and **level 10 by late Winter of Year 1**. That is about 75 XP a day in Spring and about 160 a day afterwards, a rise that comes naturally as rituals and Tier 2 discoveries open. The sweep tunes the amounts to hit those targets.
 
-#### 3 · Skill-level unlocks (adopted from doc 14 §6)
+#### 3 · Skill-level unlocks (doc 14 §6)
 | Level | Unlock |
 |---|---|
 | 1 | *odd-level convenience, to fill (see Open questions)* |
@@ -62,11 +62,11 @@ Numbers are placeholders. ⚙︎ = Engineered kind, ✦ = Minor arcane kind, ✦
 | **Mechanist**: ⚙︎ apparatus work 25% faster; each Boiler powers one more neighbour and each Lightning Coil stores one more charge | **Engineer**: ⚙︎ quality cap rises from silver to gold; a ⚙︎ apparatus that is fed by another machine rather than by hand burns 25% less fuel (Calcinator fuel), and a Boiler or Lightning Coil fed that way makes each charge last 25% longer | **Artificer**: ✦ apparatus also get the Mechanist speed bonus; an altar or circle with a powered Boiler beside it has a 25% chance of +1 quality step when triggered |
 | **Mystic**: rituals use one fewer catalyst (never below one); triggering an altar also triggers every other staged altar of yours within 3 tiles | **Hermeticist**: met Bonus conditions on ✦, ✦A and ✦C apparatus count twice for quality; circle batches hold 25% more | **Theurgist**: ⚙︎ apparatus within 2 tiles of a kindled Athanor get +1 quality step (still capped at silver, or gold with Engineer) |
 
-Changes from v0.5, and why:
-- **Engineer's second perk** was "Automate groups with ≥4 machines make less residue". Less residue is no reward, because residue is the consolation for a failure, and Automate is optional (doc 04). It now lowers fuel cost for any ⚙︎ apparatus fed by another machine (Charles chose fuel saving over a bonus-output chance). A chain neighbour, a chest or Automate all count, so the wording never has to name Automate.
-- **Artificer's altar perk** read "altars staged by Automate". It now reads a Boiler beside the altar, the same blended picture as Perpetuum Mobile (doc 13 §3), and works without Automate.
-- **Theurgist** read "⚙︎-made inputs". Tagging an item by where it was made splits stacks (items with different mod data don't stack), so it now reads a kindled Athanor nearby.
-- **Hermeticist** read "the planet's day or matching weather". Bonus conditions are already defined per recipe (doc 12 §4), so the perk doubles those instead of adding its own calendar. The grand-ritual batch bonus moved here from Mystic so each L5 has two perks.
+Why the perks read as they do:
+- **Engineer's second perk** lowers fuel cost for any ⚙︎ apparatus fed by another machine, rather than residue: residue is the consolation for a failure, so less of it is no reward, and Automate is optional (doc 04). A chain neighbour, a chest or Automate all count, so the wording never has to name Automate.
+- **Artificer's altar perk** reads a Boiler beside the altar, the same blended picture as Perpetuum Mobile (doc 13 §3), so it works without Automate.
+- **Theurgist** reads a kindled Athanor nearby, never where an input was made: tagging an item by where it was made splits stacks (items with different mod data don't stack).
+- **Hermeticist** doubles the Bonus conditions each recipe already defines (doc 12 §4) instead of adding its own calendar. It also holds the grand-ritual batch bonus, so each L5 has two perks.
 
 #### 5 · Combination-safety rules
 A player may own **all six** professions through Walk of Life resets. To keep that safe:
@@ -106,6 +106,8 @@ Doc 06 reads: XP per day at a diligent pace against the L5 and L10 targets; gold
 ## Technical
 
 ### Data shape
+The skill is a SpaceCore custom skill with the internal ID `CharlesDR.ValleyOpus_Alchemy`; the display name is a translated string, so naming it changes no saved data.
+
 | Table | Kind | Fields |
 |---|---|---|
 | Level-up recipes | CP data | doc 14 `Unlocks` rows with `Source.Type = SkillLevel` and a `Grants` entry of a new type, Recipe, recorded as known |

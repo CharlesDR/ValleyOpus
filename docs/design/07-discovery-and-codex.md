@@ -2,7 +2,7 @@
 
 Depends on: 01, 03a, 04, 12, 13 · Feeds: 05, 06, 14, 16, 17, 20
 
-v0.7: retrofitted to the doc 00 template; adopts doc 12's discovery keys and Charles's "a Table discovery unlocks only that recipe" rule; adds the discovery path for recipes the Table can't make, power and heat at the Table, and the codex data shape. v0.6: the target player and complexity ceiling, "feeling clever" as a design goal, the pace of discovery and hand-made-only entries (doc 01). v0.5: Experiment Table input counts (doc 00, R2). v0.4 applies Charles's verdicts on the discovery research ([research/inspiration-discovery-moments.md](../research/inspiration-discovery-moments.md)).
+Research: [inspiration-discovery-moments.md](../research/inspiration-discovery-moments.md).
 
 ## Product
 
@@ -35,6 +35,8 @@ Rituals, putrefactions and capstones (Tenebrae, Mors, Perditio, Prima Materia, A
 - **Discovering the item another manual way** (the Table, assaying) **releases a locked output of that item**. It does not unlock other recipes or routes that make the same item: each recipe is learned on its own (doc 12 §10).
 - Inspired by Kingdom Come: Deliverance II, where you can only auto-brew potions you've brewed by hand.
 
+Undecided: whether a discovery should unlock more than its own recipe if completing the codex proves too slow, see [Q12](../plan.md#q12).
+
 #### Celebration
 Three tiers, from small to large:
 - **Toast** for every new entry: icon, name and one line of flavour. Several at once collapse into one "3 new discoveries" toast.
@@ -57,6 +59,8 @@ A layered hint system, from subtle to explicit:
 5. In-world readables in the derelict workshop under the CC (Cyprian's journals, from the Library; half-burned notes; the wordless Silent Pages).
 
 Hints never cost real money and are never gated outside the game.
+
+Undecided: whether the player picks the divination target (cost scaling with distance) or draws one at random at a flat price, see [Q3](../plan.md#q3).
 
 #### Failure state
 Gentle: residue (low value, minor uses: fertilizer, Smaltum glaze, ballast, hint divination, and later Prima Materia), the combination marked tried, and a little XP. No explosions that destroy machines. Comic "puffs" are fine.

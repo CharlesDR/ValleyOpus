@@ -69,7 +69,7 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 
 **Reinstalling** restores: the codex, unlocks and Familiars (host save data), XP keys (farmer `modData`), Satchel bags, tray contents, machine `modData`, and any Error Items vanilla kept. Labs come back as they were if the save wasn't played without the mod; otherwise their contents come back in chests (above). *(To verify: whether 1.6 keeps Error Items of a missing BigCraftable as the original ID, so they turn back into machines.)*
 
-**Every release** repeats the remove-and-reload check (doc 00, S3 cons) on a save with a Lab, a staged altar, a full Satchel and fertilizer down.
+**Every release** repeats the remove-and-reload check (§6) on a save with a Lab, a staged altar, a full Satchel and fertilizer down.
 
 #### 7 · Compatibility rules
 **a. Map touchpoints.** Every place where ValleyOpus edits or warps from a shared map is a row in the **touchpoint register** below, checked against SVE, Ridgeside Village and East Scarp map edits (and Alecto the Witch's, if it edits maps) before it's built. A touchpoint is a minimal tile patch or a warp, never a redraw of a shared area (doc 02, doc 09).
@@ -77,12 +77,12 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 | Touchpoint | Map | Owning doc | Check |
 |---|---|---|---|
 | Workshop entrance behind the Community Center: warp at Town tile **53,9** (spike S13 passed, vanilla and SVE). Rule: behind the CC or a side stairwell, never the CC's front door | Town | 08, 14 | SVE's Town edits (slice test 2, passed in B1); RSV and East Scarp Town edits, if any |
-| Finch's wagon: out in the world, never in the workshop, at a spot open with and without SVE. Build sos.2 puts it in Cindersap Forest beside the travelling cart's spot | to choose | 08a, 14 | SVE's edits at the chosen spot, before it's fixed |
+| Finch's wagon: out in the world, never in the workshop, at a spot open with and without SVE | Undecided, see [Q20](../plan.md#q20) | 08a, 14 | SVE's edits at the chosen spot, before it's fixed |
 | Undine's meeting spot at the forest pond | Forest | 18 | SVE's Forest edits |
-| Other Familiars' meeting places | to come | 18, 20 | when chosen |
+| Other Familiars' meeting places | Undecided, see [Q39](../plan.md#q39) | 18, 20 | when chosen |
 | Ley-node sites (6–10) | various | 04, 14 | each site when placed; tie-in nodes go in their own mod's areas |
 | Hidden alchemy areas and their entrances | various | 04 | each entrance when placed |
-| Hesper's outdoor spot and visiting schedule | to come | 08 | when chosen; schedules SVE-aware (doc 09) |
+| Hesper's outdoor spot and visiting schedule | Undecided, see [Q17](../plan.md#q17) | 08 | when chosen; schedules SVE-aware (doc 09) |
 | Capstone world changes | owned places only | 19 | each change |
 | Laboratory in Robin's build menu | menu | 18 | ordering with SVE's extra buildings |
 

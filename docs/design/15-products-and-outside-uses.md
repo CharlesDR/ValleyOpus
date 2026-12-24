@@ -41,8 +41,10 @@ Every product has **Sell**. "Sellable compound" is the primary family of a produ
 - **Benchmarks** (Charles's baselines, above). Early and mid game: energy, health and buffs per item are compared with vanilla foods at the same stage (early: Salad, Field Snack; mid: Seafoam Pudding-class buff foods). Late game: the ceiling is SVE's top consumables (its late-game foods and drinks, listed in the sweep), not vanilla's Triple Shot Espresso or Squid Ink Ravioli. An alchemical consumable may match the benchmark of its tier on one axis, never beat the best item of its tier on all of them.
 - **Effects** come from the effect registry (§3), so a product names effect IDs, not buff fields.
 - **Stacking** follows vanilla: one food buff and one drink buff at a time; a new one of the same kind replaces the old. Custom effects ride on those same buffs (§3), so they follow the same rule.
-- **Drinks over food** (Decisions locked): most new consumables are drinks; each food carries a custom effect.
+- **Drinks over food:** there are more drinks than foods, and every food carries at least one custom effect.
 - **Automatable** unless marked ✋: consumables are ordinary production goods, and Sorenson's contracts may ask for them.
+
+Undecided: whether drinks share vanilla's one drink buff with Coffee or stack as separate buffs, see [Q4](../plan.md#q4).
 
 #### 3 · The effect system (P2)
 One registry, used by consumables, Apply items, trinkets, rings and any pack:
@@ -124,6 +126,8 @@ The numbers include the control premium, since the buff depends on the weekday. 
 
 **Not in 1.0:** the backlog's long list (Exchange Tincture, Scrying Draught, Windsight, Hermetic Mirrors) stays in the backlog.
 
+Undecided: how many custom effects 1.0 has; the catalogue above is the 1.0 list until then, see [Q13](../plan.md#q13).
+
 #### 4 · Fertilizers and field treatments
 - **Sidegrades, not upgrades** (pillar 3, doc 03a): an alchemical fertilizer may match a vanilla tier on one axis and add a second axis vanilla can't combine, but it never beats Deluxe Fertilizer, Hyper Speed-Gro or Deluxe Retaining Soil on their own axis. Vanilla allows one fertilizer per tile, so combining axes is the whole appeal.
 - **Fertilizer profile.** A fertilizer use carries three numbers: `QualityLevel` (vanilla 0–3), `SpeedBoost` (vanilla 0.10–0.33) and `WaterRetention` (vanilla 0.33–1). Our C# handler answers vanilla's three fertilizer queries for our item IDs from this data, so packs can add fertilizers as rows.
@@ -133,6 +137,8 @@ The numbers include the control premium, since the buff depends on the weekday. 
 - **Field treatment: Mors** (Death) clears weeds in a small radius (placeholder 2 tiles) when used on the ground; crops, trees and placed objects are untouched (doc 03a: "weed-killing"). It never kills a planted crop, so it can't be used against the plants-only rule's spirit.
 - Fertilizers are ordinary production goods: automatable, bundle-eligible, contract-eligible.
 
+Undecided: what Terra Viva adds on sprinkled tiles, where water retention does nothing, see [Q7](../plan.md#q7).
+
 #### 5 · Combat preparations, trinkets and rings
 - **The cap.** Each item is benchmarked against the **Combat Mastery trinkets** (Basilisk Paw, Fairy Box, Frog Egg, Golden Spur, Ice Rod, Magic Hair Gel, Magic Quiver, Parrot Egg). Early and mid-game items are also held to vanilla equipment of their stage (rings, the Mines' weapons' buffs). At the top end, SVE's late equipment and consumables set the ceiling; where SVE's ceiling sits above the trinkets, the trinket cap still holds until Charles says otherwise. A passive item is held to the weakest-to-middle of the trinket set; a consumable's whole-day impact (effect × uptime, counting its cost) may not exceed wearing one trinket all day. The sweep reports both (doc 06).
 - **Explosives through vanilla bombs.** Pulvis Pyrius is a **Material**: alternate crafting recipes turn it into vanilla **Bombs** and **Mega Bombs**, more per craft than the vanilla recipe; the discount is justified by Pulvis Pyrius being a three-input compound made from other Elements (Decisions locked: alternate recipes). No custom explosive in 1.0, because vanilla bomb behaviour is hard-coded by item ID and a custom one needs its own C#. Custom-effect bombs (Miasma smoke, frost) are `[2.0]`.
@@ -141,6 +147,8 @@ The numbers include the control premium, since the buff depends on the weekday. 
 - **Trinkets:** the **Vial Pendant**, the **Smouldering Censer** and the **Rebis Amulet** (§3a), each in a weak and a strong version (the strong one is made by upgrading the weak one at the altar). Crafted, never dropped (doc 03b rule 1 doesn't apply). They use one C# trinket class that applies the trinket's effect rows while equipped, so a new trinket is a data row plus art.
 - **Rings:** the **Planetary Band**, the **Ring of the Seven** and the **Ouroboros Ring** (§3a), through the ring equip and unequip hooks.
 - Elixir (health) and Vigor (energy) are combat-useful consumables but sit in the consumable family.
+
+Undecided: how the weak-tier trinkets are worn before vanilla's trinket slot opens with Combat Mastery, see [Q6](../plan.md#q6).
 
 #### 6 · Sellables and prices
 - **Every product has a price; most are derived.** Default rule: `Price = round(Markup × Σ input prices + Flat)`, computed at load from the product's **reference recipe** (the recipe flagged as such, else the cheapest route). A row may pin a fixed `Price` instead (metals, gifts, residue). Primes' prices come from doc 03's equivalent-exchange rule, so every chain starts below the price of what was decomposed.
@@ -152,12 +160,12 @@ The numbers include the control premium, since the buff depends on the weekday. 
 - **Where to sell.** The shipping bin buys everything, and every shop that buys an item pays its **shipping price**, as in vanilla. Shops are places to sell, never price levers:
   - **Finch** buys Primes and substances and sells rare reagents, a valve for bottlenecks.
   - **Agnes** buys the planetary metals and certifies Electrum and Orichalcum. The metals' prices are benchmarked between vanilla bars (placeholders: Stannum near Copper-to-Iron, Plumbum near Iron, Argentum between Iron and Gold).
-- **Dr. Sorenson's contracts.** Players are cash-motivated, so a bulk contract must offer **a higher unit price than shipping**, or a significant non-monetary reward: a story step, an unlock or a unique item. A contract never pays less than the bin. Contracts accept automated output (doc 10 #2) and count toward doc 06's caps. They are vanilla **special orders** (`Data/SpecialOrders`) with Sorenson as the requester and **their own order type**, posted on **Sorenson's own board in the Cistern** (not the town board), so special-order mods and the vanilla quest UI handle them (doc 09 §1a, Charles's vanilla-first rule).
+- **Dr. Sorenson's contracts.** Players are cash-motivated, so a bulk contract must offer **a higher unit price than shipping**, or a significant non-monetary reward: a story step, an unlock or a unique item. A contract never pays less than the bin. Contracts accept automated output and count toward doc 06's caps. They are vanilla **special orders** (`Data/SpecialOrders`) with Sorenson as the requester and **their own order type**, posted on **Sorenson's own board in the Cistern** (not the town board), so special-order mods and the vanilla quest UI handle them (doc 09 §1a, Charles's vanilla-first rule).
 - **Residue:** Caput Mortuum sells for a token price (placeholder 2g), the lowest of any mod item. Its value is its uses: fertilizer, Smaltum, ballast in apparatus recipes, hint divination (doc 07) and, late, Prima Materia. It **refuses decomposition**: it is what decomposition leaves, and decomposing it would loop.
 
 #### 7 · Gifts and quest items
 - **Any item can be gifted.** Gift tastes for every vanilla and tie-in villager are content (doc 20); this doc sets each product's **default taste** (most alchemy is a neutral gift, Primes and residue a dislike).
-- **Gift products are hand-made** (✋): made by hand at an apparatus or altar, never automated, staged or chained. Three proposals, all built from cheap, under-used inputs (the guiding star):
+- **Gift products are hand-made** (✋): made by hand at an apparatus or altar, never automated, staged or chained. Three gift products (Undecided, see [Q35](../plan.md#q35)), all built from cheap, under-used inputs (the guiding star):
   - **Rosa Vitrea** (Glass Rose): Vitrum + any flower, Conjunction on a minor arcane vessel, ✋. Flavoured by its flower like vanilla honey ("Glass Tulip"). A broadly liked gift, loved by a few.
   - **Mel Vitae** (Living Honey): Vitae + any honey, Conjunction on a minor arcane vessel, ✋. A loved sweet for a few villagers, also edible (small health, Luck +1).
   - **Phiala Stellarum** (Star Phial): Luna + Vitrum, a Ritual at the altar at night, ✋. Hesper, the Wizard, Emily and Abigail are natural fans.
@@ -165,7 +173,7 @@ The numbers include the control premium, since the buff depends on the weekday. 
 - **Quest items** (Ectoplasm, and any story delivery doc 08 adds) are ✋ and are only asked for by story quests. Contracts, bounties and workshop bundles never ask for a ✋ item.
 
 #### 7a · Animal infusions
-A one-time item fed to a farm animal the same way as **Golden Animal Crackers**; the animal keeps the effect permanently. Charles wants infusions that make animals do or produce things they usually don't, drawing on natural, elemental and magical materials, as long as the flavour fits. The rows below are approved; numbers are placeholders.
+A one-time item fed to a farm animal the same way as **Golden Animal Crackers**; the animal keeps the effect permanently. Infusions make animals do or produce things they usually don't, drawing on natural, elemental and magical materials, as long as the flavour fits. The rows below are approved; numbers are placeholders.
 
 **Guard rails** (these are what relax the plants-only rule):
 1. An infusion changes **how an animal lives or what it gives**, never **what it is**: no change of species, body, size or mind, and nothing is created or animated.
@@ -203,16 +211,16 @@ New items: Brimstone Egg and the Golden Fleece. Iron Stomach, Vellus Aureum, Pro
 - **Alternate crafting recipes for vanilla items.** Pulvis Pyrius → Bombs and Mega Bombs; **Tempestas** + Hardwood → a vanilla **Rain Totem** (doc 03a: "links to rain totems"). These add crafting recipes, never change vanilla ones, and follow the cost rule in Decisions locked: never dearer than vanilla, and a discount above about 10% only for a more complex route.
 - **Vanilla seeds** from seed transmutation (doc 03a) leave the mod as ordinary seeds.
 
-#### 9 · Smaltum: confirmed
-Doc 03a v0.8 asked this doc to confirm Smaltum (Caput Mortuum + Calx) or cut it. **Kept**, because it now has two outside uses that cost no C#:
+#### 9 · Smaltum
+Smaltum (Caput Mortuum + Calx) has two outside uses that cost no C#:
 1. a **strong blue dye** (§8), the classical use of smalt, pairing with Cinnabaris red as a pigment family;
-2. the ingredient of a small **glazed décor set** (2–3 crafted Furniture pieces, such as a glazed urn, a glazed planter and a glazed-tile rug), which lets a residue pile end up in the house.
+2. the ingredient of a small **glazed décor set** (Undecided, see [Q32](../plan.md#q32); 2–3 crafted Furniture pieces, such as a glazed urn, a glazed planter and a glazed-tile rug), which lets a residue pile end up in the house.
 
 It sells just above its inputs. Cutting it would leave Caput Mortuum with four minor uses, which is still within the approved direction, so the cut is a clean fallback. Décor is Furniture rather than flooring because unknown Furniture becomes an error item on uninstall, like the Circle Sigil, while custom flooring is riskier (doc 17).
 
 #### 10 · Bundles, contracts and other sinks (P3)
 - **Workshop bundles** (doc 14 owns the list): early bundles ask only for vanilla items; later ones may ask for any automatable product, including automated output. They never ask for ✋ items. ValleyOpus never edits the Community Center's bundles.
-- **Qi special orders** (doc 02 proposal) may ask for products in volume or at a quality stage.
+- **Qi special orders** (Undecided, see [Q25](../plan.md#q25)) may ask for products in volume or at a quality stage.
 - **Ivo's bounties** count kills or ask for vanilla drops (doc 03b), not products.
 
 #### 11 · Edge cases
@@ -223,7 +231,7 @@ It sells just above its inputs. Cutting it would leave Caput Mortuum with four m
 - **Uninstall (S3):** products become error items; a buff with a missing ID is dropped; fertilizer with an unknown ID on a tile must do nothing (a doc 17 test item). Trinkets and rings are emptied from slots by the "prepare for removal" command.
 
 ### Content inventory
-Working counts for 1.0 (names and numbers are proposals):
+Working counts for 1.0 (Undecided: the names and numbers, see [Q36](../plan.md#q36)):
 
 **Products by family**
 | Family | Products |
@@ -241,7 +249,7 @@ Working counts for 1.0 (names and numbers are proposals):
 
 New items this doc adds to the census: 3 gifts, 2–3 décor Furniture pieces, and the trinkets and rings doc 03b already counts. Effects: 3 custom, about 10 vanilla-stat rows.
 
-**Dead-end audit:** all ten substances that had no 1.0 use (Pneuma, Sulphur Vivum, Hydragenum, Mercurius Currens, Magma, Phlogiston, Vitreus, Vitriol, Aqua Regia, Tenebrae) now carry an animal infusion (§7a), and Mercurius Currens also carries Volatile. They stay sellable, and doc 03a's content pass may still give them recipe downstreams (the catalyst ideas in v0.1 of this doc).
+**No dead ends:** ten substances whose only other use is sale (Pneuma, Sulphur Vivum, Hydragenum, Mercurius Currens, Magma, Phlogiston, Vitreus, Vitriol, Aqua Regia, Tenebrae) each carry an animal infusion (§7a), and Mercurius Currens also carries Volatile. They stay sellable, and doc 03a's content pass may still give them recipe downstreams.
 
 ### Balance hooks
 Doc 06 metrics: value-add measured end to end from raw inputs; gold per tile-day for each production route to a product; quality-weighted at realistic quality. Placeholders to tune in the sweep: markup bands, `Flat`, Primes' prices, metal prices, residue price, every effect's size and duration, fertilizer numbers, Mors's radius, bomb yields, contract prices. The sweep also reports each consumable against its tier's benchmark (vanilla early and mid, SVE late), each combat item against the trinket benchmark, and the all-six-professions ceiling.

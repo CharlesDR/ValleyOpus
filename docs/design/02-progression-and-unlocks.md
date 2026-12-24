@@ -36,14 +36,14 @@ Stages follow the seven operations of the Magnum Opus. Each row's unlocks come m
 | **Winter** | Distillation, Coagulation | Gelum/frost, fixing quality, Aether rituals | skill L10 choice, the Great Work begins, Lab T3 groundwork |
 | **Year 2** (diligent pace) | the colour stages | Tier 3 substances, capstones | **Laboratory T3** with Familiar augmentation, capstones, the Great Work's ending (the 1.0 finished state) |
 
-**Gates tied to base-game progress** (either the CC or the Joja route counts; the late-game hooks below are approved as proposals):
+**Gates tied to base-game progress** (either the CC or the Joja route counts):
 - **Quarry bridge** (Crafts Room, or the Joja purchase) → Agnes's Quarry crucible and advanced transmutation.
 - **Bus repair** (Vault, or Joja) → the desert, Bennet's glassware commissions and advanced arcane apparatus. Basic glassware never depends on the desert.
 - **Adventurer's Guild access** → Ivo's bounties.
-- **Skull Cavern** (proposal) → deeper Ivo bounties and Shade-rich hunting for Gloam Lanterns (doc 04).
-- **Ginger Island** (proposal) → island ley nodes (the Volcano node → Ignis and Terra, the island jungle node → Terra and Aether; ley nodes yield Primes, doc 14) and a tropical source column in the sweep.
-- **Volcano forge** (proposal) → a Ignis-aligned ritual site; the obvious home for a combat or forging capstone, with forging itself still 2.0.
-- **Mr. Qi** (proposal) → a few Qi special orders that ask for alchemical feats, paid in Qi Gems, plus a hard late recipe that uses Qi Beans or Radioactive Ore.
+- **Skull Cavern** (Undecided, see [Q25](../plan.md#q25)) → deeper Ivo bounties and Shade-rich hunting for Gloam Lanterns (doc 04).
+- **Ginger Island** (Undecided, see [Q25](../plan.md#q25)) → island ley nodes (the Volcano node → Ignis and Terra, the island jungle node → Terra and Aether; ley nodes yield Primes, doc 14) and a tropical source column in the sweep.
+- **Volcano forge** (Undecided, see [Q25](../plan.md#q25)) → a Ignis-aligned ritual site; the obvious home for a combat or forging capstone, with forging itself still 2.0.
+- **Mr. Qi** (Undecided, see [Q25](../plan.md#q25)) → a few Qi special orders that ask for alchemical feats, paid in Qi Gems, plus a hard late recipe that uses Qi Beans or Radioactive Ore.
 
 ### The finished state and the long tail
 - **1.0 has a definitive finished state**: completing the Great Work. It concludes the main story (Cyprian's unfinished Opus, doc 08), awards the capstone items and leaves visible, permanent changes in the valley.
@@ -56,12 +56,12 @@ Stages follow the seven operations of the Magnum Opus. Each row's unlocks come m
 - **Pace:** T1 after the Furnace Room (Spring), T2 after the Sanctum (Fall), T3 and Familiar bonding after the Great Work Chamber (Year 2 at a diligent pace; doc 14).
 - **Familiars** specialize one T3 Lab each, so at most four Labs per farm are specialized; further Labs still work without one.
 - **Late-game scale (doc 01):** one T3 Lab per Familiar (four) is more than enough room for a setup producing every item, and one Lab does not hold everything (checked in doc 18 §2c).
-- **Without the mod installed:** Labs simply disappear (doc 00, S3).
+- **Without the mod installed:** Labs simply disappear (doc 17 §6).
 
-### Capstones (design deferred)
-Multiple capstones in different areas (farming, combat, exploration, economy, automation), each with tradeoffs. Candidate hosts: Ivo (combat), Hesper (exploration), Dr. Sorenson (economy), Tobin (automation), Oriel and Cyprian (the Lapis Philosophorum). Seeds are in doc 03a.
+### Capstones
+Multiple capstones in different areas (farming, combat, exploration, economy, automation), each with tradeoffs. Possible hosts (Undecided, see [Q18](../plan.md#q18)): Ivo (combat), Hesper (exploration), Dr. Sorenson (economy), Tobin (automation), Oriel and Cyprian (the Lapis Philosophorum). Seeds are in doc 03a. Undecided: which capstones 1.0 has, who hosts each and what each does, see [Q18](../plan.md#q18).
 
-Direction from Charles (doc 01):
+Rules:
 - **The ending is a mix** of powerful items, story conclusions and aesthetic changes to the world.
-- **Capstones change the valley or its residents in visible ways.** Compatibility rule (proposal): changes happen in places we own (the workshop, ley-node sites, our NPCs), through new decorations on tiles no common mod edits, or through vanilla NPCs' dialogue, events and outfits. They never redraw shared map areas such as Town or the Mountain. Each change gets a compatibility check against SVE, RSV and East Scarp (doc 17).
+- **Capstones change the valley or its residents in visible ways.** Compatibility rule (Undecided, see [Q26](../plan.md#q26)): changes happen in places we own (the workshop, ley-node sites, our NPCs), through new decorations on tiles no common mod edits, or through vanilla NPCs' dialogue, events and outfits. They never redraw shared map areas such as Town or the Mountain. Each change gets a compatibility check against SVE, RSV and East Scarp (doc 17).
 - **Capstones are always hand-made**, by crafting or preferably by ritual. They are never produced by Automate or chaining (doc 04).

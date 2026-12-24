@@ -52,7 +52,7 @@ The last column of every table below says how a substance is made, in doc 12's t
 | **✋** | hand-made only: Automate and chaining never load, stage or collect it (doc 12 §9) |
 | **⚡** | a Required power condition (Vapor, Fulgur or Flamma Viva from a neighbour), never an input |
 
-Rules behind the assignments (proposals; doc 13 can move a row with a reason):
+Rules behind the assignments (Undecided, see [Q27](../plan.md#q27)); doc 13 can move a row with a reason:
 - **Aether stays arcane.** Anything with Aether in its recipe has no ⚙︎ kind. Engineering focuses magic but can't reach the heavens, which keeps pillar 1's two routes distinct.
 - **Tier 1 is runnable on both lines** wherever Aether isn't involved, so a mechanical player never hits a wall at the first tier. A few Tier 1 cells are arcane-only by theme (Flamma Viva, Tempestas, Phlogiston, Motus).
 - **Operation follows the classical process** the substance names: ash and smoke are Calcination, brines and solvents Dissolution, spirits and dews Distillation, fixed and crystalline things Coagulation, unions Conjunction, putrefaction Fermentation.
@@ -147,7 +147,7 @@ This gives the Wizard (bright) and the Witch (dark) natural, complementary roles
 
 Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin routes" (the same output reachable by a mechanical or a magical path) are marked ⚙︎/✦, which illustrates design pillar 1. **Electrum and Rebis** are a **counterpart pair** instead: different outputs from different inputs, shown side by side in the codex (doc 12 §7).
 
-| Compound | Recipe (proposal) | Inspiration | Purpose | Apparatus class |
+| Compound | Recipe (Undecided, see [Q28](../plan.md#q28)) | Inspiration | Purpose | Apparatus class |
 |---|---|---|---|---|
 | **Vitrum** (Alchemical Glass) | Pulvis + Calx | [C] | glassware for alembics and retorts; Bennet's raw material for advanced shapes | Calcination · T ⚙︎ ✦ |
 | **Pulvis Pyrius** (Black Powder) | Bitumen + Quebrith + Sal Volatile | [C][AT bombs] | bombs and mining charges (Ivo) | Conjunction · T³ ⚙︎ |
@@ -164,11 +164,11 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 | **Gelum** (Frost) | Tempestas + Sal Fixum | [TC][C] (salt-ice freezing mixtures) | preservation; Frozen Tear tie-in; winter content | Coagulation · T ⚙︎ ✦ |
 | **Venenum** (Poison) | Miasma + Mors | [TC] | weed and pest control; combat coatings | Fermentation · T ⚙︎ ✦ |
 | **Ectoplasm** | Spiritus + Limus | [common media] | the Curator's restoration requests and Witch quests (kept: the item budget was loosened, doc 03b) | Conjunction · T ✦ ✋ |
-| **Perpetuum Mobile** | Motus + Ordo + Orichalcum, ⚡ Vapor | [C] perpetual motion | Mechanist capstone candidate (always has a cost); an altar fed by Tobin's steam, the first blended moment (doc 04). Orichalcum keeps it late | Ritual · T³ ✦A ✋ (a Boiler beside the altar) |
-| **Seed transmutation** *(approved candidate)* | a stack of seeds + Vitae, as a ritual | [C] the "growing" of matter | turns one crop's seeds into another's (same season, similar value); a guiding-star use for cheap seeds and the main legal outlet for living transmutation | Ritual · ✦A ✦C |
-| **Radicula** (Rootling) *(approved candidate; working name)* | Anima + Terra Viva + a crop | [C] the homunculus, as a plant | a small plant homunculus that tends one crop patch (waters, or nudges growth); hand-made only; the furthest the ban allows | Ritual · T³ ✦A ✋ |
+| **Perpetuum Mobile** | Motus + Ordo + Orichalcum, ⚡ Vapor | [C] perpetual motion | a capstone (always has a cost; Undecided: whose, see [Q18](../plan.md#q18)); an altar fed by Tobin's steam, the first blended moment (doc 04). Orichalcum keeps it late | Ritual · T³ ✦A ✋ (a Boiler beside the altar) |
+| **Seed transmutation** *(Undecided, see [Q29](../plan.md#q29))* | a stack of seeds + Vitae, as a ritual | [C] the "growing" of matter | turns one crop's seeds into another's (same season, similar value); a guiding-star use for cheap seeds and the main legal outlet for living transmutation | Ritual · ✦A ✦C |
+| **Radicula** (Rootling) *(working name; Undecided, see [Q29](../plan.md#q29))* | Anima + Terra Viva + a crop | [C] the homunculus, as a plant | a small plant homunculus that tends one crop patch (waters, or nudges growth); hand-made only; the furthest the ban allows | Ritual · T³ ✦A ✋ |
 | **Cauda Pavonis** (Peacock's Tail) | *process state*, not an item or recipe | [C] the iridescent stage of the Opus | shown when a brew passes nigredo→albedo (on screen: base quality → silver, doc 16 §2); ties to Prismatic Shard | — (process state, shown in any stage advance) |
-| **Planetary metals** | Metallum + the planet's substance on its weekday: **Luna** → Argentum (Mon), **Tempestas** → Stannum (Thu; Jupiter the sky-father's weather), **Mors** → Plumbum (Sat; Saturn's lead and the nigredo) *(Stannum and Plumbum inputs are proposals)* | [C][OM] | Argentum/Silver (Mon), Stannum/Tin (Thu), Plumbum/Lead (Sat) are new items, bought and certified by Agnes; Copper, Iron and Gold exist in vanilla. Advanced transmutation needs the Quarry bridge | Conjunction · S (Quarry Crucible; weekday Required) |
+| **Planetary metals** | Metallum + the planet's substance on its weekday: **Luna** → Argentum (Mon), **Tempestas** → Stannum (Thu; Jupiter the sky-father's weather), **Mors** → Plumbum (Sat; Saturn's lead and the nigredo) *(Undecided: the Stannum and Plumbum inputs, see [Q30](../plan.md#q30))* | [C][OM] | Argentum/Silver (Mon), Stannum/Tin (Thu), Plumbum/Lead (Sat) are new items, bought and certified by Agnes; Copper, Iron and Gold exist in vanilla. Advanced transmutation needs the Quarry bridge | Conjunction · S (Quarry Crucible; weekday Required) |
 | **Caput Mortuum** | residue of any reduction | [C] | waste; see residue below | — (residue rule of every recipe) |
 | **Smaltum** (Glaze) *(working name)* | Caput Mortuum + Calx | [C] smalt, the glassy blue of potters | a cheap glaze: a strong **blue dye** and the input of a small glazed décor set (doc 15 §9) | Calcination · T ⚙︎ ✦ |
 
@@ -176,7 +176,7 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 
 ### Tier 3: the Great Work (capstone substances)
 
-| Substance | Route (proposal) | Inspiration | Role | Apparatus class |
+| Substance | Route (Undecided, see [Q31](../plan.md#q31)) | Inspiration | Role | Apparatus class |
 |---|---|---|---|---|
 | **Prima Materia** | Caput Mortuum + Perditio (or Alkahest) | [C] "found in the dung heap": the first matter hides in the commonest refuse | **links the waste stream to the endgame**: residue becomes precious late | Fermentation (putrefaction) · ✦A ✋ |
 | **Alkahest** (Universal Solvent) | Aqua Fortis + Mercurius Philosophorum | [C] | lossless decomposition of anything; a capstone with a cost | Dissolution · ✦A ✋ |
@@ -208,7 +208,7 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 - ballast for apparatus construction
 - **late reveal:** the source of Prima Materia (above), so a player who kept a residue pile is rewarded
 
-It refuses decomposition (doc 15 §6). Prices and every product's outside uses: [15-products-and-outside-uses.md](15-products-and-outside-uses.md). Open to more. *(The v0.2 "Rust Slimes" idea, feeding residue to a Slime Hutch, is dropped: it would transmute a living creature, which the plants-only rule forbids.)*
+It refuses decomposition (doc 15 §6). Prices and every product's outside uses: [15-products-and-outside-uses.md](15-products-and-outside-uses.md). Open to more.
 
 ---
 

@@ -69,6 +69,8 @@ Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal orde
 
 **Why the Athanor is a gift at the intro** *(doc 13)*: decomposition is the first verb of the mod, and without a decomposer the Table has nothing to combine. Oriel's own old Athanor makes the first evening playable; its crafting recipe still comes with the Furnace Room, so a second one is the room's reward.
 
+Undecided: the workshop's floor plan beyond one large rectangle, see [Q19](../plan.md#q19).
+
 #### 3 · Workshop bundles
 Three bundles per room, four in the Great Work Chamber, CC-style: each slot is an ingredient spec from doc 12 §3, so tags work ("any Spring forage", "any Tier 1 Ignis substance"), and a bundle may need N of M slots. That makes 25 bundles. Contents are placeholders for doc 20 and the sweep; what is fixed here is the **stretch rule** and the **currency rule** per tier.
 
@@ -99,7 +101,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 
 - **Rewards** per bundle are small and useful, like the CC's: a stack of a Prime-rich vanilla item, an extra apparatus, a fertilizer stack. The room's unlocks are the main reward. A bundle's reward stays hidden until the bundle is complete, as in vanilla (doc 16 §10).
 - **Never ✋.** Bundles ask only for automatable items, and accept automated output (doc 10 #2).
-- **Critical-path rule**: every slot must be makeable with what is unlocked **when its room opens**, never with something the room itself (or a later room) unlocks. Checked against §2 and §4, the v0.3 list broke this twice, now fixed: the Sanctum asked for Electrum, which needs Argentum from the Quarry Crucible (a bridge-gated specialist), and the Undercroft asked for Mors and Venenum, the dark twins the Witch teaches only once the Undercroft is restored. A bundle may ask for something whose source is a base-game gate only through an "N of M" choice with a vanilla fallback (Metals of the Week). The sweep re-runs this check whenever bundles or unlocks change (balance hooks); until the sweep tooling exists (doc 10, upcoming tasks), the check is a review by hand, as the v0.3 check was.
+- **Critical-path rule**: every slot must be makeable with what is unlocked **when its room opens**, never with something the room itself (or a later room) unlocks. A bundle may ask for something whose source is a base-game gate only through an "N of M" choice with a vanilla fallback (Metals of the Week). The sweep re-runs this check whenever bundles or unlocks change (balance hooks); until the sweep tooling exists (doc 10, upcoming tasks), the check is a review by hand, as the v0.3 check was.
 - **Never a single source.** A slot names a tag or "any of" wherever possible, so one bad harvest or one undiscovered route can't stall a room.
 - **Metals of the Week** depends on the Quarry bridge (Quarry Crucible). It gives a "2 of 3" choice with a vanilla fallback slot, so a player who hasn't repaired the bridge can still finish the Crystal Vault.
 - **The final room** asks for the four colour stages themselves, a rehearsal of the Great Work: the Rubedo bundle is the first time most players push a product to iridium. The four bundle titles keep the stage names as lore names (they name stages of the Work, not a quality); their slot text shows quality the vanilla way, "base quality" and the silver, gold and iridium stars (doc 16 §2).
@@ -122,6 +124,8 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | **The Wizard** | the Sanctum (vanilla friendship gates still apply to his heart content) | bright-substance teaching; the first Aether ley node; the ban scene the first time Anima is made |
 | **The Witch** (or Alecto) | the Undercroft | the Gloam Lantern; dark-twin hints; Shades |
 | **The Familiars** | the Great Work Chamber and a T3 Lab | met at their places, then wait in the workshop; bonding, one per T3 Lab, is a hand-made rite of Anima plus the element's pure pair at a Ritual Altar in that Lab (doc 18 §4) |
+
+Undecided: whether the Lightning Coil comes with the Cistern instead of by letter after the next storm, if Winter proves too slow, see [Q14](../plan.md#q14).
 
 #### 5 · Base-game gates (both routes)
 Each gate reads the vanilla milestone, whichever route reached it. Flag names are to verify (doc 10).
@@ -156,6 +160,8 @@ The sweep checks that the Aether a diligent player can collect by each season co
 | **Year 2** | Lab T3, Familiars | Tier 3 (Prima Materia, Alkahest, Azoth, Lapis Philosophorum), Perpetuum Mobile, the farm's secret | capstones, the Great Work's ending (doc 02's finished state) |
 
 A typical player covers the same map more slowly, finishing around Year 4 (doc 02).
+
+Undecided: how the first trinkets are worn before vanilla's trinket slot opens with Combat Mastery, see [Q6](../plan.md#q6).
 
 #### 9 · Edge cases
 - **Multiplayer:** unlocks are **farm-wide**, stored with the shared farm codex in host save data and mirrored to every player as mail flags for Content Patcher conditions; a farmhand who joins later receives them on connect. Crafting recipes from unlocks are granted to every player, including late joiners. Bundles are shared, like the CC's.

@@ -2,6 +2,23 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2026-12-24 · Docs migration, part 2: two layers and open questions
+
+- Each doc's "Decisions locked" list moved to the [decision log](decisions.md), after the four rules found only there were written into their sections: the skill's SpaceCore ID (doc 05), supported versions and dependencies (doc 09 §15), recipe inputs of any length (doc 12 §3) and drinks over food (doc 15 §2). Doc 01's guiding answers, doc 03b's carrying options and doc 08a's gender and trope notes moved there too.
+- Dated and attributed tags stripped from the design text (docs 01–09, 12–18).
+- Every doc split into Product and Technical parts with its section numbers kept; doc 09 is all Technical.
+- Doc 01 rebuilt as the opening: purpose, principles, out of scope, releases (from doc 10's version scope) and a glossary.
+- [plan.md](../plan.md) created with open questions Q1–Q39, from the per-doc and doc 10 open-question lists and from the rows marked candidate, proposal or default; each hole is marked in place as "Undecided: …, see Qn". Doc 10 keeps only Charles's action items and upcoming tasks; its open questions and version scope moved out.
+- Doc 09 §15 became the supported-versions register.
+- History sentences taken out of the design text, as written:
+  - 03: "Two v0.2 additions widen sources without adding items."
+  - 05 §4, "Changes from v0.5, and why": Engineer's second perk was "Automate groups with ≥4 machines make less residue" (Charles chose fuel saving over a bonus-output chance); Artificer's altar perk read "altars staged by Automate"; Theurgist read "⚙︎-made inputs"; Hermeticist read "the planet's day or matching weather", and the grand-ritual batch bonus moved there from Mystic.
+  - 07, version note under the title: "v0.7: retrofitted to the doc 00 template; adopts doc 12's discovery keys and Charles's "a Table discovery unlocks only that recipe" rule; adds the discovery path for recipes the Table can't make, power and heat at the Table, and the codex data shape. v0.6: the target player and complexity ceiling, "feeling clever" as a design goal, the pace of discovery and hand-made-only entries (doc 01). v0.5: Experiment Table input counts (doc 00, R2). v0.4 applies Charles's verdicts on the discovery research."
+  - 14 §3: "Checked against §2 and §4, the v0.3 list broke this twice, now fixed: the Sanctum asked for Electrum, which needs Argentum from the Quarry Crucible (a bridge-gated specialist), and the Undercroft asked for Mors and Venenum, the dark twins the Witch teaches only once the Undercroft is restored."
+  - 15 §9: "Smaltum: confirmed. Doc 03a v0.8 asked this doc to confirm Smaltum (Caput Mortuum + Calx) or cut it. Kept, because it now has two outside uses that cost no C#"
+  - 15 §9: "(the catalyst ideas in v0.1 of this doc)"
+  - 03a: "*(The v0.2 "Rust Slimes" idea, feeding residue to a Slime Hutch, is dropped: it would transmute a living creature, which the plants-only rule forbids.)*" (also in the decision log)
+
 ## 2026-12-24 · Docs migration, part 1: history out
 
 - Each doc's status line and change log moved here (below). Decisions locked lists move in part 2, when each doc is read in full and any rule found only there goes into its section first. Doc 00 retired: its finished path to the architecture gate is below, and its decisions are in the [decision log](decisions.md). Doc 10's answer and confirmed-default sections moved to the decision log.
@@ -63,7 +80,7 @@ Each tagged `[blocks-arch]`, `[blocks-content]` or `[2.0]`, with an owner.
 
 ### Part 2 · Doc inventory and gaps
 
-State as of the 2026-10-28 docs cleanup sweep. Each doc's own status line is authoritative; open items for every doc are collected in [doc 10](../design/10-roadmap-and-open-questions.md#open-questions).
+State as of the 2026-10-28 docs cleanup sweep. Each doc's own status line is authoritative; open items for every doc are collected in [doc 10](../plan.md#open-questions).
 
 | # | Doc | State (2026-10-21) | What's still missing before the gate |
 |---|---|---|---|

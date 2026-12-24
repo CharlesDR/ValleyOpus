@@ -228,5 +228,5 @@ The slice is the first data the sweep sees. Placeholders it tunes or checks:
 - **Starter-chain rewards:** useful for the next step, never a whole bundle.
 
 ## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are in Decisions locked and the [decision log](../archive/decisions.md).
+Every open item across the docs is also collected in the [plan](../plan.md#open-questions). Settled items are in Decisions locked and the [decision log](../archive/decisions.md).
 - `[blocks-content]` **Draft scripts** for the cutscene, restoration scene and starter quests. Charles will rewrite the cutscene scripts himself (2026-10-20). *Owner: Charles for the cutscenes; doc 20 for the rest.*

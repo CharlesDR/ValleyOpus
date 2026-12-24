@@ -11,13 +11,14 @@ Cast details: [08a-cast.md](08a-cast.md).
 
 ### The forbidden arts (doc 01)
 - **Living transmutation is for plants only.** Homunculi and transmutation of animals or people are **explicitly forbidden**, and **the Wizard enforces the ban**. In play, this means plant work (seed transmutation, the Radicula; doc 03a) is the legal edge of the Art.
-- **Story use (proposal):** the Wizard states the ban when the player first makes Anima, with the gravity of someone who has seen it broken. The ban is why alchemy's dark side worries people (below), and why the Witch's teaching of the dark twins stays on the right side of it: putrefaction of matter, Shades from monsters that have already fallen, never the making or remaking of a living creature.
+- **Story use** (Undecided, see [Q33](../plan.md#q33)): the Wizard states the ban when the player first makes Anima, with the gravity of someone who has seen it broken. The ban is why alchemy's dark side worries people (below), and why the Witch's teaching of the dark twins stays on the right side of it: putrefaction of matter, Shades from monsters that have already fallen, never the making or remaking of a living creature.
 - **Immortality is aspiration, not mechanics.** Alchemists in the valley's lore chased it; the Lapis Philosophorum's legend promises it; Cyprian's unfinished Work is shadowed by it. No item or ritual grants it (doc 03a).
 
 ### Alchemy's reputation (doc 01)
 - Alchemy is a **respected discipline**. Villagers treat a working alchemist like a skilled craftsperson.
 - The public also remembers that **dark alchemical magic was once a real public-safety problem**, so there's **wariness when an alchemist moves into the esoteric**: the dark twins, Shades, rituals at night.
-- **In play (proposal):** villager dialogue shifts mildly once the player has made dark twins or filled a Gloam Lantern, with curiosity from some (Abigail) and polite unease from others. It's flavour only, never a friendship penalty. **Decided:** the historical trouble is a **named fictional incident**, set elsewhere and decades ago, told through a few readables. It is **not** why the workshop fell into ruin, so Cyprian stays sympathetic. Its name and details must not contradict vanilla or SVE lore (see below).
+- **In play** (Undecided, see [Q34](../plan.md#q34)): villager dialogue shifts mildly once the player has made dark twins or filled a Gloam Lantern, with curiosity from some (Abigail) and polite unease from others. It's flavour only, never a friendship penalty.
+- The historical trouble is a **named fictional incident**, set elsewhere and decades ago, told through a few readables. It is **not** why the workshop fell into ruin, so Cyprian stays sympathetic. Its name and details must not contradict vanilla or SVE lore (see below).
 
 ### Storyline shape
 Letters from key NPCs · new NPCs · the **derelict workshop** restored through **CC-style bundles** · cutscene events · tie-ins with the **Wizard** and the **Witch**.
@@ -68,8 +69,8 @@ Letters from key NPCs · new NPCs · the **derelict workshop** restored through 
 ### Vanilla and SVE villagers (doc 01)
 **Every vanilla and SVE villager is integrated into alchemy:** dialogue that notices the player's work, gift tastes for our gift products, and events where they fit. This is a large content task (doc 20, the content script), budgeted in i18n from the first build.
 
-Charles named these as having a **distinct perspective** worth a bigger role. Angles approved by Charles:
-| Villager | Proposed angle |
+Charles named these as having a **distinct perspective** worth a bigger role. Their angles:
+| Villager | Angle |
 |---|---|
 | **Gunther** | the historian: the workshop's past, artifacts with alchemical marks, donating to the museum; a natural ally of the Curator |
 | **Abigail** | drawn to the esoteric side: dark twins, Shades, night rituals; the villager most curious, rather than wary, about the dark arts |

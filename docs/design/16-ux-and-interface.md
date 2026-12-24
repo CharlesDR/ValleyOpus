@@ -190,6 +190,8 @@ Finch's shop is the vanilla shop menu, so buying feels like any travelling merch
 - **Residue divination** (from the Library): a panel on the board lists the hints divination can buy, each as its target's silhouette with its residue cost, plus "Surprise me" at the lowest cost. **Bulk surprise**: once the farm has divined 5 times, "Surprise me" gets a count selector from 1 to 10, priced at that many times the single cost, and each hint is drawn without repeats from the hints not yet shown (`hint:` unset). If fewer hints are left than the count asked for, the selector stops at what is left. Buying plays a small smoke flourish and adds the hint to the Notes page.
 - **Framework:** the board is our own menu, not Unlockable Bundles (doc 09 §10), so the Element silhouettes and the divination panel are all part of it.
 
+Undecided: whether the divination panel lets the player pick the target or draws one at random, see [Q3](../plan.md#q3).
+
 #### 11 · The Assayer's Lens
 - **On an item:** a small panel with the item's Prime profile as coloured bars with Element icons, and the codex entry it opened. The first time only, it sets `assay:` (doc 12 §10).
 - **Elements in tooltips**: once the intro has played, an item's tooltip shows a row of Element icons for every Element in it that the farm has discovered, as **icons only, with no amounts**, plus one **"?"** icon in the same style when at least one of its Elements is still undiscovered. **Assaying** the item adds the units and clears the "?", so the row becomes its full profile (doc 12 §10). Key items get no row: tools, quest items and irreplaceable items. GMCM chooses always (default), only while holding the Lens, or never.

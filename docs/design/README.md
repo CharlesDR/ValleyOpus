@@ -1,12 +1,12 @@
 # ValleyOpus Design Docs
 
-An alchemy and automation expansion for Stardew Valley. This repo is the source of truth for these docs. Decisions and earlier versions of these docs are in the archive: the [decision log](../archive/decisions.md) and the [changelog](../archive/changelog.md). **Every open question is collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).**
+An alchemy and automation expansion for Stardew Valley. This repo is the source of truth for these docs. Decisions and earlier versions of these docs are in the archive: the [decision log](../archive/decisions.md) and the [changelog](../archive/changelog.md). **Every open question is in the [plan](../plan.md#open-questions).**
 
-Each subject has one owning doc; other docs summarize and link to it. Where an older summary and the owning doc differ, the owning doc wins. Doc 00 (the design path to the architecture gate) is finished and retired; its decisions are in the decision log, written "doc 00 S1" and so on. Doc numbers 19 (capstones), 20 (content script) and 21 (art and audio list) are reserved for later docs, and doc 22 is the execution plan.
+Each doc has a **Product** part (what a player would notice) and a **Technical** part (how it is built), keeping its section numbers. Open points are marked "Undecided: …, see Qn" and the question lives in the plan. Each subject has one owning doc; other docs summarize and link to it. Where an older summary and the owning doc differ, the owning doc wins. Doc 00 (the design path to the architecture gate) is finished and retired; its decisions are in the decision log, written "doc 00 S1" and so on. Doc numbers 19 (capstones), 20 (content script) and 21 (art and audio list) are reserved for later docs, and doc 22 is the execution plan.
 
 | Doc | Topic |
 |---|---|
-| [01 Vision & Pillars](01-vision-and-pillars.md) | vision, design and player-experience pillars, balance rules, compatibility stance |
+| [01 Vision & Pillars](01-vision-and-pillars.md) | the opening: purpose, principles, out of scope, releases (1.0 vs 2.0), glossary |
 | [02 Progression & Unlocks](02-progression-and-unlocks.md) | soft start, pacing targets, the Year 1 curve, the finished state, capstone direction |
 | [03 Essences & Decomposition](03-essences-and-decomposition.md) | the eight Primes, decomposition model, source-diversity rule |
 | [03a Substances Catalog](03a-substances-catalog.md) | the 36-cell Tier 1 grid, dark twins, Tier 2/3, colour stages, residue |
@@ -17,8 +17,8 @@ Each subject has one owning doc; other docs summarize and link to it. Where an o
 | [07 Discovery & Codex](07-discovery-and-codex.md) | experimentation, celebrations, hints, shared codex |
 | [08 Narrative & NPCs](08-narrative-and-npcs.md) | the derelict workshop, story arc, Wizard and Witch guidelines |
 | [08a Cast](08a-cast.md) | the approved cast, with names and genders |
-| [09 Technical Architecture](09-technical-architecture.md) | the architecture plan: projects and packs, engine and adapter modules, the data pipeline, state and sync, runtime events, integrations, framework choices, the first-build spikes and Harmony patches |
-| [10 Roadmap & Open Questions](10-roadmap-and-open-questions.md) | 1.0 vs 2.0, Charles's action items, **every open question across the docs**, upcoming tasks |
+| [09 Technical Architecture](09-technical-architecture.md) | the technical hub and the supported-versions register (§15): projects and packs, engine and adapter modules, the data pipeline, state and sync, runtime events, integrations, framework choices, the first-build spikes and Harmony patches |
+| [10 Roadmap & Open Questions](10-roadmap-and-open-questions.md) | Charles's action items and upcoming tasks (moving to the plan) |
 | [11 First Playable Slice](11-first-playable-slice.md) | Spring Y1 end to end: the finish line, the first evening, what is in and out, the rows per asset, the technical risks the first build must surface |
 | [12 Recipe & Process Model](12-recipe-and-process-model.md) | the keystone: Primes, substances, recipes, conditions, quality, residue, discovery keys, pack format |
 | [13 Apparatus Catalog](13-apparatus-catalog.md) | the 14 machines, behaviour classes, power and heat, the resolver behind `OutputMethod`, chaining, the four-Lab check |

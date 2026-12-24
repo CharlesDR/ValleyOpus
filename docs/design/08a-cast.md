@@ -56,8 +56,8 @@ Names also avoid vanilla and SVE NPC names (e.g. Robin, Maru, Marnie, Morgan, Vi
 - **Does:** offers **bulk contracts** (standardized products at fixed prices) and, later, a branching quest about Joja's industrial alchemy.
 - **Function:** ties ValleyOpus to Stardew's **community vs. industry** theme and carries the moral debate so Oriel can stay above it. Gives the Mechanist branch a counterweight and a market for bulk output.
 
-#### 2. Hesper: the Astrologer & Ley Surveyor (planetary weekdays, exploration, hints) · *merged with the former #3*
-- **Who:** an eccentric stargazer and cartographer of "the valley's hidden currents". She **doesn't live in town**: she visits **3–4 days a week** and wanders through the day between the **Wizard's tower, the Library/Museum, the derelict workshop and an outdoor spot** (proposed: the Mountain lake or Cindersap Forest).
+#### 2. Hesper: the Astrologer & Ley Surveyor (planetary weekdays, exploration, hints)
+- **Who:** an eccentric stargazer and cartographer of "the valley's hidden currents". She **doesn't live in town**: she visits **3–4 days a week** and wanders through the day between the **Wizard's tower, the Library/Museum, the derelict workshop and an outdoor spot**. Undecided: where that spot is (the Mountain lake or Cindersap Forest), see [Q17](../plan.md#q17).
 - **Does:** mails a weekly **almanac letter** (coming planetary days, favourable weather, celestial events), hosts night-time star rituals, reveals **ley nodes** on the map, sells survey tools, and teaches **arcane logistics** (sympathetic vessels and aether conduits).
 - **Function:** makes the **planetary weekday** system legible without a wiki (the strongest in-world hint channel), turns exploration into an alchemy input through ley nodes, and guides the exploration capstone.
 
@@ -87,7 +87,7 @@ Names also avoid vanilla and SVE NPC names (e.g. Robin, Maru, Marnie, Morgan, Vi
 - **Function:** the narrative engine for workshop restoration, an emotional arc for Tobin, and a Spiritus source. Gives the Great Work its payoff.
 
 #### 9. Lark: the Eager Apprentice (flavour, approachability)
-- **Who:** an enthusiastic young cousin of one of the town families (Jodi's or Pam's; a deferred pass, doc 10) who idolizes the player's experiments.
+- **Who:** an enthusiastic young cousin of one of the town families (Undecided: Jodi's or Pam's, see [Q16](../plan.md#q16)) who idolizes the player's experiments.
 - **Does:** copies recent discoveries with gently comic results, remarks on what the player hasn't tried yet, and occasionally gifts residue "projects".
 - **Function:** a **discovery hint** system disguised as flavour. **Tone guard:** mischief stays small and warm, in Stardew's register (closer to Vincent and Jas than slapstick), and appears rarely.
 

@@ -42,7 +42,7 @@ Decomposition is a single built-in rule rather than a recipe per item, because i
 7. **ValleyOpus items** decompose by a pinned override at a loss; Caput Mortuum refuses decomposition (doc 15 §6). Hand-made-only items and capstones refuse decomposition.
 
 #### 3 · Recipes
-A recipe is one row. Its inputs are a **multiset**: order never matters, and each input is an **ingredient spec**:
+A recipe is one row. Its inputs are a **multiset** of any length (only the Table limits how many it accepts, so four or more need no rework): order never matters, and each input is an **ingredient spec**:
 - an exact item ID (a Prime, a substance, or a vanilla item), or
 - a context tag or category (`category_fish`, `color_red`, `flower_item`), so modded items work without patches,
 - each with a count and an optional minimum quality.
@@ -69,6 +69,8 @@ A condition is a named record with a **kind** and a **use**:
 - **Uses:** **Required** (the recipe won't run without it), **Bonus** (adds quality steps, yield or speed when met), or **Variant** (selects a different recipe; per A2 that's only for named products, which are then separate recipe rows sharing inputs, with the Variant condition as their extra Required condition, while the base row requires its negation, so the two never both match). **For automatable recipes, a Variant may only use player-controlled conditions** (neighbour state, catalyst, location). Weekday, weather, season, moon and time may only gate or add a Bonus there, so an automated line never changes output with the environment (doc 13 §1a). Environmental Variants are for hand-triggered and hand-made recipes. On a day a gate isn't met, an automated machine **waits idle**: it refuses inputs and makes nothing, not even residue.
 
 Conditions are referenced by ID, so the same "Monday" or "beside a heat source" record is reused everywhere and the codex can show "?" for an undiscovered neighbour effect. Doc 04's **mode switches** (an Alembic dissolves *Cold* and distills *Heated*) are two recipes on the same apparatus whose neighbour states don't overlap (doc 13 §1a).
+
+Undecided: where darkness holds outside a Lab (night outdoors, caves, unlit rooms), since darkness is Required for every putrefaction recipe, see [Q2](../plan.md#q2).
 
 #### 5 · Quality stages
 Each recipe has a **quality rule**:
@@ -107,6 +109,8 @@ Discovery is keyed by **namespaced IDs**, stored once per farm in host save data
 | `count:<ItemId>` (+ hand-made count) | each craft | codex depth lines at 1, 10 and 50 |
 
 Each key records the day and the discovering player for the shared-codex notice. A key whose ID no longer resolves (a removed pack) is kept but hidden, so reinstalling the pack restores it.
+
+Undecided: whether a discovery should unlock more than its own recipe if completing the codex proves too slow, see [Q12](../plan.md#q12).
 
 #### 11 · The per-farm secret recipe
 - Recipes flagged `SecretCandidate` belong to a named **pool**. On a new save, the farm seed (`hash(game unique ID, reroll count)`) picks the pool's set number of recipes (1–2) for this farm. Unpicked candidates are **disabled**: the resolver ignores them and the Table treats their inputs as undefined.
