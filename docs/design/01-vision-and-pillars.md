@@ -89,6 +89,7 @@ Inventory space is precious. Few new monster drops or mine finds, and a Reagent 
 | Arcane logistics | ✗ | ✓ |
 | Tool and weapon forging (Orichalcum) | ✗ | ✓ |
 | Potion Craft-style **brew map** | ✗ | ✓ (needs more design before it's scoped) |
+| Other 2.0 additions | | content-pack professions; Lookup Anything recipe rules; flower-fed trickles; more blended late-game machines, designed with the capstones; tie-in Familiars and Familiar heart perks; custom-effect bombs and brew-map potions; forging uses of Orichalcum, Electrum and Magma; integration packs beyond the four tie-ins; Table recipes with four or more inputs |
 | Commissioned art | all of it, every item icon and the Element icons included, before the 1.0 publish; open-license art is placeholder only | |
 
 **1.0 is a public beta**, released after a lot of polish. It ships as version 1.0.0, marked beta on Nexus. Until the commissioned art arrives, builds use placeholders.
@@ -114,3 +115,7 @@ One name per concept. The recipe model's terms (Prime, substance, product, opera
 | **Familiar** | an elemental spirit that specializes a T3 Lab (doc 18) |
 | **Ley node / Ley Tap** | a place where Primes rise from the land, and the apparatus that draws them (doc 04) |
 | **Base quality** | the in-game name for the lowest quality; the stage names Nigredo to Rubedo are internal only (doc 16 §2) |
+| **Build 1** | the first playable slice of doc 11: Spring Y1 end to end, walked through its finish line; it ships as `0.1.0` |
+| **Batch** | one unit of build work Charles releases with one yes; it ends in one PR (two when review size calls for it) and one test build |
+| **Test build** | one zip Charles installs and plays from `TESTING.md`, holding the C# mod and `[CP] ValleyOpus`, made on his PC after compiling; named `0.1.0-alpha.N`, and each is a git tag on `main`. Trial builds are named `1.0.0-sos.N` and stay on their own branch |
+| **Milestone** | the state a batch reaches, stated as what Charles can do in game at the end of it |
