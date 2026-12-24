@@ -165,5 +165,5 @@ Doc 09 throughout. New here only: the `valleyopus_spike <id>` console command in
 The slice report (doc 11 §4) starts writing data in B2 and is complete in B3; the sweep's tooling grows from B1's engine (doc 09 §12).
 
 ## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).
+Every open item across the docs is also collected in the [plan](../plan.md#open-questions).
 None open. D23 and D24 are decided (Decisions locked).
