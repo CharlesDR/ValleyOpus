@@ -1,6 +1,6 @@
 # 08 · Narrative & NPCs
 
-Status: **DRAFT v0.6a** (2026-10-21). v0.6a: docs cleanup sweep: the workshop is one screen and the Curator's name is revealed in a cutscene, never a letter (Charles, 2026-10-20; doc 14). v0.6: Charles's answers: Evelyn is a secret alchemist, Andy is the skeptic, and the slapstick, dark-past and Witch defaults are confirmed. v0.5: tone, the plants-only ban and who enforces it, alchemy's public reputation, full vanilla and SVE villager integration, careful lore additions, the ending as the 1.0 finished state, and 1.0 tie-ins with Alecto the Witch, Ridgeside Village and East Scarp (Charles's guiding answers, doc 01). v0.4: Gloam Lanterns for the Witch, and the Lore & Worldbuilding pillar (doc 01). Cast details: [08a-cast.md](08a-cast.md).
+Cast details: [08a-cast.md](08a-cast.md).
 
 ## Tone (Charles, doc 01)
 - **Dark in a "rated PG" way**, close to vanilla Stardew's own tone, which already has ghosts, zombies and skeletons. Dark alchemy should feel **spooky and ominous, never grotesque**: ghosts, skeletons, shadows and eerie lights are fine; **blood and gore are not**.

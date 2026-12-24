@@ -1,6 +1,5 @@
 # 11 · First Playable Slice
 
-Status: **DRAFT v0.2d** (2026-11-18) · Readiness: ready for architecture (Charles reviewed and merged it as PR #14; no `[blocks-arch]` item open)
 Depends on: 00, 02, 03, 03a, 03b, 05, 07, 12, 13, 14, 15, 18 · Feeds: 09 (the architecture plan), 16, 17, execution planning
 
 ## Purpose
@@ -229,13 +228,5 @@ The slice is the first data the sweep sees. Placeholders it tunes or checks:
 - **Starter-chain rewards:** useful for the next step, never a whole bundle.
 
 ## Open questions
-Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are in Decisions locked and the change log.
+Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions). Settled items are in Decisions locked and the [decision log](../archive/decisions.md).
 - `[blocks-content]` **Draft scripts** for the cutscene, restoration scene and starter quests. Charles will rewrite the cutscene scripts himself (2026-10-20). *Owner: Charles for the cutscenes; doc 20 for the rest.*
-
-## Change log
-- **v0.2d (2026-11-18):** docs cleanup sweep: §3's darkness note points to doc 12's open question (it left the to-do list in the 2026-10-18 sweep).
-- **v0.2c (2026-10-28):** docs cleanup sweep: the placeholder-art licence rules and Charles's 2026-10-22 decision on dual-licensed packs (OGA-BY for the Nila122 portrait kit) are written into Content inventory, moved from the project notes.
-- **v0.2b (2026-10-21):** docs cleanup sweep: the board shows only open rooms' bundles (no sealed doors) and the workshop is one screen (Charles, 2026-10-20; doc 14); the soft start never follows the CC-opening cutscene straight away and sends no welcome letter; Automate per D25 and uninstall per S3's fix; the settled sort-key paragraphs point to docs 03b and 09; all art is commissioned (Charles, 2026-10-21); Charles rewrites the cutscene scripts.
-- **v0.2a (2026-10-19):** pre-gate cleanup sweep: marked ready (merged as PR #14); co-op, split-screen and controller are built and code-reviewed, in-game runs deferred (doc 17 §8b); settled open questions and the "for other docs" notes removed (each now lives in its doc: 03, 09, 13, 14, 16, 17).
-- **v0.2 (2026-10-18):** Charles's review: the starter quests become a five-step chain whose rewards feed the next step; Aether yield follows source rarity (Solar and Void Essence give a trace, Prismatic Shards and legendary fish the bulk); a critical-path check of every finish-line step (§1a), which replaced "a Tier 1 row" with ten Tier 1 discoveries, fixed the end-of-Spring level, required a Spring-only Calcinator cost and flagged Lab T1's 25,000g as tight; a testing section (§6) with four configurations (chaining-only first, SVE from the start), unit tests, logging and a testing guide.
-- **v0.1 (2026-10-18):** first draft: the finish line, the first evening and Oriel's starter quests, the Spring loop, the in/out table (six apparatus, all 36 Tier 1 rows, four Tier 2 rows, chaining and Automate in, professions out), recipe rows, darkness via a test pack, build tooling (the slice report, developer commands, a test content pack), edge cases including save carry-forward, the data rows per asset, and the ten technical risks the slice must surface.

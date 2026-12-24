@@ -1,6 +1,5 @@
 # 22 · Execution Plan
 
-Status: **DRAFT v0.4a** (2026-10-28) · Readiness: the plan for build 1, approved (PR #20 merged); B1 and B2 are done, B3 waits for Charles's yes
 Depends on: 00, 09, 10, 11, 17 · Feeds: every build batch, `TESTING.md`, the to-do list and ideas backlog
 
 ## Purpose
@@ -154,7 +153,7 @@ No registry or saved state. Two build-level records:
 | Record | Where | Fields |
 |---|---|---|
 | Spike table | `TESTING.md`, per build | spike ID, build, desk result, in-game result, fallback taken (doc 09 data shape) |
-| Batch log | this doc's change log | batch, PR, test build tag, to-do and backlog items pulled |
+| Batch log | the [changelog](../archive/changelog.md) | batch, PR, test build tag, to-do and backlog items pulled |
 
 ## Content inventory
 None of its own; each batch's rows are doc 11's.
@@ -168,11 +167,3 @@ The slice report (doc 11 §4) starts writing data in B2 and is complete in B3; t
 ## Open questions
 Every open item across the docs is also collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).
 None open. D23 and D24 are decided (Decisions locked).
-
-## Change log
-- **v0.4a (2026-10-28):** docs cleanup sweep: the cloud now compile-checks the mod against game DLLs copied from Charles's PC (since 2026-10-22); D23 is unchanged, the test build is still compiled and zipped on his PC (§2); the sink-or-swim log adds `sos.2` and `sos.3` (§3a).
-- **v0.4 (2026-10-21):** docs cleanup sweep: marked approved (PR #20 merged); the batch log adds B1 (PR #21, `alpha.1`, merged 2026-10-19) and B2 (PR #22, `alpha.2`, merged 2026-10-21); one zip per build (Charles, 2026-10-20); the sink-or-swim trial builds (§3a); B3's workshop and board follow Charles's one-screen workshop and vanilla-style board (docs 14, 16).
-- **v0.3 (2026-10-19):** B2 docs update: B2 started on Charles's yes; B1's spike results logged (all wave A/B passed except S3 and S16's Blacksmith bonus).
-- **v0.2a (2026-10-19):** S2 settled as D25 (Automate's generic handler runs our machines).
-- **v0.2 (2026-10-19):** Charles decided D23 (a Remote Control session on his PC compiles each test build) and D24 (three batches: foundation and spikes, the bench and the line, the workshop); §3 and the spike table follow.
-- **v0.1 (2026-10-19):** first draft after the architecture gate: five batches to build 1 (foundation, spike build, the bench, the line, the workshop), who does what, the spike order in three waves with desk checks first, the rules for pulling to-do and backlog items into a batch, and a sketch of builds 2–5. D23 and D24 await Charles.

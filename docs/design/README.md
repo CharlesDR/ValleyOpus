@@ -1,12 +1,11 @@
 # ValleyOpus Design Docs
 
-An alchemy and automation expansion for Stardew Valley. These are **drafts** (started 2026-10-13, last swept 2026-11-18); each doc's status line gives its version and readiness. This repo is their source of truth. **Every open question is collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).**
+An alchemy and automation expansion for Stardew Valley. This repo is the source of truth for these docs. Decisions and earlier versions of these docs are in the archive: the [decision log](../archive/decisions.md) and the [changelog](../archive/changelog.md). **Every open question is collected in [doc 10](10-roadmap-and-open-questions.md#open-questions).**
 
-Each subject has one owning doc; other docs summarize and link to it. Where an older summary and the owning doc differ, the owning doc wins. Doc numbers 19, 20 and 21 are reserved on the path in doc 00; doc 22 is the execution plan.
+Each subject has one owning doc; other docs summarize and link to it. Where an older summary and the owning doc differ, the owning doc wins. Doc 00 (the design path to the architecture gate) is finished and retired; its decisions are in the decision log, written "doc 00 S1" and so on. Doc numbers 19 (capstones), 20 (content script) and 21 (art and audio list) are reserved for later docs, and doc 22 is the execution plan.
 
 | Doc | Topic |
 |---|---|
-| [00 Critical Path](00-critical-path.md) | doc template, gaps, the design path to architecture, and open decisions in order |
 | [01 Vision & Pillars](01-vision-and-pillars.md) | vision, design and player-experience pillars, balance rules, compatibility stance |
 | [02 Progression & Unlocks](02-progression-and-unlocks.md) | soft start, pacing targets, the Year 1 curve, the finished state, capstone direction |
 | [03 Essences & Decomposition](03-essences-and-decomposition.md) | the eight Primes, decomposition model, source-diversity rule |
