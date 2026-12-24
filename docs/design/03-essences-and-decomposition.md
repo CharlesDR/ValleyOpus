@@ -2,12 +2,14 @@
 
 Full substance list: [03a-substances-catalog.md](03a-substances-catalog.md) · Item rules: [03b-item-budget-and-inventory.md](03b-item-budget-and-inventory.md).
 
-## The eight Primes
+## Product
+
+### The eight Primes
 Ignis, Aqua, Terra, Aer (elements) · Sal, Sulphur, Mercurius (tria prima) · **Aether** (rare).
 
 **Extensible (1.0):** other modders can add Primes, substances, apparatus and recipes through Content Patcher. The eight above are ValleyOpus's own set; the Prime list is data, and everything derived from it (the Tier 1 grid, the codex grid, tag weights, the sweep) is computed from that data, never hard-coded to eight. A pack that adds a Prime also supplies its pairings; any pairing it leaves undefined behaves as an undefined combination (residue). Doc 12 specifies the pack format.
 
-## Decomposition model
+### Decomposition model
 Any object breaks down into a **profile**: a weighted mix of Primes plus a yield amount.
 
 1. **Profile from tags.** Each context tag and category carries weights (e.g. `category_fish` → Aqua 3, Sal 1; `color_red` → Ignis 1; `edible_mushroom` → Terra 2, Sulphur 1; `forage_item` + `season_fall` → Aer 1). The item's profile is the normalized sum of its weights.
@@ -18,7 +20,7 @@ Any object breaks down into a **profile**: a weighted mix of Primes plus a yield
 
 > "Equivalent exchange" flavour: decomposition never creates value. The essence's market value stays below the input's sell price (pillar: burning your starfruit is a choice, not a free win).
 
-## Source-diversity rule (balance requirement)
+### Source-diversity rule (balance requirement)
 Each Prime needs ≥3 independent sources in different activities, available by mid-Spring Y1 at modest volume:
 
 | Prime | Farming | Foraging | Fishing | Mining | Animals / other |
@@ -38,16 +40,18 @@ Late-game locations add columns rather than replace early ones (proposal): Ginge
 
 Two v0.2 additions widen sources without adding items. **Ley Taps** on ley nodes (doc 04) give location-specific Primes directly, and **Delta** opens fish-based Aqua/Sal routes. Monster-derived Primes (Sulphur, Mercurius, and Mors/Tenebrae via putrefaction) come mainly from **vanilla** loot; new drops are rare, high-value exceptions found only in late-game adventure areas (doc 03b). This table is illustrative. The **balance sweep** (a later task) computes actual availability per season from the vanilla item list plus the 1.0 tie-in mods (SVE, Alecto the Witch, Ridgeside Village and East Scarp), and flags any Prime with fewer than 3 viable Y1 sources.
 
-## Combination
+### Combination
 Primes combine pairwise into the 36 Tier 1 substances (a complete grid), then into Tier 2 compounds and Tier 3 capstones. Every combination is a discovery. See doc 07 for how players experiment, and 03a for the list.
 
-## Twin routes
+### Twin routes
 Many products can be reached by a **mechanical route** (reliable, bulk, capped quality) or an **arcane route** (conditional, higher ceiling). The same output's routes form a twin group. Gold + Argentum smelted into **Electrum** versus Sol + Luna conjoined into **Rebis** is a related case, a **counterpart pair** (different outputs, shown side by side; doc 12 §7). This is pillar 1 made concrete.
 
-## Living transmutation: plants only (doc 01)
+### Living transmutation: plants only (doc 01)
 Transmutation and animation of **living things is limited to plants**. Seeds can be transmuted into other seeds, crops coaxed into new forms, and simple plant homunculi made. **Animals and people are never subjects**, in recipes, flavour or rituals. In-world, this is a ban the **Wizard** enforces (doc 08). Every recipe proposal is checked against this rule. **One careful exception**: **animal infusions** are tonics that change how a farm animal lives or what it gives, never what it is (doc 15 §7a).
 
-## Data shape (doc 12)
+## Technical
+
+### Data shape (doc 12)
 Decomposition is one built-in rule over four data tables, not a recipe per item (doc 12 §2). All are **public Content Patcher assets** under `CharlesDR.ValleyOpus/…`, edited with `EditData`, each with a `FormatVersion`. They are identical on every screen, so decomposition needs no multiplayer sync, and nothing here touches the save.
 
 | Asset | Kind | Key | Fields |
@@ -60,7 +64,7 @@ Decomposition is one built-in rule over four data tables, not a recipe per item 
 
 **Route modifiers** live on the decomposing apparatus, not here: `YieldMultiplier`, `ResidueRate` and an optional `Concentration` (keep the top N Primes, e.g. the Athanor's top two). Doc 13 owns those fields.
 
-### The computation
+#### The computation
 Given an item, its quality and the decomposing apparatus:
 1. **Override first.** If `Overrides` has the item: `Refuse` rejects it at load-in; a pinned `Profile` or `Units` replaces the step it covers.
 2. **Profile.** Sum `Weights` over every context tag the item carries plus its category row in `TagWeights`. If nothing matched, use its `CategoryDefaults` row, else the `Default` row. Aether weight from a row without `AetherSource` is dropped (and reported by the validator), so the category defaults can never make Aether. Normalize to 1, drop Primes below `Threshold` (placeholder 0.10), renormalize. Apply the apparatus `Concentration` if it has one.

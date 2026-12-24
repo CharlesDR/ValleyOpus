@@ -2,27 +2,29 @@
 
 Depends on: 01, 02, 03a, 05, 07, 08, 08a, 12, 13, 15 · Feeds: 05, 06, 09, 11, 16, 17, 18, 19, 20
 
-## Purpose
+## Product
+
+### Purpose
 When and how each part of ValleyOpus opens up: every apparatus, tool, Table upgrade, Lab tier, NPC, hint channel, ley node and story beat, mapped to its source (a workshop room, an NPC, a skill level, a base-game milestone or a discovery), on both the Community Center and Joja routes. It also defines the **derelict workshop's rooms and bundles**. The map serves pillar 4 (wonder first, then scale: Spring is hand work and discovery, Summer brings Tobin's lines), the discovery pillar (unlocks open *means*, never recipes, so knowledge still comes from experimenting), and doc 02's pacing targets: a diligent player sees most of the mod in Year 1 and all of it by the end of Year 2, with no calendar gate anywhere.
 
-## Player-facing spec
+### Player-facing spec
 
-### The shape of a playthrough
+#### The shape of a playthrough
 1. **The Encounter** (Spring, a few days in). Oriel's cutscene, the walk behind the CC, the ruined workshop. The player leaves with a Reagent Satchel, an Assayer's Lens, an Experiment Table, an Alembic, a Retort and Oriel's own old **Athanor**, so they can decompose and experiment on the first evening.
 2. **Restoring the workshop.** The Curator's bundle board works like the CC's: each room has three bundles, which appear only once the room is open; restoring a room plays a short scene and grants its unlocks. Rooms open in four tiers, and each tier after the first opens when **any one** room of the tier before it is restored, so a player can lean toward Tobin's or Oriel's side and come back for the other.
 3. **People arrive** as the workshop comes back: Tobin with the first restored room, Hesper and Dr. Sorenson with the second tier, the Wizard and the Witch with the third. Agnes, Bennet, Delta, Ivo, Finch and Lark each have their own trigger (below).
 4. **The Great Work.** Once all seven rooms are restored, the sealed chamber opens: the Curator's identity, the Great Work quest, Laboratory T3 and the Familiars.
 
-### What the player sees
+#### What the player sees
 - **The bundle board** shows each room's bundles with vanilla items as icons and Elements as **silhouettes with a one-line hint** until discovered. Asking for an Element counts as an `Existence` hint (doc 07): a bundle never asks for something the player can't find out how to make.
 - **Restoration scenes** are short (clock frozen, skippable after the first view) and end on a hold-up of what was unlocked, or a letter the next morning.
 - **New crafting recipes** appear in the vanilla crafting menu with a "learned" notice, as vanilla skill recipes do. Robin's menu gains each Lab tier when it unlocks.
 - **The codex has an Unlocks page** listing every unlock as a silhouette with its source ("Restore the Cistern", "Hesper, 2 hearts", "Repair the Quarry bridge"), so the path forward is always readable in-game.
 - **Failure state:** none. An unlock never expires or closes again; missing a weekday or a storm only waits for the next one.
 
-## Rules & systems
+### Rules & systems
 
-### 1 · What an unlock is
+#### 1 · What an unlock is
 An **unlock** is one farm-wide flag plus the things it grants. Kinds:
 | Kind | Grants | Example |
 |---|---|---|
@@ -44,7 +46,7 @@ An **unlock** is one farm-wide flag plus the things it grants. Kinds:
 
 **Crafting recipes for products** (trinkets, rings, décor, the alternate Bomb and Rain Totem recipes; doc 12 §9 `Craft`) are learned when their **defining substance is discovered** (its `item:` key): discovering Pulvis Pyrius teaches the Bomb and Mega Bomb recipes, discovering Smaltum teaches the glazed décor set. Apparatus and tool recipes are the only crafting recipes that come from unlocks.
 
-### 2 · The workshop's rooms
+#### 2 · The workshop's rooms
 Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal order, plus the sealed Great Work chamber. Each room's motif is the operation the matching season introduces; it doesn't mean the operation was unavailable before (the Alembic dissolves from day one).
 
 **One screen**: the workshop is one map that fits on one screen, and each room is an area of it. Like the CC's rooms, a room's bundles appear in the workshop only once the room is open, so neither the map nor the board spells out the order (doc 16 §10). For now the map is one big rectangle; a more interesting floor plan comes later.
@@ -67,7 +69,7 @@ Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal orde
 
 **Why the Athanor is a gift at the intro** *(doc 13)*: decomposition is the first verb of the mod, and without a decomposer the Table has nothing to combine. Oriel's own old Athanor makes the first evening playable; its crafting recipe still comes with the Furnace Room, so a second one is the room's reward.
 
-### 3 · Workshop bundles
+#### 3 · Workshop bundles
 Three bundles per room, four in the Great Work Chamber, CC-style: each slot is an ingredient spec from doc 12 §3, so tags work ("any Spring forage", "any Tier 1 Ignis substance"), and a bundle may need N of M slots. That makes 25 bundles. Contents are placeholders for doc 20 and the sweep; what is fixed here is the **stretch rule** and the **currency rule** per tier.
 
 **Stretch rule**: every bundle is completable with what is unlocked when its room opens (the critical-path rule below), but it should be a **challenge at that point**, pushing the player to use the tools they already have to their limit rather than wait for the next ones. Each room's three bundles therefore follow one pattern:
@@ -103,7 +105,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 - **The final room** asks for the four colour stages themselves, a rehearsal of the Great Work: the Rubedo bundle is the first time most players push a product to iridium. The four bundle titles keep the stage names as lore names (they name stages of the Work, not a quality); their slot text shows quality the vanilla way, "base quality" and the silver, gold and iridium stars (doc 16 §2).
 - **Stretch, not grind.** Counts stay in the range a diligent player reaches in about a week of the season's normal play (placeholders for the sweep). A slot that needs more than that is a design bug, not a challenge.
 
-### 4 · NPC arrivals and their unlocks
+#### 4 · NPC arrivals and their unlocks
 | NPC | Arrives | Then unlocks |
 |---|---|---|
 | **Oriel** | soft-start cutscene | ritual and concept advice (hint channel); spends part of her week at the workshop from the Furnace Room on |
@@ -121,7 +123,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | **The Witch** (or Alecto) | the Undercroft | the Gloam Lantern; dark-twin hints; Shades |
 | **The Familiars** | the Great Work Chamber and a T3 Lab | met at their places, then wait in the workshop; bonding, one per T3 Lab, is a hand-made rite of Anima plus the element's pure pair at a Ritual Altar in that Lab (doc 18 §4) |
 
-### 5 · Base-game gates (both routes)
+#### 5 · Base-game gates (both routes)
 Each gate reads the vanilla milestone, whichever route reached it. Flag names are to verify (doc 10).
 | Gate | CC route | Joja route | Opens |
 |---|---|---|---|
@@ -134,17 +136,17 @@ Each gate reads the vanilla milestone, whichever route reached it. Flag names ar
 | **Volcano forge** | reached | same | an Ignis ritual site (Required location for a late ritual); forging itself is 2.0 |
 | **Mr. Qi** | Qi's Walnut Room | same | a few Qi special orders for alchemical feats; the hard Qi Bean / Radioactive Ore recipe becomes reachable through its inputs |
 
-### 6 · Skill-level unlocks
+#### 6 · Skill-level unlocks
 Adopted and owned by **doc 05 §3**: levels give capacity and tool upgrades (Satchel tab, chest-wide assaying, the upgraded Gloam Lantern, multi-machine pinning), professions at 5 and 10, and may also grant recipes under doc 05's critical-path guard (the exception in Decisions locked). No bundle requires an Alchemy-level unlock. Level 10 never means everything is unlocked (P4): rooms, NPCs and the Great Work are separate tracks.
 
-### 7 · Aether is the main pacing valve
+#### 7 · Aether is the main pacing valve
 Every bright substance, every dark twin and most of Tier 2's arcane side need **Aether**. Its sources open in a fixed order of effort, which paces the arcane mid-game without a gate on any recipe:
 1. **Spring:** rare vanilla sources only (Prismatic Shard, Solar and Void Essence, legendary fish), enough to discover a few Aether pairs at the Table, not to run them. Yield follows source rarity: the essences give a trace, Prismatic Shards and legendary fish the bulk (doc 03).
 2. **Summer–Fall:** the Ley Tap (Hesper, 2 hearts) on ordinary nodes gives elemental Primes; the **Sanctum** reveals the first Aether-bearing node, which turns Aether into a daily trickle.
 3. **Winter onward:** the Observatory reveals the remaining valley nodes; Ginger Island adds richer ones.
 The sweep checks that the Aether a diligent player can collect by each season covers what that season's bundles and featured products ask for (balance hooks).
 
-### 8 · Year 1 at a diligent pace (what's reachable)
+#### 8 · Year 1 at a diligent pace (what's reachable)
 | Season | Apparatus | Recipes reachable | Products that matter |
 |---|---|---|---|
 | **Spring** | Table (2), Athanor, Alembic, Retort, Hermetic Vessel, Calcinator; Lab T1 | the Tier 1 grid (Aether cells only rarely); first Tier 2 by hand (Vitrum, Terra Viva, Vigor) | Sal Volatile, Ros Maialis, Caput Mortuum fertilizer, Calx; first gifts by hand |
@@ -155,7 +157,7 @@ The sweep checks that the Aether a diligent player can collect by each season co
 
 A typical player covers the same map more slowly, finishing around Year 4 (doc 02).
 
-### 9 · Edge cases
+#### 9 · Edge cases
 - **Multiplayer:** unlocks are **farm-wide**, stored with the shared farm codex in host save data and mirrored to every player as mail flags for Content Patcher conditions; a farmhand who joins later receives them on connect. Crafting recipes from unlocks are granted to every player, including late joiners. Bundles are shared, like the CC's.
 - **Joja route:** nothing in this doc reads a CC-only flag; the workshop and its bundles work the same; Sorenson's arc carries more weight (doc 08).
 - **Late install** (the mod added to an existing save): the soft start fires on the next eligible Town entry, however late; base-game gates already met apply at once. Nothing is skipped automatically, and there is no optional GMCM fast start either (doc 16).
@@ -164,7 +166,18 @@ A typical player covers the same map more slowly, finishing around Year 4 (doc 0
 - **Removed packs:** an unlock row from a removed pack is kept but hidden, as discovery keys are (doc 12).
 - **Uninstall (S3):** unlock state is mod save data and is simply ignored; learned crafting recipes for missing items are dropped by vanilla (doc 17 test item).
 
-## Data shape
+### Content inventory
+- About **40 unlocks**: 14 apparatus and the Circle Sigil, 4 tools and upgrades, 1 capacity, 3 Lab tiers, 12 NPC arrivals, 6 hint channels, 4 ley-node reveals, the Great Work and a few features.
+- **8 workshop areas** (the Entrance Hall plus 7 rooms) and the Great Work Chamber; **25 bundles** (placeholder contents above).
+- **9 restoration scenes** (one per room plus the hall and the finale) and about 12 arrival scenes or letters (doc 20 writes them).
+- Crafting recipes for every apparatus and tool, with costs: early apparatus cost only vanilla items (Clay, Refined Quartz, Copper Bar, Stone); later ones use Saxum, Vitrum and metals (doc 13).
+
+### Balance hooks
+Doc 06 reads the map as a **pace report**, and the sweep also runs the **bundle critical-path check** (§3): for each bundle slot, the earliest unlock set that makes it reachable must be available when the slot's room opens. The pace report covers, for each season at a diligent pace, which recipes are reachable, the gold per tile-day of the best reachable route against the vanilla machines a player has by then (kegs and jars early), the Aether a player can gather against what that season's content asks for, and the number of hand actions per day the season's setups need (doc 16's quarter-day budget). Placeholders to tune: bundle contents and rewards, apparatus crafting costs, Hesper's heart threshold for the Ley Tap, Lark's discovery count, and skill-level unlocks.
+
+## Technical
+
+### Data shape
 All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, with `FormatVersion`, namespaced IDs and doc 12's "disable the row, never crash" rule.
 
 | Asset | Kind | Key fields |
@@ -178,19 +191,10 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 
 **Derived, never stored:** recipe reachability per season (from apparatus unlocks, input sources and conditions), the codex Unlocks page, and the sweep's pace report.
 
-## Content inventory
-- About **40 unlocks**: 14 apparatus and the Circle Sigil, 4 tools and upgrades, 1 capacity, 3 Lab tiers, 12 NPC arrivals, 6 hint channels, 4 ley-node reveals, the Great Work and a few features.
-- **8 workshop areas** (the Entrance Hall plus 7 rooms) and the Great Work Chamber; **25 bundles** (placeholder contents above).
-- **9 restoration scenes** (one per room plus the hall and the finale) and about 12 arrival scenes or letters (doc 20 writes them).
-- Crafting recipes for every apparatus and tool, with costs: early apparatus cost only vanilla items (Clay, Refined Quartz, Copper Bar, Stone); later ones use Saxum, Vitrum and metals (doc 13).
-
-## Tech hooks
+### Tech hooks
 - **Flags and conditions:** our `VALLEYOPUS_UNLOCKED <Id>` GSQ, plus the mirrored mail flags, so plain CP data (Robin's `Data/Buildings` `BuildCondition`, shop entries, `Data/Characters` `UnlockConditions`, events, dialogue) can test an unlock without C#.
 - **Bundles:** our own bundle menu, not Unlockable Bundles (doc 09 §10). Its progress lives in host save data with the rest of farm state.
 - **Crafting recipes** are per player in vanilla: a C# day-start and on-connect pass grants every unlocked recipe to every player.
 - **Base-game gates:** vanilla mail flags and world state for the CC and Joja milestones (to verify, doc 10), wrapped in one GSQ per gate so routes never leak into data.
 - **The workshop map:** the rooms are areas of one screen-sized map that change on restoration (CP map patches keyed on our flags), like the CC's rooms (§2).
 - **1.7:** nothing here depends on 1.7 changes.
-
-## Balance hooks
-Doc 06 reads the map as a **pace report**, and the sweep also runs the **bundle critical-path check** (§3): for each bundle slot, the earliest unlock set that makes it reachable must be available when the slot's room opens. The pace report covers, for each season at a diligent pace, which recipes are reachable, the gold per tile-day of the best reachable route against the vanilla machines a player has by then (kegs and jars early), the Aether a player can gather against what that season's content asks for, and the number of hand actions per day the season's setups need (doc 16's quarter-day budget). Placeholders to tune: bundle contents and rewards, apparatus crafting costs, Hesper's heart threshold for the Ley Tap, Lark's discovery count, and skill-level unlocks.

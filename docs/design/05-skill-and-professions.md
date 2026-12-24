@@ -2,18 +2,20 @@
 
 Depends on: 01, 02, 04, 06, 12, 13, 14, 15 · Feeds: 06, 09, 11, 16, 17, 18
 
-## Purpose
+## Product
+
+### Purpose
 The Alchemy skill rewards the player for doing alchemy by hand and paces the two disciplines: level 5 picks a side (Tobin's engineered lines or Oriel's grand rituals) and level 10 deepens it or bridges to the other side. It serves pillar 1 (two separate axes, with the interesting choices where they meet), discovery over shopping (levels open means, never recipes), and the safety rules for Walk of Life resets. XP is one progression track among several: discovery, the codex, workshop restoration and NPC hearts keep going after level 10.
 
-## Player-facing spec
+### Player-facing spec
 - The skill appears in the skills page like a vanilla skill, with its own icon and level-up screen. Each level-up names what it opened (a Satchel tab, a Lens upgrade).
 - **XP comes mostly from hand alchemy:** discovering things, collecting by hand, triggering rituals, assaying and failed experiments. Automated setups still give some XP, but less than doing the work by hand. A failed Table attempt still gives a little XP, so experimenting never feels wasted.
 - **Level 5:** choose **Mechanist** (engineered) or **Mystic** (arcane). **Level 10:** choose a deepening perk or a bridge perk under the level 5 choice.
 - **Bridges are physical:** each bridge perk rewards putting the two disciplines side by side on the farm (a Boiler beside an altar, engineered machines around a kindled Athanor), so mixing shows up in layouts, not only in numbers. That feeds doc 18's floorplans and doc 04's blended moments.
 
-## Rules & systems
+### Rules & systems
 
-### 1 · XP sources
+#### 1 · XP sources
 | Source | Amount | Notes |
 |---|---|---|
 | First discovery of a recipe | big (placeholder 100, scaled by tier) | Table, apparatus or ritual reveal; once per recipe per player; **none for a recipe a profession granted** |
@@ -26,10 +28,10 @@ The Alchemy skill rewards the player for doing alchemy by hand and paces the two
 
 Hand collection and rituals are the full-rate repeatable sources, and both cost player time against doc 02's quarter-of-the-day budget. Automated output earns a quarter of that, so a large setup helps the skill along without replacing hand work. The level cap of 10 bounds any surplus.
 
-### 2 · Curve and pace
+#### 2 · Curve and pace
 Vanilla thresholds (100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000). Pace targets for a diligent player (doc 02): **level 5 in early Summer** and **level 10 by late Winter of Year 1**. That is about 75 XP a day in Spring and about 160 a day afterwards, a rise that comes naturally as rituals and Tier 2 discoveries open. The sweep tunes the amounts to hit those targets.
 
-### 3 · Skill-level unlocks (adopted from doc 14 §6)
+#### 3 · Skill-level unlocks (adopted from doc 14 §6)
 | Level | Unlock |
 |---|---|
 | 1 | *odd-level convenience, to fill (see Open questions)* |
@@ -52,7 +54,7 @@ Vanilla thresholds (100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000). 
 
 The sweep's pace report (doc 14, Balance hooks) checks guards 1 and 2 for every level and profession recipe, alongside the bundle critical-path check.
 
-### 4 · Professions
+#### 4 · Professions
 Numbers are placeholders. ⚙︎ = Engineered kind, ✦ = Minor arcane kind, ✦A / ✦C = altar and circle (doc 12, doc 13 §3). Specialists (Table, Quarry Crucible, Ley Tap) take no perks.
 
 | L5 | L10 A (deepen) | L10 B (bridge) |
@@ -66,7 +68,7 @@ Changes from v0.5, and why:
 - **Theurgist** read "⚙︎-made inputs". Tagging an item by where it was made splits stacks (items with different mod data don't stack), so it now reads a kindled Athanor nearby.
 - **Hermeticist** read "the planet's day or matching weather". Bonus conditions are already defined per recipe (doc 12 §4), so the perk doubles those instead of adding its own calendar. The grand-ritual batch bonus moved here from Mystic so each L5 has two perks.
 
-### 5 · Combination-safety rules
+#### 5 · Combination-safety rules
 A player may own **all six** professions through Walk of Life resets. To keep that safe:
 1. **Perks only add, never forbid.** No perk removes a capability or blocks a machine. Caps and automation classes are properties of apparatus kinds, never of professions.
 2. **Perks never change an existing setup**. A perk may improve the result of a recipe that already matched (speed, quality, yield, batch size, power reach), lower a cost (catalysts, fuel), or **grant a new recipe**. A granted recipe obeys the uniqueness rule like any other (doc 13 §1a): its inputs plus apparatus plus adjacency overlap no existing recipe, so no machine already running switches output when a profession is taken. Perks read neighbours only as bonuses, the way adjacency Bonus conditions do, and the wait-idle rule (doc 12) holds under any set of professions.
@@ -88,12 +90,22 @@ A player may own **all six** professions through Walk of Life resets. To keep th
 | Circle batch size | Hermeticist | Circle Sigil base | multiply |
 | Power reach | Mechanist | Boiler N, Coil charges (doc 13) | add |
 
-### 6 · Whose perks apply
+#### 6 · Whose perks apply
 - **Hand load:** the player who loaded the machine. **Chain or Automate load:** the machine's owner, the player who placed it.
 - **Ritual trigger:** the triggering player's perks (catalyst saving, trigger radius, quality). Altars set off by the Mystic radius use that same player's perks.
 - XP goes to the acting player; a farmhand's action never credits the host. XP from automated output goes to the machine's owner while they are in the game, and is not banked while they are away.
 
-## Data shape
+### Content inventory
+- One skill, 10 levels, 6 professions, 13 perks (above). **One signature recipe per profession**, six in all, granted on choosing the profession. Any level-up recipes are optional extras. Rows come in the content pass.
+- Four odd-level conveniences to name (levels 1, 3, 7, 9).
+- Art: a skill icon and 6 profession icons (doc 21). Text: level-up lines and profession descriptions, in i18n from the start.
+
+### Balance hooks
+Doc 06 reads: XP per day at a diligent pace against the L5 and L10 targets; gold per tile-day with and without each profession; the all-six case against the 150% ceiling; the hand-time share of a Mystic altar setup with and without the trigger radius. Placeholders: every XP amount, every perk value, the speed clamp.
+
+## Technical
+
+### Data shape
 | Table | Kind | Fields |
 |---|---|---|
 | Level-up recipes | CP data | doc 14 `Unlocks` rows with `Source.Type = SkillLevel` and a `Grants` entry of a new type, Recipe, recorded as known |
@@ -106,18 +118,10 @@ A player may own **all six** professions through Walk of Life resets. To keep th
 
 In 1.0 the six profession rows are fixed, but every perk value and XP amount is data the sweep can rewrite. Content-pack professions are 2.0.
 
-## Content inventory
-- One skill, 10 levels, 6 professions, 13 perks (above). **One signature recipe per profession**, six in all, granted on choosing the profession. Any level-up recipes are optional extras. Rows come in the content pass.
-- Four odd-level conveniences to name (levels 1, 3, 7, 9).
-- Art: a skill icon and 6 profession icons (doc 21). Text: level-up lines and profession descriptions, in i18n from the start.
-
-## Tech hooks
+### Tech hooks
 - **SpaceCore** `Skills.RegisterSkill`: levels, professions, the level-up menu and multiplayer sync. The choice at 5 and 10 uses SpaceCore's two-option menu.
 - **Perk evaluation** lives in the one resolver behind `OutputMethod` (docs 12, 13): when it computes speed, quality, fuel use and batch size, it asks a small perk service for each variable's total, which applies the combine table. Ritual triggers call the same service.
 - **Automated XP:** the resolver credits `AutoCollect` XP to the owner when a chain or Automate takes output, using the same hook that applies the owner's perks.
 - **Speed** sets the machine's `MinutesUntilReady` at load, so Automate and chaining see ordinary machines.
 - **Risks:** confirm whether SpaceCore custom-skill XP feeds 1.6 Mastery XP (default if not: it doesn't, and nothing else changes); confirm Walk of Life's resets see SpaceCore professions; the all-six fixture joins the test suite (doc 17).
 - **1.7:** no known migration beyond SpaceCore's own.
-
-## Balance hooks
-Doc 06 reads: XP per day at a diligent pace against the L5 and L10 targets; gold per tile-day with and without each profession; the all-six case against the 150% ceiling; the hand-time share of a Mystic altar setup with and without the trigger radius. Placeholders: every XP amount, every perk value, the speed clamp.

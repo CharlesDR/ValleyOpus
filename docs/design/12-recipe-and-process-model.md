@@ -2,10 +2,12 @@
 
 Depends on: 01, 03, 03a, 03b, 04, 07 · Feeds: 03/03a (data shape, apparatus column), 05, 06, 07, 09, 13, 14, 15, 17
 
-## Purpose
+## Product
+
+### Purpose
 One model for everything that turns items into other items: decomposition into Primes, combination at the Experiment Table, apparatus and ritual recipes, quality stages, conditions, residue, and the discovery state that gates automation. Every other system reads or writes it, so this doc fixes its **shape**; names, numbers and exact recipes stay content. It serves pillar 1 (mechanical and arcane routes are two kinds of recipe over the same data), pillar 2 (everything decomposes by context tag), pillar 4 (discovery is keyed per recipe, and automation only runs discovered ones), and the extensibility promise in doc 01 (content packs add Primes, substances and recipes as rows, never code).
 
-## Player-facing spec
+### Player-facing spec
 The model is invisible; the player meets it through four touchpoints:
 1. **Decomposing.** Any item goes into a decomposing apparatus and comes out as a few Prime items plus a little Caput Mortuum. The same item always gives the same profile; better apparatus or routes shift the yield and residue, not the profile.
 2. **Experimenting.** Two (later three) items or substances go on the Experiment Table. A defined combination plays the anticipation beat, reveals the result and records the recipe. An undefined one gives residue, a tiny bit of XP, and marks that combination "tried" so it's never repeated by accident (doc 07).
@@ -14,9 +16,9 @@ The model is invisible; the player meets it through four touchpoints:
 
 **Failure state:** never a total loss. An undefined experiment gives residue. A ritual triggered under partly wrong conditions (where its recipe allows it) gives a lower stage plus extra residue. A machine never accepts inputs for a recipe it can't run, so automation can't waste materials.
 
-## Rules & systems
+### Rules & systems
 
-### 1 · The things in the model
+#### 1 · The things in the model
 | Record | What it is | Is it an item? |
 |---|---|---|
 | **Prime** | one of the base essences (eight by default) | always (R4), held in the Satchel |
@@ -29,7 +31,7 @@ The model is invisible; the player meets it through four touchpoints:
 
 Vanilla items are never redefined. They take part as **inputs** (by item ID, context tag or category) and occasionally as **outputs** (e.g. a recipe that yields a vanilla gem).
 
-### 2 · Decomposition
+#### 2 · Decomposition
 Decomposition is a single built-in rule rather than a recipe per item, because it has to work on every vanilla and modded item.
 1. **Profile.** Sum the Prime weights of every context tag and the category the item carries (tag-weight table). If nothing matches, use the category default; if the category has none, the global default. Normalize to 1. Drop Primes below a readability threshold (placeholder 10%) and renormalize, so profiles stay short.
 2. **Overrides win.** An item override pins the profile, the yield, or both. Integration packs (SVE, RSV, East Scarp, Alecto) live here.
@@ -39,7 +41,7 @@ Decomposition is a single built-in rule rather than a recipe per item, because i
 6. **Aether is gated.** Only tags on the explicit Aether source list (prismatic shard, solar and void essence, legendary fish, Mr. Qi items, ley nodes) carry Aether weight; the category defaults never do.
 7. **ValleyOpus items** decompose by a pinned override at a loss; Caput Mortuum refuses decomposition (doc 15 §6). Hand-made-only items and capstones refuse decomposition.
 
-### 3 · Recipes
+#### 3 · Recipes
 A recipe is one row. Its inputs are a **multiset**: order never matters, and each input is an **ingredient spec**:
 - an exact item ID (a Prime, a substance, or a vanilla item), or
 - a context tag or category (`category_fish`, `color_red`, `flower_item`), so modded items work without patches,
@@ -61,14 +63,14 @@ Condition snapshots are taken **when inputs are loaded** for apparatus (matching
 
 **Input counts.** The Table's capacity is data (2, then 3 after the workshop unlock). Recipes with more inputs than the current capacity are not attemptable; the codex shows them as "needs a larger table" once hinted.
 
-### 4 · Conditions
+#### 4 · Conditions
 A condition is a named record with a **kind** and a **use**:
 - **Kinds:** a GSQ (weekday, season, weather, time, location, festival); a ValleyOpus GSQ we register in C# (moon phase, planetary day or hour, darkness, ley node, inside a Lab of tier ≥ N, discovered); **adjacency** (a neighbour with a tag, in a direction set, within the 4 or 8 tile setting); **catalyst** (extra consumed items, or Shades from a Gloam Lantern); **power** (adjacent Vapor, Fulgur or a Flamma Viva lamp state).
 - **Uses:** **Required** (the recipe won't run without it), **Bonus** (adds quality steps, yield or speed when met), or **Variant** (selects a different recipe; per A2 that's only for named products, which are then separate recipe rows sharing inputs, with the Variant condition as their extra Required condition, while the base row requires its negation, so the two never both match). **For automatable recipes, a Variant may only use player-controlled conditions** (neighbour state, catalyst, location). Weekday, weather, season, moon and time may only gate or add a Bonus there, so an automated line never changes output with the environment (doc 13 §1a). Environmental Variants are for hand-triggered and hand-made recipes. On a day a gate isn't met, an automated machine **waits idle**: it refuses inputs and makes nothing, not even residue.
 
 Conditions are referenced by ID, so the same "Monday" or "beside a heat source" record is reused everywhere and the codex can show "?" for an undiscovered neighbour effect. Doc 04's **mode switches** (an Alembic dissolves *Cold* and distills *Heated*) are two recipes on the same apparatus whose neighbour states don't overlap (doc 13 §1a).
 
-### 5 · Quality stages
+#### 5 · Quality stages
 Each recipe has a **quality rule**:
 - **Base mode:** `Fixed` (a set stage), `InheritMin` (the lowest input quality, the default for engineered lines), `InheritAverage` (rounded down), or `Advance` (input quality + N; for stage-advancing rituals).
 - **Modifiers**, all additive with one clamp: met Bonus conditions, catalysts (Sal Fixum prevents a drop; Mercurius Fixus locks the current stage), the Lab tier bonus (doc 18), and perks (doc 05's rule: each perk a distinct variable, shared variables add then clamp).
@@ -79,21 +81,21 @@ Vanilla quality has no stage 3, so `Advance` steps over it (gold → iridium is 
 
 **Primes carry no quality**. An item's quality raises its decomposition yield instead. Quality enters at the substance stage through apparatus, conditions and rituals, which keeps the Satchel to one stack per Prime and makes the arcane route the way to high stages.
 
-### 6 · Processes (multi-stage work)
+#### 6 · Processes (multi-stage work)
 The Great Work is a chain of ordinary recipes, not a special system: a **stage-advance recipe** takes item X at stage *s* and returns X at stage *s+1* (Mode `Advance`). Lapis Philosophorum is Prima Materia advanced through all four stages, then a final hand-made-only ritual whose input spec requires Rubedo. **Process states** (Cauda Pavonis, and the colour stage names) are Process-state substances: codex entries shown in the machine and fired as discovery events (e.g. "first nigredo → albedo advance"), never items. Player-facing text for a stage advance names qualities the vanilla way ("raised to gold quality"), per R1.
 
-### 7 · Twin routes and dark twins
+#### 7 · Twin routes and dark twins
 - **Twin routes:** recipes can share a `TwinGroup` ID. The codex shows a group's mechanical and arcane members side by side, and the sweep compares them. Usually the members share an output and differ in cost, conditions and quality cap; a twin route always shares its output. A group may instead mark a **counterpart pair**: different outputs from different inputs shown side by side, like Electrum (⚙︎) and Rebis (✦A).
 - **Dark twins:** a substance may name its `Polarity` twin. Putrefaction recipes (bright → dark) are ordinary Fermentation recipes with a darkness condition and, for higher tiers, a Shades catalyst.
 
-### 8 · Residue
+#### 8 · Residue
 Each recipe has a **residue rule** with three amounts (count and chance): on success, on a partial ritual (wrong Bonus conditions, or a Required condition the recipe marks as *soft*), and on failure. The Table's undefined-combination residue is a global default. Residue chances use a deterministic seed (day, location, tile, recipe), so reloading or a farmhand's view never changes the result.
 
-### 9 · Hand-made only, gifts and crafting
+#### 9 · Hand-made only, gifts and crafting
 - `HandMadeOnly` on a recipe: Automate and chaining can neither stage nor load it, nor collect its output; only the player loads, crafts or triggers it. Codex counts only hand-made crafts for it (doc 07).
 - Recipes with operation `Craft` compile into vanilla crafting recipes (so Better Crafting and the crafting menu see them), still discovery-gated by our codex.
 
-### 10 · Discovery state
+#### 10 · Discovery state
 Discovery is keyed by **namespaced IDs**, stored once per farm in host save data, and synced to farmhands (doc 07). Keys:
 | Key | Set when | Unlocks |
 |---|---|---|
@@ -106,13 +108,13 @@ Discovery is keyed by **namespaced IDs**, stored once per farm in host save data
 
 Each key records the day and the discovering player for the shared-codex notice. A key whose ID no longer resolves (a removed pack) is kept but hidden, so reinstalling the pack restores it.
 
-### 11 · The per-farm secret recipe
+#### 11 · The per-farm secret recipe
 - Recipes flagged `SecretCandidate` belong to a named **pool**. On a new save, the farm seed (`hash(game unique ID, reroll count)`) picks the pool's set number of recipes (1–2) for this farm. Unpicked candidates are **disabled**: the resolver ignores them and the Table treats their inputs as undefined.
 - The pick and the re-roll count live in the farm's codex data, so every player shares it.
 - Hesper's almanac and readables reference the picked recipe by ID, so hints follow the seed automatically.
 - **Re-roll:** the re-roll ritual (doc 07) increments the count and re-picks. A discovered secret is **replaced** on re-roll, and its codex entry stays as lore.
 
-### 12 · Edge cases
+#### 12 · Edge cases
 - **Multiplayer:** the host is authoritative for discovery and the secret seed; machines resolve recipes where they are, from the same synced data. Seeded residue makes results identical on every screen.
 - **Joja route:** no recipe references a CC-only flag directly; it references unlock flags that doc 14 sets on both routes.
 - **SVE and tie-in mods:** they add tag weights, overrides and, where needed, recipes as pack rows. Tag-based input specs mean most of their items need nothing.
@@ -120,7 +122,21 @@ Each key records the day and the discovering player for the shared-codex notice.
 - **Walk of Life:** perks only touch quality, speed, residue and yield modifiers through the additive-then-clamp rule; no perk adds or removes recipes.
 - **Uninstall (S3):** recipes are data; machines keep only a recipe ID and a snapshot in `modData`, which is inert without the mod.
 
-## Data shape
+### Content inventory
+Placeholder counts for 1.0 (rows, not final names):
+- 8 Primes; 36 Tier 1 recipes (one per cell); about 25 Tier 2 recipes plus their twin routes; 4 Tier 3 routes; 3 putrefaction recipes (dark twins); 3 planetary-metal recipes; about 4 stage-advance recipes (per stage, generic by tag where possible).
+- About 20–30 conditions (weekdays, weather, moon phases, darkness, ley nodes, a dozen adjacency effects, catalysts).
+- Appended vanilla-machine recipes (Furnace accepts Metallum, Keg accepts Vitae for Aqua Vitae; doc 04).
+- One secret pool with about 6–8 candidates, 1–2 picked per farm.
+- A tag-weight table of roughly 60–100 rows plus a default per vanilla category; overrides only where the sweep shows a need.
+No new items are created by this doc; every row's output already exists in doc 03a or 03b.
+
+### Balance hooks
+Doc 06 metrics read straight from this data: GPTD and value per tile and per ingredient use recipe inputs, outputs, times and quality caps; arcane recipes are averaged over a week of conditions. Placeholders to tune in the sweep: `k`, `e`, `QualityBonus`, `Threshold`, `ExchangeRatio`, per-apparatus yield and residue rates, quality caps, Bonus condition sizes, ready times, and residue amounts. The sweep also reports days-per-year per recipe (condition stacking), Prime source diversity from the tag table, and the all-six-professions quality clamp.
+
+## Technical
+
+### Data shape
 All registries are **public Content Patcher assets** under `CharlesDR.ValleyOpus/…`, edited with `EditData`. Each carries a `FormatVersion`. IDs are namespaced (`{{ModId}}_Name`). In our own base CP pack, `{{ModId}}` resolves to the content pack's ID (`CharlesDR.ValleyOpus.CP`), not the C# mod's, so base-pack rows write the `CharlesDR.ValleyOpus_` prefix literally; third-party packs use their own `{{ModId}}_` prefix. Pack references that don't resolve disable the row with a SMAPI warning, never a crash.
 
 | Asset | Kind | Key fields |
@@ -140,22 +156,10 @@ All registries are **public Content Patcher assets** under `CharlesDR.ValleyOpus
 
 **Derived, never stored:** the Tier 1 grid (n Primes give n(n+1)/2 cells; missing pairings are undefined combinations and flagged by the validator), the codex layout, per-recipe "days a year it can run", and the sweep tables.
 
-## Content inventory
-Placeholder counts for 1.0 (rows, not final names):
-- 8 Primes; 36 Tier 1 recipes (one per cell); about 25 Tier 2 recipes plus their twin routes; 4 Tier 3 routes; 3 putrefaction recipes (dark twins); 3 planetary-metal recipes; about 4 stage-advance recipes (per stage, generic by tag where possible).
-- About 20–30 conditions (weekdays, weather, moon phases, darkness, ley nodes, a dozen adjacency effects, catalysts).
-- Appended vanilla-machine recipes (Furnace accepts Metallum, Keg accepts Vitae for Aqua Vitae; doc 04).
-- One secret pool with about 6–8 candidates, 1–2 picked per farm.
-- A tag-weight table of roughly 60–100 rows plus a default per vanilla category; overrides only where the sweep shows a need.
-No new items are created by this doc; every row's output already exists in doc 03a or 03b.
-
-## Tech hooks
+### Tech hooks
 - **Resolver in C#.** One recipe resolver serves the Table, every apparatus, chaining, Automate input acceptance, the codex and Lookup Anything. Approved (details in doc 13): apparatus are `Data/Machines` entries with a C# `OutputMethod` that calls the resolver, and Automate's own generic handler runs them (D25; doc 13 §6.3), so the discovery lock, hand-made-only refusal and ritual staging live in our staging layer, which every loader goes through (doc 09 §5a, §9).
 - **Custom GSQs** registered in C# (`VALLEYOPUS_DISCOVERED`, moon phase, planetary hour, darkness, ley node, Lab tier) so conditions also work inside plain `Data/Machines` rules and other packs' data.
 - **Crafting** recipes compile into `Data/CraftingRecipes`; vanilla-machine rules are appended to `Data/Machines`, never replacing.
 - **Validation at load:** unresolved references, ambiguous matches, missing Tier 1 cells, equivalent-exchange clamps and hand-made-only recipes on automatable-only apparatus are reported in the SMAPI log; a console command dumps the report.
 - **Risks:** resolver cost when Automate polls many machines (cache matches per apparatus and input signature; invalidate on discovery or data reload); `OutputMethod` plus Automate behaviour to verify for locked outputs.
 - **1.7 migration:** 1.7's `Data/ContextTags` and data-model crafting recipes affect only the tag reader and the crafting compiler; the recipe asset itself is ours and stays.
-
-## Balance hooks
-Doc 06 metrics read straight from this data: GPTD and value per tile and per ingredient use recipe inputs, outputs, times and quality caps; arcane recipes are averaged over a week of conditions. Placeholders to tune in the sweep: `k`, `e`, `QualityBonus`, `Threshold`, `ExchangeRatio`, per-apparatus yield and residue rates, quality caps, Bonus condition sizes, ready times, and residue amounts. The sweep also reports days-per-year per recipe (condition stacking), Prime source diversity from the tag table, and the all-six-professions quality clamp.

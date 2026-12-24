@@ -2,12 +2,14 @@
 
 Depends on: 01, 02, 03b, 04, 05, 07, 11, 12, 13, 14, 15, 18 · Feeds: 09 (the architecture plan), 11 (the slice's menus), 17, 20, 21
 
-## Purpose
+## Product
+
+### Purpose
 Every screen, prompt, tooltip and in-world indicator the player meets, and the input model that ties them together. The goal is a mod that is **learnable by looking**: the first evening is playable without a wiki, chaining is understood from the machines themselves, and a heavily invested mid-game day stays near a quarter of the player's time with no busywork. It serves the approachability pillar (gentle failure, readable hints, clock freeze), discovery over shopping (the codex as the recipe browser and the record of every find), internal consistency (one look and one set of verbs for every apparatus) and U1 (controller and split-screen). Multiplayer sync, save storage and the compatibility test matrix are doc 17's; this doc only says what each player sees.
 
-## Player-facing spec
+### Player-facing spec
 
-### The principles every screen follows
+#### The principles every screen follows
 1. **Looks vanilla.** Menus use the game's own frames, fonts, scroll and button sprites, so the mod reads as part of Stardew. New art is limited to icons, machine sprites and a few overlays (doc 21).
 2. **One verb, one meaning.** The same button does the same kind of thing on every apparatus (the interaction model below). A new apparatus never introduces a new control.
 3. **Nothing needs a mouse.** Every action has a controller path; nothing depends on hover alone, since every hover tooltip also appears for the controller's selected tile or slot.
@@ -16,7 +18,7 @@ Every screen, prompt, tooltip and in-world indicator the player meets, and the i
 6. **Say why.** When something refuses (a machine rejects an item, an altar won't trigger, the Table can't make a pair), one line says why and, where the rules allow, what would help.
 7. **No busywork.** No task needs the same menu twice, a walk between buildings to move intermediates, or a trip to check whether something is ready (§17).
 
-### The interaction model
+#### The interaction model
 | Input (keyboard and mouse / controller) | On an apparatus | Elsewhere |
 |---|---|---|
 | **Action** (right-click / A), holding an item | hand-load it (doc 13 §6.1); if the item can't extend the tray toward any recipe here, the machine shakes and says "This doesn't belong here" | vanilla behaviour |
@@ -30,12 +32,12 @@ Every screen, prompt, tooltip and in-world indicator the player meets, and the i
 
 The Satchel is the controller player's home base: holding it gives the light overlay, its grid has a codex button and a full-overlay toggle, and its picker loads machines. A controller player never needs a keybind they don't have.
 
-### The first evening, as the player sees it
+#### The first evening, as the player sees it
 The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock frozen, skippable after the first view); the quest log entry for *Take it apart*; the Satchel's tooltip and its first "+2 Ignis" HUD notice; the Athanor tooltip ("Decomposes: any item"); the Table menu and its anticipation beat; the first toast; the codex opening once to the Tier 1 grid (skippable). Every one of these screens is a slice screen (§2) and must work on a controller in the first build.
 
-## Rules & systems
+### Rules & systems
 
-### 1 · Screen inventory
+#### 1 · Screen inventory
 | Screen | Kind | Slice | Owner of its rules |
 |---|---|---|---|
 | Experiment Table menu | custom menu | ✓ | doc 07, doc 12 §3 |
@@ -54,7 +56,7 @@ The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock froz
 | Residue divination | bundle-board panel | — | doc 07 |
 | Familiar door hover, greeting, gifts | tooltip, vanilla dialogue | — | doc 18 |
 
-### 2 · Shared building blocks
+#### 2 · Shared building blocks
 - **Element icons and colours.** Every Element has one icon and one colour (`Primes.Color` for Primes); every list, grid, profile bar and overlay tint uses them. The icon carries the Element's rune, so identity never rests on colour alone (placeholder art per the art-sources notes; commissioned art per doc 21).
 - **Kind marks.** ⚙︎ engineered, ✦ arcane, both marks for blended machines; shown after every apparatus name in tooltips and the codex, matching doc 13's `FeedbackStyle`.
 - **Silhouettes.** An unknown item, recipe or unlock is its icon filled flat in a dark tint, with "?" for its name. A silhouette may carry one hint line when a hint channel has revealed it (`hint:` set).
@@ -62,7 +64,7 @@ The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock froz
 - **Status icons** (small, top-right of a machine sprite, never more than one at a time, in this priority): locked "something new inside" sparkle → ready bubble (vanilla) → staged glow (altars) → waiting icon (a gated recipe waiting idle for its day, weather or moon; doc 12) → no-fuel icon → nothing. The sparkle and the ready bubble look clearly different, since one means "collect by hand to discover".
 - **The one-line reason.** Refusals, waits and failures use one i18n line drawn from a small fixed set (missing apparatus, missing neighbour state, wrong day, wrong weather, wrong moon, no fuel, output locked, hand-made only, not discovered yet), so the wording is consistent everywhere.
 
-### 3 · The Experiment Table menu
+#### 3 · The Experiment Table menu
 **Layout.** A vessel in the middle with **two input slots** around it (three once the Library is restored: the third slot fades in with a short flourish the first time). Below it, the player's inventory with a Satchel tab beside it, so both sources are one press away. To the right, a **result panel** and a **Combine** button. Above the vessel, a **neighbour line** naming the Table's current neighbour state ("Beside: a charged Lightning Coil (East)"), since the Table respects neighbours (doc 13 §5).
 
 **Before Combine**, the result panel already tells the player what the press will do, so nothing is wasted by accident:
@@ -83,7 +85,7 @@ The panel never reveals an unknown recipe before Combine; it only reflects what 
 
 **Controller.** The cursor starts on the first empty slot; A on an inventory item places it in the next empty slot; A on a filled slot returns it; Y is Combine; the shoulder buttons switch between inventory and Satchel.
 
-### 4 · The Reagent Satchel
+#### 4 · The Reagent Satchel
 **Tooltip** (hovering the Satchel in the toolbar or inventory): a compact grid of the contents with counts, in the sort order of doc 03b rule 5, capped at three rows with "+12 more" when longer. The icon shows a fill state and a count badge (types held / capacity).
 
 **Grid** (Action or Use tool while holding it): a chest-style menu with doc 03b's three category tabs (**Essences**, **Substances**, **Products**) along the top, the player inventory below, a **codex button** and a **full-overlay toggle** in the corner (§6). Items move by click or drag exactly as in a chest; shift-click (or the controller's Y) moves a whole stack. Capacity counts **item types** across all tabs (≈24 at the start). A full Satchel shows its badge in red and the "+3 Ignis" notice says "Satchel full: to your inventory" instead.
@@ -99,7 +101,7 @@ The panel never reveals an unknown recipe before Combine; it only reflects what 
 
 **HUD notice.** "+3 Ignis" with the item icon, merged for pickups within about two seconds ("+3 Ignis, +1 Aqua"), toggle in GMCM (doc 03b).
 
-### 5 · Machines: tooltip, tray view and in-world indicators
+#### 5 · Machines: tooltip, tray view and in-world indicators
 **Tooltip**, in a fixed order so every apparatus reads alike; lines that don't apply are omitted:
 1. Name and kind mark ("Alembic ✦").
 2. **Status:** Empty · Loading (1 of 2 inputs) · Processing (2h 10m) · Ready · Something new inside (collect by hand) · Staged (trigger by hand) · Waiting: the recipe runs on Sundays (or another one-line reason, §2).
@@ -117,7 +119,7 @@ The panel never reveals an unknown recipe before Combine; it only reflects what 
 - **Sprites show direction**: an intake on the West face and a spout on the East face of every ValleyOpus machine, in both art styles and in placeholder art (doc 13 §7, doc 11).
 - **Feedback styles** when a cycle completes: arcane glow and shimmer, engineered clunk and steam puff, blended machines both (doc 07).
 
-### 6 · Chaining visual aids (doc 13 §7)
+#### 6 · Chaining visual aids (doc 13 §7)
 **Live links.** While an item passes between two machines, or between a machine and its South chest, a short flowing-particle line runs along the link for about a second, in the moving item's Element colour. GMCM can turn the particles off.
 
 **The chain overlay** has two levels:
@@ -138,7 +140,7 @@ Link states use shape as well as colour: solid arrow (working), dashed (idle), �
 
 **Teaching moment** (doc 02, doc 13): Tobin's first-line lesson turns the full overlay on for the scene, has the player place three machines in a row, and ends with a one-line card naming the overlay key and "or hold your Satchel".
 
-### 7 · The codex
+#### 7 · The codex
 **Opening it.** The codex key, the button in the Satchel grid, or the bookstand in the Entrance Hall. It opens on the last page viewed (per player), except for the one-time auto-open on a tier's first discovery (doc 07).
 
 **Pages**, in this order (doc 07's `Codex/Pages` groups; pack pages slot in by `SortOrder`): Primes · Tier 1 grid · Tier 2 · Dark twins · Metals · Great Work · Apparatus · Places · **Unlocks** (doc 14) · **Notes**. The shoulder buttons (or tabs on the left edge) move between pages; pages with nothing discovered yet still show, filled with silhouettes, so the scope is visible from day one.
@@ -160,7 +162,7 @@ Link states use shape as well as colour: solid arrow (working), dashed (idle), �
 
 **Controller.** The d-pad moves between cells, A opens an entry, B goes back, X opens search, the shoulders change page.
 
-### 8 · Celebrations and notices
+#### 8 · Celebrations and notices
 **Toasts** use the vanilla HUD message area (bottom left): icon, name, one flavour line. Discoveries within about two seconds merge into one "3 new discoveries" toast that opens the codex Notes or grid on click. Other players see a quieter one-line notice ("Alex discovered Vapor") without the sound (doc 07).
 
 **Hold-up pose and sound** use vanilla's hold-up-item path for firsts that matter (first Tier 2, first dark twin, capstone items).
@@ -173,14 +175,14 @@ Link states use shape as well as colour: solid arrow (working), dashed (idle), �
 
 **HUD notices** (non-celebratory) share one style and merge like toasts: the Satchel pickup notice, "Conjunction Altar is staged" (doc 04), "Learned: Calcinator" for crafting recipes (doc 14), "Your next level arrives in a later build" (slice, doc 11). Never more than three notices stack; older ones fold into "+2 more".
 
-### 9 · Finch's shop (enforces doc 07 layer 4)
+#### 9 · Finch's shop (enforces doc 07 layer 4)
 Finch's shop is the vanilla shop menu, so buying feels like any travelling merchant.
 - A curiosity's item **Description** is a generic line ("A curiosity from the road. Its secret is for its owner."). The **hint text** is a separate i18n key, never in the item data.
 - Our tooltip code appends the hint text only when the item is **owned**: in the player's inventory, the Satchel, a chest, or as its codex Notes entry. A shop's for-sale list is never "owned", so neither vanilla's shop tooltip nor a mod that reads the item's description (Lookup Anything on the shop stock) can show it.
 - **Never a hint for something already known**: Finch stocks a curiosity only if its hint's target is still undiscovered (no `recipe:` key for a recipe target, no `item:` key for an item target). If the farm discovers the target while the curiosity is still on sale, it leaves his stock and an undiscovered one takes its place, so he never sells a hint that points at something the player already knows.
 - Buying one sets its `hint:` key, so it joins the Notes page at once and is never sold as new again by divination.
 
-### 10 · The bundle board (doc 14)
+#### 10 · The bundle board (doc 14)
 - **Layout**: the board looks like vanilla's bundle menu: an overview of the open rooms' bundles, then a page per bundle with its slots. Like the CC's, a room's bundles appear only once the room is open (doc 14 §2), so the board never shows rooms that aren't open yet and never spells out the order. In the slice only the Furnace Room's bundles appear (doc 11).
 - **Rewards stay hidden** until a bundle is complete, as in vanilla.
 - **A shining particle effect** on the board, so it's obvious the player should look at it.
@@ -188,27 +190,27 @@ Finch's shop is the vanilla shop menu, so buying feels like any travelling merch
 - **Residue divination** (from the Library): a panel on the board lists the hints divination can buy, each as its target's silhouette with its residue cost, plus "Surprise me" at the lowest cost. **Bulk surprise**: once the farm has divined 5 times, "Surprise me" gets a count selector from 1 to 10, priced at that many times the single cost, and each hint is drawn without repeats from the hints not yet shown (`hint:` unset). If fewer hints are left than the count asked for, the selector stops at what is left. Buying plays a small smoke flourish and adds the hint to the Notes page.
 - **Framework:** the board is our own menu, not Unlockable Bundles (doc 09 §10), so the Element silhouettes and the divination panel are all part of it.
 
-### 11 · The Assayer's Lens
+#### 11 · The Assayer's Lens
 - **On an item:** a small panel with the item's Prime profile as coloured bars with Element icons, and the codex entry it opened. The first time only, it sets `assay:` (doc 12 §10).
 - **Elements in tooltips**: once the intro has played, an item's tooltip shows a row of Element icons for every Element in it that the farm has discovered, as **icons only, with no amounts**, plus one **"?"** icon in the same style when at least one of its Elements is still undiscovered. **Assaying** the item adds the units and clears the "?", so the row becomes its full profile (doc 12 §10). Key items get no row: tools, quest items and irreplaceable items. GMCM chooses always (default), only while holding the Lens, or never.
 - **On a place or fixture:** a lore box in the vanilla dialogue style, and a toast if it revealed a hint.
 - **Level 4, a whole chest** (doc 05): one panel listing every newly assayed item in the chest with its profile, scrollable.
 
-### 12 · Altars and rituals
+#### 12 · Altars and rituals
 - **Staging:** a staged altar shows its ready glow and, if enabled, the HUD notice (doc 04).
 - **Trigger prompt** (Action on a staged altar): a vanilla question box listing the recipe and each condition with ✓ or ✕ ("Full moon ✓ · Thunderstorm ✕"), then Trigger / Not yet. If a Required condition fails it says what would help ("Hesper's almanac lists the next storm") and the materials stay staged (doc 04). If the recipe allows a partly wrong trigger, the prompt says it will give a lower stage plus residue.
 - **Grand rituals** run for a day or more with a world animation; only their start (under a second) can't be skipped.
 - **The Mystic perk** that triggers nearby staged altars together (doc 05) uses the same prompt, with one row per altar.
 
-### 13 · Skill, Lab and Familiars
+#### 13 · Skill, Lab and Familiars
 - **Skill:** the SpaceCore skills page and level-up screen (doc 05); each level-up lists what it opened. Professions use SpaceCore's two-option menu.
 - **Lab:** the hover Lab mark on apparatus (§5) and the overlay tints (§6). Robin's menu text names the tier's bonus (doc 18).
 - **Familiars:** the Lab door's hover names the bonded Familiar and its element; greeting and gifts use the vanilla talk and gift verbs; a boosted machine sparkles faintly while the Familiar is near (doc 18).
 
-### 14 · Products and buffs
+#### 14 · Products and buffs
 Products follow doc 15 with no new UI beyond the **Uses** line in tooltips and the codex, and the **Apply** prompt for non-edible products, which reuses vanilla's eat prompt. Buffs, including the custom ones, use the vanilla buff bar with an icon, timer and tooltip.
 
-### 15 · GMCM options
+#### 15 · GMCM options
 Grouped as the GMCM page shows them. **Per player** options are saved locally; **farm** options are the host's (their sync is doc 17's).
 | Group | Option | Default | Scope | Slice |
 |---|---|---|---|---|
@@ -231,7 +233,7 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 | | Later knobs from the sweep (prices, yields; doc 06) | the data's values | farm | — |
 | Debug | Verbose logging (doc 11 §6) | off | player | ✓ |
 
-### 16 · Controller and split-screen
+#### 16 · Controller and split-screen
 - **Menus** are built on the vanilla menu base with clickable components and neighbour IDs on every control, so the game's own snapping moves the cursor; every menu sets a default component when it opens. Text entry uses the vanilla on-screen keyboard.
 - **Button map** inside our menus: A select or place, B back, X search (codex) or take back (tray), Y Combine (Table) or move stack (Satchel), shoulders switch tab or page, Start closes. Outside menus, nothing new is bound on the controller by default: the Satchel covers the overlay and codex (§ interaction model).
 - **Selected-tile tooltips:** the machine tooltip follows the controller's grab tile as well as the mouse.
@@ -239,7 +241,7 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 - **Testing:** until Charles can test in game, the controller and split-screen rules above are kept by construction and by code review (every control has neighbour IDs, every menu a default component, nothing reads the mouse directly); in-game checks join the test plan once he can run them (the same deferral covers online co-op, doc 17 §8b).
 - **Two players at one Table** (co-op or split-screen): the Table opens for one player at a time and says "Alex is using this", like a chest. How that is synced is doc 17's.
 
-### 17 · The hand-action budget (doc 02, doc 06)
+#### 17 · The hand-action budget (doc 02, doc 06)
 **The target.** A Stardew day runs 6:00am to 2:00am, about 14 real minutes. A heavily invested mid-game player spends **about a quarter of it, roughly 5 in-game hours, on alchemy**, counting walking to and inside Labs and the workshop, loading, collecting, triggering, Table attempts and menu time. **"Heavily invested" means the top tenth of players**: someone who strongly prioritizes alchemy over other activities, at about the 90th percentile of investment, not a middle-ground player. The reference setup is sized to match (placeholder: Summer to Fall of Year 1, the largest Labs and lines a diligent alchemy-first player has by then, about 30 apparatus and an altar or two; the sweep sets the real size). A typical player spends well under a quarter of the day.
 
 **How it is measured.** The slice report (doc 11 §4) logs per day: hand loads, collections, Table attempts, altar triggers, menus opened, and in-game minutes spent in Labs and the workshop. The sweep (doc 06) compares a representative setup against the target. Spring is hand work and may run higher for a player who chooses it; the target is for the mid-game.
@@ -259,12 +261,12 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 
 **Busywork test** for any new screen or mechanic: if a routine daily task needs the same menu twice, a walk between buildings to move intermediates, or a trip just to check a state, it fails and needs a lever.
 
-### 18 · Strings and readability
+#### 18 · Strings and readability
 - Every string is an i18n key (S4). English sets the length; layouts leave about 40% spare width for longer languages, and long lines wrap rather than shrink.
 - No text in sprites; numbers use the game's own number font and the player's locale.
 - Item names, flavour and reason lines follow doc 03a's naming rule (Latin first, English gloss second) and doc 01's lore rules.
 
-### 19 · Edge cases
+#### 19 · Edge cases
 - **Multiplayer:** all our menus are local to a player; the codex, unlocks and bundle board read the host's farm state (doc 17). Toasts go to the discoverer, quieter notices to everyone else. Clock freeze becomes non-blocking with farmhands (§8).
 - **Joja route:** the bundle board and Unlocks page read doc 14's flags, set on both routes; no screen names the CC.
 - **SVE and tie-ins:** our screens list pack and tie-in content by the same rules (codex pages by `SortOrder`, sort order by doc 03b rule 5); no screen assumes eight Primes or vanilla items only.
@@ -273,7 +275,21 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 - **Uninstall (S3):** only GMCM config and per-player codex view state are ours; nothing in this doc is stored in the save beyond doc 07's codex keys.
 - **Other UI mods:** UI Info Suite 2 and Experience Bars show our skill through SpaceCore; Lookup Anything shows machine state and generic descriptions only (§9); Chests Anywhere does not treat the Satchel as a chest; Better Crafting draws from the Satchel (doc 09). Each is a doc 17 test item.
 
-## Data shape
+### Content inventory
+- **Custom menus:** 5 (Experiment Table, Satchel grid, picker, codex, tray view), plus the divination panel and the Lens panel.
+- **World overlays:** the chain overlay (two levels), live link particles, placement preview, the Lab layout guide.
+- **Icons:** one per Element (with rune), the kind marks, six status icons, the link shapes (solid, dashed, ✕), the pin, about ten reason icons.
+- **Sounds:** vanilla cues where one fits (page turn, hold-up, puff, clunk); a few new ones for the anticipation beat and Cauda Pavonis (doc 21).
+- **Strings:** about 200 UI keys (menus, reasons, notices, GMCM), separate from item and hint text.
+
+### Balance hooks
+- **Hand actions per day** and minutes in alchemy locations (§17), from the slice report, against the quarter-day target.
+- **Divination costs** are shown, not set, here (doc 07, doc 06).
+- Placeholders: the notice merge window (about 2 seconds), the Satchel level 2 increment (+12 types), the stack cap of three notices, particle caps.
+
+## Technical
+
+### Data shape
 | Record | Kind | Fields |
 |---|---|---|
 | Player UI config | GMCM config, per player, local file | the per-player rows of §15, keybinds |
@@ -286,14 +302,7 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 
 The UI adds no save data and no CP asset of its own; it reads the assets of docs 07, 12, 13, 14 and 15.
 
-## Content inventory
-- **Custom menus:** 5 (Experiment Table, Satchel grid, picker, codex, tray view), plus the divination panel and the Lens panel.
-- **World overlays:** the chain overlay (two levels), live link particles, placement preview, the Lab layout guide.
-- **Icons:** one per Element (with rune), the kind marks, six status icons, the link shapes (solid, dashed, ✕), the pin, about ten reason icons.
-- **Sounds:** vanilla cues where one fits (page turn, hold-up, puff, clunk); a few new ones for the anticipation beat and Cauda Pavonis (doc 21).
-- **Strings:** about 200 UI keys (menus, reasons, notices, GMCM), separate from item and hint text.
-
-## Tech hooks
+### Tech hooks
 - **Menus:** subclasses of the vanilla menu base with clickable components for controller snapping; these are UI classes, never saved, so uninstall safety is unaffected.
 - **Tooltips:** our machine tooltip draws on hover through a SMAPI render event; item tooltip lines (profiles, the Finch hint) are appended through a Harmony postfix on the item tooltip path. Link and power lines are computed when the hovered tile changes, from a per-location link graph cached and rebuilt on object placement, removal and location change (doc 13 and doc 18 both list hover cost as a risk).
 - **Overlay:** drawn on the rendered-world event from the cached link graph; particles are temporary sprites, capped per screen.
@@ -302,8 +311,3 @@ The UI adds no save data and no CP asset of its own; it reads the assets of docs
 - **Per-screen state** with SMAPI's per-screen wrapper for everything in the per-screen record.
 - **Risks to verify (doc 09 §14):** controller snapping in a triangular grid and the smallest split-screen viewport (S6, S7, deferred with the in-game controller and split-screen runs); tooltip postfixes alongside UI Info Suite 2 and Lookup Anything; overlay frame time in a full T3 Lab (S9). The hold-up pausing the clock passed in B1 (S5); the bundle menu is settled (D20).
 - **1.7:** nothing here depends on 1.7; menu base classes are stable across 1.6.
-
-## Balance hooks
-- **Hand actions per day** and minutes in alchemy locations (§17), from the slice report, against the quarter-day target.
-- **Divination costs** are shown, not set, here (doc 07, doc 06).
-- Placeholders: the notice merge window (about 2 seconds), the Satchel level 2 increment (+12 types), the stack cap of three notices, particle caps.

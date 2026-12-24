@@ -2,10 +2,12 @@
 
 Parent doc: [03-essences-and-decomposition.md](03-essences-and-decomposition.md) · **Inventory rule:** not every substance below is a carriable item. Many are power, process states or in-machine intermediates. See [03b-item-budget-and-inventory.md](03b-item-budget-and-inventory.md).
 
-## Terms
+## Product
+
+### Terms
 **Element** is the umbrella term for a Prime, a substance, or anything derived from them at any depth. **Prime** and **substance** still name those specific things; "Element" is used when a rule or text covers all of them.
 
-## Naming rule: Latin first
+### Naming rule: Latin first
 - **Every alchemical material** (Primes, substances, compounds, products, metals, residue) is named **Latin or classical first, English gloss second**: **Ignis** (Fire), **Vapor** (Steam), **Sal Marinum** (Brine). The gloss is never another Latin word.
 - In play, the Latin name is the item's display name, and the English gloss appears as its subtitle in tooltips and the codex, so cozy players are never lost. Translations translate the gloss, not the Latin.
 - A name that already *is* the classical term with no useful gloss stands alone (Calx is glossed, Magma, Electrum, Rebis, Azoth and Elixir aren't).
@@ -19,7 +21,7 @@ Sourcing rule: classical alchemy lore plus well-known or moderately well-known m
 
 ---
 
-## Tier 0: the eight Primes
+### Tier 0: the eight Primes
 
 | Prime | Group | Gist | Typical sources (by context tag, see doc 03) |
 |---|---|---|---|
@@ -34,7 +36,7 @@ Sourcing rule: classical alchemy lore plus well-known or moderately well-known m
 
 Design note: no Prime may depend on a single item family (balance rule). Each needs at least 3 independent sources spread across farming, foraging, fishing, mining and animals. Doc 03 holds the sweep plan.
 
-## Apparatus class (doc 12)
+### Apparatus class (doc 12)
 The last column of every table below says how a substance is made, in doc 12's terms: the recipe's **operation**, then the **apparatus kinds** that offer it (doc 12's `Operation` and `ApparatusKinds` fields). Doc 13 decides which BigCraftable or arrangement provides each operation for each kind (A1), so no machine is named here except specialists and vanilla machines.
 
 | Mark | Apparatus kind |
@@ -61,11 +63,11 @@ Rules behind the assignments (proposals; doc 13 can move a row with a reason):
 
 ---
 
-## Tier 1: all 36 pairings of the Primes
+### Tier 1: all 36 pairings of the Primes
 
 Every unordered pair of Primes, including a Prime with itself, yields one Tier 1 substance. That gives a complete, Zaikin-style grid the player can fill in by experimenting. Self-pairs are *purified* forms.
 
-### Self-pairs (8)
+#### Self-pairs (8)
 | Recipe | Substance | Inspiration | Gameplay hook | Apparatus class |
 |---|---|---|---|---|
 | Ignis + Ignis | **Flamma Viva** (Living Flame) | [C] Paracelsus's salamander | *power:* a lamp fuel state for arcane apparatus; never goes out | Calcination · T ✦ |
@@ -77,7 +79,7 @@ Every unordered pair of Primes, including a Prime with itself, yields one Tier 1
 | Mercurius + Mercurius | **Mercurius Currens** (Quicksilver) | [C][OM] | the classic projection agent; Wednesday metal | Distillation · T ⚙︎ ✦ |
 | Aether + Aether | **Quinta Essentia** (Quintessence) | [C] | the "fifth essence"; very rare, used in capstones | Distillation · T ✦A |
 
-### Element × Element (6)
+#### Element × Element (6)
 | Recipe | Substance | Inspiration | Gameplay hook | Apparatus class |
 |---|---|---|---|---|
 | Ignis + Aqua | **Vapor** (Steam) | [LA][C] | *power:* drives Tobin's engineered machines through Boiler adjacency | Distillation · T ⚙︎ (the Boiler) |
@@ -87,7 +89,7 @@ Every unordered pair of Primes, including a Prime with itself, yields one Tier 1
 | Aqua + Aer | **Tempestas** (Weather) | [TC] | weather rituals; links to rain totems | Conjunction · T ✦ |
 | Terra + Aer | **Pulvis** (Dust) | [LA] | sand → glassware for alembics | Calcination · T ⚙︎ ✦ |
 
-### Element × Principle (12)
+#### Element × Principle (12)
 | Recipe | Substance | Inspiration | Gameplay hook | Apparatus class |
 |---|---|---|---|---|
 | Ignis + Sal | **Calx** (Ash) | [C] product of calcination | potash, glaze, cheap fertilizer additive | Calcination · T ⚙︎ ✦ |
@@ -103,7 +105,7 @@ Every unordered pair of Primes, including a Prime with itself, yields one Tier 1
 | Aer + Sulphur | **Miasma** (Smoke) | [C] | smoke: pest control, bee calming, debuff bombs | Calcination · T ⚙︎ ✦ |
 | Aer + Mercurius | **Motus** (Motion) | [TC] | speed buffs; logistics conduits | Conjunction · T ✦ |
 
-### Element × Aether (4): the "bright" celestial substances
+#### Element × Aether (4): the "bright" celestial substances
 | Recipe | Substance | Inspiration | Gameplay hook | Apparatus class |
 |---|---|---|---|---|
 | Ignis + Aether | **Sol** (Sunlight) | [W3][TC][SDV Solar Essence] | light; Sunday/gold | Conjunction · T ✦ |
@@ -111,14 +113,14 @@ Every unordered pair of Primes, including a Prime with itself, yields one Tier 1
 | Terra + Aether | **Vitae** (Life) | [OM][TC Victus] | growth: crops, healing, animal care (care only, never transmutation); the base of plant transmutation | Conjunction · T ✦ |
 | Aer + Aether | **Spiritus** (Spirit) | [TC][W3 Caelum] | spirit: ghosts, the Witch, Junimos | Conjunction · T ✦ |
 
-### Principle × Principle (3)
+#### Principle × Principle (3)
 | Recipe | Substance | Inspiration | Gameplay hook | Apparatus class |
 |---|---|---|---|---|
 | Sal + Sulphur | **Vitriol** (the Green Lion) | [C][W3] | the great solvent of metals; "devours the sun" (dissolves gold) | Dissolution · T ⚙︎ ✦ |
 | Sal + Mercurius | **Mercurius Fixus** (Fixed Mercury) | [C] "fixing the volatile" | Coagulation stage; locks a quality tier in | Coagulation · T ✦ ✦A |
 | Sulphur + Mercurius | **Cinnabaris** (Vermilion) | [C][W3] (cinnabar really is mercury sulfide) | red pigment: a strong **red dye** in vanilla dye pots (doc 15 §8); rubedo catalyst | Conjunction · T ⚙︎ ✦ |
 
-### Principle × Aether (3)
+#### Principle × Aether (3)
 | Recipe | Substance | Inspiration | Gameplay hook | Apparatus class |
 |---|---|---|---|---|
 | Sal + Aether | **Ordo** (Order) | [TC] | structure; machine stability, anti-spoilage | Coagulation · T ✦ |
@@ -127,7 +129,7 @@ Every unordered pair of Primes, including a Prime with itself, yields one Tier 1
 
 ---
 
-## Polarity: the "dark twins"
+### Polarity: the "dark twins"
 
 Three of the bright Tier 1 substances have shadow counterparts. Players get them by **putrefying** the bright form (the nigredo process: fermentation in darkness, inside the Lab, or in the Witch's swamp) or directly from shadow sources (void essence, monster loot, the Witch's Hut).
 
@@ -141,7 +143,7 @@ This gives the Wizard (bright) and the Witch (dark) natural, complementary roles
 
 ---
 
-## Tier 2: notable compounds (selected, ~25)
+### Tier 2: notable compounds (selected, ~25)
 
 Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin routes" (the same output reachable by a mechanical or a magical path) are marked ⚙︎/✦, which illustrates design pillar 1. **Electrum and Rebis** are a **counterpart pair** instead: different outputs from different inputs, shown side by side in the codex (doc 12 §7).
 
@@ -172,7 +174,7 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 
 ---
 
-## Tier 3: the Great Work (capstone substances)
+### Tier 3: the Great Work (capstone substances)
 
 | Substance | Route (proposal) | Inspiration | Role | Apparatus class |
 |---|---|---|---|---|
@@ -183,7 +185,7 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 
 ---
 
-## Colour stages = quality tiers
+### Colour stages = quality tiers
 
 | Stage (design term) | Colour | Stardew quality (on screen) |
 |---|---|---|
@@ -198,7 +200,7 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 
 ---
 
-## Waste residue
+### Waste residue
 
 **Caput Mortuum** ("dead head"): the by-product of reductions and failed experiments. Very low sell price, plus minor uses:
 - low-grade fertilizer (a small chance of quality; the weed-growth tradeoff is dropped, doc 15 §4)
@@ -210,18 +212,18 @@ It refuses decomposition (doc 15 §6). Prices and every product's outside uses: 
 
 ---
 
-## Animal infusions
+### Animal infusions
 The plants-only rule is relaxed slightly for **animal infusions**: tonics fed to a farm animal that change how it lives or what it gives, never what it is. They are hand-made, one per animal, and washed out by Panacea. Guard rails and shape: doc 15 §7a.
 
-## Hand-made only (doc 01)
+### Hand-made only (doc 01)
 **Gifts, quest items and capstones are always hand-made**: through a crafting recipe or, preferably, a ritual. Automate and directional chaining never produce them (doc 04). In this catalog that covers the four Tier 3 substances, Perpetuum Mobile, the Radicula, and any product whose main use is gifting or a quest. The recipe model marks this with a hand-made-only flag (doc 12).
 
-## Combat cap (doc 01)
+### Combat cap (doc 01)
 Combat preparations (Pulvis Pyrius, Venenum coatings, Cinis Phoenicis, combat elixirs) give useful consumables and passive effects, but **none is more impactful than a Combat Mastery trinket**. The sweep benchmarks each against the trinkets (doc 06).
 
 **Delivery:** passive effects come from long-lasting buffs, a couple of rings, and **some trinket-slot items** of our own (alchemical trinkets, e.g. a vial pendant or a smouldering censer). Those sit at the same power level as the Combat Mastery trinkets, not above it. They're ordinary crafted items, not adventure drops, so the item restraint in doc 03b doesn't apply.
 
-## Grid size and discovery pacing
+### Grid size and discovery pacing
 
 - Tier 1 grid: 36 cells with the default eight Primes. Content packs that add Primes grow it (n Primes give n(n+1)/2 cells; doc 03). That's the Zaikin-style "fill the board" goal, visible as a codex grid with silhouettes.
 - Tier 2: about 25 shown here, extensible by content packs.

@@ -2,7 +2,9 @@
 
 This responds to Charles's warning: be careful creating new items, especially monster drops and mine/Skull Cavern finds, because inventory space is already tight.
 
-## Rules
+## Product
+
+### Rules
 1. **Few new monster drops or mine/Skull Cavern finds**. *May relax:* if the Sympathetic Band and Lodestone Cairn (ideas backlog) are approved for mid-game, this rule and doc 01's inventory line can loosen; revisit then (doc 10). The default is still **existing vanilla loot**; new drops and finds are **high-value specialty reagents found only in late-game areas**. **With SVE installed** they appear in SVE's late-game locations; **without SVE** they're grouped into fitting vanilla places instead (Skull Cavern, the Volcano, Ginger Island). Combat and mining reagents otherwise come from vanilla loot (Slime, Bug Meat, Bat Wing, Bone Fragment, Solar Essence, Void Essence, Cinder Shard, ores, geodes, minerals) through context-tag decomposition. Ivo's bounties count **kills** or ask for **vanilla** drops.
 2. **Forage is not restricted**. New forage is fine where it serves the design, though **Ley Taps** (doc 04) stay the main source of location-specific Primes. **Hidden alchemy areas still get no forage of their own**; they host rare ley nodes and lore.
 3. **Not every substance is an item.** Each entry in doc 03a is classed as one of:
@@ -14,7 +16,7 @@ This responds to Charles's warning: be careful creating new items, especially mo
 
 5. **Inventory sort order**: vanilla Organize and the common sort mods put alchemy items in this order: **base Primes first, then substances by tier, then endgame Elements last**, alphabetical within each group. The sort keys behind it follow doc 09's ID rule (stable string IDs with no order; separately spaced sort keys). **Spike S11 (B1) settled the key:** those sorters sort by the item's internal `Name`, so each item's internal Name is `CharlesDR.ValleyOpus_<sortkey>_<Latin>` with spaced numeric sort keys: Primes in the 1000 block, Tier 1 substances 2100, Tier 2 2200, Caput Mortuum 2500, endgame Elements 9000 (doc 09 §11). Display names come from i18n. Item IDs stay `CharlesDR.ValleyOpus_<LatinPascal>` (e.g. `CharlesDR.ValleyOpus_FlammaViva`), permanent from build `alpha.2`. Consumable and fertilizer products sit in other vanilla categories (Artisan −26, Fertilizer −19), so they sort with those categories, not with reagents.
 
-## Reagent Satchel spec (draft)
+### Reagent Satchel spec (draft)
 Inspired by Minecraft's bundle (hover to see contents), with a proper menu.
 - **Seeing contents:** hovering the satchel shows a tooltip listing its contents with counts. Right-click (or the use-tool button) opens a chest-style grid with tabs (Essences, Substances, Products). The icon shows a fill state and a count badge.
 - **Putting items in:** while the satchel is in the inventory, ValleyOpus **reagents** (Primes and recipe inputs) picked up from machines, drops or Ley Taps go into it automatically; finished products whose main use is outside the mod (food, fertilizer, combat, gifts) go to the main inventory instead (doc 15), with a small "+3 Ignis" HUD notice (GMCM toggle). Items can also be dropped onto it, chest-style. It accepts only items tagged `valleyopus_reagent`.
@@ -25,7 +27,7 @@ Inspired by Minecraft's bundle (hover to see contents), with a proper menu.
 - **Automate:** never reads the satchel; chest-fed lines are unaffected.
 - **Compatibility to test:** Chests Anywhere, Lookup Anything, Convenient Inventory-style mods, and controller UI.
 
-## Item census (estimate, to refine)
+### Item census (estimate, to refine)
 - 8 Primes (items)
 - ~12 bottled Tier 1 substances; the other ~24 Tier 1 substances are power, process states or in-machine only
 - ~15 Tier 2 products with outside uses (elixirs, fertilizers, bombs, coatings, glass); doc 15 lists them by family

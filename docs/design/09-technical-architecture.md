@@ -2,15 +2,17 @@
 
 Depends on: 00, 01, 03, 03a, 03b, 04, 05, 07, 11, 12, 13, 14, 15, 16, 17, 18 · Feeds: execution planning, every build, 19, 20, 21
 
-## Purpose
+## Technical
+
+### Purpose
 This is the architecture plan the critical path (doc 00) gates on. It turns the shapes fixed in docs 03–18 into one buildable design: which projects and packs exist, which code runs where and when, how data flows from Content Patcher rows into the game, how state is saved and synced, which framework and Harmony touchpoints we take on, and which risks the first build must prove. It serves the multiplayer-safe, safe-to-uninstall and extensible promises (doc 01) and Charles's rule of testing from the first commit (doc 11 §6). **It adds no gameplay rules.** Where this doc and an owning doc disagree on a rule, the owning doc wins and this doc is corrected; where they disagree on how something is built, this doc wins.
 
-## Player-facing spec
+### Player-facing spec
 None of its own. Players meet this architecture only through what docs 07, 13, 16 and 17 already specify: machines that behave like vanilla machines, co-op that just works, saves that survive updates and removal, and other mods left intact.
 
-## Rules & systems
+### Rules & systems
 
-### 1 · Shape in one picture
+#### 1 · Shape in one picture
 ```
  Content Patcher packs                 C# mod (SMAPI)                               Game
  ─────────────────────                 ─────────────────────────────────────        ─────────────────
@@ -27,7 +29,7 @@ Three rules hold everywhere:
 2. **One entry point per question.** "Can this item go in here?", "what does this tray make?", "is this discovered?", "what is this perk's total?" each have exactly one implementation, used by hand loading, the Satchel picker, chaining, Automate, the codex and tooltips alike (doc 12 §12).
 3. **Vanilla shapes at rest.** Everything saved is a vanilla object, a `modData` string, a vanilla global inventory or our host save envelope. Nothing we save needs our code to deserialize except the envelope, which is plain JSON.
 
-### 1a · Vanilla first, then widely used frameworks
+#### 1a · Vanilla first, then widely used frameworks
 **Rule.** Before any subsystem builds its own mechanism, it uses, in this order: (1) a base-game system or data asset, (2) a widely used framework we already depend on (SpaceCore, Content Patcher), (3) a widely used optional framework, and only then (4) our own code. The goal is compatibility: a mod that changes friendship gains, gift tastes, machine speed, prices, buffs, quests or skill XP should change ours too. Our own code is allowed only where nothing standard fits, and the reason is recorded in the table below. A new subsystem adds its row here first.
 
 | Area | What we use | Status |
@@ -54,7 +56,7 @@ Three rules hold everywhere:
 | Codex, hints, discovery | our own | own: no base-game equivalent |
 | Recipe resolver, adjacency, chaining, rituals, ley nodes, Shades | our own | own: these are the mod's new mechanics |
 
-### 2 · Repository and packaging
+#### 2 · Repository and packaging
 ```
 ValleyOpus/
   src/
@@ -78,7 +80,7 @@ ValleyOpus/
 | **[CP] ValleyOpus** | Content Patcher pack | registry rows (docs 03, 05, 07, 12–15, 18), authored vanilla rows (`Data/Objects`, `Data/BigCraftables`, `Data/Buildings`, `Data/Furniture`, `Data/Trinkets`, shops, mail, events, NPCs, schedules, dialogue, gift tastes), maps, sprites, content strings in `i18n/` |
 | **Integration packs** | CP, `HasMod`-gated | tag weights and overrides for the tie-in's items, gift tastes, dialogue, small events, ley nodes in the tie-in's own areas (doc 17 §7a) |
 
-### 3 · Layers and modules
+#### 3 · Layers and modules
 **The engine** (`ValleyOpus.Engine`, pure C#):
 
 | Module | Owns | Owning doc |
@@ -124,7 +126,7 @@ ValleyOpus/
 
 Dependencies run one way: `UI` → adapter services → `Engine`. No engine type references the adapter, and no UI code writes state except through a service.
 
-### 4 · The data pipeline
+#### 4 · The data pipeline
 **a. Our registries are game assets.** Each registry (`CharlesDR.ValleyOpus/Primes`, `/Substances`, `/Recipes`, `/Apparatus`, … as the owning docs list) is a `Dictionary<string, Row>` asset that the C# mod provides empty at `AssetLoadPriority.Exclusive`. Every pack, our own base pack included, fills it with Content Patcher `EditData`. So the base content goes through the same door as every other modder's, and the content-pack promise is tested by our own content every day.
 
 **b. Load, validate, index.** On the first read after launch, after a save loads and whenever a registry asset is invalidated: the adapter reads all registries and the item catalog → `Registry` upgrades and links rows → `Validation` disables any row that breaks a rule (Warn line with the pack and the reason; the later pack's row loses a collision, doc 13 §1a) → `Resolver` rebuilds its indexes → derived prices and profiles are recomputed. A broken row is **disabled, never a crash** (doc 12).
@@ -144,7 +146,7 @@ When a registry is invalidated, the compiler invalidates exactly the vanilla ass
 
 **e. Strings.** Content strings (item names, registry text fields such as `NameKey`, dialogue) are translated by Content Patcher's `{{i18n:…}}` token in each pack's own `i18n/` folder, so every pack translates its own rows; the registry field then holds the resolved text. UI strings (menus, the fixed reason lines of doc 16 §2) live in the C# mod's `i18n/`. No player-facing string is hard-coded.
 
-### 5 · Subsystems
+#### 5 · Subsystems
 **a. The resolver and the staging layer** (doc 13 §6). All four loaders (hand drop-in, the Satchel picker, chaining, Automate) call one method, `TryStage(machine, item, who, source)`. Hand loads and Automate reach it through the drop-in prefix (Harmony patch 1); Automate and vanilla hoppers load through vanilla's auto-load method, which patch 7 marks so `source` is *automated* (D25):
 ```
 TryStage ─► engine: does item extend the tray toward a recipe runnable here, now?
@@ -181,7 +183,7 @@ Directional chaining is its 1.0 implementation: output East first, then the Sout
 
 **i. UI.** Menus subclass the vanilla menu base with clickable components and neighbour IDs, so the game's own snapping drives the controller (doc 16 §16). All runtime UI state is `PerScreen<T>`, never static. The chain overlay and link tooltips read one **per-location link graph**, rebuilt only on placement, removal and location change, never per frame.
 
-### 6 · State, sync and saves
+#### 6 · State, sync and saves
 Doc 17 owns the rules; this is how they are built.
 - **The state register is the checklist.** Every row of doc 17 §1 maps to exactly one owner module above; a system that adds state adds its row there first.
 - **The envelope** `CharlesDR.ValleyOpus/Farm` is read on the host at save load and written on `Saving`, with the previous version kept as `Backup_v<N>`. Migrations are engine functions over plain JSON, unit-tested on fixtures from the previous build. A save from a newer build switches the mod to **read-only mode** (doc 17 §5d): every `FarmState` write is refused at one gate.
@@ -191,7 +193,7 @@ Doc 17 owns the rules; this is how they are built.
 - **Messages** are small records in the engine (so the merge logic is tested), sent by `Net` through SMAPI's multiplayer API and filtered to our mod ID. Bursts of `tried:` keys are batched per tick (doc 17 risks).
 - **Who runs what in multiplayer:** the host runs farm state, chaining, power ticks, Automate and migrations; every client runs its own player's hand actions, menus, buffs, Satchel and mail-flag mirroring.
 
-### 7 · Runtime model: when code runs
+#### 7 · Runtime model: when code runs
 | SMAPI event | Host | Every client |
 |---|---|---|
 | `GameLaunched` | register GSQs, Harmony patches, SpaceCore skill, optional APIs (each switches off with one log line if missing or too old) | same |
@@ -205,7 +207,7 @@ Doc 17 owns the rules; this is how they are built.
 | `Saving` | write envelope and backup | none |
 | `RenderedWorld`, `RenderedHud` | overlay, tooltips, notices for each screen | same |
 
-### 8 · Performance budgets
+#### 8 · Performance budgets
 Placeholders until the slice measures them (doc 11 §4's report logs resolver time per day).
 - **Resolver:** an indexed lookup per staging call; condition checks once per successful match, not per poll; "nothing loadable" remembered per machine until a connected chest changes (doc 13 §6.4). Target: 50 apparatus under Automate in one location with no visible frame-time cost (doc 11).
 - **Chaining pass:** at most about 1 ms of work per pass; the rest of the queue waits for the next second.
@@ -213,7 +215,7 @@ Placeholders until the slice measures them (doc 11 §4's report logs resolver ti
 - **Decomposition profiles:** cached per item ID, cleared on data reload.
 - **Network:** deltas only after the snapshot; per-tick batching.
 
-### 9 · Integrations
+#### 9 · Integrations
 | Mod | How | If absent or too old |
 |---|---|---|
 | **SpaceCore** (required) | `Skills.RegisterSkill`; per-farmer skill data and its sync | SMAPI won't load us; the manifest names the minimum version |
@@ -226,7 +228,7 @@ Placeholders until the slice measures them (doc 11 §4's report logs resolver ti
 
 Every optional integration is looked up once at launch, version-checked, and isolated so its absence costs one log line (doc 17 §7d).
 
-### 10 · Framework choices made at the gate
+#### 10 · Framework choices made at the gate
 | Choice | Default or decision | Alternative | Why the default |
 |---|---|---|---|
 | **Bundle menu** (doc 14, doc 16 §10) | **our own bundle board** (D20) | Unlockable Bundles | the board needs Element silhouettes with hints, the divination panel and host-confirmed deposits, and bundle progress belongs in our envelope with the rest of farm state. UB would save the slot UI but bring its own state, sync and layout, plus a dependency. |
@@ -234,7 +236,7 @@ Every optional integration is looked up once at launch, version-checked, and iso
 | Ring effects (doc 15) | our own equip and unequip hooks (§13) | a ring framework | only a couple of rings in 1.0 |
 | Extra Machine Configs | not used | — | the resolver covers every case doc 13 lists |
 
-### 11 · IDs, sort keys and naming
+#### 11 · IDs, sort keys and naming
 - Every item, recipe, unlock, Prime and row ID is a **stable name** (`CharlesDR.ValleyOpus_<LatinPascal>`, e.g. `CharlesDR.ValleyOpus_FlammaViva`) that never changes and carries no order; IDs are permanent from build `alpha.2`. Renames go through `IdAliases` only as a last resort (doc 17 §5e).
 - **Ordering numbers live separately and are spaced at every level**: for example groups by 1000, tiers by 100, items by 10, so a new item fits anywhere without reassigning anything.
 - **Inventory sort order** (doc 03b rule 5, doc 11): Primes first, then substances by tier, then endgame Elements, alphabetical within groups. **Spike S11 settled the key:** vanilla Organize and the sort mods sort by the item's internal `Name`, so each item's internal Name is `CharlesDR.ValleyOpus_<sortkey>_<Latin>` with spaced numeric sort keys:
@@ -250,7 +252,7 @@ Every optional integration is looked up once at launch, version-checked, and iso
 - Display names come from i18n, so the internal Name is never shown. Consumable and fertilizer products sit in other vanilla categories (Artisan −26, Fertilizer −19), so they sort with those categories, not with reagents.
 - `modData` keys, mail flags, global-inventory keys and message types all use the `CharlesDR.ValleyOpus` prefix (doc 17).
 
-### 12 · Testing, logging and tooling
+#### 12 · Testing, logging and tooling
 Doc 11 §6 and doc 17 §8 own the test plan; this is where the pieces live.
 - **`ValleyOpus.Tests`:** decomposition math, recipe matching and the uniqueness validator, neighbour states, quality modes and clamps, the perk combine table (including the all-six-professions fixture), discovery keys and `tried:` signatures, the secret pick, migrations and the envelope round trip, snapshot and delta merge, use locks, the version handshake, and a **data test** that loads every shipped pack's rows and fails on any validator finding. Runs on every push in GitHub Actions.
 - **`ValleyOpus.Tools`:** the validator report, the balance sweep (GPTD/VAR and source diversity, doc 06), the item census (doc 03b), and a reader for the slice report CSV. Written in C# over the engine, so the sweep's numbers come from the same code as the game's.
@@ -259,13 +261,13 @@ Doc 11 §6 and doc 17 §8 own the test plan; this is where the pieces live.
 - **Console commands:** `valleyopus_report`, `valleyopus_inspect`, `valleyopus_verbose`, `valleyopus_validate`, `valleyopus_prepare_removal`, and developer commands off by default (doc 11 §4).
 - **Code review checklist** every build: controller neighbour IDs and default components in every menu, no static per-player state, host-only writes to farm state, every Harmony patch in the §13 list.
 
-### 13 · Extensibility for other modders
+#### 13 · Extensibility for other modders
 - **Content packs** add Primes, substances, apparatus, recipes and every other registry row through Content Patcher in 1.0. Registries are documented public assets with a `FormatVersion`; the Tier 1 grid and codex layout are derived, so a new Prime needs no code (doc 12).
 - **C# mods** get a small public API: register an effect handler, query discovery and unlock state, and ask the resolver what an item makes on an apparatus. Content-pack professions are 2.0 (doc 05).
 - **Discovery keys** are namespaced, so removing a pack hides its entries and reinstalling restores them (doc 12 §10).
 - We ship a short content-pack guide and an example pack, which is the test fixture pack minus its deliberate errors.
 
-### 14 · Risk register and spikes
+#### 14 · Risk register and spikes
 The gate can't run the game, so every platform question below becomes a spike in the first build, run before the code that depends on it. Each has a fallback, so no answer forces a redesign. Items doc 10 asked to "verify at the gate" are S5–S9. Results live in `TESTING.md`'s spike table; in B1 (`alpha.1`) S1, S2, S5, S12 (solo), S14, S17 and S19 passed, and S3, S11, S13 and S16 went as their rows say.
 
 | # | Risk or question | Raised by | Fallback if the spike fails |
@@ -303,7 +305,7 @@ The gate can't run the game, so every platform question below becomes a spike in
 9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (option A after S16; doc 15). Build 1 ships no metal bars.
 A new patch is added to this list before it is written.
 
-### 15 · Integration and compatibility targets
+#### 15 · Integration and compatibility targets
 Chosen from Charles's export of the 80 most-downloaded Stardew mods. The test configurations they join are doc 17 §8's.
 
 **Content tie-ins (1.0), one CP integration pack each:** **Stardew Valley Expanded** (new items to map as sources, late-game locations for specialty reagents, Town edits near the workshop entrance), **Ridgeside Village** (NPCs, items, a location for a ley node or tie-in event), **East Scarp** (an area, NPCs, tie-in lines and sources), **Alecto the Witch** (Charles's pick for the Witch's storyline; the Witch's content switches to Alecto when installed, and stays the unnamed vanilla Witch otherwise).
@@ -323,7 +325,7 @@ Chosen from Charles's export of the 80 most-downloaded Stardew mods. The test co
 
 **Villagers:** every vanilla and SVE villager gets alchemy dialogue, gift tastes and, where it fits, events, all as appended CP data conditioned on our flags and fully translated (doc 20). New NPCs (11, doc 08a) get SVE-aware schedules. **World changes** from capstones go only on places we own or tiles no common mod edits (doc 17 §7a).
 
-## Data shape
+### Data shape
 This doc adds **no registry and no saved state**; every asset and state row belongs to the doc named in §3 and doc 17 §1. It adds three build-level records:
 
 | Record | Kind | Fields |
@@ -334,12 +336,12 @@ This doc adds **no registry and no saved state**; every asset and state row belo
 
 Clarification for every owning doc: registry fields named `…Key` (such as `NameKey`) carry text resolved by Content Patcher's `{{i18n:…}}` token in the pack that adds the row (§4e).
 
-## Content inventory
+### Content inventory
 None. Rows belong to the owning docs; the slice's are listed in doc 11.
 
-## Tech hooks
+### Tech hooks
 This whole doc. In short: `Data/Machines` with `OutputMethod`, custom GSQs, `Data/Buildings` with `CustomFields`, global inventories, `modData`, SMAPI save data, multiplayer messages and `PerScreen<T>`, SpaceCore skills, the GMCM API, and the Harmony patches listed in §14.
 **1.7:** `Data/ContextTags` and data-model crafting recipes touch only `Catalog` (tag reading) and the data compiler's crafting step; our registries, the engine and the save envelope don't change. Any 1.7 change to saved state ships as a normal migration step (doc 17).
 
-## Balance hooks
+### Balance hooks
 Every number lives in data the sweep can rewrite (doc 00, "what deliberately waits"), and the sweep runs on the engine itself (§12), so its numbers always match the game's. The GMCM economy knobs edit `Decomposition/Settings` and the other economy rows, with the host's values ruling in multiplayer (doc 17 §3c).
