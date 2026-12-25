@@ -8,6 +8,7 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2026-12-25** · Plan order confirmed as proposed in docs migration part 3. The Bench prototype is an ongoing side experiment (PL2): it is not part of the mod or the build sequence, and nothing in the plan waits on it.
 - **2026-12-24** · Docs migration part 3: Status and the rebuilt Plan replace docs 10 and 22, the project's to-do list and its ideas backlog; doc 11 keeps the first season as designed, and its build scope moves to the plan.
 - **2026-12-24** · Q1 answered: the principles in doc 01 rank as tie-breakers in this order: compatibility, don't invalidate other content, internal consistency, approachability, the design pillars, lore and worldbuilding, the guiding star, the inventory and balance rules (Charles's card).
 - **2026-12-24** · Rejected (recorded from doc 03a): the "Rust Slimes" idea, feeding residue to a Slime Hutch, because it would transmute a living creature, which the plants-only rule forbids.
