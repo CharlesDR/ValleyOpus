@@ -8,6 +8,7 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2026-12-28** · Docs migration part 4: doc 13 §4 (the machines cut under A1 and where their jobs went) moved to this log; the design now states only what exists.
 - **2026-12-25** · On the plan order from docs migration part 3, Charles: keep going on the docs move; the Bench prototype (PL2) is an ongoing side experiment, not baked into the mod, so nothing in the plan waits on it. He asked for no other change to the proposed order.
 - **2026-12-24** · Docs migration part 3: Status and the rebuilt Plan replace docs 10 and 22, the project's to-do list and its ideas backlog; doc 11 keeps the first season as designed, and its build scope moves to the plan.
 - **2026-12-24** · Q1 answered: the principles in doc 01 rank as tie-breakers in this order: compatibility, don't invalidate other content, internal consistency, approachability, the design pillars, lore and worldbuilding, the guiding star, the inventory and balance rules (Charles's card).
@@ -367,3 +368,19 @@ Everything below was already decided elsewhere; this doc gathers it and adds no 
 - **D23 · Compiling** (Charles, 2026-10-19): a Remote Control session on Charles's computer compiles and zips each test build.
 - **D24 · Three batches to build 1** (Charles, 2026-10-19): foundation and spikes, the bench and the line, the workshop (§3).
 - **Spikes run before the code that depends on them**, and S11 (sort keys) runs before any item ID is fixed (doc 09 §11, §14).
+
+### From doc 13 §4 · What was cut, and where its job went, as last written (moved 2026-12-28)
+
+The machines doc 04 first proposed and rejected under A1, with where each job went.
+
+| Doc 04 proposal | Now |
+|---|---|
+| Leaching Vat, Centrifuge, Digester, Steam Still | the **Process Vat**, with Vapor or Fulgur for Distillation and Separation |
+| Alloy Press, Mould Press | one **Press** |
+| Putrefaction Vessel, minor Conjunction | one **Hermetic Vessel** (light: Conjunction; dark: putrefaction) |
+| Conjunction Altar, Fixing Altar | one **Ritual Altar**; Fixing is Coagulation with a Sal Fixum or Mercurius Fixus catalyst |
+| Ritual Circle as a separate machine | the **Circle Sigil** arrangement around the altar |
+| Cooling Coil (condensing mode switch) | cut: condensing products are Coagulation recipes on the Retort or Press |
+| Salt Lamp (quality stabilizer) | cut: Sal Fixum as a catalyst does this per recipe (doc 12 §5) |
+| Bellows (speed for residue) | the **Lightning Coil's overclock** |
+| Flower-fed apparatus | an **adjacency Bonus condition** (crops or flowers with a tag within range 2) on the Athanor, Hermetic Vessel and Retort; flowers wilt as they feed, so it stays a real crop. No new machine |

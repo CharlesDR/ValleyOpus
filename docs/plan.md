@@ -6,9 +6,6 @@ Ids are stable and never reused: PL for plan items, Q for open questions, ID for
 
 ## Now
 
-<a id="pl1"></a>**PL1 · Finish the docs migration (part 4).** Write `docs/README.md` as the index with what to read for each kind of task; retire the old template; update the weekly audit's prompt and the project instructions for the new layout; slim project memory to pointers; move the three research notes kept in the project files into `docs/research`. Tidy what parts 2 and 3 left: doc 12 §1–§2 and doc 15 §3's handler mechanism into their Technical parts, doc 09 §14's results column and §10's gate history out, doc 13 §4 to the archive once docs 01 and 04 stop pointing at it, doc 02's Lab summary and doc 04's chaining summary as links to docs 18 and 13 §7, doc 03b rule 5's sort key into doc 09 §11.
-Delivers: the doc layout of the design-doc-control skill. Done when: part 4 is merged and the next weekly audit finds no layout gaps. Blocks: nothing.
-
 <a id="pl2"></a>**PL2 · Trial: the Bench minigame prototype** (an ongoing side experiment outside the repo and outside the build sequence). What we want to learn: whether combining Elements by drag and drop could become the core mechanic. Next round: equipment stirs when a tile with an undiscovered recipe enters its glow, and near-miss hints sharpen on each retry.
 Delivers: nothing in the design until Charles decides. Done when: Charles keeps it (a design change through the docs) or drops it. Blocks: nothing; no plan item waits on it.
 

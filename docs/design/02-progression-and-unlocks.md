@@ -51,12 +51,7 @@ Stages follow the seven operations of the Magnum Opus. Each row's unlocks come m
 - **2.0 adds an endless long tail** with no defined endpoint (prestige perks, the brew map, new arcs).
 
 ### Laboratory (designed in doc 18)
-[Doc 18](18-laboratory-and-familiars.md) owns the Laboratory: tiers, costs, bonuses, floorplans and Familiars. The parts this curve depends on:
-- A Shed-like building from Robin with three tiers. **Machines work anywhere**; a Lab makes ValleyOpus apparatus inside it a little better but is never required, and Lab tier is a Bonus condition only, so no product needs a Lab. Players may build several.
-- **Pace:** T1 after the Furnace Room (Spring), T2 after the Sanctum (Fall), T3 and Familiar bonding after the Great Work Chamber (Year 2 at a diligent pace; doc 14).
-- **Familiars** specialize one T3 Lab each, so at most four Labs per farm are specialized; further Labs still work without one.
-- **Late-game scale (doc 01):** one T3 Lab per Familiar (four) is more than enough room for a setup producing every item, and one Lab does not hold everything (checked in doc 18 §2c).
-- **Without the mod installed:** Labs simply disappear (doc 17 §6).
+[Doc 18](18-laboratory-and-familiars.md) owns the Laboratory: tiers, costs, bonuses, floorplans, Familiars and the four-Lab space check; doc 17 §6 owns what happens without the mod. On this curve, T1 comes after the Furnace Room (Spring), T2 after the Sanctum (Fall), and T3 and Familiar bonding after the Great Work Chamber (Year 2 at a diligent pace; doc 14).
 
 ### Capstones
 Multiple capstones in different areas (farming, combat, exploration, economy, automation), each with tradeoffs. Possible hosts (Undecided, see [Q18](../plan.md#q18)): Ivo (combat), Hesper (exploration), Dr. Sorenson (economy), Tobin (automation), Oriel and Cyprian (the Lapis Philosophorum). Seeds are in doc 03a. Undecided: which capstones 1.0 has, who hosts each and what each does, see [Q18](../plan.md#q18).

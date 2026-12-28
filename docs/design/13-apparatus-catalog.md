@@ -34,7 +34,7 @@ A player who controls the arrangement and the inputs must be able to **guarantee
 
 Three rules keep it readable:
 1. **At most two always-on operations per vessel**, plus at most two neighbour-enabled ones.
-2. **Neighbours are other apparatus, never decorations.** No item exists only to sit beside another one (the 03b purpose rule), so the doc 04 Salt Lamp, Bellows and Cooling Coil are cut (§4). **Final**: doc 18's draft layouts showed every neighbour slot of an automated machine is already a chaining, chest or power slot, so the room (Lab tier, Familiar, hearths, alcoves) and range-2 conditions carry those bonuses instead.
+2. **Neighbours are other apparatus, never decorations.** No item exists only to sit beside another one (the 03b purpose rule), so there is no Salt Lamp, Bellows or Cooling Coil. Doc 18's draft layouts showed every neighbour slot of an automated machine is already a chaining, chest or power slot, so the room (Lab tier, Familiar, hearths, alcoves) and range-2 conditions carry those bonuses instead.
 3. **Power and heat are the only neighbours that make up neighbour states.** Everything else (darkness, flowers, ley nodes, the Lab tier) gives Bonus effects or satisfies a recipe's Required condition, as doc 12 §4 conditions, under the same partition rule (§1a) whenever it selects between recipes.
 
 #### 2 · The behaviour classes
@@ -104,19 +104,6 @@ Kinds and caps follow doc 12 §5. Names are working names; unlock sources are se
 Doc 04 proposed about 25 machines (7 engineered, 2 support, 5 minor arcane, 2 altars, a circle, 4 specialists, a Cooling Coil, a Salt Lamp, a Bellows and unnamed flower-fed apparatus). This list has **14 BigCraftables plus one rug**.
 
 Undecided: decomposition speed (Athanor and Calcinator times) and whether the Calcinator arrives earlier, see [Q23](../plan.md#q23).
-
-#### 4 · What was cut, and where its job went
-| Doc 04 proposal | Now |
-|---|---|
-| Leaching Vat, Centrifuge, Digester, Steam Still | the **Process Vat**, with Vapor or Fulgur for Distillation and Separation |
-| Alloy Press, Mould Press | one **Press** |
-| Putrefaction Vessel, minor Conjunction | one **Hermetic Vessel** (light: Conjunction; dark: putrefaction) |
-| Conjunction Altar, Fixing Altar | one **Ritual Altar**; Fixing is Coagulation with a Sal Fixum or Mercurius Fixus catalyst |
-| Ritual Circle as a separate machine | the **Circle Sigil** arrangement around the altar |
-| Cooling Coil (condensing mode switch) | cut: condensing products are Coagulation recipes on the Retort or Press |
-| Salt Lamp (quality stabilizer) | cut: Sal Fixum as a catalyst does this per recipe (doc 12 §5) |
-| Bellows (speed for residue) | the **Lightning Coil's overclock** |
-| Flower-fed apparatus | an **adjacency Bonus condition** (crops or flowers with a tag within range 2) on the Athanor, Hermetic Vessel and Retort; flowers wilt as they feed, so it stays a real crop. No new machine |
 
 #### 5 · Power, heat and the "power inputs" rule
 Vapor, Fulgur and Flamma Viva are **Power class** (doc 03b): never items. Three recipes in doc 03a listed them as inputs (consistency check 1). **Rule**: a Power substance is never a recipe input; a recipe that needs one carries a **Required `power` condition** instead (doc 12 §4 already has the kind), met when a supplying source is adjacent or, for Flamma Viva, when the apparatus itself is a kindled Athanor.
