@@ -52,7 +52,7 @@ When two goals pull against each other, the earlier principle wins:
 3. **Lore must feel native to the valley**: unattributed sayings (the Fourfold Saying), in-world texts (the Verdant Tablet, the Silent Pages) and the cast's own histories. Inspiration: [research/inspiration-lore-and-npcs.md](../research/inspiration-lore-and-npcs.md).
 
 #### Guiding star
-**Boost underwhelming base-game activities and items.** The model is flowers: without the mod, growing them in bulk is suboptimal (honey boosts, the odd gift), but flowers planted beside arcane apparatus give them a Bonus (doc 13 §4) that makes it worthwhile. Other cheap, plentiful, under-used things (fiber, sap, common forage, trash, monster loot, moss) get the same treatment wherever the balance sweep (doc 06) finds an opening.
+**Boost underwhelming base-game activities and items.** The model is flowers: without the mod, growing them in bulk is suboptimal (honey boosts, the odd gift), but flowers planted beside arcane apparatus give them a Bonus (doc 04, the Mystic garden) that makes it worthwhile. Other cheap, plentiful, under-used things (fiber, sap, common forage, trash, monster loot, moss) get the same treatment wherever the balance sweep (doc 06) finds an opening.
 
 #### Inventory rule
 Inventory space is precious. Few new monster drops or mine finds, and a Reagent Satchel by default (doc 03b). Restraint applies only to items that drop in adventure areas such as the mines; there's no overall item cap. Undecided: whether the mine-drop restraint relaxes in mid-game, see [Q21](../plan.md#q21).

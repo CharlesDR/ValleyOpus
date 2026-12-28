@@ -2,6 +2,14 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2026-12-28 · Docs migration, part 4: the index, and PL1 finished
+
+- New [docs index](../README.md): the source of truth, where each doc is, what to read for each kind of task, and the ids. The repo README points to it.
+- Mechanism moved out of Product: doc 15 §3's buff rows and handlers into its Tech hooks; doc 12 §2's clamp reporting into its Tech hooks; doc 04's chaining interface and Automate note into a new Technical part; doc 03b rule 5's sort keys left to doc 09 §11.
+- Status and history out of the design: doc 09 §14's spike results (now only in Status) and §10's "at the gate" wording; doc 13 §4 (the cut machines) to the decision log; doc 02's Laboratory summary replaced by a link to doc 18.
+- Three research notes moved in from the project files: art needs and options, art sources, and the masterpiece assessment.
+- The weekly audit's prompt and project memory updated for the new layout. PL1 (finish the migration) is done and left the plan.
+
 ## 2026-12-24 · Docs migration, part 3: Status and the rebuilt Plan
 
 - New [Status](../status.md), built from the code on `main` (`0.1.0-alpha.2`) and the spike table; the plan rebuilt with PL1–PL21, the open questions and ideas ID1–ID43.

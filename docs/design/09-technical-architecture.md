@@ -228,8 +228,8 @@ Placeholders until the slice measures them (doc 11 §4's report logs resolver ti
 
 Every optional integration is looked up once at launch, version-checked, and isolated so its absence costs one log line (doc 17 §7d).
 
-#### 10 · Framework choices made at the gate
-| Choice | Default or decision | Alternative | Why the default |
+#### 10 · Framework choices
+| Choice | We use | Instead of | Why |
 |---|---|---|---|
 | **Bundle menu** (doc 14, doc 16 §10) | **our own bundle board** (D20) | Unlockable Bundles | the board needs Element silhouettes with hints, the divination panel and host-confirmed deposits, and bundle progress belongs in our envelope with the rest of farm state. UB would save the slot UI but bring its own state, sync and layout, plus a dependency. |
 | **Familiar sprites** (doc 18) | **our own light renderer** (D21): a non-colliding sprite that wanders between favoured machines in its Lab or the workshop | Custom Companions | four sprites in known rooms is little code; greeting, gifts and bonding are our own handlers in either case, so the framework would add a dependency for the drawing alone. |
@@ -239,7 +239,7 @@ Every optional integration is looked up once at launch, version-checked, and iso
 #### 11 · IDs, sort keys and naming
 - Every item, recipe, unlock, Prime and row ID is a **stable name** (`CharlesDR.ValleyOpus_<LatinPascal>`, e.g. `CharlesDR.ValleyOpus_FlammaViva`) that never changes and carries no order; IDs are permanent from build `alpha.2`. Renames go through `IdAliases` only as a last resort (doc 17 §5e).
 - **Ordering numbers live separately and are spaced at every level**: for example groups by 1000, tiers by 100, items by 10, so a new item fits anywhere without reassigning anything.
-- **Inventory sort order** (doc 03b rule 5, doc 11): Primes first, then substances by tier, then endgame Elements, alphabetical within groups. **Spike S11 settled the key:** vanilla Organize and the sort mods sort by the item's internal `Name`, so each item's internal Name is `CharlesDR.ValleyOpus_<sortkey>_<Latin>` with spaced numeric sort keys:
+- **Inventory sort order** (doc 03b rule 5, doc 11): Primes first, then substances by tier, then endgame Elements, alphabetical within groups. Vanilla Organize and the sort mods sort by the item's internal `Name` (checked by spike S11), so each item's internal Name is `CharlesDR.ValleyOpus_<sortkey>_<Latin>` with spaced numeric sort keys:
 
 | Group | Sort-key block |
 |---|---|
@@ -268,13 +268,13 @@ Doc 11 §6 and doc 17 §8 own the test plan; this is where the pieces live.
 - We ship a short content-pack guide and an example pack, which is the test fixture pack minus its deliberate errors.
 
 #### 14 · Risk register and spikes
-The gate can't run the game, so every platform question below becomes a spike in the first build, run before the code that depends on it. Each has a fallback, so no answer forces a redesign. S5–S9 are the gate checks from docs 16 and 17. Results live in `TESTING.md`'s spike table; in B1 (`alpha.1`) S1, S2, S5, S12 (solo), S14, S17 and S19 passed, and S3, S11, S13 and S16 went as their rows say.
+Every platform question below is a spike, run in the first build that needs it and before the code that depends on it. Each has a fallback, so no answer forces a redesign. S5–S9 are the checks docs 16 and 17 need. The latest result of each is in [Status](../status.md#checks).
 
 | # | Risk or question | Raised by | Fallback if the spike fails |
 |---|---|---|---|
 | S1 | Our staging layer calling the vanilla output path with `probe`, and `OutputMethod` returning the resolver's match | 11, 13 | set the held object and minutes ourselves; vanilla still draws and collects |
-| S2 | **Decided by desk check and Charles (D25):** Automate's generic handler runs our machines (its default factory claims every `Data/Machines` object first, and no option skips one). In game: its loads reach `TryStage`, multi-input trays fill across passes, and locked outputs never reach its chests | 11, 13 | a held-out output Automate still takes: move it out earlier (at `OutputMethod` time); trays that never fill: chaining-only lines for multi-input recipes and a note in the guide |
-| S3 | A building with missing data dropped cleanly on load (S3); Error Items of our BigCraftables turning back into machines on reinstall | 09, 17 | **Failed in B1; replaced in B2**: Labs are stripped into save data on every save and restored after (§6, doc 17 §6). The original fallback ("prepare for removal also removes emptied Labs") is dropped |
+| S2 | Automate's generic handler runs our machines (D25; its default factory claims every `Data/Machines` object first, and no option skips one). In game: its loads reach `TryStage`, multi-input trays fill across passes, and locked outputs never reach its chests | 11, 13 | a held-out output Automate still takes: move it out earlier (at `OutputMethod` time); trays that never fill: chaining-only lines for multi-input recipes and a note in the guide |
+| S3 | A building with missing data dropped cleanly on load (S3); Error Items of our BigCraftables turning back into machines on reinstall | 09, 17 | none needed: Labs are stripped into save data on every save and restored after (§6, doc 17 §6), so a missing Lab never reaches the loader |
 | S4 | A Lab upgrade with a different indoor map keeping every placed object | 18 | nested floorplans keep coordinates; else move objects across in code at upgrade |
 | S5 | The vanilla hold-up pausing the clock in single player | 07, 16 | a single-player-only postfix on the time-pass check |
 | S6 | Controller snapping in the codex's triangular grid | 16 | explicit neighbour IDs per cell instead of auto-snapping |
@@ -282,12 +282,12 @@ The gate can't run the game, so every platform question below becomes a spike in
 | S8 | The bundle board fitting our needs (§10) | 14, 16 | n/a once §10 is answered |
 | S9 | Overlay and tooltip frame time in a full T3 Lab | 13, 16, 18 | lower the particle cap; draw arrows only for the hovered chain |
 | S10 | Rugs (Furniture) under a BigCraftable, in either placement order | 13 | the Sigil becomes a floor-placed object the altar sits beside |
-| S11 | What vanilla Organize and the common sort mods key on | 03b, 11 | **Passed in B1:** they key on internal `Name`; sort keys go there (§11) |
+| S11 | What vanilla Organize and the common sort mods key on | 03b, 11 | they key on internal `Name`, so sort keys go there (§11) |
 | S12 | Global inventories per player syncing to farmhands, and staying out of chest mods' lists | 17 | guard the key from those mods through their APIs or config |
-| S13 | The Town warp with and without SVE | 11, 17 | **Passed in B1** at Town tile 53,9 behind the CC, vanilla and SVE (§5h) |
+| S13 | The Town warp with and without SVE | 11, 17 | the warp is Town tile 53,9 behind the CC, vanilla and SVE (§5h) |
 | S14 | SpaceCore registration, level-up, banking XP past level 4; SpaceCore XP and 1.6 Mastery; Walk of Life seeing SpaceCore professions | 05, 11 | our own cap on displayed levels; the documented default (no Mastery XP) |
 | S15 | A custom buff handler on the vanilla `Data/Buffs` path; the fertilizer queries for our IDs; other fertilizer mods patching the same methods | 15 | per-tick buff checks; patch priority and a compatibility note |
-| S16 | Category numbers and the professions they trigger (Artisan, Blacksmith for bars); dye context-tag names | 15 | **Partly passed in B1:** Artisan and Gemologist apply by category; Blacksmith does not (vanilla keys it to specific bar IDs). Charles chose option A: patch 9 (doc 15) |
+| S16 | Category numbers and the professions they trigger (Artisan, Blacksmith for bars); dye context-tag names | 15 | Artisan and Gemologist apply by category; Blacksmith keys on specific bar IDs, so patch 9 applies it to ours (doc 15) |
 | S17 | Robin's menu ordering with SVE's extra buildings | 18 | accept the order; mention it in the guide |
 | S18 | Hover cost of power links and the Lab mark in large Labs | 13, 18 | computed on hovered-tile change only (already the plan) |
 | S20 | The vanilla special-orders board menu showing only our `OrderType` when opened from our tile action | 09 §1a, 15 | a small board menu of our own over the same vanilla special-order data |
@@ -302,7 +302,7 @@ The gate can't run the game, so every platform question below becomes a spike in
 6. S5's fallback, only if the spike needs it;
 7. a prefix and postfix on vanilla's machine auto-load (`Object.AttemptAutoLoad`), for our machines only: marks the load as automated (Automate and hoppers; D25);
 8. a postfix on vanilla's machine timer (`Object.minutesElapsed`), for our machines only: a locked output that just finished moves into the locked-output store before any automation can collect it (D25);
-9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (option A after S16; doc 15). Build 1 ships no metal bars.
+9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (doc 15). Build 1 ships no metal bars.
 A new patch is added to this list before it is written.
 
 #### 15 · Dependencies and compatibility targets

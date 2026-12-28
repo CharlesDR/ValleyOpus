@@ -14,7 +14,7 @@ Names are working names. Display names may overlap other alchemy mods; IDs must 
 | Automate | fully supported | minor apparatus fully automated; altars **staged** by Automate, **triggered by hand** |
 | Wonder | low per item, high in aggregate | high: an event the player remembers |
 
-> **Machine list: [doc 13](13-apparatus-catalog.md) owns it.** Charles's A1 kept every operation below but cut the BigCraftables behind them. Doc 13 §3 is the 1.0 list (14 BigCraftables plus the Circle Sigil rug), and doc 13 §4 maps each machine this doc first proposed to where its job went. This doc keeps the philosophy: the two ways of working, the automation classes and the rules below.
+> **Machine list: [doc 13](13-apparatus-catalog.md) owns it.** Charles's A1 kept every operation below but cut the BigCraftables behind them. Doc 13 §3 is the 1.0 list (14 BigCraftables plus the Circle Sigil rug). This doc keeps the philosophy: the two ways of working, the automation classes and the rules below.
 
 #### Engineered apparatus ⚙︎
 Tobin's line covers all seven operations with the **Calcinator**, the shared **Process Vat** (Distillation beside a Boiler's Vapor, Separation beside a Lightning Coil's Fulgur) and the **Press**, powered by the **Boiler** and **Lightning Coil** (doc 13 §3).
@@ -24,7 +24,7 @@ Arcane apparatus come in two kinds:
 
 **Minor arcane apparatus:** no attunement, **fully automatable**, run **lower-tier recipes** (Tier 1 and basic Tier 2). Conditions such as weekday, weather and darkness still give bonuses, so they stay distinctly magical, but they only gate or add a Bonus to an automated recipe, never switch its output (doc 13 §1a). Quality reaches gold, but throughput is lower than engineered lines. The 1.0 set is the **Athanor**, **Alembic**, **Retort**, **Hermetic Vessel** and Bennet's **Pelican** (doc 13 §3).
 
-**Ritual altars:** run **higher-tier recipes** and reach Rubedo/iridium and ritual-only products. Automate can **load (stage)** materials into them, but the **player must trigger the ritual by hand** (see staged rituals below). One **Ritual Altar** does every operation for altar recipes; Fixing is Coagulation with a Sal Fixum or Mercurius Fixus catalyst (doc 13 §4).
+**Ritual altars:** run **higher-tier recipes** and reach Rubedo/iridium and ritual-only products. Automate can **load (stage)** materials into them, but the **player must trigger the ritual by hand** (see staged rituals below). One **Ritual Altar** does every operation for altar recipes; Fixing is Coagulation with a Sal Fixum or Mercurius Fixus catalyst (doc 13 §3).
 
 **Glassware:** the starter Alembic and Retort, and one Athanor as Oriel's gift, come at the intro (doc 14 §2). **Bennet** (after the bus repair) adds the Pelican and glassware commissions, which open alternate routes, not faster ones.
 
@@ -51,7 +51,7 @@ Arcane apparatus come in two kinds:
 Doc 13 §1 and §1a own the adjacency rules; in short:
 - Checks the 4 orthogonal neighbours (8 is a tuning knob), evaluated when input is loaded.
 - **Mode switches:** the same inputs give a different recipe in a different **neighbour state**: an Alembic dissolves *Cold* and distills *Heated* (beside a kindled Athanor or a Boiler). Only power and heat make up neighbour states, and every recipe names the states it runs in, so a layout always guarantees one output (Charles's uniqueness rule, doc 13 §1a).
-- **No modifier blocks** (final): neighbours are other apparatus, never decorations. The Salt Lamp, Bellows and Cooling Coil proposed here are cut; Sal Fixum as a catalyst, the Lightning Coil's overclock and Coagulation recipes do their jobs, and the room (Lab tier, Familiar, hearths, alcoves) and range-2 conditions (flowers, darkness) give Bonus effects (doc 13 §4, doc 18 §2b).
+- **No modifier blocks** (final): neighbours are other apparatus, never decorations. There is no Salt Lamp, Bellows or Cooling Coil: Sal Fixum as a catalyst, the Lightning Coil's overclock and Coagulation recipes do those jobs, and the room (Lab tier, Familiar, hearths, alcoves) and range-2 conditions (flowers, darkness) give Bonus effects (doc 13 §1a, doc 18 §2b).
 - **Shared resources:** one Boiler powers up to N adjacent machines with Vapor (a Factorio-style ratio).
 - **Cost, cycles and area:** compact arrangements are slower or lower-yield; sprawling ones are faster but use more tiles (doc 06 counts tiles).
 - **Readability:** hover tooltips; codex pages list known neighbour effects, with "?" until discovered.
@@ -86,7 +86,7 @@ Why this works: Automate does the logistics (pillar 1's "mechanical" half), whil
 
 ### The Mystic garden: flower-fed Bonus
 Inspired thematically by Botania; **none of its names are reused** (doc 01).
-- The Athanor, Hermetic Vessel and Retort draw a **Bonus** from **flowers planted within range 2** (doc 13 §4: an adjacency Bonus condition, no new machine), so part of the Mystic branch lives in the garden. A flower-fed Prime trickle with no input is `[2.0]` (doc 13).
+- The Athanor, Hermetic Vessel and Retort draw a **Bonus** from **flowers planted within range 2** (an adjacency Bonus condition, doc 13 §1a; no new machine), so part of the Mystic branch lives in the garden. A flower-fed Prime trickle with no input is `[2.0]` (doc 13).
 - Different flowers feed different Primes or effects (e.g. sunflowers → Ignis/Sulphur, blue jazz → Aqua/Aer, fairy roses → Aether trace), using context tags so modded flowers work too.
 - Flowers are consumed or wilt slowly while feeding, so it's a real crop, not decoration.
 - This is the guiding star in action: growing flowers in bulk becomes worthwhile.
@@ -115,8 +115,7 @@ Adjacent ValleyOpus machines pass items along a **west-to-east** line, so a prod
 - Undiscovered outputs never move along a chain; they stay locked in the machine (doc 07).
 - Staged ritual altars accept chained inputs as staging but still need a hand trigger.
 - **Confirmed:** chaining is ValleyOpus's own logic, so priorities 1 and 2 work **without Automate installed**; priority 3 only applies when Automate is present.
-- **Built to be superseded:** arcane logistics (2.0) will **replace or extend** chaining, so the transfer logic sits behind a general "item route" interface that a later logistics system can plug into.
-- **Tech note:** Automate normally moves items only through chests in a connected group, so direct machine-to-machine transfer is ours to build. With Automate installed, Automate's own generic handler also loads and empties our apparatus (D25, doc 13 §6.3); chaining and Automate share the same staging rules, and chaining has no guaranteed priority on a machine both reach (doc 13 §7).
+- **Built to be superseded:** arcane logistics (2.0) will **replace or extend** chaining.
 
 ### Arcane logistics (2.0; taught by Hesper)
 Long-range, low-bandwidth magical transport (paired sympathetic vessels; aether conduits between ley nodes) versus Automate's short-range, high-bandwidth chests and conveyors. **Moved to 2.0**; directional chaining above covers 1.0.
@@ -126,3 +125,9 @@ We **append** rules to vanilla machines (e.g. the Furnace accepts Metallum; the 
 
 ### Late-game scale (doc 01)
 A setup producing every endgame item **spreads across several T3 Labs**. One T3 Lab of each specialization (one per Familiar, four in all) must be more than enough room for a setup for every item in the mod. Doc 13's footprints and adjacency layouts are checked against that target.
+
+## Technical
+
+### Directional chaining
+- The transfer logic sits behind a general "item route" interface, so a later logistics system (arcane logistics, 2.0) can plug into it.
+- Automate normally moves items only through chests in a connected group, so direct machine-to-machine transfer is ours to build. With Automate installed, Automate's own generic handler also loads and empties our apparatus (D25, doc 13 §6.3); chaining and Automate share the same staging rules, and chaining has no guaranteed priority on a machine both reach (doc 13 §7).

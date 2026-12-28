@@ -2,7 +2,7 @@
 Alchemy for the Valley.
 
 ## Repository
-- `docs`: the design docs, Status, the Plan and the Archive (start with `docs/design/README.md`); `docs/research`: background.
+- `docs`: the design docs, Status, the Plan and the Archive (start with `docs/README.md`); `docs/research`: background.
 - `src/ValleyOpus.Engine`: the game-free engine (rules, validator, saves); `src/ValleyOpus.Tests`: its unit and data tests; `src/ValleyOpus.Tools`: the validator and packaging tools. CI builds and tests these on every push.
 - `src/ValleyOpus`: the SMAPI mod. It needs the game installed to build (`dotnet build src/ValleyOpus/ValleyOpus.csproj`).
 - `content`: the Content Patcher packs. `[CP] ValleyOpus - Test Fixtures` and `[CP] ValleyOpus - Spikes` are never shipped to players.

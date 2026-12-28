@@ -48,8 +48,8 @@ Undecided: whether drinks share vanilla's one drink buff with Coffee or stack as
 
 #### 3 · The effect system (P2)
 One registry, used by consumables, Apply items, trinkets, rings and any pack:
-- **An effect is a row**: an ID, a kind (**Vanilla stats** or **Custom**), its stat changes or handler ID with parameters, a duration, an icon and its text keys.
-- **Every effect is a vanilla buff.** Vanilla-stat effects are `Data/Buffs` rows. A custom effect is also a `Data/Buffs` row, carrying a `CustomFields` entry that names its **handler**. Our C# watches each player's active buffs and runs the handler while the buff is active. So the buff bar, timers, save data, multiplayer and the food-and-drink rule are all vanilla's.
+- **An effect** has a kind (**Vanilla stats** or **Custom**), its stat changes or custom behaviour (its **handler**), a duration, an icon and its text.
+- **Every effect is a vanilla buff**, so the buff bar, timers, save data, multiplayer and the food-and-drink rule all work as in vanilla. How custom effects ride on vanilla buffs is under Tech hooks.
 - **Extensible.** A content pack adds effects by adding rows that reuse an existing handler with new parameters. A C# mod registers a new handler through our API (doc 09). A row naming an unknown handler is disabled with a SMAPI warning.
 - **Passive effects** (trinkets, rings) use the same rows: while the item is worn, its effects are applied as an unending buff that ends when it is unequipped.
 
@@ -277,7 +277,7 @@ Typed use records in `Uses`: `AnimalInfusion` {`Animals`, `Effects` []}, `Edible
 **Derived, never stored:** derived prices (recomputed on asset reload), the Uses line, value-add per chain and per tile-day (the sweep), and each combat item's benchmark ratio.
 
 ### Tech hooks
-- **Buffs:** `Data/Buffs` and the `Buffs` field on `Data/Objects` carry every effect; custom handlers key off `CustomFields`. C# reads active buffs each tick (cheap: a handful per player).
+- **Buffs:** each effect is a row: an ID, a kind, its stat changes or handler ID with parameters, a duration, an icon and its text keys. Vanilla-stat effects are `Data/Buffs` rows. A custom effect is also a `Data/Buffs` row, carrying a `CustomFields` entry that names its handler; our C# watches each player's active buffs and runs the handler while the buff is active. `Data/Buffs` and the `Buffs` field on `Data/Objects` carry every effect. C# reads active buffs each tick (cheap: a handful per player).
 - **Fertilizer:** 1.6 hard-codes fertilizer behaviour by item ID, so one Harmony postfix per fertilizer query (quality, speed, retention) returns our data for our IDs. Vanilla placement and one-per-tile rules stay. *Risk:* other fertilizer mods patch the same methods; test with the popular ones (doc 17).
 - **Apply and field-treatment actions:** one use-action handler for non-edible products.
 - **Trinkets:** one `TrinketEffect` subclass for all our trinkets. **Rings:** Harmony on equip and unequip, or a framework if doc 09 picks one.
