@@ -9,7 +9,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 
 | Trial | What we want to learn | Where | State |
 |---|---|---|---|
-| **Sink-or-swim builds**: a full 1.0 build played all at once, built from the B2 code | whether the whole loop is fun, and what breaks when every system runs together | `1.0.0-sos.1` and `sos.2` on draft PR #23; `sos.3` (art and look-and-feel) on draft PR #25 | `sos.2` is installed on Charles's PC; `sos.3` waits for his play-through. Not merged, so nothing below counts it. Its bundles use the trial setting `EASY_BUNDLES` (every slot 1 Stone, Wood, Fiber or Sap) |
+| **Sink-or-swim builds**: a full 1.0 build played all at once, built from the B2 code | whether the whole loop is fun, and what breaks when every system runs together | `sos.3` (art and look-and-feel) on draft PR #25, the only open trial build; `1.0.0-sos.1` and `sos.2` are on its base branch (PR #23, closed without merging because #25 supersedes it) | `sos.2` is installed on Charles's PC; `sos.3` waits for his play-through. Not merged, so nothing below counts it. Its bundles use the trial setting `EASY_BUNDLES` (every slot 1 Stone, Wood, Fiber or Sap) |
 | **The Bench minigame**: combining Elements by drag and drop, with equipment icons as adjacency | whether the Bench could become the core mechanic | a standalone prototype outside the repo | v4 liked; the next round adds cues (equipment stirs near an undiscovered recipe, and near-miss hints that sharpen on each retry). The design stays as it is until Charles decides |
 
 ## Feature states
