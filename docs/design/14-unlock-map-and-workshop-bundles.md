@@ -100,7 +100,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | ★ | mostly mod products at a stage | Great Work Chamber | *Nigredo*: each dark twin ×3 · *Albedo*: any 5 different Tier 2 at silver · *Citrinitas*: any 3 different Tier 2 at gold · *Rubedo*: one Tier 2 at iridium (altar) | | |
 
 - **Rewards** per bundle are small and useful, like the CC's: a stack of a Prime-rich vanilla item, an extra apparatus, a fertilizer stack. The room's unlocks are the main reward. A bundle's reward stays hidden until the bundle is complete, as in vanilla (doc 16 §10).
-- **Never ✋.** Bundles ask only for automatable items, and accept automated output (doc 10 #2).
+- **Never ✋.** Bundles ask only for automatable items, and accept automated output (Charles's v0.6 answer 2, in the [decision log](../archive/decisions.md#from-doc-10-answers-to-the-v06-questions-2026-10-13-2147)).
 - **Critical-path rule**: every slot must be makeable with what is unlocked **when its room opens**, never with something the room itself (or a later room) unlocks. A bundle may ask for something whose source is a base-game gate only through an "N of M" choice with a vanilla fallback (Metals of the Week). The sweep re-runs this check whenever bundles or unlocks change (balance hooks); until the sweep tooling exists (doc 10, upcoming tasks), the check is a review by hand, as the v0.3 check was.
 - **Never a single source.** A slot names a tag or "any of" wherever possible, so one bad harvest or one undiscovered route can't stall a room.
 - **Metals of the Week** depends on the Quarry bridge (Quarry Crucible). It gives a "2 of 3" choice with a vanilla fallback slot, so a player who hasn't repaired the bridge can still finish the Crystal Vault.
@@ -128,7 +128,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 Undecided: whether the Lightning Coil comes with the Cistern instead of by letter after the next storm, if Winter proves too slow, see [Q14](../plan.md#q14).
 
 #### 5 · Base-game gates (both routes)
-Each gate reads the vanilla milestone, whichever route reached it. Flag names are to verify (doc 10).
+Each gate reads the vanilla milestone, whichever route reached it (the flags are in the Technical part below).
 | Gate | CC route | Joja route | Opens |
 |---|---|---|---|
 | **CC opens** | Lewis's CC event | the same event (it fires before any route choice) | the soft start |
@@ -201,6 +201,6 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 - **Flags and conditions:** our `VALLEYOPUS_UNLOCKED <Id>` GSQ, plus the mirrored mail flags, so plain CP data (Robin's `Data/Buildings` `BuildCondition`, shop entries, `Data/Characters` `UnlockConditions`, events, dialogue) can test an unlock without C#.
 - **Bundles:** our own bundle menu, not Unlockable Bundles (doc 09 §10). Its progress lives in host save data with the rest of farm state.
 - **Crafting recipes** are per player in vanilla: a C# day-start and on-connect pass grants every unlocked recipe to every player.
-- **Base-game gates:** vanilla mail flags and world state for the CC and Joja milestones (to verify, doc 10), wrapped in one GSQ per gate so routes never leak into data.
+- **Base-game gates:** vanilla mail flags and world state for the CC and Joja milestones (not yet checked in game; checking them is [PL6](../plan.md#pl6)), wrapped in one GSQ per gate so routes never leak into data.
 - **The workshop map:** the rooms are areas of one screen-sized map that change on restoration (CP map patches keyed on our flags), like the CC's rooms (§2).
 - **1.7:** nothing here depends on 1.7 changes.

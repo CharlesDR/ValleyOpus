@@ -65,7 +65,7 @@ Everything else uses vanilla stats: Speed, Defense, Attack, Immunity, MaxStamina
 #### 3a · Tiered effects
 - **One effect, two tiers.** Each custom effect row has a numeric **strength** and an optional **augmentation** (a secondary effect). The **weak tier** uses a low strength and no augmentation and goes on early items (an early ring, a Tier 1 drink). The **strong tier** raises the strength and adds the augmentation, and goes on late items and capstones. Packs can add tiers as rows.
 - **Balance rules** (doc 06): the weak tier is benchmarked against vanilla items of its stage, the strong tier against SVE's late consumables and equipment, and both stay under the combat cap (§5). Effects gated by something the player can't control get the **control premium**. **Indirect boosters** (effects that speed other machines rather than produce) use looser rules, and several in one area never stack: a machine takes only the strongest in range. **No effect duplicates a vanilla profession** (a flower-quality bonus was cut because Botanist already makes forage iridium).
-- **The catalogue** below is approved for 1.0. Every number is a placeholder for the sweep; the ideas backlog keeps the brainstorm notes. Feasibility follows the backlog's key: **L** is light C# on the handler path, **H** needs a Harmony patch on vanilla behaviour.
+- **The catalogue** below is approved for 1.0. Every number is a placeholder for the sweep; the brainstorm notes are in [research/ideas/ideas-backlog.md](../research/ideas/ideas-backlog.md). Feasibility follows this key: **L** is light C# on the handler path, **H** needs a Harmony patch on vanilla behaviour.
 
 **Effects carried by consumables**
 | Effect | Carrier | Weak tier | Strong tier adds | Feas. |

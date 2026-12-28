@@ -2,7 +2,7 @@
 
 An alchemy and automation expansion for Stardew Valley. This repo is the source of truth for these docs. Decisions and earlier versions of these docs are in the archive: the [decision log](../archive/decisions.md) and the [changelog](../archive/changelog.md). **Every open question is in the [plan](../plan.md#open-questions).**
 
-Each doc has a **Product** part (what a player would notice) and a **Technical** part (how it is built), keeping its section numbers. Open points are marked "Undecided: …, see Qn" and the question lives in the plan. Each subject has one owning doc; other docs summarize and link to it. Where an older summary and the owning doc differ, the owning doc wins. Doc 00 (the design path to the architecture gate) is finished and retired; its decisions are in the decision log, written "doc 00 S1" and so on. Doc numbers 19 (capstones), 20 (content script) and 21 (art and audio list) are reserved for later docs, and doc 22 is the execution plan.
+Each doc has a **Product** part (what a player would notice) and a **Technical** part (how it is built), keeping its section numbers. Open points are marked "Undecided: …, see Qn" and the question lives in the plan. Each subject has one owning doc; other docs summarize and link to it. Where an older summary and the owning doc differ, the owning doc wins. Doc 00 (the design path to the architecture gate) is finished and retired; its decisions are in the decision log, written "doc 00 S1" and so on. Docs 10 (roadmap) and 22 (execution plan) are retired too, and retired numbers are never reused: what is built is in [Status](../status.md), what comes next is in the [plan](../plan.md), and how a build is released is in the repo [README](../../README.md#how-work-is-released). Doc numbers 19 (capstones), 20 (content script) and 21 (art and audio list) are reserved for later docs.
 
 | Doc | Topic |
 |---|---|
@@ -18,8 +18,7 @@ Each doc has a **Product** part (what a player would notice) and a **Technical**
 | [08 Narrative & NPCs](08-narrative-and-npcs.md) | the derelict workshop, story arc, Wizard and Witch guidelines |
 | [08a Cast](08a-cast.md) | the approved cast, with names and genders |
 | [09 Technical Architecture](09-technical-architecture.md) | the technical hub and the supported-versions register (§15): projects and packs, engine and adapter modules, the data pipeline, state and sync, runtime events, integrations, framework choices, the first-build spikes and Harmony patches |
-| [10 Roadmap & Open Questions](10-roadmap-and-open-questions.md) | Charles's action items and upcoming tasks (moving to the plan) |
-| [11 First Playable Slice](11-first-playable-slice.md) | Spring Y1 end to end: the finish line, the first evening, what is in and out, the rows per asset, the technical risks the first build must surface |
+| [11 First Playable Slice](11-first-playable-slice.md) | Spring Y1 end to end: the finish line, the first evening, the Spring loop, edges and failure states; build tooling and testing (build 1's scope is in the [plan](../plan.md#build-1-scope)) |
 | [12 Recipe & Process Model](12-recipe-and-process-model.md) | the keystone: Primes, substances, recipes, conditions, quality, residue, discovery keys, pack format |
 | [13 Apparatus Catalog](13-apparatus-catalog.md) | the 14 machines, behaviour classes, power and heat, the resolver behind `OutputMethod`, chaining, the four-Lab check |
 | [14 Unlock Map & Workshop Bundles](14-unlock-map-and-workshop-bundles.md) | what opens when: workshop rooms and bundles, NPC arrivals, base-game gates on both routes, Aether pacing |
@@ -27,4 +26,3 @@ Each doc has a **Product** part (what a player would notice) and a **Technical**
 | [16 UX & Interface](16-ux-and-interface.md) | every screen and indicator: the interaction model, Experiment Table, Satchel and picker, machine tooltips, the chain overlay, the codex, celebrations, Finch's shop, GMCM options, controller and split-screen, the quarter-day hand-action budget |
 | [17 Multiplayer, Saves & Compatibility](17-multiplayer-saves-and-compatibility.md) | every piece of state and who owns it, multiplayer sync, Satchel storage, the save schema and migration, uninstall, map touchpoints, the test matrix |
 | [18 Laboratory & Familiars](18-laboratory-and-familiars.md) | the three Lab tiers, costs and bonuses, nested floorplans with hearths and dark alcoves, the space check, the four Familiars and their bonding |
-| [22 Execution Plan](22-execution-plan.md) | after the gate: the build batches to build 1, who does what, the spike order with fallbacks, how to-do and backlog items join a batch |

@@ -147,7 +147,7 @@ Same start: sleep once, then `valleyopus_dev on` and `valleyopus_dev kit`.
 - [ ] **Saves carry over.** Sleep, quit, reload.
 
 ## 6 · Spike table
-Desk results come from reading public sources before the build (doc 22 §4). In-game results are filled in from your runs. The alpha.1 rows stay as the record; alpha.2 adds rows for the S3 and S16 fixes and runs S9 and S15.
+Desk results come from reading public sources before the build (the spike order and fallbacks are in doc 09 §14; the latest results are in `docs/status.md`). In-game results are filled in from your runs. The alpha.1 rows stay as the record; alpha.2 adds rows for the S3 and S16 fixes and runs S9 and S15.
 
 | Spike | Build | Desk result | In-game result | Fallback taken |
 |---|---|---|---|---|

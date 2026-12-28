@@ -8,6 +8,8 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2026-12-25** · On the plan order from docs migration part 3, Charles: keep going on the docs move; the Bench prototype (PL2) is an ongoing side experiment, not baked into the mod, so nothing in the plan waits on it. He asked for no other change to the proposed order.
+- **2026-12-24** · Docs migration part 3: Status and the rebuilt Plan replace docs 10 and 22, the project's to-do list and its ideas backlog; doc 11 keeps the first season as designed, and its build scope moves to the plan.
 - **2026-12-24** · Q1 answered: the principles in doc 01 rank as tie-breakers in this order: compatibility, don't invalidate other content, internal consistency, approachability, the design pillars, lore and worldbuilding, the guiding star, the inventory and balance rules (Charles's card).
 - **2026-12-24** · Rejected (recorded from doc 03a): the "Rust Slimes" idea, feeding residue to a Slime Hutch, because it would transmute a living creature, which the plants-only rule forbids.
 - **2026-12-24** · The docs follow the design-doc-control skill: a Design (Product and Technical parts), Status, Plan and this Archive. Charles approved the migration map as written: same files and section numbers, stale project-file copies deleted, PR #27 merged first.
@@ -337,3 +339,31 @@ Everything below was already decided elsewhere; this doc gathers it and adds no 
 - **Lab tier and Familiar are Bonus only** in ValleyOpus's own recipes (Charles, 2026-10-18; §1a): no product needs a Lab.
 - **Familiars specialize by operation** (Charles, 2026-10-18; §3), not by the Primes in a recipe's output.
 - **Perk rules apply** (doc 05): Lab and Familiar bonuses are variables in doc 05's combine table; they add, then clamp, and never change which recipe a machine runs.
+
+### From doc 11 · First Playable Slice: Decisions locked, as last written
+
+- **S1 · Slice scope** (Charles, 2026-10-13): Spring Y1 end to end: the intro cutscene, the first workshop room, decomposition, the Experiment Table, 4–6 apparatus (engineered and minor arcane), the codex and the Satchel.
+- **Chaining and Automate are in the slice** (Charles, 2026-10-18), so their technical risks surface in the first build (§1). They are **tested separately**: the first test runs chaining only, without Automate (Charles, 2026-10-18; §6).
+- **Oriel, Tobin and the Curator are workshop-bound in the slice** (Charles, 2026-10-18): the cutscene, a few hint and reaction lines, time in the workshop; hearts, gift tastes and town schedules come later.
+- **Slice saves carry forward** (Charles, 2026-10-18): save data has a schema version from day one and later builds migrate it (§5).
+- **Defaults confirmed** (Charles, 2026-10-18): XP banks past level 4 with professions later, Oriel's starter quests (now a chain, §Player-facing spec), a slice for Charles and a few testers (not Nexus), darkness tested through a test pack.
+- **Lab T1 is in the slice**, with its hearth and dark alcove (Charles, 2026-10-13; doc 18).
+- **Everything already locked in docs 12, 13, 14, 05, 07, 15 and 18 applies unchanged.** The slice adds no rule of its own; where it differs from 1.0, it ships *fewer rows*, never a different behaviour.
+- **i18n from the first build** (S4): every string is an i18n key, English only in the slice.
+- **Safe to uninstall** (S3) and **multiplayer-safe** from the first build: both are cheaper to prove now than to retrofit.
+- **Testing is built in** (Charles, 2026-10-18): at most four test configurations, unit tests and logging from the first commit, and a testing guide for Charles (§6).
+- **SVE from the start** (Charles, 2026-10-18): the slice is tested with SVE installed from the very first build; nothing in it may assume vanilla maps or items only (§6).
+- **Slice art** (Charles, 2026-10-18): Element icons follow the placeholder decision in the project's art-sources notes (one stoppered vial recoloured per Element, with its Idylwild's Alchemical Codex rune, CC0); everything else uses open-license assets or the base game's own sprites. Commissioned art comes before the 1.0 publish, and all of it is commissioned, every item icon and the Element icons included; open-license art is placeholder only (Charles, 2026-10-21).
+
+### From doc 22 · Execution Plan: Decisions locked, as last written
+
+- **Build gate** (Charles, 2026-10-13): no branch, commit or PR for a build without Charles's explicit yes for that build. Bug reports and requests are diagnosed and answered only; any change they need becomes a to-do item. Builds are released in batches.
+- **Plan first** (Charles, 2026-10-19): this plan is written and reviewed before any code or scaffolding.
+- **Architecture** is doc 09 v1.0: the game-free `ValleyOpus.Engine`, the SMAPI mod as the adapter, `ValleyOpus.Tests` and `ValleyOpus.Tools`; CI builds and tests only the game-free projects, because the game's assemblies can't be redistributed (doc 09 §2).
+- **Vanilla first, then widely used frameworks** (Charles, 2026-10-19; doc 09 §1a): a batch that adds a subsystem adds its doc 09 §1a row first.
+- **Testing rules** (Charles, 2026-10-18; doc 11 §6): unit tests and logging from the first commit; at most four test configurations per build; configuration 1 runs chaining only, with no Automate; SVE installed is a test configuration from the first test build; every test build ships `TESTING.md`.
+- **Co-op, split-screen and controller** (Charles, 2026-10-19; doc 17 §8b): groundwork built and code-reviewed in every batch; in-game runs deferred until Charles can run them; still 1.0 requirements.
+- **Slice saves carry forward** (Charles, 2026-10-18): from the first build with fixed IDs, every save migrates into the next build (doc 17 §5).
+- **D23 · Compiling** (Charles, 2026-10-19): a Remote Control session on Charles's computer compiles and zips each test build.
+- **D24 · Three batches to build 1** (Charles, 2026-10-19): foundation and spikes, the bench and the line, the workshop (§3).
+- **Spikes run before the code that depends on them**, and S11 (sort keys) runs before any item ID is fixed (doc 09 §11, §14).
