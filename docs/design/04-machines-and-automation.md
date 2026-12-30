@@ -101,7 +101,7 @@ A **Gloam Lantern** collects **Shades**, the currency of the dark arts (names ch
 - Multiplayer: lanterns fill from deaths near their carrier, whoever got the kill.
 
 ### Late-game blended machines
-Some late-game apparatus deliberately **blend the two disciplines**, looking and behaving partly engineered and partly arcane (clockwork that shimmers, an altar with gauges). They symbolize approaching the ideal harmony of the two, and fit the Great Work's ending. Candidates to design with the capstones.
+Some late-game apparatus deliberately **blend the two disciplines**, looking and behaving partly engineered and partly arcane (clockwork that shimmers, an altar with gauges). They symbolize approaching the ideal harmony of the two, and fit the Great Work's ending. Undecided: which apparatus these are, designed with the capstones, see [Q18](../plan.md#q18).
 
 ### Directional chaining (1.0)
 Adjacent ValleyOpus machines pass items along a **west-to-east** line, so a production line can be laid out without a chest between every step.
@@ -115,6 +115,7 @@ Adjacent ValleyOpus machines pass items along a **west-to-east** line, so a prod
 - Undiscovered outputs never move along a chain; they stay locked in the machine (doc 07).
 - Staged ritual altars accept chained inputs as staging but still need a hand trigger.
 - **Confirmed:** chaining is ValleyOpus's own logic, so priorities 1 and 2 work **without Automate installed**; priority 3 only applies when Automate is present.
+- Undecided: whether chaining always goes before Automate on a machine both can reach, see [Q40](../plan.md#q40).
 - **Built to be superseded:** arcane logistics (2.0) will **replace or extend** chaining.
 
 ### Arcane logistics (2.0; taught by Hesper)
@@ -130,4 +131,4 @@ A setup producing every endgame item **spreads across several T3 Labs**. One T3 
 
 ### Directional chaining
 - The transfer logic sits behind a general "item route" interface, so a later logistics system (arcane logistics, 2.0) can plug into it.
-- Automate normally moves items only through chests in a connected group, so direct machine-to-machine transfer is ours to build. With Automate installed, Automate's own generic handler also loads and empties our apparatus (D25, doc 13 §6.3); chaining and Automate share the same staging rules, and chaining has no guaranteed priority on a machine both reach (doc 13 §7).
+- Automate normally moves items only through chests in a connected group, so direct machine-to-machine transfer is ours to build. With Automate installed, Automate's own generic handler also loads and empties our apparatus (D25, doc 13 §6.3); chaining and Automate share the same staging rules, and neither pass has priority on a machine both reach (doc 09 §5d). Whether chaining should always go first is undecided, see [Q40](../plan.md#q40).

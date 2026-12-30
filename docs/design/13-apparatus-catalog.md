@@ -162,7 +162,7 @@ Target: one T3 Lab per Familiar (four) is **more than enough** for a setup produ
 ### Balance hooks
 Doc 06 metrics per apparatus: GPTD per tile including its share of power and chest tiles; Boiler `MaxConsumers` and duration (the Factorio ratio); Coil storm charge rate and overclock size; Athanor heat range; decomposition `YieldMultiplier`, `ResidueRate` and `Concentration` per decomposer; Ley Tap units per day; Circle batch size. All placeholders.
 
-**Decomposition is quick**: breaking items into Elements is a basic step done constantly, so neither decomposer may feel slow. Placeholder times: Athanor 30 minutes, Calcinator 10 (build sos.2's numbers, down from 120 and 30); the sweep tunes them. Whether the Calcinator should also arrive earlier is undecided ([Q23](../plan.md#q23)). The sweep also reports machines per endgame setup against §9.
+**Decomposition is quick**: breaking items into Elements is a basic step done constantly, so neither decomposer may feel slow. Placeholder times: Athanor 30 minutes, Calcinator 10; the sweep tunes them. Whether the Calcinator should also arrive earlier is undecided ([Q23](../plan.md#q23)). The sweep also reports machines per endgame setup against §9.
 
 ## Technical
 

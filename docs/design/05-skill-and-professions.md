@@ -34,16 +34,18 @@ Vanilla thresholds (100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000). 
 #### 3 · Skill-level unlocks (doc 14 §6)
 | Level | Unlock |
 |---|---|
-| 1 | *odd-level convenience, to fill (see Open questions)* |
+| 1 | *odd-level convenience* |
 | 2 | Reagent Satchel: one more tab of capacity |
-| 3 | *odd-level convenience, to fill* |
+| 3 | *odd-level convenience* |
 | 4 | Assayer's Lens assays a whole chest at once (codex profiles only) |
 | 5 | profession choice |
 | 6 | upgraded Gloam Lantern recipe (needs the Undercroft restored) |
-| 7 | *odd-level convenience, to fill* |
+| 7 | *odd-level convenience* |
 | 8 | Satchel picker pins a recipe on several machines at once (doc 13 §6a) |
-| 9 | *odd-level convenience, to fill* |
+| 9 | *odd-level convenience* |
 | 10 | profession choice |
+
+Undecided: what the odd-level conveniences at levels 1, 3, 7 and 9 are, see [Q41](../plan.md#q41).
 
 **No bundle requires an Alchemy-level unlock**, so the skill and the workshop stay separate tracks and the bundle critical-path check (doc 14 §3) never depends on XP.
 

@@ -114,7 +114,7 @@ The slice is where doc 09's architecture plan is first proven. The risks it must
 3. **Resolver caching under polling:** a target of 50 apparatus under Automate in one location with no visible frame-time cost (placeholder; the slice report logs resolver time per day).
 4. **Codex sync** host → farmhands, including late joiners: built and code-reviewed in the slice, tested in game later (doc 17 §8b).
 5. **Clock freeze** in single player, and its non-blocking form with farmhands (doc 07); the farmhand form is tested in game later (doc 17 §8b).
-6. **Uninstall with a Lab** (S3): failed in B1, so Labs are now stripped into save data on every save (doc 17 §6); re-checked in B3.
+6. **Uninstall with a Lab** (S3): Labs are stripped into save data on every save (doc 17 §6), and removal is checked on a real Lab.
 7. **The Town warp** with and without SVE.
 8. **SpaceCore skill** registration, level-up screen, and banking XP past level 4.
 9. **Custom buff handler** (Undine's Gift) on the vanilla `Data/Buffs` path, and the **fertilizer queries** for our item IDs (doc 15).

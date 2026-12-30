@@ -3,7 +3,7 @@
 What exists today, compared with the [design](design/README.md). This is a snapshot: it is overwritten, never kept as a log.
 
 **Latest version on `main`:** `0.1.0-alpha.2`, batch B2 (the bench and the line).
-**Last checked:** 2026-12-24, by reading the code and content on `main` and the spike table in `TESTING.md`. CI builds the game-free projects and runs the engine and base-pack tests on every push; they pass on `main`. In game, alpha.1's spikes were run on 2026-10-19. **alpha.2's in-game test pass has no recorded results**, so every in-game behaviour below that is newer than alpha.1 is "not verified".
+**Last checked:** 2026-12-30, by the weekly audit's spot-check of the code and content on `main` (unchanged since 2026-10-19) and the spike table in `TESTING.md`. CI builds the game-free projects and runs the engine and base-pack tests on every push; they pass on `main`. In game, alpha.1's spikes were run on 2026-10-19. **alpha.2's in-game test pass has no recorded results**, so every in-game behaviour below that is newer than alpha.1 is "not verified".
 
 ## Live trials
 
@@ -51,6 +51,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 | 13 §2, §3 The 1.0 machine list | Partial: 6 of 14 (Experiment Table, Athanor, Alembic, Retort, Hermetic Vessel, Calcinator) |
 | 13 §5 Power and heat | Partial: Flamma Viva (kindling) and *Heated*; no Vapor or Fulgur sources |
 | 13 §6a Which recipe an automated machine runs | Differs: a pinned machine refuses a different recipe instead of asking first |
+| 13 §9 Late-game scale check | Not verified: it runs with the balance sweep |
 | 05 §1 XP sources | Built (not verified in game) |
 | 05 §2 Curve and pace; 05 §3 Skill-level unlocks | Partial: levels 1 to 4, with XP banking past 4 (S14 passed) |
 | 05 §4 Professions | Not started |
@@ -84,7 +85,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 | Section | State |
 |---|---|
 | 02 Soft start; 11 The first evening; 14 §1 to §5 (unlocks, rooms, bundles, NPC arrivals, base-game gates) | Not started: the workshop is batch B3 |
-| 02 Pacing targets; 14 §7 Aether pacing | Partial: Aether yield follows source rarity; pace not measured |
+| 02 Pacing targets; 14 §7 Aether pacing; 14 §8 Year 1 at a diligent pace | Partial: Aether yield follows source rarity; pace not measured |
 | 08, 08a Story, NPCs and the cast | Not started |
 | 11 The finish line and the Spring loop | Partial: steps 2, 6 and 7 are possible in alpha.2; steps 1, 3, 4 and 5 need B3 |
 | 14 §6 Skill-level unlocks | Partial: see 05 §3 |
@@ -142,4 +143,4 @@ The latest result of each check. A pass stands until something it covers changes
 | S15 custom buffs and fertilizer | Not run (alpha.2) |
 | S6, S7 codex snapping, split-screen viewport | Deferred with the controller and split-screen runs |
 | S4, S8, S10, S18, S20 | Wait for the builds that hold them; S8 is settled by D20 |
-| Supported versions (doc 09 §15) | Stardew 1.6.15, SMAPI 4.x, Content Patcher 2.4.0, SpaceCore 1.25.0, Automate 2.6.1: checked in alpha.1's runs. Stardew 1.7 not checked |
+| Supported versions (doc 09 §15) | Stardew 1.6.15, SMAPI 4.x, Content Patcher 2.4.0, SpaceCore 1.25.0, Automate 2.6.1: checked in alpha.1's runs. Stardew 1.7 is not out (news reports expect 2027) and SMAPI's current 4.5 line is still 4.x (both checked 2026-12-30) |
