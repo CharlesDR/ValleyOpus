@@ -319,10 +319,6 @@ Recommendation: approve. Settles it: Charles. Blocks: Lab sprites. Marked in: do
 <a id="q39"></a>**Q39 · Familiar meeting places.** The Undine's is the forest pond; the other three are open.
 Recommendation: the content pass (doc 20) proposes places, each checked in the touchpoint register. Settles it: Charles. Blocks: Familiar meetings. Marked in: doc 18 §4, doc 17 §7a.
 
-<a id="q40"></a>**Q40 · Chaining and Automate on the same machine.** Doc 04's chaining table puts the West machine and the South chest before Automate, but with Automate's own handler loading our machines (D25) neither pass has priority: whichever runs first moves the item (doc 09 §5d).
-Options: (a) no guaranteed order when Automate also reaches a machine, written into doc 04 as an exception to its table; (b) chaining always goes first, so Automate only gets what the chain leaves, which needs extra staging logic.
-Recommendation: (a), since it is what D25 gives with no patch on Automate, and S2's in-game run shows whether players notice. Settles it: Charles. Blocks: nothing now, since build 1 ships D25's behaviour; with (b), the staging change joins the next batch. Marked in: doc 04 Directional chaining, doc 09 §5d.
-
 <a id="q41"></a>**Q41 · The odd-level conveniences.** Skill levels 1, 3, 7 and 9 each give a small convenience, not yet named.
 Recommendation: the content pass ([PL12](#pl12)) proposes four, each a convenience rather than power. Settles it: Charles. Blocks: those level-ups. Marked in: doc 05 §3.
 

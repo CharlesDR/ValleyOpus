@@ -8,6 +8,7 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2026-12-31** · Q40 withdrawn (chaining or Automate first on a machine both reach). Charles: chaining "is set to receive a large shakeup that will allow us to rely almost entirely on Automate", so the order isn't settled; doc 04's table and doc 09 §5d stay as they are until that redesign.
 - **2026-12-31** · PL22 placed (Charles's card "By season their trigger hits"): Finch, Ivo, Delta, Lark, Agnes and Hesper's Ley Tap join Build 2 (PL8); Bennet, the Pelican and the Quarry Crucible follow their bus and bridge gates into Build 4 (PL10). PL22 is closed.
 - **2026-12-31** · The next weekly audit moves the remaining mechanism out of the Product parts of docs 07, 13, 15 and 17 into their Technical parts, as one docs-only PR (Charles's card).
 - **2026-12-28** · Docs migration part 4: doc 13 §4 (the machines cut under A1 and where their jobs went) moved to this log; the design now states only what exists.

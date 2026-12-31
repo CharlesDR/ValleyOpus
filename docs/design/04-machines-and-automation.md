@@ -115,7 +115,6 @@ Adjacent ValleyOpus machines pass items along a **west-to-east** line, so a prod
 - Undiscovered outputs never move along a chain; they stay locked in the machine (doc 07).
 - Staged ritual altars accept chained inputs as staging but still need a hand trigger.
 - **Confirmed:** chaining is ValleyOpus's own logic, so priorities 1 and 2 work **without Automate installed**; priority 3 only applies when Automate is present.
-- Undecided: whether chaining always goes before Automate on a machine both can reach, see [Q40](../plan.md#q40).
 - **Built to be superseded:** arcane logistics (2.0) will **replace or extend** chaining.
 
 ### Arcane logistics (2.0; taught by Hesper)
@@ -131,4 +130,4 @@ A setup producing every endgame item **spreads across several T3 Labs**. One T3 
 
 ### Directional chaining
 - The transfer logic sits behind a general "item route" interface, so a later logistics system (arcane logistics, 2.0) can plug into it.
-- Automate normally moves items only through chests in a connected group, so direct machine-to-machine transfer is ours to build. With Automate installed, Automate's own generic handler also loads and empties our apparatus (D25, doc 13 §6.3); chaining and Automate share the same staging rules, and neither pass has priority on a machine both reach (doc 09 §5d). Whether chaining should always go first is undecided, see [Q40](../plan.md#q40).
+- Automate normally moves items only through chests in a connected group, so direct machine-to-machine transfer is ours to build. With Automate installed, Automate's own generic handler also loads and empties our apparatus (D25, doc 13 §6.3); chaining and Automate share the same staging rules, and neither pass has priority on a machine both reach (doc 09 §5d).
