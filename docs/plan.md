@@ -36,11 +36,11 @@ Done when: the scripts in the build are his. Blocks: nothing in code.
 
 **Builds after build 1, in this order** (each is one season of a diligent Year 1, following doc 14's room tiers; villager dialogue and the sweep's tooling grow a little in every build rather than all waiting for build 5):
 
-<a id="pl8"></a>**PL8 · Build 2, Summer.** Tier II rooms (Cistern, Library): Process Vat, Press, Boiler, Lightning Coil, the Table's third slot, Sorenson's contracts, Hesper; professions at level 5; the SVE integration pack. New spike: S20. Delivers: doc 14 Tier II, doc 13 §3, doc 05 §4, doc 15 §10. Done when: its rooms' finish line is walked in the test configurations.
+<a id="pl8"></a>**PL8 · Build 2, Summer.** Tier II rooms (Cistern, Library): Process Vat, Press, Boiler, Lightning Coil, the Table's third slot, Sorenson's contracts, Hesper and her Ley Tap; the Spring and Summer arrivals Finch, Ivo, Delta, Lark and Agnes; professions at level 5; the SVE integration pack. New spike: S20. Delivers: doc 14 Tier II and §4, doc 13 §3, doc 05 §4, doc 15 §10. Done when: its rooms' finish line is walked in the test configurations.
 
 <a id="pl9"></a>**PL9 · Build 3, Fall.** Tier III (Sanctum, Undercroft): Ritual Altar, Gloam Lantern, dark twins, Lab T2, the Witch. New spike: S4. Delivers: doc 14 Tier III, doc 04 Gloam Lanterns, doc 03a dark twins, doc 18 T2. Blocked by: Q2.
 
-<a id="pl10"></a>**PL10 · Build 4, Winter.** Tier IV (Observatory, Crystal Vault): Circle Sigil, ley nodes, Lab T3 and the Familiars. New spikes: S10, S18, S9 in full. Delivers: doc 14 Tier IV, doc 04 ley nodes, doc 18 T3 and §3–§4.
+<a id="pl10"></a>**PL10 · Build 4, Winter.** Tier IV (Observatory, Crystal Vault): Circle Sigil, ley nodes, Lab T3 and the Familiars; Bennet and the Pelican (after the bus repair) and Agnes's Quarry Crucible (after the Quarry bridge), whose base-game gates usually open by Winter. New spikes: S10, S18, S9 in full. Delivers: doc 14 Tier IV and §4–§5, doc 04 ley nodes, doc 18 T3 and §3–§4.
 
 <a id="pl11"></a>**PL11 · Build 5, the Great Work.** Capstones (doc 19), the remaining tie-ins, villager integration (doc 20), commissioned art (doc 21), the balance sweep. Blocked by: Q18, Q25, Q26.
 
@@ -70,8 +70,6 @@ Done when: each row passes the validator and its doc's checks. Each part joins t
 <a id="pl19"></a>**PL19 · Dependency re-checks** (doc 09 §15): Stardew 1.7's status and what it changes for us; macOS and Linux; GMCM, Lookup Anything, Better Crafting and the three unchecked tie-ins; whether SpaceCore custom-skill XP feeds 1.6 Mastery XP, and whether Walk of Life's resets see SpaceCore professions (doc 05 Technical). Reduces the risk that a game or framework update breaks the mod unnoticed.
 
 <a id="pl20"></a>**PL20 · Celebration extras** (doc 16 §8): the codex flourish on milestones (it needs a safe moment to open, such as after the Table menu closes), the Cauda Pavonis shimmer on the first quality raise (needs a hook for it), and a merged "3 new discoveries" toast that opens the codex; also the look of ley-node markers and Finch's wagon. Each joins the build that ships its system.
-
-<a id="pl22"></a>**PL22 · Arrivals no build names yet.** Finch, Ivo, Delta, Bennet, Lark and Agnes (doc 14 §4), with the Ley Tap, the Pelican and the Quarry Crucible they bring (doc 13 §3), are out of build 1, and no later build lists them. Delivers: doc 14 §4. Done when: each is in a build's scope. Where they go is Charles's call (suggested: each joins the build of the season its trigger is met).
 
 <a id="pl21"></a>**PL21 · 2.0.** Everything doc 01's Releases table puts in 2.0, planned once 1.0 is out.
 

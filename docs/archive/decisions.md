@@ -8,6 +8,8 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2026-12-31** · PL22 placed (Charles's card "By season their trigger hits"): Finch, Ivo, Delta, Lark, Agnes and Hesper's Ley Tap join Build 2 (PL8); Bennet, the Pelican and the Quarry Crucible follow their bus and bridge gates into Build 4 (PL10). PL22 is closed.
+- **2026-12-31** · The next weekly audit moves the remaining mechanism out of the Product parts of docs 07, 13, 15 and 17 into their Technical parts, as one docs-only PR (Charles's card).
 - **2026-12-28** · Docs migration part 4: doc 13 §4 (the machines cut under A1 and where their jobs went) moved to this log; the design now states only what exists.
 - **2026-12-25** · On the plan order from docs migration part 3, Charles: keep going on the docs move; the Bench prototype (PL2) is an ongoing side experiment, not baked into the mod, so nothing in the plan waits on it. He asked for no other change to the proposed order.
 - **2026-12-24** · Docs migration part 3: Status and the rebuilt Plan replace docs 10 and 22, the project's to-do list and its ideas backlog; doc 11 keeps the first season as designed, and its build scope moves to the plan.
