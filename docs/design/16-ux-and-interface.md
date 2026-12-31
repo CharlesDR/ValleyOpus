@@ -311,5 +311,5 @@ The UI adds no save data and no CP asset of its own; it reads the assets of docs
 - **HUD:** toasts and notices extend vanilla HUD messages; the hold-up uses vanilla's hold-up path.
 - **SpaceCore** for the skill page; **GMCM** API for §15.
 - **Per-screen state** with SMAPI's per-screen wrapper for everything in the per-screen record.
-- **Risks to verify (doc 09 §14):** controller snapping in a triangular grid and the smallest split-screen viewport (S6, S7, deferred with the in-game controller and split-screen runs); tooltip postfixes alongside UI Info Suite 2 and Lookup Anything; overlay frame time in a full T3 Lab (S9). The hold-up pausing the clock passed in B1 (S5); the bundle menu is settled (D20).
+- **Risks to verify (doc 09 §14):** controller snapping in a triangular grid and the smallest split-screen viewport (S6, S7, run with the in-game controller and split-screen checks); tooltip postfixes alongside UI Info Suite 2 and Lookup Anything; overlay frame time in a full T3 Lab (S9). The hold-up pausing the clock passed in B1 (S5); the bundle menu is settled (D20).
 - **1.7:** nothing here depends on 1.7; menu base classes are stable across 1.6.

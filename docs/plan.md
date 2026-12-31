@@ -23,7 +23,7 @@ Done when: Status shows doc 16 §11 as Built after B3's in-game check. Blocks: j
 <a id="pl6"></a>**PL6 · Batch B3: the workshop = build 1 (`0.1.0`).** Delivers doc 11's finish line, doc 14 §2 and §4 (the Entrance Hall, the Furnace Room, Tobin), doc 16 §10 and §15, doc 17 §6 and doc 18's Laboratory T1. Scope details are under [Build 1 scope](#build-1-scope).
 - `World`: the Town warp behind the CC (vanilla and SVE), the one-screen workshop map with the Entrance Hall and the Furnace Room's area in both states (doc 14 §2), Laboratory T1 at Robin's with hearth, alcove and the Lab Bonus.
 - The bundle board (our own, D20) in vanilla's bundle style, showing only open rooms' bundles (doc 16 §10), the Furnace Room's three bundles, `Unlocks` with mail flags and recipe grants.
-- Oriel, Tobin and the Curator, workshop-bound; the soft-start cutscene, the Furnace Room scene, Tobin's arrival, the Lab blueprint mail, the five-quest starter chain, the Cyprian journal pages and the slice hints. **Draft scripts** are written for this batch (doc 11's open question; doc 20 replaces them later).
+- Oriel, Tobin and the Curator, workshop-bound; the soft-start cutscene, the Furnace Room scene, Tobin's arrival, the Lab blueprint mail, the five-quest starter chain, the Cyprian journal pages and the slice hints. **Draft scripts** are written for this batch (Charles rewrites them, [PL7](#pl7); doc 20 replaces the rest later).
 - GMCM page, the slice report CSV, "prepare for removal", the full `TESTING.md` (setup per configuration, log locations, commands, low-confidence areas, bug template).
 - **Done when:** the doc 11 finish line is walked on configurations 1, 2 and 3 (CC route on 1 and 2, Joja late install on 3); the uninstall test passes on configuration 1; an `alpha.2` save carries into `0.1.0` (the first migration check); CI is green and the validator reports zero findings; the spike table has every build-1 spike filled.
 - Also in this batch: verify the CC-opening event ID and the Quarry bridge and bus repair flags on both routes (doc 14 §5); validator checks of the NPC data enums (Age, Gender, Manner, SocialAnxiety, Optimism, HomeRegion), since an invalid Age dropped Bennet in a trial build; the checks alpha.2 never ran (the S3 fix, S9 with 50 apparatus, S15); the doc 22 comments in `Spikes.cs`, `SpikeRunner.cs`, `BasePackTests.cs` and the Spikes pack's `content.json`; PL4 and PL5.
@@ -36,11 +36,11 @@ Done when: the scripts in the build are his. Blocks: nothing in code.
 
 **Builds after build 1, in this order** (each is one season of a diligent Year 1, following doc 14's room tiers; villager dialogue and the sweep's tooling grow a little in every build rather than all waiting for build 5):
 
-<a id="pl8"></a>**PL8 · Build 2, Summer.** Tier II rooms (Cistern, Library): Process Vat, Press, Boiler, Lightning Coil, the Table's third slot, Sorenson's contracts, Hesper; professions at level 5; the SVE integration pack. New spike: S20. Delivers: doc 14 Tier II, doc 13 §3, doc 05 §4, doc 15 §10. Done when: its rooms' finish line is walked in the test configurations.
+<a id="pl8"></a>**PL8 · Build 2, Summer.** Tier II rooms (Cistern, Library): Process Vat, Press, Boiler, Lightning Coil, the Table's third slot, Sorenson's contracts, Hesper and her Ley Tap; the Spring and Summer arrivals Finch, Ivo, Delta, Lark and Agnes; professions at level 5; the SVE integration pack. New spike: S20. Delivers: doc 14 Tier II and §4, doc 13 §3, doc 05 §4, doc 15 §10. Done when: its rooms' finish line is walked in the test configurations.
 
 <a id="pl9"></a>**PL9 · Build 3, Fall.** Tier III (Sanctum, Undercroft): Ritual Altar, Gloam Lantern, dark twins, Lab T2, the Witch. New spike: S4. Delivers: doc 14 Tier III, doc 04 Gloam Lanterns, doc 03a dark twins, doc 18 T2. Blocked by: Q2.
 
-<a id="pl10"></a>**PL10 · Build 4, Winter.** Tier IV (Observatory, Crystal Vault): Circle Sigil, ley nodes, Lab T3 and the Familiars. New spikes: S10, S18, S9 in full. Delivers: doc 14 Tier IV, doc 04 ley nodes, doc 18 T3 and §3–§4.
+<a id="pl10"></a>**PL10 · Build 4, Winter.** Tier IV (Observatory, Crystal Vault): Circle Sigil, ley nodes, Lab T3 and the Familiars; Bennet and the Pelican (after the bus repair) and Agnes's Quarry Crucible (after the Quarry bridge), whose base-game gates usually open by Winter. New spikes: S10, S18, S9 in full. Delivers: doc 14 Tier IV and §4–§5, doc 04 ley nodes, doc 18 T3 and §3–§4.
 
 <a id="pl11"></a>**PL11 · Build 5, the Great Work.** Capstones (doc 19), the remaining tie-ins, villager integration (doc 20), commissioned art (doc 21), the balance sweep. Blocked by: Q18, Q25, Q26.
 
@@ -116,14 +116,14 @@ Each finish-line step, checked against what the table above actually gives a Spr
 | Step | Reachable with | Result |
 |---|---|---|
 | 1 · Cutscene and gifts | the soft-start trigger (doc 14) | ✓ |
-| 2 · Ten Tier 1 discoveries | the 28 non-Aether cells, all Table-attemptable with two slots; Primes from Spring forage, crops, fish, stone, clay and Mines loot (Sal from minerals, Sulphur from sap and mushrooms, Mercurius from slime) | ✓ **fixed:** v0.1 asked for a full Tier 1 row, which needs Aether; the codex flourish "a Tier 1 row complete" stays as a milestone but is no longer on the finish line |
+| 2 · Ten Tier 1 discoveries | the 28 non-Aether cells, all Table-attemptable with two slots; Primes from Spring forage, crops, fish, stone, clay and Mines loot (Sal from minerals, Sulphur from sap and mushrooms, Mercurius from slime) | ✓ A full Tier 1 row needs Aether, so the codex flourish "a Tier 1 row complete" is a milestone, not a finish-line step |
 | 3 · Furnace Room | *Kindling* (Hardwood needs the copper axe, Coal, Sap), *Mine Salts* (Copper Bars, Frozen Tear and Earth Crystal by Mines 40), *Spring Gleanings*: all vanilla, all Spring | ✓ |
 | 4 · Tobin and the Calcinator | the day after step 3 | ✓ **requirement:** the Calcinator's crafting cost must use only Spring materials (Stone, Copper Bars, Saxum) |
 | 5 · Lab T1 with a recipe run inside | 25,000g, 400 Wood, 20 Refined Quartz, 10 Copper Bars and 10 Saxum (Terra + Terra Coagulation on the intro Retort) | ✓ for a diligent player, but **tight:** 25,000g in late Spring Y1 comes from ordinary farming, since mod products sit at or below vanilla. Logged as a pace risk; the slice report measures it, and the cost stays as doc 18 set it unless playtests show it out of reach |
 | 6 · An unattended run | a discovered recipe, one hand load to set recipe memory, then two adjacent apparatus with a South chest (for example Athanor decomposing into an East Retort making Saxum); Automate in its own configuration | ✓ |
 | 7 · A Tier 2 discovery | Vitrum (Pulvis + Calx) and Smaltum (Caput Mortuum + Calx) need no Aether and fit the two-slot Table | ✓ |
 | The starter chain | Ignis, Aqua and Coal rewards cover quests 2–4; the Alembic's *Heated* state from a kindled Athanor | ✓ |
-| Skill pace | about 75 XP a day from about day 7 gives level 4 by the end of Spring | ✓ **fixed:** v0.1 said "level 3–4" in one place and "near level 5" in another; level 4 at the end of Spring, 5 in early Summer (doc 05 §2) |
+| Skill pace | about 75 XP a day from about day 7 gives level 4 by the end of Spring | ✓ level 4 at the end of Spring, 5 in early Summer (doc 05 §2) |
 
 ### 2 · The slice's recipe rows
 Content for the build, listed here so the scope is countable:
@@ -135,7 +135,7 @@ Content for the build, listed here so the scope is countable:
 Every row follows doc 12's shape exactly; the validator runs on the slice data with zero errors as a build requirement.
 
 ### 3 · Darkness in the slice
-No slice recipe needs darkness: putrefaction makes only the dark twins, which are out. The darkness GSQ and the Lab alcove tiles still ship, because doc 18's alcove is part of the T1 map, and the condition is tested by a **test content pack** (doc 11 §4) that adds one fixture recipe needing it. Where darkness holds outside a Lab is an open question owned by doc 12 (on a card to Charles, 2026-11-11); the slice only needs the alcove.
+No slice recipe needs darkness: putrefaction makes only the dark twins, which are out. The darkness GSQ and the Lab alcove tiles still ship, because doc 18's alcove is part of the T1 map, and the condition is tested by a **test content pack** (doc 11 §4) that adds one fixture recipe needing it. Where darkness holds outside a Lab is [Q2](#q2); the slice only needs the alcove.
 
 ### Data shape
 The slice adds **no new tables**. It fills the assets other docs define with Spring's rows:
@@ -249,8 +249,8 @@ Recommendation: (a), since Lark's tone sits beside Vincent's. Settles it: Charle
 Options: (a) the Mountain lake; (b) Cindersap Forest.
 Recommendation: (a), a stargazer's spot, after a check against SVE's map edits. Settles it: Charles, then the touchpoint check (doc 17 §7a). Blocks: Hesper's schedule. Marked in: doc 08a §2, doc 17 §7a.
 
-<a id="q18"></a>**Q18 · The capstones.** Which capstones 1.0 has, who hosts each and what each does. Possible hosts: Ivo (combat), Hesper (exploration), Dr. Sorenson (economy), Tobin (automation, possibly with Perpetuum Mobile), Oriel and Cyprian (the Lapis Philosophorum).
-Recommendation: a capstone design pass (doc 19) once progression is coherent, starting from these hosts. Settles it: Charles. Blocks: Tier 3 content and the ending. Marked in: doc 02 Capstones, doc 03a Tier 2.
+<a id="q18"></a>**Q18 · The capstones.** Which capstones 1.0 has, who hosts each and what each does, and which late-game apparatus blend the two disciplines (doc 04). Possible hosts: Ivo (combat), Hesper (exploration), Dr. Sorenson (economy), Tobin (automation, possibly with Perpetuum Mobile), Oriel and Cyprian (the Lapis Philosophorum).
+Recommendation: a capstone design pass (doc 19) once progression is coherent, starting from these hosts. Settles it: Charles. Blocks: Tier 3 content and the ending. Marked in: doc 02 Capstones, doc 03a Tier 2, doc 04 Late-game blended machines.
 
 <a id="q19"></a>**Q19 · The workshop's floor plan.** It is one large rectangle; Charles wants something more interesting.
 Recommendation: design it with the workshop art. Settles it: Charles. Blocks: the workshop map. Marked in: doc 14 §2.
@@ -319,6 +319,9 @@ Recommendation: approve. Settles it: Charles. Blocks: Lab sprites. Marked in: do
 <a id="q39"></a>**Q39 · Familiar meeting places.** The Undine's is the forest pond; the other three are open.
 Recommendation: the content pass (doc 20) proposes places, each checked in the touchpoint register. Settles it: Charles. Blocks: Familiar meetings. Marked in: doc 18 §4, doc 17 §7a.
 
+<a id="q41"></a>**Q41 · The odd-level conveniences.** Skill levels 1, 3, 7 and 9 each give a small convenience, not yet named.
+Recommendation: the content pass ([PL12](#pl12)) proposes four, each a convenience rather than power. Settles it: Charles. Blocks: those level-ups. Marked in: doc 05 §3.
+
 ## Ideas
 
 Not approved, so not in the design and never built. Full write-ups are in [research/ideas/ideas-backlog.md](research/ideas/ideas-backlog.md). An idea moves into the design only when Charles approves it.
@@ -360,10 +363,9 @@ Design changes:
 - <a id="id26"></a>**ID26:** Fiber and Trash give at least 1 Prime.
 
 Doc and test fixes:
-- <a id="id27"></a>**ID27:** redraw doc 18's T1 hearth corner and fix §2b(a)'s Boiler label; drop doc 13 §1's mode-switch promise unless one ships (see Q9, Q10).
+- <a id="id27"></a>**ID27:** redraw doc 18's T1 hearth corner; drop doc 13 §1's mode-switch promise unless one ships (see Q9, Q10).
 - <a id="id28"></a>**ID28:** add pickup and mining effects to doc 06's sweep; match doc 14's trinket text to the trinket fix.
 - <a id="id29"></a>**ID29:** the Automate test step: Automate stages the altar and stops; the player triggers.
-- <a id="id30"></a>**ID30:** on the CC route the Quarry bridge comes in Winter at the earliest, so recalibrate Tier IV; reconcile Tier II's pace in doc 14; call doc 14's critical-path check a review by hand.
 - <a id="id31"></a>**ID31:** build the slice report's per-day log first (hand loads, Table tries, residue, refused loads, triggers, fuel, workshop minutes).
 - <a id="id32"></a>**ID32:** a fresh player, not Charles, plays Spring to Summer Y1 with `EASY_BUNDLES` off and the 30/10-minute decompose times.
 - <a id="id33"></a>**ID33:** sweep calculations: Tier 2 hint cost against a cued blind find, Calcinator gold per load after Coal, comb against stencil layouts and a binding power cap, early and late gold per tile-day, the wait for stacked ritual conditions, Spring coal supply against demand.

@@ -120,17 +120,15 @@ B  B  B  B      Boilers (Vapor), one north of each Vat
 V→ V→ V→ V→     Process Vats, chained West to East
 c  c  c  c      South chests (the Vats' inputs)
 ```
-Each Boiler's South tile is its Vat, so no chest of its own feeds it (doc 13 §7). Here the Boilers are refuelled by hand or by Automate; a fuel route for lines that chain without Automate is an open question (doc 10).
+Each Boiler's South tile is its Vat, so no chest of its own feeds it (doc 13 §7). Here the Boilers are refuelled by hand or by Automate. Undecided: how they refuel in a line that chains without Automate, see [Q8](../plan.md#q8).
 
 Every side of every Vat is already spoken for: West and East by the chain, South by its chest, North by its power. A modifier block would have to displace a chest or a Boiler. Sharing one Boiler between two rows (Vat rows north and south of a Boiler row) frees tiles but costs the north row its South chests, so it runs from the chain and Automate only: a real trade-off, which is the kind of puzzle the floorplans are for.
 
-**(b) Hearth corner** (T1, Spring): two Alembics on the hearth tiles distill with no fuel, each chaining East into a Retort, with chests South. The only free heat in the building, so it is the obvious first layout. *Not buildable as drawn on T1:* the two heated tiles sit side by side in walkway row 0 beside the central aisle, so one Alembic's East neighbour is the other Alembic, the other's is the aisle, and their South chests land in line 1's power row. Open question (doc 10).
+**(b) Hearth corner** (T1, Spring): two Alembics on the hearth tiles distill with no fuel, each chaining East into a Retort, with chests South. The only free heat in the building, so it is the obvious first layout. *Not buildable as drawn on T1:* the two heated tiles sit side by side in walkway row 0 beside the central aisle, so one Alembic's East neighbour is the other Alembic, the other's is the aisle, and their South chests land in line 1's power row. Undecided: how the hearth corner is redrawn so it can be built on T1, see [Q10](../plan.md#q10).
 
 **(c) Ritual corner** (T2 dais): the Circle Sigil on the dais, the altar at its centre, catalysts on its four points, and a Boiler beside the altar for Perpetuum Mobile (doc 13 §5). Walkway row 4 and the gaps between the stub pillars give access for hand-triggering.
 
 **Finding:** the crowding Charles foresaw is real. Every neighbour slot of an automated machine is already a chaining, chest or power slot, so modifier blocks would mostly be in the way. The bonuses a modifier block would have given now come from the **room** (Lab tier, Familiar, hearth, alcove) and from **range-2 conditions** such as flowers in Garden Pots, which use no adjacent side. **Decided**: rule 2 is final, so there are no modifier blocks.
-
-Undecided: how the Vapor spine's Boilers refuel without Automate, see [Q8](../plan.md#q8). Undecided: how the hearth corner is redrawn so it can be built on T1, see [Q10](../plan.md#q10).
 
 #### 2d · Lines and access
 Every floorplan must fit a horizontal Tobin line (doc 13 §7: West to East, power North, chests South) **and** leave room to walk all the way round it, with the hearths at the back reachable while the Lab is in use. The plans above are drawn to that rule:

@@ -2,6 +2,10 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2026-12-30 · Weekly docs audit
+
+- First audit under the design-doc-control method: stale doc 10 pointers in docs 14 and 18 and history wording in docs 09, 11, 13, 14 and 16 fixed; holes in docs 04 and 05 marked; new Q41 (odd-level conveniences), and Q40 (chaining and Automate on one machine) opened and withdrawn the same week; the arrivals no build named (Finch, Ivo, Delta, Bennet, Lark, Agnes) placed in PL8 and PL10 by Charles's card; ID30 removed as done (its doc fixes merged 2026-11-16, its recalibration is PL14) and ID27 trimmed; Status gained two rows and the 2026-12-30 version check. Full report in the audit PR.
+
 ## 2026-12-28 · Docs migration, part 4: the index, and PL1 finished
 
 - New [docs index](../README.md): the source of truth, where each doc is, what to read for each kind of task, and the ids. The repo README points to it.
