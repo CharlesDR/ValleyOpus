@@ -26,7 +26,7 @@ None of its own. Players meet this architecture only through what docs 07, 13, 1
 ```
 Three rules hold everywhere:
 1. **The engine decides, the adapter acts.** Every rule of docs 03, 05, 07, 12, 13 and 17 that can be stated without game types lives in the engine, so it runs in the test project. The adapter only reads the game into plain records, calls the engine, and writes the answer back.
-2. **One entry point per question.** "Can this item go in here?", "what does this tray make?", "is this discovered?", "what is this perk's total?" each have exactly one implementation, used by hand loading, the Satchel picker, chaining, Automate, the codex and tooltips alike (doc 12 §12).
+2. **One entry point per question.** "Can this item go in here?", "what does this tray make?", "is this discovered?", "what is this perk's total?" each have exactly one implementation, used by hand loading, the Satchel picker, Automate, the Bench, the codex and tooltips alike (doc 12 §12).
 3. **Vanilla shapes at rest.** Everything saved is a vanilla object, a `modData` string, a vanilla global inventory or our host save envelope. Nothing we save needs our code to deserialize except the envelope, which is plain JSON.
 
 #### 1a · Vanilla first, then widely used frameworks
@@ -52,9 +52,10 @@ Three rules hold everywhere:
 | Satchel storage | 1.6 global inventories | vanilla |
 | Labs | `Data/Buildings` | vanilla |
 | Config | GMCM | optional framework |
+| Item logistics | Automate | required framework: processes drawn on the Bench only set machines' tasks, and Automate moves every item (doc 13 §7) |
 | Workshop bundle board | our own (D20) | own: vanilla bundles can't add rooms, and the board needs Element silhouettes and divination; it looks like vanilla's bundle menu (doc 16 §10); Unlockable Bundles is the alternative (§10) |
 | Codex, hints, discovery | our own | own: no base-game equivalent |
-| Recipe resolver, adjacency, chaining, rituals, ley nodes, Shades | our own | own: these are the mod's new mechanics |
+| Recipe resolver, adjacency, the Bench and its blocks and processes, rituals, ley nodes, Shades | our own | own: these are the mod's new mechanics |
 
 #### 2 · Repository and packaging
 ```
@@ -76,7 +77,7 @@ ValleyOpus/
 
 | Component | Kind | Contents |
 |---|---|---|
-| **ValleyOpus** | SMAPI C# mod | engine, adapter, menus and overlay, SpaceCore skill, sync, save envelope, locked-output store, GMCM page, custom GSQs, Harmony patches (§13), console commands, UI strings in `i18n/` |
+| **ValleyOpus** | SMAPI C# mod | engine, adapter, menus and overlay, SpaceCore skill, sync, save envelope, block finder, GMCM page, custom GSQs, Harmony patches (§13), console commands, UI strings in `i18n/` |
 | **[CP] ValleyOpus** | Content Patcher pack | registry rows (docs 03, 05, 07, 12–15, 18), authored vanilla rows (`Data/Objects`, `Data/BigCraftables`, `Data/Buildings`, `Data/Furniture`, `Data/Trinkets`, shops, mail, events, NPCs, schedules, dialogue, gift tastes), maps, sprites, content strings in `i18n/` |
 | **Integration packs** | CP, `HasMod`-gated | tag weights and overrides for the tie-in's items, gift tastes, dialogue, small events, ley nodes in the tie-in's own areas (doc 17 §7a) |
 
@@ -89,13 +90,13 @@ ValleyOpus/
 | `Registry` | loads rows, upgrades older `FormatVersion`s in memory, resolves references, disables broken rows with a reason | 12 |
 | `Validation` | the uniqueness rule with tag overlap, `NeighbourStates` checks, missing Tier 1 cells, Aether weights outside the source list, hand-made-only on automatable-only apparatus, unknown Primes; one report | 12 §3, 13 §1a |
 | `Decomposition` | profile, √price units, largest-remainder split, exchange clamp, route modifiers, residue | 03, 12 §2 |
-| `Resolver` | the runnable-recipe index per apparatus kind and operation set; "does this item extend the tray?"; the exact match; manual first attempts and locked outputs; the "nothing loadable" memo | 12 §3, 13 §6 |
+| `Resolver` | the runnable-recipe index per apparatus kind and operation set; "does this item extend the tray?"; the exact match; Bench attempts (doc 07's outcome order); the "nothing loadable" memo | 12 §3, 13 §6 |
 | `Conditions` | evaluates condition records against a context snapshot the adapter supplies; Required, Bonus and Variant uses; waits idle | 12 §4 |
 | `Quality` | base modes, additive modifiers with one clamp, caps and floors, the stage-3 skip | 12 §5 |
 | `Perks` | the perk service: sums perk rows from the player, Lab tier and Familiar by the combine table, clamped | 05, 18 |
 | `Codex` | discovery keys, attribution, `tried:` signatures, counts, hints, milestones, the secret pick and re-roll | 07, 12 §10–11 |
 | `Unlocks` | unlock evaluation, bundle slot progress, room opening rules | 14 |
-| `Routes` | the item-route interface and the directional chaining planner (§5d) | 04, 13 §7 |
+| `Blocks` | block membership rules and process validation (a step's recipe can take the step before's output) (§5d) | 13 §7 |
 | `Rituals` | staging completeness, trigger checks with their reason line, arrangement matching against a tile grid | 04, 13 |
 | `Effects` | effect tiers, day schedules and the Shades split (`0.75^log₂(n)`) | 04, 15 |
 | `Xp` | XP sources, one-time keys, automated XP rules | 05 |
@@ -108,10 +109,10 @@ ValleyOpus/
 |---|---|---|
 | `Content` | provides our registry assets, the data compiler (§4c), asset invalidation | 12 |
 | `Catalog` | snapshots every item's ID, price, category and base context tags for the engine; rebuilt after data reloads | 03, 12 |
-| `Machines` | the staging layer and drop-in prefix, the `OutputMethod`, the per-location machine index, power ticking, locked-output handling, recipe memory and pin | 13 |
+| `Machines` | the staging layer and drop-in prefix, the `OutputMethod`, the per-location machine index, power ticking, tasks | 13 |
 | `Neighbours` | builds the neighbour-state and condition snapshot from objects **and map tile properties** (`ValleyOpus_Heat`, `ValleyOpus_Dark`, `ValleyOpus_Shrine`) | 13, 18 |
 | `Queries` | registers our GSQs (`VALLEYOPUS_DISCOVERED`, `VALLEYOPUS_UNLOCKED`, moon phase, planetary day and hour, darkness, ley node, `CharlesDR.ValleyOpus_IN_LAB`, `CharlesDR.ValleyOpus_LAB_FAMILIAR`, one per base-game gate) | 12, 14, 18 |
-| `Routes` | runs the chaining planner on the host and moves the items | 13 §7 |
+| `Blocks` | the block finder over a location's tiles and Automate's connector settings; process records | 13 §6.8, §7 |
 | `FarmState` | host-authoritative services for codex, unlocks, Familiars and per-player records; the local mirror every screen reads | 07, 14, 17, 18 |
 | `Net` | the message router: request → delta → snapshot, locks, `ConfigSync`, `VersionHello` | 17 §3 |
 | `Saves` | reads and writes the envelope, runs migrations, the one-time `modData` sweep, read-only mode | 17 §5 |
@@ -121,7 +122,7 @@ ValleyOpus/
 | `World` | the workshop location and Town warp, Labs, Familiar sprites and interactions, ley nodes, hidden areas, the Gloam Lantern | 08, 14, 18 |
 | `Skill` | the SpaceCore skill, professions, level unlocks | 05 |
 | `UI` | every custom menu, tooltip, overlay and HUD notice of doc 16, with `PerScreen<T>` state | 16 |
-| `Integrations` | GMCM, Better Crafting; each optional and isolated (Automate needs no code, §9) | §9 |
+| `Integrations` | GMCM, Better Crafting, each optional and isolated; Automate, required, read only for its connector settings (§9) | §9 |
 | `Diagnostics` | logging, verbose mode, console commands, the slice report | 11 §4, §6 |
 
 Dependencies run one way: `UI` → adapter services → `Engine`. No engine type references the adapter, and no UI code writes state except through a service.
@@ -147,51 +148,44 @@ When a registry is invalidated, the compiler invalidates exactly the vanilla ass
 **e. Strings.** Content strings (item names, registry text fields such as `NameKey`, dialogue) are translated by Content Patcher's `{{i18n:…}}` token in each pack's own `i18n/` folder, so every pack translates its own rows; the registry field then holds the resolved text. UI strings (menus, the fixed reason lines of doc 16 §2) live in the C# mod's `i18n/`. No player-facing string is hard-coded.
 
 #### 5 · Subsystems
-**a. The resolver and the staging layer** (doc 13 §6). All four loaders (hand drop-in, the Satchel picker, chaining, Automate) call one method, `TryStage(machine, item, who, source)`. Hand loads and Automate reach it through the drop-in prefix (Harmony patch 1); Automate and vanilla hoppers load through vanilla's auto-load method, which patch 7 marks so `source` is *automated* (D25):
+**a. The resolver and the staging layer** (doc 13 §6). All three loaders (hand drop-in, the Satchel picker, Automate) call one method, `TryStage(machine, item, who, source)`. Hand loads and Automate reach it through the drop-in prefix (Harmony patch 1); Automate and vanilla hoppers load through vanilla's auto-load method, which patch 7 marks so `source` is *automated* (D25):
 ```
 TryStage ─► engine: does item extend the tray toward a recipe runnable here, now?
-            (index lookup by item ID and tags → neighbour state → discovered? → Required conditions)
+            (index lookup by item ID and tags → neighbour state → discovered? → among its tasks, if automated? → Required conditions)
    no  ─► refuse with one reason line (doc 16 §2)
    yes ─► move the item into the tray (the machine's tray global inventory)
           tray exact match? ─► call the vanilla output path with the last item as trigger
                                └► our OutputMethod asks the engine for the match, returns the output,
-                                  sets minutes from the recipe and perks, writes recipe ID, snapshot,
-                                  locked flag and owner to modData
+                                  sets minutes from the recipe and perks, writes recipe ID, snapshot
+                                  and owner to modData
 ```
-Vanilla then runs the timer, ready bubble, sprite frames and collection. The resolver re-validates the tray at match time, which settles the hand-load and chain race (doc 17 §2d): an item that no longer fits goes back to its loader or drops at the machine, never deleted.
+Vanilla then runs the timer, ready bubble, sprite frames and collection. The resolver re-validates the tray at match time, which settles the hand-load and Automate race (doc 17 §2d): an item that no longer fits goes back to its loader or drops at the machine, never deleted.
 
 **b. Neighbours and conditions.** At load time (and at trigger time for rituals) the adapter builds one **context snapshot**: the apparatus's neighbour state from adjacent power and heat sources and heat tiles, condition facts (darkness tiles, flowers within range 2, ley node, Lab tier and Familiar, weekday, weather, season, moon, time), and the loading player. The engine evaluates every condition from that snapshot only, so the same snapshot gives the same answer on every screen and in tests. Where darkness holds outside a Lab is undecided ([Q2](../plan.md#q2)); its definition will be a condition record plus at most one new snapshot fact, not a new subsystem.
 
 **c. Machine runtime.** Each location keeps an index of its ValleyOpus objects, built at save load and kept current through SMAPI's object-list events. Power sources tick on the host on time change, in game time (Vapor durations, Fulgur charges, the Sylph's day-start roll). A gated machine on a wrong day **waits idle**: its `TryStage` refuses everything with the waiting reason (doc 12 §4).
 
-**d. Item routes: chaining and Automate.** The `Routes` module defines one interface:
-```
-IItemRoute
-  Offer(machine)  → the item this machine can send, if any
-  Accept(machine, item) → TryStage(...)
-  Plan(location)  → ordered transfers for this pass
-```
-Directional chaining is its 1.0 implementation: output East first, then the South chest; input West first, then the South chest (doc 04). It runs **on the host only** (doc 17 §2c), on a once-a-second pass over a queue of dirty machines (a finished output, a tray change, a placement), with a per-pass budget so a large farm spreads its work. When Automate is installed it is a third loader on the same machines through vanilla's auto-load path (D25), and both go through `TryStage`. Neither pass has priority on a machine both can reach: whichever runs first moves the item (an S2 in-game check). 2.0 arcane logistics is a second `IItemRoute`, not a rewrite.
+**d. Blocks, processes and Automate.** ValleyOpus moves no items on its own; Automate is required and is the only automated loader (D25, doc 13 §7). The `Blocks` module finds each Bench's block (doc 13 §6.8) and keeps processes: drawing one writes the process record to the location's `modData` and each step's `Tasks` entry to its machine; deleting a step removes both. `TryStage` reads a machine's `Tasks` for every automated load, so the task filter lives in the same one place as discovery and hand-made-only refusal. Blocks are cached per location and marked dirty by object-list and terrain-feature events. 2.0 arcane logistics will be a mechanic inside the same staging rules, not a second router.
 
 **e. Farm state.** Codex, unlocks, bundle progress, Familiars and per-player records live in one host-owned envelope (doc 17 §5). Each is a service with a local mirror: the host writes and broadcasts; farmhands send requests and read their mirror, so no menu waits on the network. Unlock state is mirrored into mail flags and crafting recipes for every player on connect and at day start (doc 14). Bundle deposits wait for the host's confirmation (doc 17 §3b).
 
-**f. Perks, effects and XP.** The perk service is called by the resolver for speed, quality, fuel, batch and catalyst chances, and by ritual triggers. It reads the loader's perks for hand loads and the owner's for chain and Automate loads, from saved farmer data even when the owner is offline (doc 17 §2e). Effects are a registry of handlers keyed by ID with a small public C# API, so new effects are a data row plus a handler (P2). XP goes through SpaceCore; one-time keys sit in each farmer's `modData` (§6).
+**f. Perks, effects and XP.** The perk service is called by the resolver for speed, quality, fuel, batch and catalyst chances, and by ritual triggers. It reads the loader's perks for hand loads and the owner's for Automate loads, from saved farmer data even when the owner is offline (doc 17 §2e). Effects are a registry of handlers keyed by ID with a small public C# API, so new effects are a data row plus a handler (P2). XP goes through SpaceCore; one-time keys sit in each farmer's `modData` (§6).
 
 **g. Rituals and arrangements.** Altars are resolver apparatus with `Trigger: Hand`. The trigger checks Required conditions on a fresh snapshot, says why it can't run if it can't, and otherwise plays the batch animation. The Circle Sigil check reads the rug under the altar and the catalyst tiles of its `Arrangements` row; a matched arrangement changes the centre's apparatus kind for that run only.
 
 **h. World.** The workshop is a CP location whose rooms change through map patches keyed on our unlock flags, entered by a warp on a minimal Town tile patch at Town tile 53,9, behind the Community Center (spike S13 passed, vanilla and SVE; Charles's rule: behind the CC or a side stairwell, never its front door; doc 17 §7a). Labs are `Data/Buildings` entries with nested interiors; their tier is read from `CustomFields` and their Familiar from the building's `modData` mirror. Ley nodes are `LeyNodes` rows read by the Ley Tap's `DayUpdate` rule. The Gloam Lantern listens for monster kills near its carrier and fills its own `modData`.
 
-**i. UI.** Menus subclass the vanilla menu base with clickable components and neighbour IDs, so the game's own snapping drives the controller (doc 16 §16). All runtime UI state is `PerScreen<T>`, never static. The chain overlay and link tooltips read one **per-location link graph**, rebuilt only on placement, removal and location change, never per frame.
+**i. UI.** Menus subclass the vanilla menu base with clickable components and neighbour IDs, so the game's own snapping drives the controller (doc 16 §16). All runtime UI state is `PerScreen<T>`, never static. The block overlay, the Bench's process view and block tooltips read the **per-location blocks** (§5d), rebuilt only on placement, removal and location change, never per frame.
 
 #### 6 · State, sync and saves
 Doc 17 owns the rules; this is how they are built.
 - **The state register is the checklist.** Every row of doc 17 §1 maps to exactly one owner module above; a system that adds state adds its row there first.
 - **The envelope** `CharlesDR.ValleyOpus/Farm` is read on the host at save load and written on `Saving`, with the previous version kept as `Backup_v<N>`. Migrations are engine functions over plain JSON, unit-tested on fixtures from the previous build. A save from a newer build switches the mod to **read-only mode** (doc 17 §5d): every `FarmState` write is refused at one gate.
-- **Global inventories** hold item state with full fidelity (flavour, quality, `modData`): a per-machine tray `CharlesDR.ValleyOpus_Tray_<guid>` (guid in the machine's `modData` `CharlesDR.ValleyOpus/Tray`), a per-player Satchel `CharlesDR.ValleyOpus_Satchel_<multiplayerId>`, and `CharlesDR.ValleyOpus_LockedOutputs`. One-time XP keys live in each farmer's own `modData` `CharlesDR.ValleyOpus/XpKeys`, so they travel with the farmhand (doc 17 §1).
+- **Global inventories** hold item state with full fidelity (flavour, quality, `modData`): a per-machine tray `CharlesDR.ValleyOpus_Tray_<guid>` (guid in the machine's `modData` `CharlesDR.ValleyOpus/Tray`), and a per-player Satchel `CharlesDR.ValleyOpus_Satchel_<multiplayerId>`. Process records live in each location's `modData` `CharlesDR.ValleyOpus/Processes`. One-time XP keys live in each farmer's own `modData` `CharlesDR.ValleyOpus/XpKeys`, so they travel with the farmhand (doc 17 §1).
 - **Labs are stripped on every save:** on `Saving` the host serializes every ValleyOpus building into the envelope's `StrippedBuildings` (with `StrippedAtDay`) and removes it from the farm, then restores it on `Saved` and on load, so the saved farm never holds a building the game can't load (doc 17 §6).
 - **Object `modData`** uses the `CharlesDR.ValleyOpus/` prefix and a per-object schema entry; one accessor class reads and writes it, migrating lazily, plus the one-time sweep at the first day start after an upgrade.
 - **Messages** are small records in the engine (so the merge logic is tested), sent by `Net` through SMAPI's multiplayer API and filtered to our mod ID. Bursts of `tried:` keys are batched per tick (doc 17 risks).
-- **Who runs what in multiplayer:** the host runs farm state, chaining, power ticks, Automate and migrations; every client runs its own player's hand actions, menus, buffs, Satchel and mail-flag mirroring.
+- **Who runs what in multiplayer:** the host runs farm state, power ticks, Automate, the block finder and migrations; every client runs its own player's hand actions, menus, buffs, Satchel and mail-flag mirroring.
 
 #### 7 · Runtime model: when code runs
 | SMAPI event | Host | Every client |
@@ -201,8 +195,7 @@ Doc 17 owns the rules; this is how they are built.
 | `PeerConnected` | `VersionHello` check, send snapshots and `ConfigSync` | n/a |
 | `DayStarted` | one-time `modData` sweep after an upgrade, rebuild resolver indexes, day-start rolls, re-grant unlock recipes | mirror mail flags and crafting recipes |
 | `TimeChanged` | power ticks, waits idle re-checked | none |
-| `OneSecondUpdateTicked` | the chaining pass (budgeted) | none |
-| object-list and location-change events | update machine index, mark link graph dirty | same |
+| object-list and location-change events | update machine index, mark blocks dirty | same |
 | `AssetsInvalidated` (our registries) | rebuild the pipeline (§4b), invalidate compiled assets | same |
 | `Saving` | write envelope and backup | none |
 | `RenderedWorld`, `RenderedHud` | overlay, tooltips, notices for each screen | same |
@@ -210,8 +203,8 @@ Doc 17 owns the rules; this is how they are built.
 #### 8 · Performance budgets
 Placeholders until the slice measures them (doc 11 §4's report logs resolver time per day).
 - **Resolver:** an indexed lookup per staging call; condition checks once per successful match, not per poll; "nothing loadable" remembered per machine until a connected chest changes (doc 13 §6.4). Target: 50 apparatus under Automate in one location with no visible frame-time cost (doc 11).
-- **Chaining pass:** at most about 1 ms of work per pass; the rest of the queue waits for the next second.
-- **Overlay and tooltips:** drawn from the cached link graph; particles capped per screen; target no visible cost with about 75 machines in a full T3 Lab (doc 13 §9, doc 16).
+- **Block finder:** runs only when a location's blocks are dirty, bounded by the location's object count; target no visible hitch when placing a machine in a full T3 Lab.
+- **Overlay and tooltips:** drawn from the cached blocks; target no visible cost with about 75 machines in a full T3 Lab (doc 13 §9, doc 16).
 - **Decomposition profiles:** cached per item ID, cleared on data reload.
 - **Network:** deltas only after the snapshot; per-tick batching.
 
@@ -220,7 +213,7 @@ Placeholders until the slice measures them (doc 11 §4's report logs resolver ti
 |---|---|---|
 | **SpaceCore** (required) | `Skills.RegisterSkill`; per-farmer skill data and its sync | SMAPI won't load us; the manifest names the minimum version |
 | **Content Patcher** (required) | our packs and every content pack | same |
-| **Automate** | no code (D25): its generic `Data/Machines` handler runs our apparatus. It loads through vanilla's auto-load, one item per pass, so `TryStage` enforces discovery, recipe memory, waiting idle and hand-made-only refusal; locked outputs leave the machine slot the moment they finish (patch 8), so Automate never sees them; staged-but-untriggered altars read as *empty* to Automate and refuse its loads (doc 13 §6.3) | chaining and hand work cover everything (doc 04) |
+| **Automate** | no code (D25): its generic `Data/Machines` handler runs our apparatus. It loads through vanilla's auto-load, one item per pass, so `TryStage` enforces discovery, tasks, waiting idle and hand-made-only refusal; staged-but-untriggered altars read as *empty* to Automate and refuse its loads (doc 13 §6.3). Required: ValleyOpus lists it as a dependency, and the block finder reads its connector settings (doc 13 §6.8) | none: SMAPI won't load ValleyOpus without it |
 | **GMCM** | API: per-player options, host economy knobs, the "prepare for removal" button (doc 16 §15) | config file only |
 | **Better Crafting** | its public API: the Satchel as an extra ingredient source; hand-made-only recipes listed normally | vanilla crafting menu |
 | **Lookup Anything** | nothing: it reads our machines as `Data/Machines` machines (doc 13 §6.6) | n/a |
@@ -254,10 +247,10 @@ Every optional integration is looked up once at launch, version-checked, and iso
 
 #### 12 · Testing, logging and tooling
 Doc 11 §6 and doc 17 §8 own the test plan; this is where the pieces live.
-- **`ValleyOpus.Tests`:** decomposition math, recipe matching and the uniqueness validator, neighbour states, quality modes and clamps, the perk combine table (including the all-six-professions fixture), discovery keys and `tried:` signatures, the secret pick, migrations and the envelope round trip, snapshot and delta merge, use locks, the version handshake, and a **data test** that loads every shipped pack's rows and fails on any validator finding. Runs on every push in GitHub Actions.
+- **`ValleyOpus.Tests`:** decomposition math, recipe matching and the uniqueness validator, neighbour states, quality modes and clamps, the perk combine table (including the all-six-professions fixture), discovery keys and `tried:` signatures (with the zone), Bench outcomes, process validation and the task filter, the secret pick, migrations and the envelope round trip, snapshot and delta merge, use locks, the version handshake, and a **data test** that loads every shipped pack's rows and fails on any validator finding. Runs on every push in GitHub Actions.
 - **`ValleyOpus.Tools`:** the validator report, the balance sweep (GPTD/VAR and source diversity, doc 06), the item census (doc 03b), and a reader for the slice report CSV. Written in C# over the engine, so the sweep's numbers come from the same code as the game's.
-- **The test content pack** exercises rules no shipped row uses (darkness, a three-input recipe on a two-slot Table, a collision the validator must reject, a pack-added Prime; doc 11 §4).
-- **Logging:** one `[ValleyOpus]` prefix; Info, Warn and Error as doc 11 §6 sets; verbose mode traces every resolver decision, chaining transfer and Automate call.
+- **The test content pack** exercises rules no shipped row uses (darkness, a three-input recipe on a two-tile Bench, a collision the validator must reject, a pack-added Prime; doc 11 §4).
+- **Logging:** one `[ValleyOpus]` prefix; Info, Warn and Error as doc 11 §6 sets; verbose mode traces every resolver decision, block rebuild and Automate load.
 - **Console commands:** `valleyopus_report`, `valleyopus_inspect`, `valleyopus_verbose`, `valleyopus_validate`, `valleyopus_prepare_removal`, and developer commands off by default (doc 11 §4).
 - **Code review checklist** every build: controller neighbour IDs and default components in every menu, no static per-player state, host-only writes to farm state, every Harmony patch in the §13 list.
 
@@ -273,14 +266,14 @@ Every platform question below is a spike, run in the first build that needs it a
 | # | Risk or question | Raised by | Fallback if the spike fails |
 |---|---|---|---|
 | S1 | Our staging layer calling the vanilla output path with `probe`, and `OutputMethod` returning the resolver's match | 11, 13 | set the held object and minutes ourselves; vanilla still draws and collects |
-| S2 | Automate's generic handler runs our machines (D25; its default factory claims every `Data/Machines` object first, and no option skips one). In game: its loads reach `TryStage`, multi-input trays fill across passes, and locked outputs never reach its chests | 11, 13 | a held-out output Automate still takes: move it out earlier (at `OutputMethod` time); trays that never fill: chaining-only lines for multi-input recipes and a note in the guide |
+| S2 | Automate's generic handler runs our machines (D25; its default factory claims every `Data/Machines` object first, and no option skips one). In game: its loads reach `TryStage`, and multi-input trays fill across passes | 11, 13 | trays that never fill: when a task's first input arrives, the staging layer pulls the rest of that recipe's inputs from the block's chests itself |
 | S3 | A building with missing data dropped cleanly on load (S3); Error Items of our BigCraftables turning back into machines on reinstall | 09, 17 | none needed: Labs are stripped into save data on every save and restored after (§6, doc 17 §6), so a missing Lab never reaches the loader |
 | S4 | A Lab upgrade with a different indoor map keeping every placed object | 18 | nested floorplans keep coordinates; else move objects across in code at upgrade |
 | S5 | The vanilla hold-up pausing the clock in single player | 07, 16 | a single-player-only postfix on the time-pass check |
 | S6 | Controller snapping in the codex's triangular grid | 16 | explicit neighbour IDs per cell instead of auto-snapping |
 | S7 | The smallest split-screen viewport at default zoom | 16 | a compact layout for small viewports |
 | S8 | The bundle board fitting our needs (§10) | 14, 16 | n/a once §10 is answered |
-| S9 | Overlay and tooltip frame time in a full T3 Lab | 13, 16, 18 | lower the particle cap; draw arrows only for the hovered chain |
+| S9 | Overlay and tooltip frame time in a full T3 Lab | 13, 16, 18 | draw task icons only for the hovered block |
 | S10 | Rugs (Furniture) under a BigCraftable, in either placement order | 13 | the Sigil becomes a floor-placed object the altar sits beside |
 | S11 | What vanilla Organize and the common sort mods key on | 03b, 11 | they key on internal `Name`, so sort keys go there (§11) |
 | S12 | Global inventories per player syncing to farmhands, and staying out of chest mods' lists | 17 | guard the key from those mods through their APIs or config |
@@ -291,6 +284,7 @@ Every platform question below is a spike, run in the first build that needs it a
 | S17 | Robin's menu ordering with SVE's extra buildings | 18 | accept the order; mention it in the guide |
 | S18 | Hover cost of power links and the Lab mark in large Labs | 13, 18 | computed on hovered-tile change only (already the plan) |
 | S20 | The vanilla special-orders board menu showing only our `OrderType` when opened from our tile action | 09 §1a, 15 | a small board menu of our own over the same vanilla special-order data |
+| S21 | A Bench (a `Data/Machines` object with no output rules) counts in Automate's group, so it never splits one; our block finder matches Automate's groups, connector paths included | 13 §6.8 | the Bench as an Automate connector by name in its settings, or the guide tells players to place a Bench at a block's edge |
 | S19 | Vanilla `ReadyTimeModifiers` (other mods' machine-speed edits) applying on top of our `OutputMethod` minutes | 09 §1a | apply the rule's modifiers ourselves after setting minutes |
 
 **Harmony patches** (the compatibility surface). Each is registered in one place with an ID and a guard that logs and disables the patch on error, and each is checked against the configuration-6 and 8 mods (doc 17 §8a):
@@ -301,7 +295,7 @@ Every platform question below is a spike, run in the first build that needs it a
 5. the Satchel guard: our Satchel can't be trashed or shipped while its bag holds anything, and reagents go to the bag even when the main inventory is full (doc 17 §4);
 6. S5's fallback, only if the spike needs it;
 7. a prefix and postfix on vanilla's machine auto-load (`Object.AttemptAutoLoad`), for our machines only: marks the load as automated (Automate and hoppers; D25);
-8. a postfix on vanilla's machine timer (`Object.minutesElapsed`), for our machines only: a locked output that just finished moves into the locked-output store before any automation can collect it (D25);
+8. unused (patch numbers are never reused);
 9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (doc 15). Build 1 ships no metal bars.
 A new patch is added to this list before it is written.
 
@@ -314,7 +308,7 @@ A new patch is added to this list before it is written.
 | SMAPI | required | 4.x (`MinimumApiVersion` 4.0.0) | the B1 spike runs | the C# mod's events, save data, multiplayer messages and `PerScreen<T>` |
 | Content Patcher | required | 2.4.0 or later | the B1 spike runs | the content packs' format and tokens (`{{ModId}}`, `{{i18n:…}}`; §4) |
 | SpaceCore | required | 1.25.0 or later | the B1 spike runs | the skill, professions and level-up menu (doc 05) |
-| Automate | optional, first-class, never required | no minimum stated | the B1 spike run with Automate installed | our machines run through its generic `Data/Machines` handler (§9); a change there can stop Automate feeding them |
+| Automate | **required** (a manifest dependency) | no minimum stated (2.6.1 current, 2026-03) | the B1 spike run with Automate installed | our machines run through its generic `Data/Machines` handler (§9); a change there can stop Automate feeding them |
 | GMCM, Lookup Anything, Better Crafting | optional | no minimum stated | not verified | their integrations (§9) |
 | SVE, Ridgeside Village, East Scarp, Alecto the Witch | optional tie-ins | no minimum stated | SVE in the B1 spike run with SVE installed; the other three not verified | their integration packs (below) and the touchpoint register (doc 17 §7a) |
 | Producer Framework Mod, Json Assets | avoided | — | — | nothing: 1.6 makes them unnecessary, and their items decompose through tags like any other (doc 17 §7c) |
@@ -325,7 +319,7 @@ The mod's unique ID is `CharlesDR.ValleyOpus`, and every ID it adds carries the 
 
 **Content tie-ins (1.0), one CP integration pack each:** **Stardew Valley Expanded** (new items to map as sources, late-game locations for specialty reagents, Town edits near the workshop entrance), **Ridgeside Village** (NPCs, items, a location for a ley node or tie-in event), **East Scarp** (an area, NPCs, tie-in lines and sources), **Alecto the Witch** (Charles's pick for the Witch's storyline; the Witch's content switches to Alecto when installed, and stays the unnamed vanilla Witch otherwise).
 
-**Integrations (1.0):** Automate, GMCM, Lookup Anything and Better Crafting (§9).
+**Integrations (1.0):** Automate (required), GMCM, Lookup Anything and Better Crafting (§9).
 
 **Compatibility to test (1.0), no integration code planned:**
 | Mod | Risk |

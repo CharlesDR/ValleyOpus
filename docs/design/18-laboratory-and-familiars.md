@@ -10,7 +10,7 @@ The Laboratory is alchemy's home building: a Shed-like building from Robin that 
 ### Player-facing spec
 - **Building one.** Robin's menu lists *Laboratory* once the Furnace Room is restored. It builds like a Shed (same 7×3 footprint, two days), then upgrades in place to T2 and T3 like Shed → Big Shed. Robin's description names the bonus ("Apparatus inside work a little faster").
 - **Inside.** Each tier is a room with character: shelves of glassware and star charts on the walls, a **hearth** set into the north wall, a shuttered **dark alcove**, and from T2 a raised **ritual dais** and stub pillars where Robin knocked through the old wall. The décor sits on wall tiles, so all floor is working floor.
-- **Seeing the bonus.** An apparatus inside a Lab shows a small Lab mark on hover with its tier bonus ("Laboratory II: 15% faster, 10% chance of a better stage"). The chain overlay (doc 13 §7) tints hearth-heated and dark tiles so the player spots them while planning.
+- **Seeing the bonus.** An apparatus inside a Lab shows a small Lab mark on hover with its tier bonus ("Laboratory II: 15% faster, 10% chance of a better stage"). The full block overlay (doc 16 §6) tints hearth-heated and dark tiles so the player spots them while planning.
 - **Upgrading keeps everything where it is.** Each tier's floorplan contains the previous one at the same coordinates (§2), so an upgrade never moves or drops a machine.
 - **Familiars.** Once the Great Work Chamber opens, Cyprian tells of four elemental spirits. Each waits somewhere fitting its element (§4). After meeting one, the spirit comes to the workshop under the CC and stays there until the player has a T3 Lab for it. The player then bonds it in a T3 Lab with a hand-made offering ritual at a Ritual Altar there. The Familiar then lives in that Lab, wanders between the machines it favours (which sparkle while boosted), and can be greeted daily and given small gifts. Its name and element show on the Lab's door when hovered from outside.
 - **Failure state:** none. A Lab never stops a machine working, a fifth T3 Lab simply has no Familiar, and releasing a Familiar (§4) is free and keeps its friendship.
@@ -27,7 +27,7 @@ The balance sweep (doc 06) sets the numbers. Undecided: the shape of the tier bo
 | **T3 · Great Hall** | 20×18 + two alcoves (≈364) | Great Work Chamber (Year 2) | 60,000g, 200 Hardwood, 30 Saxum, 10 Iridium Bar, 1 Quinta Essentia | 3 days, upgrade of T2 | Speed +20%; 15% chance of +1 step; **one Familiar** (§3) |
 
 - **Costs.** T1 costs clearly more than a Shed (15,000g and 300 Wood), so it is never the obvious pick for kegs or storage. Its **10 Saxum** (Terra + Terra, Living Stone: a Tier 1 Element made on the starter Retort) ties the building to alchemy: the player must have started the craft to build one. Everything else is vanilla, so it is still buildable in Spring. T2 asks for Tier 1 and 2 Elements the player makes by Fall (Saxum is already "construction material for Lab upgrades" in doc 03a). T3 asks for a Quinta Essentia, so it follows the Aether supply.
-- **What the bonus touches.** Only ValleyOpus apparatus of the Engineered, Minor arcane and ritual kinds (doc 13 §3). Specialists (Experiment Table, Quarry Crucible, Ley Tap) take no Lab bonus, as they take no perks (doc 05). Vanilla machines inside a Lab (kegs, jars) get nothing, which is what keeps a Lab from replacing a Shed.
+- **What the bonus touches.** Only ValleyOpus apparatus of the Engineered, Minor arcane and ritual kinds (doc 13 §3). Specialists (Alchemy Bench, Quarry Crucible, Ley Tap) take no Lab bonus, as they take no perks (doc 05). Vanilla machines inside a Lab (kegs, jars) get nothing, which is what keeps a Lab from replacing a Shed.
 - **Speed** joins doc 05's Speed variable (add, total at most +50%). **The quality chance** joins the Quality steps variable: rolled once at load, in the condition snapshot (doc 12 §3), then clamped at the recipe's cap like every other step. No Lab bonus raises a cap.
 - **Several Labs.** Players may build as many as they like (doc 02); each gives its own bonus to the apparatus inside it. Nothing stacks across buildings.
 - **Mid-game target.** Doc 06 sets "Lab T2 + L5 profession" as roughly par with vanilla on alchemy's best routes, so the T2 numbers are the ones the sweep tunes first.
@@ -112,26 +112,26 @@ These are part of the map, not items, so they don't break doc 03b's purpose rule
 - **Pillars and the shrine** only block tiles, and never sit in a line row or a walkway's only path. **The dais** is ordinary floor; it just shows where a Circle fits.
 
 #### 2b · Draft process layouts (revisiting doc 13's condensation rule 2)
-Doc 13 left "neighbours are other apparatus, never decorations" provisional until draft layouts existed. Three drafts, using doc 13's rules (West in, East out, South chest, power by adjacency):
+Doc 13 left "neighbours are other apparatus, never decorations" provisional until draft layouts existed. Three drafts, using doc 13's rules (a block around an Alchemy Bench under Automate, power by adjacency):
 
 **(a) Vapor spine**, the basic Tobin line (any tier):
 ```
-B  B  B  B      Boilers (Vapor), one north of each Vat
-V→ V→ V→ V→     Process Vats, chained West to East
-c  c  c  c      South chests (the Vats' inputs)
+B  B  B  B         Boilers (Vapor), one north of each Vat
+V  V  V  V  A      Process Vats in a row, an Alchemy Bench (A) at the end
+c  c  c  c         chests: the block's shared store
 ```
-Each Boiler's South tile is its Vat, so no chest of its own feeds it (doc 13 §7). Here the Boilers are refuelled by hand or by Automate. Undecided: how they refuel in a line that chains without Automate, see [Q8](../plan.md#q8).
+Every machine and chest touches the next, so the row is one block and one Automate group, and the Bench at its end draws the line's processes. The Boilers refuel through their own Vapor tasks from the same chests (doc 13 §7). A block needs only one chest, so the chest row is storage the player can thin out.
 
-Every side of every Vat is already spoken for: West and East by the chain, South by its chest, North by its power. A modifier block would have to displace a chest or a Boiler. Sharing one Boiler between two rows (Vat rows north and south of a Boiler row) frees tiles but costs the north row its South chests, so it runs from the chain and Automate only: a real trade-off, which is the kind of puzzle the floorplans are for.
+Every side of every Vat is still spoken for: West and East by the next Vat, South by a chest, North by its power. A modifier block would have to displace a chest or a Boiler. Sharing one Boiler between two rows (Vat rows north and south of a Boiler row) frees tiles, at the cost of the north row's chests: a real trade-off, which is the kind of puzzle the floorplans are for.
 
-**(b) Hearth corner** (T1, Spring): two Alembics on the hearth tiles distill with no fuel, each chaining East into a Retort, with chests South. The only free heat in the building, so it is the obvious first layout. *Not buildable as drawn on T1:* the two heated tiles sit side by side in walkway row 0 beside the central aisle, so one Alembic's East neighbour is the other Alembic, the other's is the aisle, and their South chests land in line 1's power row. Undecided: how the hearth corner is redrawn so it can be built on T1, see [Q10](../plan.md#q10).
+**(b) Hearth corner** (T1, Spring): two Alembics on the hearth tiles distill with no fuel, with a Retort, a chest and a Bench touching them as one block. The only free heat in the building, so it is the obvious first layout. *Not buildable as drawn on T1:* the two heated tiles sit side by side in walkway row 0 beside the central aisle, so the rest of the block lands in the aisle or in line 1's power row. Undecided: how the hearth corner is redrawn so it can be built on T1, see [Q10](../plan.md#q10).
 
 **(c) Ritual corner** (T2 dais): the Circle Sigil on the dais, the altar at its centre, catalysts on its four points, and a Boiler beside the altar for Perpetuum Mobile (doc 13 §5). Walkway row 4 and the gaps between the stub pillars give access for hand-triggering.
 
-**Finding:** the crowding Charles foresaw is real. Every neighbour slot of an automated machine is already a chaining, chest or power slot, so modifier blocks would mostly be in the way. The bonuses a modifier block would have given now come from the **room** (Lab tier, Familiar, hearth, alcove) and from **range-2 conditions** such as flowers in Garden Pots, which use no adjacent side. **Decided**: rule 2 is final, so there are no modifier blocks.
+**Finding:** the crowding Charles foresaw is real. Every neighbour slot of an automated machine is already a neighbouring machine, a chest or a power slot, so modifier blocks would mostly be in the way. The bonuses a modifier block would have given now come from the **room** (Lab tier, Familiar, hearth, alcove) and from **range-2 conditions** such as flowers in Garden Pots, which use no adjacent side. **Decided**: rule 2 is final, so there are no modifier blocks.
 
 #### 2d · Lines and access
-Every floorplan must fit a horizontal Tobin line (doc 13 §7: West to East, power North, chests South) **and** leave room to walk all the way round it, with the hearths at the back reachable while the Lab is in use. The plans above are drawn to that rule:
+Every floorplan must fit a horizontal Tobin line (a row of machines with power North and chests South, one block with a Bench at its end; doc 13 §7) **and** leave room to walk all the way round it, with the hearths at the back reachable while the Lab is in use. The plans above are drawn to that rule:
 | Tier | Lines (3 rows each: power, machines, chests) | Walkways | Hearth access |
 |---|---|---|---|
 | T1 | 2 lines of 6 + 5 (22 machines) | rows 0, 4, 8; side aisles at columns 0 and 13; central aisle at column 7 (the door opens onto it) | row 0 runs along the hearth, reached from any aisle |
@@ -144,7 +144,7 @@ Every floorplan must fit a horizontal Tobin line (doc 13 §7: West to East, powe
 #### 3 · Familiars
 Four elemental spirits from Paracelsus (doc 08a): no gender, not villagers, one per T3 Lab, farm-wide unique.
 
-**Specialization by operation**. Each Familiar favours the operations of its element, the classical reading of the seven operations of the Magnum Opus. In its Lab, every recipe whose operation is one of these (on any apparatus kind, altars included; the Experiment Table excepted) gains **Speed +10%** and **+10% chance of +1 quality step**, on top of the T3 bonus and inside doc 05's clamps. Each also has one **signature** that lowers a cost or adds a convenience, never a new neighbour state.
+**Specialization by operation**. Each Familiar favours the operations of its element, the classical reading of the seven operations of the Magnum Opus. In its Lab, every recipe whose operation is one of these (on any apparatus kind, altars included; the Alchemy Bench excepted) gains **Speed +10%** and **+10% chance of +1 quality step**, on top of the T3 bonus and inside doc 05's clamps. Each also has one **signature** that lowers a cost or adds a convenience, never a new neighbour state.
 
 | Familiar | Element | Favoured operations | Signature (in its Lab) |
 |---|---|---|---|

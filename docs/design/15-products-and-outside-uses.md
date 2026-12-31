@@ -165,7 +165,7 @@ Undecided: how the weak-tier trinkets are worn before vanilla's trinket slot ope
 
 #### 7 · Gifts and quest items
 - **Any item can be gifted.** Gift tastes for every vanilla and tie-in villager are content (doc 20); this doc sets each product's **default taste** (most alchemy is a neutral gift, Primes and residue a dislike).
-- **Gift products are hand-made** (✋): made by hand at an apparatus or altar, never automated, staged or chained. Three gift products (Undecided, see [Q35](../plan.md#q35)), all built from cheap, under-used inputs (the guiding star):
+- **Gift products are hand-made** (✋): made by hand at an apparatus or altar, never automated or staged. Three gift products (Undecided, see [Q35](../plan.md#q35)), all built from cheap, under-used inputs (the guiding star):
   - **Rosa Vitrea** (Glass Rose): Vitrum + any flower, Conjunction on a minor arcane vessel, ✋. Flavoured by its flower like vanilla honey ("Glass Tulip"). A broadly liked gift, loved by a few.
   - **Mel Vitae** (Living Honey): Vitae + any honey, Conjunction on a minor arcane vessel, ✋. A loved sweet for a few villagers, also edible (small health, Luck +1).
   - **Phiala Stellarum** (Star Phial): Luna + Vitrum, a Ritual at the altar at night, ✋. Hesper, the Wizard, Emily and Abigail are natural fans.

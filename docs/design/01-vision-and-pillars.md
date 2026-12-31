@@ -30,6 +30,7 @@ When two goals pull against each other, the earlier principle wins:
 - Append to vanilla data, never overwrite it.
 - Must work without Walk of Life. Under WoL resets, every combination of our professions must coexist safely.
 - Other Stardew alchemy mods (Alchemy of the Valley, Alchemistry, Alchemist's Valley): **distinct IDs, no planned compatibility**. Players choose one or the other. Overlapping display names are acceptable.
+- **Automate is required.** It is the only thing that moves items on its own, and ValleyOpus designs its processes around Automate's groups of machines and chests instead of adding logistics of its own (doc 13 §7).
 - Multiplayer-safe code, but a solo player can experience everything.
 
 #### Player-experience pillars
@@ -85,7 +86,7 @@ Inventory space is precious. Few new monster drops or mine finds, and a Reagent 
 | Plant transmutation (seeds, the Radicula) | Undecided: which ship, see [Q29](../plan.md#q29) | |
 | Ending | a definitive finished state (the Great Work) | an endless long tail |
 | Reagent Satchel (item restraint for adventure-area drops only) | ✓ | maybe an Essence Reservoir |
-| Directional chaining (West → East, South chests) | ✓ | |
+| The Alchemy Bench: discovery, blocks and drawn processes | ✓ | |
 | Arcane logistics | ✗ | ✓ |
 | Tool and weapon forging (Orichalcum) | ✗ | ✓ |
 | Potion Craft-style **brew map** | ✗ | ✓ (needs more design before it's scoped) |
@@ -105,9 +106,10 @@ One name per concept. The recipe model's terms (Prime, substance, product, opera
 | **Adjacency** | what stands beside an apparatus (power, heat, another apparatus) and changes what it makes (doc 13 §1) |
 | **Bonus** | a quality or yield gain from a met condition, never a different output (doc 12 §4) |
 | **Residue** | Caput Mortuum, what a failed or reducing process leaves (doc 12 §8) |
-| **Chaining** | machines passing outputs West → East, with inputs from a South chest (doc 13 §7) |
 | **Grand ritual / staged altar** | an arcane batch set up at an altar or circle and triggered by hand (doc 04) |
-| **Experiment Table** | where combinations are tried and discovered (doc 07) |
+| **Alchemy Bench (the Bench)** | where Elements are combined and every recipe is discovered, and where processes are drawn for its block (doc 07, doc 16 §3) |
+| **Block** | a Bench plus the machines and chests joined to it by touching, diagonals included, or by Automate's connector paths (doc 13 §7) |
+| **Process / task** | a line drawn on the Bench from a chest through machines to a chest; each machine on it gets its step's recipe as a task, which is all Automate will feed it (doc 13 §6a) |
 | **Codex** | the farm's shared record of discoveries and hints (doc 07) |
 | **Reagent Satchel** | the bag that carries Primes and reagents (doc 03b, doc 16 §4) |
 | **Workshop** | the derelict workshop in a basement under the Community Center, entered from behind it and restored room by room (docs 08, 14) |

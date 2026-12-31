@@ -3,14 +3,13 @@
 What exists today, compared with the [design](design/README.md). This is a snapshot: it is overwritten, never kept as a log.
 
 **Latest version on `main`:** `0.1.0-alpha.2`, batch B2 (the bench and the line).
-**Last checked:** 2026-12-30, by the weekly audit's spot-check of the code and content on `main` (unchanged since 2026-10-19) and the spike table in `TESTING.md`. CI builds the game-free projects and runs the engine and base-pack tests on every push; they pass on `main`. In game, alpha.1's spikes were run on 2026-10-19. **alpha.2's in-game test pass has no recorded results**, so every in-game behaviour below that is newer than alpha.1 is "not verified".
+**Last checked:** 2026-12-30, by the weekly audit's spot-check of the code and content on `main` (unchanged since 2026-10-19) and the spike table in `TESTING.md`. CI builds the game-free projects and runs the engine and base-pack tests on every push; they pass on `main`. In game, alpha.1's spikes were run on 2026-10-19. **alpha.2's in-game test pass has no recorded results**, so every in-game behaviour below that is newer than alpha.1 is "not verified". On 2026-12-31 the rows the Bench redesign touches were compared again with the same code.
 
 ## Live trials
 
 | Trial | What we want to learn | Where | State |
 |---|---|---|---|
 | **Sink-or-swim builds**: a full 1.0 build played all at once, built from the B2 code | whether the whole loop is fun, and what breaks when every system runs together | `sos.3` (art and look-and-feel) on draft PR #25, the only open trial build; `1.0.0-sos.1` and `sos.2` are on its base branch (PR #23, closed without merging because #25 supersedes it) | `sos.2` is installed on Charles's PC; `sos.3` waits for his play-through. Not merged, so nothing below counts it. Its bundles use the trial setting `EASY_BUNDLES` (every slot 1 Stone, Wood, Fiber or Sap) |
-| **The Bench minigame**: combining Elements by drag and drop, with equipment icons as adjacency | whether the Bench could become the core mechanic | a standalone prototype outside the repo | v4 liked; the next round adds cues (equipment stirs near an undiscovered recipe, and near-miss hints that sharpen on each retry). The design stays as it is until Charles decides |
 
 ## Feature states
 
@@ -45,12 +44,12 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 | 04 Two ways of working | Partial: engineered (Calcinator) and minor arcane apparatus; no rituals |
 | 04 Ley nodes; Gloam Lanterns; late-game blended machines | Not started |
 | 04 Adjacency; 13 §1, §1a | Built for six apparatus; the validator enforces the uniqueness rule (engine tests) |
-| 04 Automation stance; 07 Discovery gates automation | Built: Automate's generic handler runs our machines and never gets a locked output (S2 passed in alpha.1) |
+| 04 Automation stance; 07 Discovery gates automation | Differs: Automate's generic handler runs our machines (S2 passed in alpha.1), but the code treats Automate as optional, feeds machines by recipe memory instead of tasks, and lets a hand-loaded machine discover a recipe, holding its output locked until collected |
 | 04 The Mystic garden: flower-fed Bonus | Built (not verified in game) |
-| 04 Directional chaining; 13 §7 | Partial: West in, East out and South chests work; the overlay is minimal, without the teaching visuals of doc 16 §6 |
-| 13 §2, §3 The 1.0 machine list | Partial: 6 of 14 (Experiment Table, Athanor, Alembic, Retort, Hermetic Vessel, Calcinator) |
+| 04 Blocks and processes; 13 §7 | Differs: the code has directional chaining (West in, East out, South chests) with a minimal overlay; no blocks, processes or tasks |
+| 13 §2, §3 The 1.0 machine list | Partial: 6 of 14 (Athanor, Alembic, Retort, Hermetic Vessel, Calcinator, and an Experiment Table where the design has the Alchemy Bench) |
 | 13 §5 Power and heat | Partial: Flamma Viva (kindling) and *Heated*; no Vapor or Fulgur sources |
-| 13 §6a Which recipe an automated machine runs | Differs: a pinned machine refuses a different recipe instead of asking first |
+| 13 §6a Which recipe an automated machine runs | Differs: the code has recipe memory and pinning (a machine repeats the last recipe loaded by hand) where the design has tasks from processes drawn on the Bench |
 | 13 §9 Late-game scale check | Not verified: it runs with the balance sweep |
 | 05 §1 XP sources | Built (not verified in game) |
 | 05 §2 Curve and pace; 05 §3 Skill-level unlocks | Partial: levels 1 to 4, with XP banking past 4 (S14 passed) |
@@ -59,10 +58,10 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Discovery, codex and hints (doc 07)
 | Section | State |
 |---|---|
-| Ways to discover | Partial: the Table, hand runs and assaying; no workshop research yet |
-| Recipes the Table can't make | Not verified: there are no hand-only recipes in the slice yet |
+| Ways to discover | Differs: the code discovers at an Experiment Table (slots and a Combine button) and by hand-loaded first attempts in machines, plus assaying; the design has the Alchemy Bench canvas, with equipment from its block, as the only place recipes are found. No workshop research yet |
+| Rituals and hand-made recipes | Not started: no rituals or hand-made-only recipes in the slice yet |
 | Celebration | Built: three tiers with the clock frozen (S5 passed) |
-| Hints | Partial: flavour text and the codex grid's warm cells; no NPC, journal, divination, Lunar Dream or Finch hints |
+| Hints | Partial: flavour text and the codex grid's warm cells; no Bench cues, NPC, journal, divination, Lunar Dream or Finch hints |
 | Failure state | Built: residue, a little XP and the "tried" mark |
 | Codex depth | Partial: Primes, Tier 1, Tier 2, Apparatus and Unlocks pages; lore text is a placeholder |
 | The farm's secret recipe | Not started |
@@ -94,8 +93,9 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Interface (doc 16)
 | Section | State |
 |---|---|
-| §2, §3, §5 Building blocks, the Table menu, the machine panel | Built (not verified in game) |
-| §6 Chaining visual aids | Partial: see 13 §7 |
+| §2, §5 Building blocks, the machine panel | Differs: the panel shows recipe memory, the pin and the locked-output sparkle where the design shows tasks and the block (not verified in game) |
+| §3 The Alchemy Bench | Differs: the code has the Experiment Table menu; the canvas, shelf, equipment zones and cues are not built |
+| §6 The process view and the block overlay | Not started: the code has a minimal chain overlay instead (see 13 §7) |
 | §7 The codex | Partial: see doc 07 |
 | §8 Celebrations and notices | Partial: no codex flourish on milestones, no Cauda Pavonis shimmer, and a merged toast doesn't open the codex |
 | §9 Finch's shop; §10 The bundle board; §12 Altars and rituals; §15 GMCM options | Not started |
@@ -116,8 +116,9 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ## Technical design: where the code differs
 - **Doc 22 citations.** Four files still cite doc 22, which is retired: `Spikes.cs`, `SpikeRunner.cs`, `BasePackTests.cs` and the Spikes pack's `content.json` (comments only).
 - **Sealed runs:** alpha.2's own notes say a sealed run ignores speed-up modifiers. Which design section this departs from isn't confirmed yet; the plan item checks it.
-- **Flamma Viva** is one recipe, made on the Table or the Athanor, where doc 11's kindling has Ignis + Ignis on the Athanor.
-- The "Differs" rows above (13 §6a, 16 §11) come from the same build.
+- **The Bench redesign (2026-12-31).** The code predates it: it has the Experiment Table, directional chaining with its route module, recipe memory and pinning, the locked-output store with its timer patch, and Automate as an optional integration. The "Differs" rows above for doc 04, 07, 13 and 16 all come from it, and [PL23](plan.md#pl23) brings the code in line.
+- **Flamma Viva** is one recipe, made on the Experiment Table or the Athanor, where doc 11's kindling has Ignis + Ignis on the Athanor.
+- The "Differs" row for 16 §11 comes from the same build.
 
 ## Known defects
 - None confirmed on `main`: alpha.2 has had no recorded in-game run. The differences above are deliberate and listed for a decision in the [plan](plan.md).
@@ -130,7 +131,8 @@ The latest result of each check. A pass stands until something it covers changes
 | Engine and base-pack tests (CI) | Pass on `main` |
 | Data validator on the base pack | Zero findings (a CI test) |
 | S1 staging and `OutputMethod`; S19 ready-time modifiers | Pass (alpha.1) |
-| S2 Automate runs our machines; locked outputs | Pass (alpha.1, Automate 2.6.1) |
+| S2 Automate runs our machines | Pass (alpha.1, Automate 2.6.1); re-run with tasks once the Bench is built |
+| S21 a Bench inside an Automate group | Not run: waits for the Bench |
 | S3 Lab removal | Failed in alpha.1; the fix (strip on save) is in alpha.2, not run |
 | S5 hold-up pauses the clock | Pass (alpha.1) |
 | S11 sort keys | Pass (alpha.1, clean and with SVE, English and French) |

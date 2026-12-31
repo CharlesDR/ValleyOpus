@@ -2,6 +2,11 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2026-12-31 · The Bench redesign (D26 to D30)
+
+- Docs 01, 02, 03a, 04, 05, 07, 09, 11, 12, 13, 14, 15, 16, 17 and 18 rewritten around the Alchemy Bench: discovery on its canvas, blocks, drawn processes and tasks, Automate required. Directional chaining, recipe memory and pinning, and locked outputs are gone from the design.
+- Status marks the redesigned sections Differs or Not started; the plan gains PL23 (build it) and Q42 to Q44, and loses PL2, Q8, Q11, ID11, ID12, ID22 and ID35.
+
 ## 2026-12-30 · Weekly docs audit
 
 - First audit under the design-doc-control method: stale doc 10 pointers in docs 14 and 18 and history wording in docs 09, 11, 13, 14 and 16 fixed; holes in docs 04 and 05 marked; new Q41 (odd-level conveniences), and Q40 (chaining and Automate on one machine) opened and withdrawn the same week; the arrivals no build named (Finch, Ivo, Delta, Bennet, Lark, Agnes) placed in PL8 and PL10 by Charles's card; ID30 removed as done (its doc fixes merged 2026-11-16, its recalibration is PL14) and ID27 trimmed; Status gained two rows and the 2026-12-30 version check. Full report in the audit PR.
