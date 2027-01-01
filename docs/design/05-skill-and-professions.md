@@ -49,12 +49,12 @@ Undecided: what the odd-level conveniences at levels 1, 3, 7 and 9 are, see [Q41
 
 **No bundle requires an Alchemy-level unlock**, so the skill and the workshop stay separate tracks and the bundle critical-path check (doc 14 §3) never depends on XP.
 
-**Recipes granted at a level-up**. Any level may also grant a recipe. It is recorded as known and gives no discovery XP. Levels are one of the recipe sources for kitchen, crafting and machine product recipes (doc 14 §1), and the only source of rituals (doc 07). Undecided: how rituals fit guard 1 below, see [Q46](../plan.md#q46). Three guards keep the critical path intact:
-1. **Nothing important is locked behind a level.** No bundle, workshop room, story beat, Great Work step or other unlock may need a recipe that *only* a level grants. A level recipe is either optional (a convenience or an alternate route) or also reachable another way (discovery, or another recipe source, doc 14 §1).
+**Recipes granted at a level-up**. Any level may also grant a recipe. It is recorded as known and gives no discovery XP. Levels are one of the recipe sources for kitchen, crafting and machine product recipes (doc 14 §1), and the only source of rituals (doc 07). Three guards keep the critical path intact:
+1. **Nothing important is locked behind a level.** No bundle, workshop room, story beat, Great Work step or other unlock may need a recipe that *only* a level grants. A level recipe is either optional (a convenience or an alternate route) or also reachable another way (discovery, or another recipe source, doc 14 §1). **Rituals are the exception:** levels are their only source, so the pace report checks that each ritual's level arrives, at the expected pace (§2), before any bundle, room or Great Work step needs it.
 2. **Order of operations.** A level recipe's apparatus, inputs and conditions must already be reachable at that level's expected pace (§2). A recipe granted at L3 can't need a machine from a Tier III room, or it would sit unusable.
 3. **The same rules as any recipe.** It overlaps no existing recipe (doc 13 §1a), so it changes no existing setup, and it follows the wait-idle rule.
 
-The sweep's pace report (doc 14, Balance hooks) checks guards 1 and 2 for every level and profession recipe, alongside the bundle critical-path check.
+The sweep's pace report (doc 14, Balance hooks) checks guards 1 and 2 for every level and profession recipe, rituals' arrival included, alongside the bundle critical-path check.
 
 #### 4 · Professions
 Numbers are placeholders. ⚙︎ = Engineered kind, ✦ = Minor arcane kind, ✦A / ✦C = altar and circle (doc 12, doc 13 §3). Specialists (Alchemy Bench, Quarry Crucible, Ley Tap) take no perks.
