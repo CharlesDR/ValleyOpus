@@ -2,9 +2,13 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
-## 2027-01-01 · Breakdown time setting (D49)
+## 2027-01-01 · Breakdown time setting (D52)
 
 - Decomposition time is a GMCM setting (doc 16 §15). The Bench keeps the clock stopped solo, as doc 16 §8 already says; a TESTING.md step checks it.
+
+## 2027-01-01 · Infusion bonuses by container (D49–D51)
+
+- Doc 15 §2a rewritten: the container sets the form, with the stacking and duration rules for potions, elixirs and coatings. New doc 15a lists the Tier 1 and Tier 2 vials. Docs 03b, 07, 09 (patches 11 and 12), 11, 12 and 16 §3a follow; Status marks the vials "Differs"; PL24 added; Q4 narrowed to kitchen drinks.
 
 ## 2027-01-01 · Build 1, the Spring playtest (`0.1.0`, batch B3)
 

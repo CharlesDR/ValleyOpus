@@ -25,7 +25,7 @@ Research: [inspiration-discovery-moments.md](../research/inspiration-discovery-m
 
 #### Learning product recipes
 The Bench finds Elements, and rituals come at level-ups (below). The recipes that turn Elements into products (doc 15 §1) are learned two other ways:
-- **A vial comes with its Element.** The first time the farm holds or reveals an Element (its `item:` key), its vial form is known, and the Infuse tab previews it (doc 16 §3a).
+- **A vial comes with its Element.** The first time the farm holds or reveals an Element (its `item:` key), its vials (every form doc 15a gives it) are known, and the Infuse tab previews them (doc 16 §3a).
 - **Every other recipe with an ingredient that isn't an Element** comes the vanilla way: from an Alchemy skill level (doc 05), a letter, a villager's friendship, a shop such as Finch's, or a story or workshop unlock, with vanilla's "learned" notice (doc 14 §1). That covers the kitchen's food and drinks, gear in the crafting menu, fertilizers, gifts, animal infusions and machine rules such as the Furnace's Electrum.
 
 The slice's two fertilizers come from Alchemy levels: Ash Fertilizer at 1, Living Humus at 2 (doc 05 §3). Undecided: which source teaches each other recipe, see [Q45](../plan.md#q45).

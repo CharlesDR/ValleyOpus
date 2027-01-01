@@ -23,6 +23,7 @@ Each doc has a **Product** part (what a player would notice) and a **Technical**
 | [13 Apparatus Catalog](13-apparatus-catalog.md) | the 14 machines, behaviour classes, power and heat, the resolver behind `OutputMethod`, tasks, blocks and processes, the four-Lab check |
 | [14 Unlock Map & Workshop Bundles](14-unlock-map-and-workshop-bundles.md) | what opens when: workshop rooms and bundles, NPC arrivals, base-game gates on both routes, Aether pacing |
 | [15 Products & Outside Uses](15-products-and-outside-uses.md) | product families, the effect system, fertilizers, combat items, prices and buyers, gifts, Smaltum |
+| [15a Infusion Catalogue](15a-infusion-catalogue.md) | what each Tier 1 and Tier 2 Element does as a potion, an elixir and a coating, and the strength bands by tier |
 | [16 UX & Interface](16-ux-and-interface.md) | every screen and indicator: the interaction model, the Alchemy Bench and its Transmute, Infuse and Processes tabs, Satchel and picker, machine tooltips, the block overlay, the codex, celebrations, Finch's shop, GMCM options, controller and split-screen, the quarter-day hand-action budget |
 | [17 Multiplayer, Saves & Compatibility](17-multiplayer-saves-and-compatibility.md) | every piece of state and who owns it, multiplayer sync, Satchel storage, the save schema and migration, uninstall, map touchpoints, the test matrix |
 | [18 Laboratory & Familiars](18-laboratory-and-familiars.md) | the three Lab tiers, costs and bonuses, nested floorplans with hearths and dark alcoves, the space check, the four Familiars and their bonding |
