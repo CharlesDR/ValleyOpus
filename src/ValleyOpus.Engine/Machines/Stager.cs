@@ -186,9 +186,9 @@ public sealed class Stager
             row.Quality,
             tray.SelectMany(t => Enumerable.Repeat(t.Quality, t.Count)),
             context.Apparatus,
-            new[] { conditions.BonusQualitySteps });
+            new[] { conditions.BonusQualitySteps, context.ExtraQualitySteps });
 
-        double speed = conditions.MetBonuses.Select(b => b.Effect?.SpeedMultiplier ?? 1).DefaultIfEmpty(1).Aggregate((a, b) => a * b);
+        double speed = conditions.MetBonuses.Select(b => b.Effect?.SpeedMultiplier ?? 1).DefaultIfEmpty(1).Aggregate((a, b) => a * b) * context.SpeedMultiplier;
         int minutes = Math.Max(10, (int)Math.Round((row.Minutes ?? DefaultMinutes(tier)) * speed));
 
         string? process = this.ProcessStateOf(row);
@@ -205,7 +205,7 @@ public sealed class Stager
     }
 
     /// <summary>The run a decomposition makes: the first Prime is the held output, the rest and the residue are extras.</summary>
-    public RunPlan? BuildDecomposeRun(ApparatusRow apparatus, ItemStack item, SeededRandom? residueRoll)
+    public RunPlan? BuildDecomposeRun(ApparatusRow apparatus, ItemStack item, SeededRandom? residueRoll, double speedMultiplier = 1)
     {
         DecompositionResult result = this.decomposer.Decompose(item.Item, item.Quality, apparatus.Decompose, residueRoll);
         if (result.Refused || result.Total == 0)
@@ -228,7 +228,7 @@ public sealed class Stager
             OutputItemId: outputs[0].ItemId,
             Count: outputs[0].Count,
             Quality: 0,
-            Minutes: apparatus.Decompose?.Minutes ?? DefaultDecomposeMinutes,
+            Minutes: Math.Max(10, (int)Math.Round((apparatus.Decompose?.Minutes ?? DefaultDecomposeMinutes) * speedMultiplier)),
             Extras: outputs.Skip(1).ToList(),
             ProcessState: null,
             Bonus: null,

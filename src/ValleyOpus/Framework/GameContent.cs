@@ -70,6 +70,11 @@ internal sealed class GameContent
             e.LoadFrom(() => new Dictionary<string, JObject>(), AssetLoadPriority.Exclusive);
             return;
         }
+        if (e.NameWithoutLocale.IsEquivalentTo(ModServices.StringsAsset))
+        {
+            e.LoadFrom(() => new Dictionary<string, string>(), AssetLoadPriority.Exclusive);
+            return;
+        }
 
         // The data compiler edits early, so other packs can still override what it writes (doc 09 §4c).
         if (e.NameWithoutLocale.IsEquivalentTo("Data/Objects"))

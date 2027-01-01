@@ -109,6 +109,11 @@ internal sealed class Commands
         this.Info($"Codex: {recipes} of {registry.Recipes.Count} recipes discovered, {tried} tried pairings, {codex.Data.Keys.Count} keys in all.");
         this.Info($"Alchemy: level {ModServices.Skill.Level(who)}, {SpaceCore.Skills.GetExperienceFor(who, AlchemySkill.SkillId)} XP.");
         this.Info($"Satchel: {ModServices.Satchel.Inventory(who).Count(i => i != null)} of {ModServices.Satchel.Capacity(who)} types.");
+        World.WorldData world = ModServices.World.View;
+        this.Info($"World: {registry.Unlocks.All.Count(u => ModServices.World.IsUnlocked(u.Id))} of {registry.Unlocks.Count} unlocks, {world.BundlesDone.Count} of {registry.Bundles.Count} bundles.");
+        foreach (WorkshopRoomRow room in registry.Rooms.All)
+            this.Info($"  {World.WorldService.Local(room.Id)}: {(ModServices.World.IsRestored(room.Id) ? "restored" : ModServices.World.IsOpen(room.Id) ? "open" : "sealed")}");
+        this.Info($"  unlocked: {string.Join(", ", registry.Unlocks.All.Where(u => ModServices.World.IsUnlocked(u.Id)).Select(u => World.WorldService.Local(u.Id)))}");
     }
 
     private void Dev(string name, string[] args)
@@ -181,8 +186,46 @@ internal sealed class Commands
                     this.Info($"  {itemId}: {price}g");
                 break;
 
+            case "unlock" when args.Length >= 2:
+                if (!Context.IsMainPlayer)
+                {
+                    this.Info("Only the host can grant unlocks.");
+                    break;
+                }
+                IEnumerable<string> ids = args[1] == "all" ? ModServices.Content.Registry.Unlocks.All.Select(u => u.Id).ToList() : new[] { World.WorldService.Full(args[1]) };
+                int granted = ids.Count(u => ModServices.World.Grant(u, "dev command"));
+                this.Info($"Granted {granted} unlock(s).");
+                break;
+
+            case "room" when args.Length >= 2:
+                if (!Context.IsMainPlayer)
+                {
+                    this.Info("Only the host can restore rooms.");
+                    break;
+                }
+                ModServices.World.Grant(World.WorldService.IntroUnlock, "dev command");
+                foreach (WorkshopRoomRow room in ModServices.Content.Registry.Rooms.All.Where(r => args[1] == "all" || World.WorldService.Local(r.Id).Equals(args[1], StringComparison.OrdinalIgnoreCase)).ToList())
+                {
+                    ModServices.World.DevRestore(room.Id);
+                    this.Info($"Restored {World.WorldService.Local(room.Id)}.");
+                }
+                break;
+
+            case "workshop":
+                ModServices.World.Grant(World.WorldService.IntroUnlock, "dev command");
+                World.Workshop.Enter(who);
+                break;
+
+            case "worldreset":
+                if (Context.IsMainPlayer)
+                {
+                    ModServices.World.DevReset();
+                    this.Info("World progress cleared (unlocks and bundles). Items and recipes you hold stay.");
+                }
+                break;
+
             default:
-                this.Info("Unknown dev command. Try: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | off");
+                this.Info("Unknown dev command. Try: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | unlock <id|all> | room <id|all> | workshop | worldreset | off");
                 break;
         }
     }

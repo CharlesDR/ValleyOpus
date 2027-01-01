@@ -51,12 +51,17 @@ public static class RegistryNames
     public const string CodexLore = "Codex/Lore";
     public const string Milestones = "Milestones";
     public const string Vials = "Vials";
+    public const string Unlocks = "Unlocks";
+    public const string WorkshopRooms = "WorkshopRooms";
+    public const string WorkshopBundles = "WorkshopBundles";
+    public const string Hints = "Hints";
 
     public static readonly IReadOnlyList<string> All = new[]
     {
         Primes, Substances, Recipes, Conditions, Operations, Apparatus, SecretPools,
         TagWeights, CategoryDefaults, Overrides, Settings,
-        Products, Effects, XpSources, CodexPages, CodexLore, Milestones, Vials
+        Products, Effects, XpSources, CodexPages, CodexLore, Milestones, Vials,
+        Unlocks, WorkshopRooms, WorkshopBundles, Hints
     };
 
     /// <summary>The full asset name, e.g. <c>CharlesDR.ValleyOpus/Recipes</c>.</summary>

@@ -24,6 +24,12 @@ public interface IRecipeAvailability
 /// <param name="Capacity">The tray capacity if it differs from the row (the Bench's group size, doc 12 §3).</param>
 public sealed record MachineContext(ApparatusRow Apparatus, ConditionSnapshot Snapshot, LoadSource Source, IReadOnlySet<string>? Tasks = null, int? Capacity = null)
 {
+    /// <summary>The Lab's speed: a time multiplier (0.9 = 10% faster, doc 18 §1).</summary>
+    public double SpeedMultiplier { get; init; } = 1;
+
+    /// <summary>Quality steps from the Lab, rolled once at load (doc 18 §1).</summary>
+    public int ExtraQualitySteps { get; init; }
+
     public bool Automated => this.Source == LoadSource.Automate;
 
     public bool HasTask(string recipeId) => this.Tasks?.Contains(recipeId) == true;

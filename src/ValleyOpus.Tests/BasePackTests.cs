@@ -137,6 +137,31 @@ public class BasePackTests
     }
 
     [Fact]
+    public void LabSpeed_ShortensDecompositionAndRecipeRuns()
+    {
+        var stager = new Stager(this.pipeline);
+        ItemInfo tuna = this.catalog.Get("(O)130")!;
+        int plain = stager.BuildDecomposeRun(App("Athanor"), new ItemStack(tuna), null)!.Minutes;
+        int lab = stager.BuildDecomposeRun(App("Athanor"), new ItemStack(tuna), null, speedMultiplier: 0.9)!.Minutes;
+        Assert.True(lab < plain);
+    }
+
+    [Fact]
+    public void Stirs_OnlyForAnUndiscoveredRecipeInThatZone()
+    {
+        var fresh = new FarmCodex();
+        ApparatusRow athanor = App("Athanor");
+        ApparatusRow bench = App("AlchemyBench");
+        // Ignis + Ignis (Flamma Viva) runs in the Athanor's zone and on the bare canvas (doc 13 §2).
+        Assert.True(this.pipeline.Resolver.Stirs(athanor, "Open", S("Ignis").Item, fresh));
+        Assert.True(this.pipeline.Resolver.Stirs(bench, "Bench", S("Ignis").Item, fresh));
+        // Once every recipe is known, nothing stirs.
+        Assert.False(this.pipeline.Resolver.Stirs(athanor, "Open", S("Ignis").Item, this.codex));
+        // The Athanor never stirs for a tile with no recipe there.
+        Assert.False(this.pipeline.Resolver.Stirs(athanor, "Open", S("Limus").Item, fresh));
+    }
+
+    [Fact]
     public void Calcinator_NeedsFuel()
     {
         var stager = new Stager(this.pipeline);

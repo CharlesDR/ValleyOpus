@@ -41,6 +41,7 @@ public sealed class ModEntry : Mod
         ModServices.Machines = new MachineService(helper, log);
         ModServices.Satchel = new SatchelService(helper, log);
         ModServices.Effects = new EffectService(log);
+        ModServices.World = new World.WorldService(helper, log);
         _ = new HudOverlay(helper);
         _ = new Commands(helper, this.Monitor);
         _ = new SpikeRunner(helper, this.Monitor, new ISpike[] { new BuildingSpike(), new PerfSpike(helper), new EffectsSpike() });
@@ -51,6 +52,9 @@ public sealed class ModEntry : Mod
         SatchelService.Patch(harmony);
         EffectService.Patch(harmony);
         ProfileTooltip.Patch(harmony);
+        World.Npcs.Patch(harmony);
+        World.Workshop.Register(helper);
+        World.StarterQuests.Register(helper);
 
         AlchemySkill.Register();
         Neighbours.RegisterQueries();
@@ -66,6 +70,7 @@ public sealed class ModEntry : Mod
         this.Monitor.Log($"ValleyOpus {this.ModManifest.Version}: test build. Type 'valleyopus_dev on' then 'valleyopus_dev kit' to start, or see TESTING.md.", LogLevel.Info);
         this.Monitor.Log("Automate runs ValleyOpus machines through its generic handler; processes drawn at the Bench set their tasks (D25, D30).", LogLevel.Trace);
         AlchemySkill.CreateIcons();
+        ConfigMenu.Register(this.Helper, this.ModManifest);
     }
 
     /// <summary>Morning catch-up: level recipes already earned, and the containers the Bench recipe teaches (D38).</summary>

@@ -180,5 +180,36 @@
   "process.MachineOverlap": "Step {{step}}: that machine is already on {{other}}.",
   "process.ChestOverlap": "That input chest already belongs to {{other}}.",
   "process.EndsAtOwnInput": "It can't end at one of its own input chests.",
-  "process.Repeats": "Step {{step}}: the same machine twice."
+  "process.Repeats": "Step {{step}}: the same machine twice.",
+
+  // World: the workshop, bundles, hints and unlocks (doc 14, doc 07)
+  "world.unlocked": "Unlocked: {{name}}",
+  "world.bundle-done": "Bundle complete: {{name}}",
+  "workshop.locked": "A heavy door, locked tight. Someone in town might know about it.",
+  "workshop.journal-blank": "The page is too smudged to read.",
+  "ui.bundle.complete": "complete",
+  "ui.bundle.divine": "Divine with residue",
+  "ui.bundle.donated": "Gave {{name}} to {{bundle}}.",
+  "ui.bundle.no-slot": "Nothing here needs that.",
+  "ui.bundle.none": "Nothing to restore here.",
+  "ui.bundle.progress": "{{have}} of {{need}}",
+  "divination.ask": "Spend residue to divine a hint? You have {{have}} {{name}}.",
+  "divination.cancel": "Not now",
+  "divination.many": "Surprise me x{{count}} ({{cost}})",
+  "divination.nothing": "The smoke shows nothing new.",
+  "divination.one": "Surprise me ({{cost}})",
+  "divination.short": "You need {{need}} residue for that.",
+  "bonus.lab": "Laboratory {{tier}}: {{speed}}% faster, {{chance}}% chance of a better stage",
+
+  // The Generic Mod Config Menu page (doc 16 §15)
+  "config.codex-key": "Codex key",
+  "config.codex-key.desc": "Opens the codex. Unbound by default; the Satchel opens it too.",
+  "config.overlay": "Bench block overlay",
+  "config.overlay.desc": "Shade the Bench's block, cut-off machines and process arrows while holding the Satchel.",
+  "config.toasts": "Discovery notices",
+  "config.toasts.desc": "All, FirstOnly (only first makes), or None.",
+  "config.element-row": "Elements in tooltips",
+  "config.element-row.desc": "Always, WithLens (only while holding the Assayer's Lens), or Never.",
+  "config.verbose": "Verbose logging",
+  "config.verbose.desc": "Log every resolver decision, Bench attempt and Automate load. For bug reports."
 }

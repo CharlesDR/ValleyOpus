@@ -49,6 +49,12 @@ internal sealed class MachineService
 
     private static MachineService Self => ModServices.Machines;
 
+    /// <summary>A run started: the machine, its recipe (or the decompose task) and who loaded it (the starter chain listens).</summary>
+    public static event Action<SObject, string, Farmer>? RunStarted;
+
+    /// <summary>A Bench attempt discovered a recipe: who, the recipe, and the zone's apparatus and state (null for the bare canvas).</summary>
+    public static event Action<Farmer, string, ApparatusRow?, string?>? BenchDiscovered;
+
     /// <summary>The last refusal reason per machine, for the hover tooltip (doc 16 §2).</summary>
     public Dictionary<SObject, StageRefusal> LastRefusal { get; } = new(ReferenceEqualityComparer.Instance);
 
@@ -139,8 +145,15 @@ internal sealed class MachineService
     private static List<ItemStack> Stacks(IEnumerable<Item> items)
         => items.Where(i => i != null).Select(i => new ItemStack(GameContent.ToInfo(i), i.Quality, i.Stack)).ToList();
 
-    public MachineContext Context(SObject machine, ApparatusRow apparatus, MachineData state, LoadSource source, Farmer? who)
-        => new(apparatus, Neighbours.Read(machine, apparatus, who), source, state.TaskRecipes, apparatus.Kind == ApparatusKinds.Bench ? ModServices.Farm.Codex.Data.BenchGroupSize : null);
+    public MachineContext Context(SObject machine, ApparatusRow apparatus, MachineData state, LoadSource source, Farmer? who, bool roll = true)
+    {
+        (double speed, int steps, _) = LabBonus.For(machine, apparatus, roll);
+        return new MachineContext(apparatus, Neighbours.Read(machine, apparatus, who), source, state.TaskRecipes, apparatus.Kind == ApparatusKinds.Bench ? ModServices.Farm.Codex.Data.BenchGroupSize : null)
+        {
+            SpeedMultiplier = speed,
+            ExtraQualitySteps = steps,
+        };
+    }
 
     // ── Staging ─────────────────────────────────────────────────────────────────
 
@@ -247,7 +260,7 @@ internal sealed class MachineService
 
             case StageAction.Decompose:
             {
-                RunPlan? run = ModServices.Content.Stager.BuildDecomposeRun(apparatus, offered, ResidueRoll(machine, Ids.DecomposeRecipe));
+                RunPlan? run = ModServices.Content.Stager.BuildDecomposeRun(apparatus, offered, ResidueRoll(machine, Ids.DecomposeRecipe), context.SpeedMultiplier);
                 return run != null && this.Place(machine, state, run, item, who, source, tray);
             }
         }
@@ -306,6 +319,20 @@ internal sealed class MachineService
             state.Fuel = Math.Max(0, state.Fuel - fuel.PerRun);
         Save(machine, state);
         this.Trace(machine, $"started {run.RecipeId}: {run.OutputItemId} x{run.Count} q{run.Quality} in {run.Minutes} min{(run.Extras.Count > 0 ? ", extras " + MachineData.FormatExtras(run.Extras) : "")}");
+        Notify(() => RunStarted?.Invoke(machine, run.RecipeId, who));
+    }
+
+    /// <summary>Runs a listener without letting its failure break the machine.</summary>
+    private static void Notify(Action raise)
+    {
+        try
+        {
+            raise();
+        }
+        catch (Exception ex)
+        {
+            Self.log.Error($"A machine listener failed: {ex}");
+        }
     }
 
     /// <summary>A run that makes no item: kindling an Athanor with Flamma Viva (doc 13 §2).</summary>
@@ -320,6 +347,7 @@ internal sealed class MachineService
         machine.Location?.playSound("fireball");
         machine.Location?.temporarySprites.Add(new TemporaryAnimatedSprite(30, machine.TileLocation * 64f + new Vector2(0, -64), Color.OrangeRed, 8, false, 70f));
         this.Discover(who, run.RecipeId, null, run.Tier, null, handMade: true, celebrateItem: null, message: ModServices.T("machine.kindled"));
+        Notify(() => RunStarted?.Invoke(machine, run.RecipeId, who));
     }
 
     // ── Collection ──────────────────────────────────────────────────────────────
@@ -541,7 +569,7 @@ internal sealed class MachineService
             return plan.Refusal;
 
         RunPlan? run = plan.Action == StageAction.Decompose
-            ? ModServices.Content.Stager.BuildDecomposeRun(apparatus, stacks[0], ResidueRoll(machine, Ids.DecomposeRecipe))
+            ? ModServices.Content.Stager.BuildDecomposeRun(apparatus, stacks[0], ResidueRoll(machine, Ids.DecomposeRecipe), context.SpeedMultiplier)
             : ModServices.Content.Stager.BuildRecipeRun(context, plan.Match!, stacks);
         if (run is null)
             return StageRefusal.NotDecomposable;
@@ -642,6 +670,7 @@ internal sealed class MachineService
             RecipeRow handRow = outcome.Recipe!.Row;
             int handTier = ModServices.Content.Registry.Substances.TryGet(handRow.Output.Id, out SubstanceRow hs) ? hs.Tier : 1;
             this.Discover(who, handRow.Id, null, handTier, null, handMade: true, celebrateItem: null, message: ModServices.T("bench.hand-made", new { name = ModServices.Content.NameOf(handRow.Output.Id) }));
+            Notify(() => BenchDiscovered?.Invoke(who, handRow.Id, zone == benchRow ? null : zone, zoneState));
             return outcome;
         }
 
@@ -662,6 +691,7 @@ internal sealed class MachineService
             bench.Location?.playSound(isItem ? "newArtifact" : "steam");
             this.Discover(who, row.Id, made, tier, null, handMade: true, celebrateItem: made,
                 message: isItem ? null : ModServices.T("bench.power-reveal", new { name = ModServices.Content.NameOf(row.Output.Id) }));
+            Notify(() => BenchDiscovered?.Invoke(who, row.Id, zone == benchRow ? null : zone, zoneState));
             return outcome;
         }
 
@@ -755,6 +785,8 @@ internal sealed class MachineService
                     lines.Add(ModServices.T("tooltip.broken-step", new { reason = ModServices.T("process." + check.Problem) }));
             }
 
+        if (LabBonus.Note(machine, apparatus) is string lab)
+            lines.Add(lab);
         if (apparatus.Heat != null)
             lines.Add(ModServices.T(state.Kindled ? "tooltip.kindled" : "tooltip.not-kindled"));
         if (apparatus.Fuel is { } fuel)
