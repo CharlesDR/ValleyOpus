@@ -28,7 +28,7 @@ The Bench finds Elements, and rituals come at level-ups (below). The recipes tha
 - **A vial comes with its Element.** The first time the farm holds or reveals an Element (its `item:` key), its vial form is known, and the Infuse tab previews it (doc 16 §3a).
 - **Every other recipe with an ingredient that isn't an Element** comes the vanilla way: from an Alchemy skill level (doc 05), a letter, a villager's friendship, a shop such as Finch's, or a story or workshop unlock, with vanilla's "learned" notice (doc 14 §1). That covers the kitchen's food and drinks, gear in the crafting menu, fertilizers, gifts, animal infusions and machine rules such as the Furnace's Electrum.
 
-Undecided: which source teaches each recipe, see [Q45](../plan.md#q45).
+The slice's two fertilizers come from Alchemy levels: Ash Fertilizer at 1, Living Humus at 2 (doc 05 §3). Undecided: which source teaches each other recipe, see [Q45](../plan.md#q45).
 
 #### Rituals and hand-made recipes
 **Rituals**, the recipes performed at a Ritual Altar or Circle (putrefactions and capstones such as Tenebrae, Mors, Perditio, Prima Materia, Alkahest, Azoth and Lapis Philosophorum, and the other altar recipes), are **learned at Alchemy level-ups and performed at the altar**. A level-up names the rituals it teaches, with their inputs and conditions (doc 05); the altar is where the most powerful recipes are performed, by hand and under the right conditions (doc 04).

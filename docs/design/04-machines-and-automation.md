@@ -17,7 +17,7 @@ Names are working names. Display names may overlap other alchemy mods; IDs must 
 > **Machine list: [doc 13](13-apparatus-catalog.md) owns it.** Charles's A1 kept every operation below but cut the BigCraftables behind them. Doc 13 §3 is the 1.0 list (14 BigCraftables plus the Circle Sigil rug). This doc keeps the philosophy: the two ways of working, the automation classes and the rules below.
 
 #### Engineered apparatus ⚙︎
-Tobin's line covers all seven operations with the **Calcinator**, the shared **Process Vat** (Distillation beside a Boiler's Vapor, Separation beside a Lightning Coil's Fulgur) and the **Press**, powered by the **Boiler** and **Lightning Coil** (doc 13 §3).
+Tobin's line covers all seven operations with the **Calcinator**, the shared **Process Vat** (Distillation with a Boiler's Vapor, Separation with a Lightning Coil's Fulgur) and the **Press**, powered by the **Boiler** and **Lightning Coil** (doc 13 §3).
 
 #### Arcane apparatus ✦
 Arcane apparatus come in two kinds:
@@ -49,10 +49,10 @@ Arcane apparatus come in two kinds:
 
 ### Adjacency
 Doc 13 §1 and §1a own the adjacency rules; in short:
-- Checks the 4 orthogonal neighbours (8 is a tuning knob), evaluated when input is loaded.
-- **Mode switches:** the same inputs give a different recipe in a different **neighbour state**: an Alembic dissolves *Cold* and distills *Heated* (beside a kindled Athanor or a Boiler). Only power and heat make up neighbour states, and every recipe names the states it runs in, so a layout always guarantees one output (Charles's uniqueness rule, doc 13 §1a).
+- Power and heat reach a machine from the sources in its block, nearest first up to each source's limit (doc 13 §5); flowers and darkness are checked on the tiles around it. All of it is evaluated when input is loaded.
+- **Mode switches:** the same inputs give a different recipe in a different **neighbour state**: an Alembic dissolves *Cold* and distills *Heated* (fed by a kindled Athanor or a Boiler in its block). Only power and heat make up neighbour states, and every recipe names the states it runs in, so a layout always guarantees one output (Charles's uniqueness rule, doc 13 §1a).
 - **No modifier blocks** (final): neighbours are other apparatus, never decorations. There is no Salt Lamp, Bellows or Cooling Coil: Sal Fixum as a catalyst, the Lightning Coil's overclock and Coagulation recipes do those jobs, and the room (Lab tier, Familiar, hearths, alcoves) and range-2 conditions (flowers, darkness) give Bonus effects (doc 13 §1a, doc 18 §2b).
-- **Shared resources:** one Boiler powers up to N adjacent machines with Vapor (a Factorio-style ratio). Undecided: whether power and heat reach the machines a source touches or every machine in its block, see [Q42](../plan.md#q42).
+- **Shared resources:** one Boiler powers up to N machines in its block with Vapor, nearest first (a Factorio-style ratio).
 - **Cost, cycles and area:** compact arrangements are slower or lower-yield; sprawling ones are faster but use more tiles (doc 06 counts tiles).
 - **Readability:** hover tooltips; codex pages list known neighbour effects, with "?" until discovered.
 - **Implementation:** the one C# resolver behind `OutputMethod` (doc 13 §6), reading neighbour states and conditions from data.

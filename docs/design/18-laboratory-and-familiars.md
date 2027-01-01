@@ -122,7 +122,7 @@ c  c  c  c         chests: the block's shared store
 ```
 Every machine and chest touches the next, so the row is one block and one Automate group, and the Bench at its end draws the line's processes. The Boilers refuel through their own Vapor tasks from the same chests (doc 13 §7). A block needs only one chest, so the chest row is storage the player can thin out.
 
-Every side of every Vat is still spoken for: West and East by the next Vat, South by a chest, North by its power. A modifier block would have to displace a chest or a Boiler. Sharing one Boiler between two rows (Vat rows north and south of a Boiler row) frees tiles, at the cost of the north row's chests: a real trade-off, which is the kind of puzzle the floorplans are for.
+Every side of every Vat is still spoken for: West and East by the next Vat, South by a chest, North by a Boiler. Power reaches through the block (doc 13 §5), so the Boilers could sit anywhere in it, but each feeds at most `MaxConsumers` machines, nearest first: how many Boilers a line needs, and where they stand, is the kind of puzzle the floorplans are for.
 
 **(b) Hearth corner** (T1, Spring): two Alembics on the hearth tiles distill with no fuel, with a Retort, a chest and a Bench touching them as one block. The only free heat in the building, so it is the obvious first layout. *Not buildable as drawn on T1:* the two heated tiles sit side by side in walkway row 0 beside the central aisle, so the rest of the block lands in the aisle or in line 1's power row. Undecided: how the hearth corner is redrawn so it can be built on T1, see [Q10](../plan.md#q10).
 

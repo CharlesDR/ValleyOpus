@@ -17,8 +17,8 @@ Done when: Status has no "Differs" rows for these. Blocks: joins batch B3 by def
 <a id="pl5"></a>**PL5 · The tooltip Element row** (doc 16 §11): before an item is assayed, its tooltip shows the farm-discovered Elements as icons with no amounts, plus a "?"; assaying adds the units and clears the "?".
 Done when: Status shows doc 16 §11 as Built after B3's in-game check. Blocks: joins batch B3.
 
-<a id="pl23"></a>**PL23 · Build the Bench redesign.** Brings the code in line with doc 07 (Ways to discover, Rituals and hand-made recipes, Discovery gates automation), doc 12 §3, doc 13 §2, §3, §6, §6a and §7, doc 15 §2a, doc 16 §3, §3a, §5 and §6, and doc 17 §5h. In: the Alchemy Bench's three tabs (Transmute: the canvas, an Elements-only shelf from the inventory, Satchel and block chests, equipment zones from its block, the cues; Infuse: vials with a preview; Processes: drawing and tasks), the empty containers, the block finder, tasks, Automate as a required dependency, and the save step that turns Experiment Tables into Benches. Out: directional chaining and its route module, recipe memory and pinning, the locked-output store and its timer patch (doc 09 §13 patch 8).
-Done when: Status has no "Differs" rows from the redesign; S2 is re-run with tasks and S21 passes; an `alpha.2` save loads with its Tables as Benches. Blocks: joins batch B3 by default, since build 1's finish line now runs through the Bench (doc 11). Waits on: Q42 for the canvas; Q44 for the Processes tab's controls; Q45 for the slice's recipe sources.
+<a id="pl23"></a>**PL23 · Build the Bench redesign.** Brings the code in line with doc 07 (Ways to discover, Rituals and hand-made recipes, Discovery gates automation), doc 12 §3, doc 13 §2, §3, §6, §6a and §7, doc 15 §2a, doc 16 §3, §3a, §5 and §6, doc 09 §14 (patch 10) and doc 17 §5h. In: the Alchemy Bench's three tabs (Transmute: the canvas, an Elements-only shelf from the inventory, Satchel and block chests, equipment zones from its block, the cues; Infuse: vials with a preview; Processes: drawing, tasks, input chests and no overlap, with patch 10), block-wide power and heat, the empty containers, the block finder, tasks, Automate as a required dependency, and the save step that turns Experiment Tables into Benches. Out: directional chaining and its route module, recipe memory and pinning, the locked-output store and its timer patch (doc 09 §13 patch 8).
+Done when: Status has no "Differs" rows from the redesign; S2 is re-run with tasks, S21 passes, and S23 passes or its fallback is taken; an `alpha.2` save loads with its Tables as Benches. Blocks: joins batch B3 by default, since build 1's finish line now runs through the Bench (doc 11). Waits on: Q47 for crossed power.
 
 <a id="pl6"></a>**PL6 · Batch B3: the workshop = build 1 (`0.1.0`).** Delivers doc 11's finish line (through the Bench, [PL23](#pl23)), doc 14 §2 and §4 (the Entrance Hall, the Furnace Room, Tobin), doc 16 §10 and §15, doc 17 §6 and doc 18's Laboratory T1. Scope details are under [Build 1 scope](#build-1-scope).
 - `World`: the Town warp behind the CC (vanilla and SVE), the one-screen workshop map with the Entrance Hall and the Furnace Room's area in both states (doc 14 §2), Laboratory T1 at Robin's with hearth, alcove and the Lab Bonus.
@@ -260,10 +260,6 @@ Recommendation: keep 150% and decide after the balance sweep reports how many da
 <a id="q23"></a>**Q23 · Decomposition speed.** Placeholder times are Athanor 30 minutes and Calcinator 10; Charles wants decomposing quick. Open too: whether the Calcinator should arrive earlier.
 Recommendation: keep the placeholders and judge both in playtesting. Settles it: the balance pass, then Charles. Blocks: nothing now. Marked in: doc 13 §3.
 
-<a id="q24"></a>**Q24 · Boiler and Coil `MaxConsumers`.** The placeholder 4 never binds, since a source has only four sides, so Mechanist's extra neighbour (doc 05) can never apply.
-Options: (a) set it below 4; (b) change the perk.
-Recommendation: (a). Settles it: Charles. Blocks: power balance and the Mechanist perk. Marked in: doc 13 §5.
-
 <a id="q25"></a>**Q25 · Late-game hooks.** Skull Cavern (deeper Ivo bounties, Shade hunting for Gloam Lanterns), Ginger Island (island ley nodes), the Volcano forge (an Ignis ritual site) and Mr. Qi (special orders paid in Qi Gems, a hard late recipe using Qi Beans or Radioactive Ore), with the source columns they add in doc 03.
 Options: (a) all four; (b) a subset; (c) none in 1.0.
 Recommendation: (a); Charles named these areas fair game for alchemy. Settles it: Charles. Blocks: late-game content. Marked in: doc 02, doc 03 Source-diversity rule, doc 15 §10.
@@ -311,25 +307,18 @@ Recommendation: approve. Settles it: Charles. Blocks: Lab sprites. Marked in: do
 <a id="q39"></a>**Q39 · Familiar meeting places.** The Undine's is the forest pond; the other three are open.
 Recommendation: the content pass (doc 20) proposes places, each checked in the touchpoint register. Settles it: Charles. Blocks: Familiar meetings. Marked in: doc 18 §4, doc 17 §7a.
 
-<a id="q41"></a>**Q41 · The odd-level conveniences.** Skill levels 1, 3, 7 and 9 each give a small convenience, not yet named.
-Recommendation: the content pass ([PL12](#pl12)) proposes four, each a convenience rather than power. Settles it: Charles. Blocks: those level-ups. Marked in: doc 05 §3.
+<a id="q41"></a>**Q41 · The odd-level conveniences.** Skill levels 1, 3, 7, 8 and 9 each give a small convenience, not yet named.
+Recommendation: the content pass ([PL12](#pl12)) proposes five, each a convenience rather than power. Settles it: Charles. Blocks: those level-ups. Marked in: doc 05 §3.
 
-<a id="q42"></a>**Q42 · Power and heat in a block.** A Boiler, Lightning Coil or kindled Athanor powers or heats only the machines it touches (doc 13 §5), but the Bench's canvas shows one icon per kind of equipment in the block, so a zone's state can disagree with some machines in the world.
-Options: (a) keep touch, and the canvas shows a kind as powered when any machine of that kind in the block is; (b) a source reaches every machine in its block, nearest first, up to `MaxConsumers`.
-Recommendation: (b), so the canvas and the world agree; it also gives `MaxConsumers` a reason to bind (Q24). Settles it: Charles. Blocks: PL23's canvas states, Lab layouts (doc 18 §2). Marked in: doc 04 Adjacency, doc 13 §5.
-
-<a id="q44"></a>**Q44 · The process-drawing controls.** Charles chose drawing whole processes on the Bench (D28); the exact controls are open.
-Options: (a) as doc 16 §6 sketches: chest, then a machine and one of its recipes, then the next machine, ending at a chest; (b) start from a product: pick a known output and the Bench lays out the steps for the player to assign to machines; (c) a Bench prototype round tries both first.
-Recommendation: (a), with (c) if Charles wants to try it before the build. Settles it: Charles. Blocks: PL23's Processes tab. Marked in: doc 13 §7, doc 16 §6.
-
-<a id="q45"></a>**Q45 · Which source teaches each product recipe.** Charles decided (D34) that recipes with an ingredient that isn't an Element come from vanilla's recipe sources, not the Bench.
-Options: (a) mostly Alchemy skill levels, with letters from Oriel, Tobin and Ivo for their own lines and a few from Finch; (b) mostly letters and friendship, as vanilla cooking does; (c) the content pass sets each one.
-Recommendation: (a) for the slice's two (Ash Fertilizer and Living Humus at levels 1 and 2), then (c) for the rest. Settles it: Charles. Blocks: PL23's slice products. Marked in: doc 07, doc 14 §1.
-
+<a id="q45"></a>**Q45 · Which source teaches each product recipe.** Recipes with an ingredient that isn't an Element come from vanilla's recipe sources (D34). The slice's two are set: Ash Fertilizer at Alchemy level 1, Living Humus at level 2 (D42). Open: every other recipe.
+Recommendation: the content pass ([PL12](#pl12)) proposes a source for each, mostly Alchemy levels with letters from Oriel, Tobin and Ivo for their own lines. Settles it: Charles, with the content pass. Blocks: the content pass's recipe list. Marked in: doc 07, doc 14 §1.
 <a id="q46"></a>**Q46 · Which level teaches each ritual.** Rituals are learned at Alchemy level-ups (D36), and levels are their only source, checked by the pace report (D37, doc 05 guard 1). Open: which level teaches each ritual, and what moves elsewhere if a level holds too many.
 Options: the content pass places them, about two per level, each at or after the level where its apparatus, inputs and conditions are reachable; if a level holds too many, some move to a later level or to Oriel's letters.
 Recommendation: the content pass proposes the list for Charles to approve. Settles it: Charles, with the content pass. Blocks: the content pass's ritual list. Marked in: doc 07.
 
+<a id="q47"></a>**Q47 · Crossed power in a block.** Power reaches the whole block (D40), so a block with a Boiler and a Lightning Coil can reach one Process Vat with both. Today's rule makes that machine *Crossed*, running nothing.
+Options: (a) keep *Crossed*: the player keeps Vapor and Fulgur lines in separate blocks, or far enough apart that each source's cap is spent first; (b) the nearer source wins, ties broken by tile position, so *Crossed* never happens and one block can hold both lines.
+Recommendation: (b), since block-wide reach would otherwise make *Crossed* common in a busy Lab. Settles it: Charles (card sent). Blocks: PL23's power states. Marked in: doc 13 §1a.
 ## Ideas
 
 Not approved, so not in the design and never built. Full write-ups are in [research/ideas/ideas-backlog.md](research/ideas/ideas-backlog.md). An idea moves into the design only when Charles approves it.
@@ -362,7 +351,6 @@ Design changes:
 - <a id="id19"></a>**ID19:** residue only for a new tried combination, none for single-item misses; divination climbs a hint ladder (Existence, Apparatus, Condition, Inputs).
 - <a id="id20"></a>**ID20:** a pairing cue in the flavour text for every Tier 2 pair on the Bench.
 - <a id="id21"></a>**ID21:** teach chest-fed decomposition in Spring, not in Tobin's Summer lesson.
-- <a id="id23"></a>**ID23:** Boiler and Coil `MaxConsumers` below 4, or a Mechanist perk that can fire (see Q24).
 - <a id="id24"></a>**ID24:** Terra Viva's second axis for sprinkled tiles, such as quality 2 plus a small speed boost (see Q7).
 - <a id="id25"></a>**ID25:** the weak tier of passive combat items is wearable before Combat Mastery, as rings by default (see Q6).
 - <a id="id26"></a>**ID26:** Fiber and Trash give at least 1 Prime.

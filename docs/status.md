@@ -48,11 +48,11 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 | 04 The Mystic garden: flower-fed Bonus | Built (not verified in game) |
 | 04 Blocks and processes; 13 §7 | Differs: the code has directional chaining (West in, East out, South chests) with a minimal overlay; no blocks, processes or tasks |
 | 13 §2, §3 The 1.0 machine list | Partial: 6 of 14 (Athanor, Alembic, Retort, Hermetic Vessel, Calcinator, and an Experiment Table where the design has the Alchemy Bench) |
-| 13 §5 Power and heat | Partial: Flamma Viva (kindling) and *Heated*; no Vapor or Fulgur sources |
+| 13 §5 Power and heat | Differs: Flamma Viva (kindling) and *Heated* reach only touching machines, and the design reaches the whole block; no Vapor or Fulgur sources |
 | 13 §6a Which recipe an automated machine runs | Differs: the code has recipe memory and pinning (a machine repeats the last recipe loaded by hand) where the design has tasks from processes drawn on the Bench |
 | 13 §9 Late-game scale check | Not verified: it runs with the balance sweep |
 | 05 §1 XP sources | Built (not verified in game) |
-| 05 §2 Curve and pace; 05 §3 Skill-level unlocks | Partial: levels 1 to 4, with XP banking past 4 (S14 passed) |
+| 05 §2 Curve and pace; 05 §3 Skill-level unlocks | Partial: levels 1 to 4, with XP banking past 4 (S14 passed); no recipe grants at levels 1 and 2 yet |
 | 05 §4 Professions | Not started |
 
 ### Discovery, codex and hints (doc 07)

@@ -2,6 +2,12 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-01 · Power by block and process chests (D40 to D44)
+
+- Power and heat reach the whole block, nearest first (D40; docs 01, 03a, 04, 05, 09, 11, 12, 13, 14, 16, 18); Q42 and Q24 closed, ID23 dropped, Q47 opened.
+- Process drawing settled (D41; docs 13 §7, 16 §6); Q44 closed. The slice's fertilizers at Alchemy levels 1 and 2 (D42; docs 05 §3, 07, 14 §1); Q45 narrowed, Q41 gains level 8.
+- The Processes tab shows chests as they look in game (D43), and processes get input chests and never overlap, enforced by Harmony patch 10 and spike S23 (D44; docs 09, 13 §7, 16 §6).
+
 ## 2026-12-31 · The Bench redesign (D26 to D39)
 
 - Docs 01, 02, 03a, 04, 05, 07, 09, 11, 12, 13, 14, 15, 16, 17 and 18 rewritten around the Alchemy Bench: discovery on its canvas, blocks, drawn processes and tasks, Automate required. Directional chaining, recipe memory and pinning, and locked outputs are gone from the design.

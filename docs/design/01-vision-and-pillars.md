@@ -103,7 +103,7 @@ One name per concept. The recipe model's terms (Prime, substance, product, opera
 | **Element** | a Prime, a substance, or anything derived from them at any depth (doc 03a) |
 | **Apparatus** | any ValleyOpus machine the player places (doc 13) |
 | **Engineered ⚙︎ / arcane ✦** | the two disciplines of design pillar 1: Tobin's mechanical lines and Oriel's magic |
-| **Adjacency** | what stands beside an apparatus (power, heat, another apparatus) and changes what it makes (doc 13 §1) |
+| **Adjacency** | what changes what an apparatus makes: power and heat from its block, and conditions around it such as flowers and darkness (doc 13 §1) |
 | **Bonus** | a quality or yield gain from a met condition, never a different output (doc 12 §4) |
 | **Residue** | Caput Mortuum, what a failed or reducing process leaves (doc 12 §8) |
 | **Grand ritual / staged altar** | an arcane batch set up at an altar or circle and triggered by hand (doc 04) |

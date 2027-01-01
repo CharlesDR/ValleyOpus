@@ -116,7 +116,7 @@ Infuse makes products straight from Elements. One Element and one empty containe
 1. Name and kind mark ("Alembic ✦").
 2. **Status:** Empty · Loading (1 of 2 inputs) · Processing (2h 10m) · Ready · Staged (trigger by hand) · Waiting: the recipe runs on Sundays (or another one-line reason, §2).
 3. **Tasks:** each task's output icon and name; "No task: draw a process at a Bench" on a machine without one (doc 13 §6a).
-4. **Neighbour state:** "Heated by: Athanor (West)" · "Cold" · "Powered by: Boiler (North), 4h left".
+4. **Neighbour state:** "Heated by: Athanor" · "Cold" · "Powered by: Boiler, 4h left" · "Unpowered: the Boiler feeds 4 nearer machines".
 5. **Block:** "In the block of a Bench" or "In no block" (doc 13 §7). A broken process step reads in red with its reason: "Process step: no heat for Calx".
 6. **Room bonus:** "Laboratory I: 10% faster, 5% chance of a higher quality" (doc 18), and a Familiar's boost when it applies.
 7. For power sources: what they emit, charges or time left, and which machines they feed, numbered in their fixed N, E, S, W order (doc 13 §5).
@@ -130,8 +130,10 @@ Infuse makes products straight from Elements. One Element and one empty containe
 
 #### 6 · The Processes tab and the block overlay (doc 13 §7)
 **The Processes tab** is the Bench's third tab. It shows the block's machines and chests as icons, placed as they stand in the world, and every process drawn there as arrows: chest, machine, machine, chest.
-- **Drawing.** The player starts at a chest and drags to a machine, then picks one of that machine's known recipes; from there they drag to the next machine, which offers the known recipes that take the step before's output, and so on, ending at a chest. Each machine on the finished process gets its step's recipe as a task (doc 13 §6a). Undecided: the exact drawing controls, see [Q44](../plan.md#q44).
-- **Reading it.** A solid arrow is a step that has run today, a dashed arrow a step waiting for inputs, and a red ✕ a broken step with its reason (a machine gone from the block, a recipe the step before can't feed, crossed power). Machines with no task are greyed. A machine on several processes shows a small count badge.
+- **Drawing.** The player starts at a chest and drags to a machine, then picks one of that machine's known recipes; from there they drag to the next machine, which offers the known recipes that take the step before's output, and so on, ending at a chest. Each machine on the finished process gets its step's recipe as a task (doc 13 §6a). The chest a process starts at is its input chest; dragging from another chest to the first machine adds it as a second input chest (doc 13 §7).
+- **Chests** look as they do in the room: the game's own sprite for the chest's type (Chest, Stone Chest, Big Chest, Big Stone Chest, or another mod's chest) in the colour the player set, with a small intake mark on input chests.
+- **Reading it.** A solid arrow is a step that has run today, a dashed arrow a step waiting for inputs, and a red ✕ a broken step with its reason (a machine gone from the block, a recipe the step before can't feed, crossed power). Machines with no task are greyed.
+- **No overlap.** A step can't join a machine or an input chest that another process uses; the tab names that process instead.
 - **Editing.** Selecting a step offers "Change recipe" and "Remove step"; selecting a process offers "Delete". Removing a step takes that task off its machine.
 - **Plan, not pipes.** One line under the view says so the first time: Automate carries every item through the block's chests, and the arrows say which machine takes it next.
 
@@ -140,7 +142,7 @@ Infuse makes products straight from Elements. One Element and one empty containe
 |---|---|---|
 | Blocks | each Bench's block outlined | the same |
 | Machines | none | each machine's task icons; machines with no task greyed; a broken process step marked with a red ✕ and its reason icon |
-| Power | none | each power source's reach, numbered in its N, E, S, W order, with "full" when `MaxConsumers` is reached |
+| Power | none | each power source's reach: the machines it feeds, numbered nearest first, with "full" when `MaxConsumers` is reached |
 | Room | none | hearth-heated tiles tinted warm, dark tiles shaded (doc 18), the Familiar's boosted machines outlined |
 | Layout guide (Labs only) | none | optional faint marks of the default floorplan's rows and walkways (doc 18 §2d), GMCM toggle, off by default |
 
