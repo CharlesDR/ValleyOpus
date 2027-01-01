@@ -34,18 +34,18 @@ Vanilla thresholds (100, 380, 770, 1300, 2150, 3300, 4800, 6900, 10000, 15000). 
 #### 3 · Skill-level unlocks (doc 14 §6)
 | Level | Unlock |
 |---|---|
-| 1 | *odd-level convenience* |
-| 2 | Reagent Satchel: one more tab of capacity |
+| 1 | the Ash Fertilizer recipe; *odd-level convenience* |
+| 2 | the Living Humus recipe; Reagent Satchel: one more tab of capacity |
 | 3 | *odd-level convenience* |
 | 4 | Assayer's Lens assays a whole chest at once (codex profiles only) |
 | 5 | profession choice |
 | 6 | upgraded Gloam Lantern recipe (needs the Undercroft restored) |
 | 7 | *odd-level convenience* |
-| 8 | Satchel picker pins a recipe on several machines at once (doc 13 §6a) |
+| 8 | *convenience* |
 | 9 | *odd-level convenience* |
 | 10 | profession choice |
 
-Undecided: what the odd-level conveniences at levels 1, 3, 7 and 9 are, see [Q41](../plan.md#q41).
+Undecided: what the conveniences at levels 1, 3, 7, 8 and 9 are, see [Q41](../plan.md#q41).
 
 **No bundle requires an Alchemy-level unlock**, so the skill and the workshop stay separate tracks and the bundle critical-path check (doc 14 §3) never depends on XP.
 
@@ -61,12 +61,12 @@ Numbers are placeholders. ⚙︎ = Engineered kind, ✦ = Minor arcane kind, ✦
 
 | L5 | L10 A (deepen) | L10 B (bridge) |
 |---|---|---|
-| **Mechanist**: ⚙︎ apparatus work 25% faster; each Boiler powers one more neighbour and each Lightning Coil stores one more charge | **Engineer**: ⚙︎ quality cap rises from silver to gold; a ⚙︎ apparatus that is fed by another machine rather than by hand burns 25% less fuel (Calcinator fuel), and a Boiler or Lightning Coil fed that way makes each charge last 25% longer | **Artificer**: ✦ apparatus also get the Mechanist speed bonus; an altar or circle with a powered Boiler beside it has a 25% chance of +1 quality step when triggered |
+| **Mechanist**: ⚙︎ apparatus work 25% faster; each Boiler powers one more machine and each Lightning Coil stores one more charge | **Engineer**: ⚙︎ quality cap rises from silver to gold; a ⚙︎ apparatus that is fed by another machine rather than by hand burns 25% less fuel (Calcinator fuel), and a Boiler or Lightning Coil fed that way makes each charge last 25% longer | **Artificer**: ✦ apparatus also get the Mechanist speed bonus; an altar or circle with a powered Boiler beside it has a 25% chance of +1 quality step when triggered |
 | **Mystic**: rituals use one fewer catalyst (never below one); triggering an altar also triggers every other staged altar of yours within 3 tiles | **Hermeticist**: met Bonus conditions on ✦, ✦A and ✦C apparatus count twice for quality; circle batches hold 25% more | **Theurgist**: ⚙︎ apparatus within 2 tiles of a kindled Athanor get +1 quality step (still capped at silver, or gold with Engineer) |
 
 Why the perks read as they do:
 - **Engineer's second perk** lowers fuel cost for any ⚙︎ apparatus Automate feeds through a task, rather than residue: residue is the consolation for a failure, so less of it is no reward.
-- **Artificer's altar perk** reads a Boiler beside the altar, the same blended picture as Perpetuum Mobile (doc 13 §3), so it works without Automate.
+- **Artificer's altar perk** reads a Boiler in the altar's block (beside it is enough), the same blended picture as Perpetuum Mobile (doc 13 §3), so it works without Automate.
 - **Theurgist** reads a kindled Athanor nearby, never where an input was made: tagging an item by where it was made splits stacks (items with different mod data don't stack).
 - **Hermeticist** doubles the Bonus conditions each recipe already defines (doc 12 §4) instead of adding its own calendar. It also holds the grand-ritual batch bonus, so each L5 has two perks.
 

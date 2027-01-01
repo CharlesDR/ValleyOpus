@@ -51,14 +51,14 @@ The last column of every table below says how a substance is made, in doc 12's t
 | **S** | a specialist station (named) |
 | **Cr** | a crafting recipe |
 | **✋** | hand-made only: Automate never loads, stages or collects it, and it is never a task (doc 12 §9) |
-| **⚡** | a Required power condition (Vapor, Fulgur or Flamma Viva from a neighbour), never an input |
+| **⚡** | a Required power condition (Vapor, Fulgur or Flamma Viva from a source in its block), never an input |
 
 Rules behind the assignments (Undecided, see [Q27](../plan.md#q27)); doc 13 can move a row with a reason:
 - **Aether stays arcane.** Anything with Aether in its recipe has no ⚙︎ kind. Engineering focuses magic but can't reach the heavens, which keeps pillar 1's two routes distinct.
 - **Tier 1 is runnable on both lines** wherever Aether isn't involved, so a mechanical player never hits a wall at the first tier. A few Tier 1 cells are arcane-only by theme (Flamma Viva, Tempestas, Phlogiston, Motus).
 - **Operation follows the classical process** the substance names: ash and smoke are Calcination, brines and solvents Dissolution, spirits and dews Distillation, fixed and crystalline things Coagulation, unions Conjunction, putrefaction Fermentation.
 - **Power outputs** (Flamma Viva, Vapor, Fulgur) run on the Bench only as a discovery: the Bench reveals them and leaves a puff (doc 12 §3). Their working source is the apparatus listed.
-- **Power is never an input** (doc 13 §5): a recipe that needs Vapor, Fulgur or Flamma Viva lists it as a Required **power** condition (marked ⚡ below), met by an adjacent source or, for Flamma Viva, a kindled Athanor.
+- **Power is never an input** (doc 13 §5): a recipe that needs Vapor, Fulgur or Flamma Viva lists it as a Required **power** condition (marked ⚡ below), met by a source in its block or, for Flamma Viva, a kindled Athanor.
 - **Recipes without a T mark** (dark twins, ✦A-only and ✋ capstones) are rituals and hand-made recipes: rituals are learned at Alchemy level-ups and performed by hand at the altar, and hand-made recipes are discovered at the Bench (doc 07).
 - **Capstones, quest items and gifts** carry ✋ and run only on altars, circles or crafting. Ectoplasm is ✋ because its main uses are the Curator's and the Witch's quests (the hand-made-only rule below).
 
@@ -83,9 +83,9 @@ Every unordered pair of Primes, including a Prime with itself, yields one Tier 1
 #### Element × Element (6)
 | Recipe | Substance | Inspiration | Gameplay hook | Apparatus class |
 |---|---|---|---|---|
-| Ignis + Aqua | **Vapor** (Steam) | [LA][C] | *power:* drives Tobin's engineered machines through Boiler adjacency | Distillation · T ⚙︎ (the Boiler) |
+| Ignis + Aqua | **Vapor** (Steam) | [LA][C] | *power:* drives Tobin's engineered machines from a Boiler in their block | Distillation · T ⚙︎ (the Boiler) |
 | Ignis + Terra | **Magma** | [LA][SDV Magma Cap] | heat source; volcanic forging | Calcination · T ⚙︎ ✦ |
-| Ignis + Aer | **Fulgur** (Lightning) | [W3][SDV lightning rod / Battery Pack] | *power:* captured by a Lightning Coil; overclocks neighbours | Conjunction · T ⚙︎ (the Lightning Coil; storm Bonus) |
+| Ignis + Aer | **Fulgur** (Lightning) | [W3][SDV lightning rod / Battery Pack] | *power:* captured by a Lightning Coil; overclocks machines in its block | Conjunction · T ⚙︎ (the Lightning Coil; storm Bonus) |
 | Aqua + Terra | **Limus** (Silt) | [LA mud][TC Limus][SDV Clay] | fertility; base of fertilizers | Dissolution · T ⚙︎ ✦ |
 | Aqua + Aer | **Tempestas** (Weather) | [TC] | weather rituals; links to rain totems | Conjunction · T ✦ |
 | Terra + Aer | **Pulvis** (Dust) | [LA] | sand → glassware for alembics | Calcination · T ⚙︎ ✦ |

@@ -162,7 +162,7 @@ TryStage ─► engine: does item extend the tray toward a recipe runnable here,
 ```
 Vanilla then runs the timer, ready bubble, sprite frames and collection. The resolver re-validates the tray at match time, which settles the hand-load and Automate race (doc 17 §2d): an item that no longer fits goes back to its loader or drops at the machine, never deleted.
 
-**b. Neighbours and conditions.** At load time (and at trigger time for rituals) the adapter builds one **context snapshot**: the apparatus's neighbour state from adjacent power and heat sources and heat tiles, condition facts (darkness tiles, flowers within range 2, ley node, Lab tier and Familiar, weekday, weather, season, moon, time), and the loading player. The engine evaluates every condition from that snapshot only, so the same snapshot gives the same answer on every screen and in tests. Where darkness holds outside a Lab is undecided ([Q2](../plan.md#q2)); its definition will be a condition record plus at most one new snapshot fact, not a new subsystem.
+**b. Neighbours and conditions.** At load time (and at trigger time for rituals) the adapter builds one **context snapshot**: the apparatus's neighbour state from the power and heat sources that feed it in its block (doc 13 §5) and heat tiles, condition facts (darkness tiles, flowers within range 2, ley node, Lab tier and Familiar, weekday, weather, season, moon, time), and the loading player. The engine evaluates every condition from that snapshot only, so the same snapshot gives the same answer on every screen and in tests. Where darkness holds outside a Lab is undecided ([Q2](../plan.md#q2)); its definition will be a condition record plus at most one new snapshot fact, not a new subsystem.
 
 **c. Machine runtime.** Each location keeps an index of its ValleyOpus objects, built at save load and kept current through SMAPI's object-list events. Power sources tick on the host on time change, in game time (Vapor durations, Fulgur charges, the Sylph's day-start roll). A gated machine on a wrong day **waits idle**: its `TryStage` refuses everything with the waiting reason (doc 12 §4).
 
@@ -214,7 +214,7 @@ Placeholders until the slice measures them (doc 11 §4's report logs resolver ti
 |---|---|---|
 | **SpaceCore** (required) | `Skills.RegisterSkill`; per-farmer skill data and its sync | SMAPI won't load us; the manifest names the minimum version |
 | **Content Patcher** (required) | our packs and every content pack | same |
-| **Automate** | no code (D25): its generic `Data/Machines` handler runs our apparatus. It loads through vanilla's auto-load, one item per pass, so `TryStage` enforces discovery, tasks, waiting idle and hand-made-only refusal; staged-but-untriggered altars read as *empty* to Automate and refuse its loads (doc 13 §6.3). Required: ValleyOpus lists it as a dependency, and the block finder reads its connector settings (doc 13 §6.8) | none: SMAPI won't load ValleyOpus without it |
+| **Automate** | no code beyond patch 10 (D25, D44): its generic `Data/Machines` handler runs our apparatus. It loads through vanilla's auto-load, one item per pass, so `TryStage` enforces discovery, tasks, waiting idle and hand-made-only refusal; staged-but-untriggered altars read as *empty* to Automate and refuse its loads (doc 13 §6.3). Required: ValleyOpus lists it as a dependency, and the block finder reads its connector settings (doc 13 §6.8) | none: SMAPI won't load ValleyOpus without it |
 | **GMCM** | API: per-player options, host economy knobs, the "prepare for removal" button (doc 16 §15) | config file only |
 | **Better Crafting** | its public API: the Satchel as an extra ingredient source; hand-made-only recipes listed normally | vanilla crafting menu |
 | **Lookup Anything** | nothing: it reads our machines as `Data/Machines` machines (doc 13 §6.6) | n/a |
@@ -287,6 +287,7 @@ Every platform question below is a spike, run in the first build that needs it a
 | S20 | The vanilla special-orders board menu showing only our `OrderType` when opened from our tile action | 09 §1a, 15 | a small board menu of our own over the same vanilla special-order data |
 | S21 | A Bench (a `Data/Machines` object with no output rules) counts in Automate's group, so it never splits one; our block finder matches Automate's groups, connector paths included | 13 §6.8 | the Bench as an Automate connector by name in its settings, or the guide tells players to place a Bench at a block's edge |
 | S22 | Vanilla cooking and crafting can use Elements held in the Reagent Satchel (a postfix on the ingredient lookup), Better Crafting included | 15 §2a, 12 §9 | the player takes the Elements out of the Satchel first, and the kitchen and crafting menu name what is missing |
+| S23 | Patch 10 can narrow an Automate machine's inputs to chosen chests and send its output to a chosen chest, in the Automate version we pin | 13 §7 | Automate's own per-chest "don't store items here" setting on input chests no process ends at, which protects them from outputs; processes that need their own inputs go in a block of their own |
 | S19 | Vanilla `ReadyTimeModifiers` (other mods' machine-speed edits) applying on top of our `OutputMethod` minutes | 09 §1a | apply the rule's modifiers ourselves after setting minutes |
 
 **Harmony patches** (the compatibility surface). Each is registered in one place with an ID and a guard that logs and disables the patch on error, and each is checked against the configuration-6 and 8 mods (doc 17 §8a):
@@ -299,6 +300,7 @@ Every platform question below is a spike, run in the first build that needs it a
 7. a prefix and postfix on vanilla's machine auto-load (`Object.AttemptAutoLoad`), for our machines only: marks the load as automated (Automate and hoppers; D25);
 8. unused (patch numbers are never reused);
 9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (doc 15). Build 1 ships no metal bars.
+10. a prefix on Automate's machine input and output steps, for our machines only: a machine whose task is a process's first step sees only that process's input chests, a process's last machine stores in its end chest, and other outputs skip every input chest (doc 13 §7; spike S23).
 A new patch is added to this list before it is written.
 
 #### 15 · Dependencies and compatibility targets
