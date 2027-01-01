@@ -120,6 +120,8 @@ public class BlockTests
         Assert.Equal((3, 0), book.EndChestFor((2, 0)));
         Assert.False(book.MayStoreIn((1, 0), (0, 0))); // nothing goes into an input chest...
         Assert.True(book.MayStoreIn((2, 0), (3, 0)));
+        Assert.False(book.MayStoreIn((2, 0), (4, 4))); // a last step stores only in its end chest
+        Assert.True(book.MayStoreIn((1, 0), (4, 4)));  // a middle step stores anywhere but an input chest
 
         // ...except from a process that ends there, which is how processes chain.
         var chained = new ProcessRecord { Id = book.NewId(), From = { new TilePoint(3, 0) }, Steps = { new ProcessStep { X = 5, Y = 0, RecipeId = P + "Saxum" } }, To = new TilePoint(6, 0) };

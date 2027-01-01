@@ -264,6 +264,14 @@ public sealed class RecipeResolver
         return new BenchOutcome(BenchOutcomeKind.Undefined, null, null, signature, Array.Empty<string>(), crowded);
     }
 
+    /// <summary>
+    /// The stir cue (doc 16 §3): whether a tile has an undiscovered Bench recipe in this zone, so the zone's icon
+    /// stirs when the tile is on the canvas. It never says which recipe or which partner.
+    /// </summary>
+    public bool Stirs(ApparatusRow zone, string? state, ItemInfo tile, IRecipeAvailability codex)
+        => this.index.Using(tile).Any(r => r.Row.Discovery.BenchAttemptable && !IsRitual(r) && !codex.IsDisabledOnFarm(r.Id)
+            && !codex.IsDiscovered(r.Id) && r.RunsOn(zone, state));
+
     /// <summary>The zone part of a tried signature: empty for the bare canvas, else the apparatus and its state.</summary>
     public static string? ZoneOf(ApparatusRow zone, string? state)
         => zone.Kind == ApparatusKinds.Bench ? null : zone.Id + ":" + (state ?? "");

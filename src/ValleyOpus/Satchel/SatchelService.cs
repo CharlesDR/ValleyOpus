@@ -147,9 +147,9 @@ internal sealed class SatchelService
         if (held == SatchelItemId)
         {
             ApparatusRow? apparatus = ModServices.Content.ApparatusOf(target);
-            if (apparatus?.Kind == ApparatusKinds.Table)
-                UI.TableMenu.Open(target!);
-            else if (apparatus != null && target!.heldObject.Value is null && !MachineService.HasHeldOutput(target))
+            if (apparatus?.Kind == ApparatusKinds.Bench)
+                UI.BenchMenu.Open(target!);
+            else if (apparatus != null && target!.heldObject.Value is null)
                 UI.ApparatusPanel.Open(target, pickerMode: true);
             else if (apparatus != null)
                 target!.checkForAction(who);

@@ -3,7 +3,9 @@ using Microsoft.Xna.Framework;
 using StardewModdingAPI;
 using StardewValley;
 using StardewValley.Inventories;
+using ValleyOpus.Blocks;
 using ValleyOpus.Engine;
+using ValleyOpus.Engine.Blocks;
 using ValleyOpus.Engine.Codex;
 using ValleyOpus.Engine.Conditions;
 using ValleyOpus.Engine.Machines;
@@ -19,14 +21,12 @@ namespace ValleyOpus.Machines;
 
 /// <summary>
 /// The <c>Machines</c> module (doc 09 §5a, doc 13 §6): the staging layer every loader goes through (hand, the
-/// Satchel picker, chaining, Automate), the <c>OutputMethod</c> behind every apparatus rule, collection with
-/// discovery and XP, locked outputs held out of reach, the Experiment Table's attempts, and kindling.
+/// Satchel picker, Automate), the <c>OutputMethod</c> behind every apparatus rule, collection with XP, the Bench's
+/// attempts, and kindling. Machines only run discovered recipes (doc 07), so every output can be taken the moment
+/// it is ready, by hand or by Automate.
 /// </summary>
 internal sealed class MachineService
 {
-    /// <summary>The farm-wide store locked outputs move to when they finish (doc 13 §6.5, D25).</summary>
-    public const string LockedStoreId = Ids.RowPrefix + "LockedOutputs";
-    public const string HeldOutputKey = Ids.KeyPrefix + "HeldOutput";
     private const string TrayPrefix = Ids.RowPrefix + "Tray_";
 
     private static int autoLoadDepth;
@@ -35,14 +35,24 @@ internal sealed class MachineService
 
     private readonly SmapiLog log;
 
-    public MachineService(SmapiLog log) => this.log = log;
+    /// <summary>Machines with a run open, watched once a second for an output Automate took (extras follow it).</summary>
+    private readonly HashSet<SObject> openRuns = new(ReferenceEqualityComparer.Instance);
+
+    public MachineService(IModHelper helper, SmapiLog log)
+    {
+        this.log = log;
+        helper.Events.GameLoop.OneSecondUpdateTicked += (_, _) => this.WatchOpenRuns();
+        helper.Events.GameLoop.SaveLoaded += (_, _) => this.FindOpenRuns();
+        helper.Events.GameLoop.DayStarted += (_, _) => this.FindOpenRuns();
+        helper.Events.GameLoop.ReturnedToTitle += (_, _) => this.openRuns.Clear();
+    }
 
     private static MachineService Self => ModServices.Machines;
 
     /// <summary>The last refusal reason per machine, for the hover tooltip (doc 16 §2).</summary>
     public Dictionary<SObject, StageRefusal> LastRefusal { get; } = new(ReferenceEqualityComparer.Instance);
 
-    // ── Patches (doc 09 §14: 1 drop-in prefix, 7 AttemptAutoLoad prefix/finalizer, 8 minutesElapsed postfix) ──
+    // ── Patches (doc 09 §14: 1 drop-in prefix, 7 AttemptAutoLoad prefix/finalizer; 10's input half) ──────────
 
     public static void Patch(Harmony harmony, IMonitor monitor)
     {
@@ -50,8 +60,6 @@ internal sealed class MachineService
             prefix: new HarmonyMethod(typeof(MachineService), nameof(DropInPrefix)));
         harmony.Patch(AccessTools.Method(typeof(SObject), nameof(SObject.checkForAction)),
             prefix: new HarmonyMethod(typeof(MachineService), nameof(CheckForActionPrefix)));
-        harmony.Patch(AccessTools.Method(typeof(SObject), nameof(SObject.minutesElapsed)),
-            postfix: new HarmonyMethod(typeof(MachineService), nameof(MinutesElapsedPostfix)));
 
         var autoLoad = AccessTools.Method(typeof(SObject), nameof(SObject.AttemptAutoLoad), new[] { typeof(IInventory), typeof(Farmer) });
         if (autoLoad is null)
@@ -62,9 +70,37 @@ internal sealed class MachineService
                 finalizer: new HarmonyMethod(typeof(MachineService), nameof(AutoLoadFinalizer)));
     }
 
-    private static void AutoLoadPrefix() => autoLoadDepth++;
+    /// <summary>
+    /// Patch 7, and patch 10's input half (doc 13 §7): Automate offers each chest's inventory to a machine through
+    /// <c>AttemptAutoLoad</c>. A process's first machine only takes from that process's input chests, and no other
+    /// machine of ours takes from any input chest, so a decomposer never eats the block's products.
+    /// </summary>
+    private static bool AutoLoadPrefix(SObject __instance, IInventory inventory, ref bool __result, ref bool __state)
+    {
+        __state = false;
+        try
+        {
+            if (ModServices.Content?.ApparatusOf(__instance) is ApparatusRow row && row.Kind != ApparatusKinds.Bench && __instance.Location is GameLocation location
+                && !AutomatePatch.MayTakeFrom(__instance, location, inventory))
+            {
+                __result = false;
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            Self.log.Error($"Patch 10 (input chests) failed on {__instance.QualifiedItemId}; it takes from every chest for now. {ex.Message}");
+        }
+        __state = true;
+        autoLoadDepth++;
+        return true;
+    }
 
-    private static void AutoLoadFinalizer() => autoLoadDepth = Math.Max(0, autoLoadDepth - 1);
+    private static void AutoLoadFinalizer(bool __state)
+    {
+        if (__state)
+            autoLoadDepth = Math.Max(0, autoLoadDepth - 1);
+    }
 
     private static LoadSource CurrentSource => sourceOverride ?? (autoLoadDepth > 0 ? LoadSource.Automate : LoadSource.Hand);
 
@@ -104,10 +140,7 @@ internal sealed class MachineService
         => items.Where(i => i != null).Select(i => new ItemStack(GameContent.ToInfo(i), i.Quality, i.Stack)).ToList();
 
     public MachineContext Context(SObject machine, ApparatusRow apparatus, MachineData state, LoadSource source, Farmer? who)
-        => new(apparatus, Neighbours.Read(machine, apparatus, who), source, state.RecipeMemory, apparatus.Kind == ApparatusKinds.Table ? ModServices.Farm.Codex.Data.TableCapacity : null);
-
-    /// <summary>Whether the machine holds a finished locked output in the store.</summary>
-    public static bool HasHeldOutput(SObject machine) => machine.modData.ContainsKey(HeldOutputKey);
+        => new(apparatus, Neighbours.Read(machine, apparatus, who), source, state.TaskRecipes, apparatus.Kind == ApparatusKinds.Bench ? ModServices.Farm.Codex.Data.BenchGroupSize : null);
 
     // ── Staging ─────────────────────────────────────────────────────────────────
 
@@ -149,14 +182,14 @@ internal sealed class MachineService
     private bool Stage(SObject machine, ApparatusRow apparatus, Item? item, bool probe, Farmer who)
     {
         LoadSource source = CurrentSource;
-        if (item is null || machine.heldObject.Value != null || HasHeldOutput(machine))
+        if (item is null || machine.heldObject.Value != null)
             return false;
         if (item.HasContextTag("valleyopus_tool"))
             return false; // the Satchel and Lens act on machines through their own click (doc 16 §4)
-        if (apparatus.Kind == ApparatusKinds.Table)
+        if (apparatus.Kind == ApparatusKinds.Bench)
         {
             if (!probe && source == LoadSource.Hand && who.IsLocalPlayer && Game1.activeClickableMenu is null)
-                UI.TableMenu.Open(machine);
+                UI.BenchMenu.Open(machine);
             return false;
         }
 
@@ -171,7 +204,7 @@ internal sealed class MachineService
         if (!plan.Accepted)
         {
             this.LastRefusal[machine] = plan.Refusal;
-            if (!probe && source == LoadSource.Hand && who.IsLocalPlayer)
+            if (!probe && source == LoadSource.Hand && who.IsLocalPlayer && plan.Refusal != StageRefusal.NoTask)
                 Game1.showRedMessage(Reason(plan.Refusal, plan.FailedConditions));
             return false;
         }
@@ -263,20 +296,16 @@ internal sealed class MachineService
     {
         bool manual = source is LoadSource.Hand or LoadSource.Picker;
         state.Recipe = run.RecipeId;
-        state.Locked = run.Locked;
         state.HandLoaded = manual;
         state.Bonus = run.Bonus;
         state.Extras = run.Extras.ToList();
         if (manual)
-        {
-            if (!state.Pinned)
-                state.RecipeMemory = run.RecipeId;
             state.Owner = who.UniqueMultiplayerID;
-        }
+        this.openRuns.Add(machine);
         if (ModServices.Content.ApparatusOf(machine)?.Fuel is { } fuel)
             state.Fuel = Math.Max(0, state.Fuel - fuel.PerRun);
         Save(machine, state);
-        this.Trace(machine, $"started {run.RecipeId}: {run.OutputItemId} x{run.Count} q{run.Quality} in {run.Minutes} min{(run.Locked ? ", locked" : "")}{(run.Extras.Count > 0 ? ", extras " + MachineData.FormatExtras(run.Extras) : "")}");
+        this.Trace(machine, $"started {run.RecipeId}: {run.OutputItemId} x{run.Count} q{run.Quality} in {run.Minutes} min{(run.Extras.Count > 0 ? ", extras " + MachineData.FormatExtras(run.Extras) : "")}");
     }
 
     /// <summary>A run that makes no item: kindling an Athanor with Flamma Viva (doc 13 §2).</summary>
@@ -287,6 +316,7 @@ internal sealed class MachineService
         if (source is LoadSource.Hand or LoadSource.Picker)
             state.Owner = who.UniqueMultiplayerID;
         Save(machine, state);
+        ModServices.Blocks.Invalidate(machine.Location); // a kindled Athanor now heats its block (D40)
         machine.Location?.playSound("fireball");
         machine.Location?.temporarySprites.Add(new TemporaryAnimatedSprite(30, machine.TileLocation * 64f + new Vector2(0, -64), Color.OrangeRed, 8, false, 70f));
         this.Discover(who, run.RecipeId, null, run.Tier, null, handMade: true, celebrateItem: null, message: ModServices.T("machine.kindled"));
@@ -313,19 +343,13 @@ internal sealed class MachineService
 
     private bool Action(SObject machine, ApparatusRow apparatus, Farmer who, bool justChecking)
     {
-        if (apparatus.Kind == ApparatusKinds.Table)
+        if (apparatus.Kind == ApparatusKinds.Bench)
         {
             if (!justChecking && who.IsLocalPlayer)
-                UI.TableMenu.Open(machine);
+                UI.BenchMenu.Open(machine);
             return true;
         }
 
-        if (HasHeldOutput(machine))
-        {
-            if (!justChecking)
-                this.CollectHeld(machine, who);
-            return true;
-        }
         if (machine.readyForHarvest.Value && machine.heldObject.Value != null)
         {
             if (!justChecking)
@@ -350,30 +374,6 @@ internal sealed class MachineService
             items.Add(ItemRegistry.Create(id, count));
         this.Give(who, items, machine);
         ResetMachine(machine);
-        this.AfterCollect(machine, state, who, items, handMade: true);
-    }
-
-    /// <summary>Collecting a locked output from the store by hand (doc 13 §6.5).</summary>
-    private void CollectHeld(SObject machine, Farmer who)
-    {
-        string entry = machine.modData[HeldOutputKey];
-        Inventory store = Game1.player.team.GetOrCreateGlobalInventory(LockedStoreId);
-        Item? output = store.FirstOrDefault(i => i != null && i.modData.TryGetValue(HeldOutputKey, out string? e) && e == entry);
-        machine.modData.Remove(HeldOutputKey);
-        MachineData state = State(machine);
-        var items = new List<Item>();
-        if (output is null)
-            this.log.Warn($"{machine.QualifiedItemId} at {machine.TileLocation} pointed to a held output that's gone; freeing the machine.");
-        else
-        {
-            store.Remove(output);
-            store.RemoveEmptySlots();
-            output.modData.Remove(HeldOutputKey);
-            items.Add(output);
-        }
-        foreach ((string id, int count) in state.Extras)
-            items.Add(ItemRegistry.Create(id, count));
-        this.Give(who, items, machine);
         this.AfterCollect(machine, state, who, items, handMade: true);
     }
 
@@ -402,6 +402,7 @@ internal sealed class MachineService
         int count = items.Sum(i => i.Stack);
         state.EndRun();
         Save(machine, state);
+        this.openRuns.Remove(machine);
 
         if (recipe != null && recipe != Ids.DecomposeRecipe && items.FirstOrDefault() is Item output)
         {
@@ -450,79 +451,64 @@ internal sealed class MachineService
         ModServices.Farm.CheckMilestones(who);
     }
 
-    // ── Timer: locked outputs, extras, automated collection (patch 8) ──────────
+    // ── Automated collection: extras follow the held output ─────────────────────
 
-    private static void MinutesElapsedPostfix(SObject __instance)
+    /// <summary>Finds every machine with a run open, after a load or overnight (no patch needed, doc 09 §14 patch 8 is unused).</summary>
+    private void FindOpenRuns()
     {
-        if (ModServices.Content?.ApparatusOf(__instance) is null || HasHeldOutput(__instance))
+        this.openRuns.Clear();
+        if (!StardewModdingAPI.Context.IsMainPlayer || ModServices.Content is null)
             return;
-        try
+        Utility.ForEachLocation(location =>
         {
-            Self.OnTick(__instance);
-        }
-        catch (Exception ex)
-        {
-            Self.log.Error($"Machine timer failed on {__instance.QualifiedItemId} at {__instance.TileLocation}: {ex}");
-        }
+            foreach (SObject obj in location.objects.Values)
+                if (ModServices.Content.ApparatusOf(obj) != null && obj.modData.ContainsKey(MachineData.RecipeKey))
+                    this.openRuns.Add(obj);
+            return true;
+        });
     }
 
-    private void OnTick(SObject machine)
+    /// <summary>
+    /// When something else (Automate) has taken a machine's output, hands over the next extra (more Primes, residue)
+    /// or closes the run and credits the owner (doc 05). The host owns machine state in multiplayer.
+    /// </summary>
+    private void WatchOpenRuns()
     {
-        if (!StardewModdingAPI.Context.IsMainPlayer)
-            return; // the host owns machine state in multiplayer
-        MachineData state = State(machine);
-        if (state.Recipe is null)
+        if (!StardewModdingAPI.Context.IsMainPlayer || this.openRuns.Count == 0)
             return;
-
-        // A locked first make leaves the slot the moment it finishes, so Automate and chaining never see it (D25).
-        if (state.Locked && machine.readyForHarvest.Value && machine.heldObject.Value is SObject output)
+        foreach (SObject machine in this.openRuns.ToList())
         {
-            string entry = Guid.NewGuid().ToString("N");
-            output.modData[HeldOutputKey] = entry;
-            Game1.player.team.GetOrCreateGlobalInventory(LockedStoreId).Add(output);
-            machine.modData[HeldOutputKey] = entry;
-            ResetMachine(machine);
-            this.Trace(machine, $"held out locked output {output.QualifiedItemId}");
-            return;
-        }
-
-        // Something else (Automate) took the output: hand over the next extra, or close the run.
-        if (machine.heldObject.Value is null && !state.Locked)
-        {
-            if (state.TakeNextExtra() is (string id, int count))
+            try
             {
-                machine.heldObject.Value = (SObject)ItemRegistry.Create(id, count);
-                machine.readyForHarvest.Value = true;
-                Save(machine, state);
-                return;
+                if (machine.Location is null || !machine.Location.objects.TryGetValue(machine.TileLocation, out SObject? here) || !ReferenceEquals(here, machine))
+                {
+                    this.openRuns.Remove(machine); // picked up or gone
+                    continue;
+                }
+                if (machine.heldObject.Value != null)
+                    continue;
+                MachineData state = State(machine);
+                if (state.Recipe is null)
+                {
+                    this.openRuns.Remove(machine);
+                    continue;
+                }
+                if (state.TakeNextExtra() is (string id, int count))
+                {
+                    machine.heldObject.Value = (SObject)ItemRegistry.Create(id, count);
+                    machine.readyForHarvest.Value = true;
+                    Save(machine, state);
+                    continue;
+                }
+                Farmer owner = Game1.getFarmerMaybeOffline(state.Owner) ?? Game1.MasterPlayer;
+                this.AfterCollect(machine, state, owner, new List<Item>(), handMade: false);
             }
-            Farmer owner = Game1.getFarmerMaybeOffline(state.Owner) ?? Game1.MasterPlayer;
-            this.AfterCollect(machine, state, owner, new List<Item>(), handMade: false);
+            catch (Exception ex)
+            {
+                this.openRuns.Remove(machine);
+                this.log.Error($"Machine watch failed on {machine.QualifiedItemId} at {machine.TileLocation}: {ex}");
+            }
         }
-    }
-
-    /// <summary>Takes a ready output for chaining; extras follow one by one. Returns null when nothing is ready.</summary>
-    public Item? TakeOutput(SObject machine)
-    {
-        if (!machine.readyForHarvest.Value || machine.heldObject.Value is not SObject output || HasHeldOutput(machine))
-            return null;
-        MachineData state = State(machine);
-        if (state.Locked)
-            return null;
-        machine.heldObject.Value = null;
-        machine.readyForHarvest.Value = false;
-        if (state.TakeNextExtra() is (string id, int count))
-        {
-            machine.heldObject.Value = (SObject)ItemRegistry.Create(id, count);
-            machine.readyForHarvest.Value = true;
-            Save(machine, state);
-        }
-        else
-        {
-            Farmer owner = Game1.getFarmerMaybeOffline(state.Owner) ?? Game1.MasterPlayer;
-            this.AfterCollect(machine, state, owner, new List<Item> { output }, handMade: false);
-        }
-        return output;
     }
 
     // ── Tray view, seal and picker (doc 16 §5) ──────────────────────────────────
@@ -628,67 +614,77 @@ internal sealed class MachineService
         return (carried, who.Items);
     }
 
-    public void SetPinned(SObject machine, bool pinned)
-    {
-        MachineData state = State(machine);
-        state.Pinned = pinned;
-        Save(machine, state);
-    }
-
-    // ── The Experiment Table (doc 07, doc 16 §3) ────────────────────────────────
+    // ── The Bench's Transmute tab (doc 07, doc 16 §3) ──────────────────────────
 
     /// <summary>
-    /// One attempt at the Table with the given item instances (each taken from the inventory it sits in). Success
-    /// makes the output and records the recipe; an undefined pairing gives residue, a tried mark and a little XP;
-    /// a blocked one consumes nothing.
+    /// One attempt at the Bench with the given item instances (each taken from the inventory, Satchel or block chest
+    /// it sits in), in one zone: the bare canvas, or an equipment icon's zone in the state it shows. Success uses up
+    /// the tiles' real Elements and makes one batch at base quality; a hand-made-only recipe is learned with nothing
+    /// used; a blocked one uses nothing; an undefined group gives residue, a tried mark and a little XP.
     /// </summary>
-    public TableOutcome AttemptTable(SObject table, IReadOnlyList<(Item Item, IInventory From)> inputs, Farmer who)
+    /// <param name="bench">The Bench.</param>
+    /// <param name="zone">The zone's apparatus row (the Bench itself for the bare canvas).</param>
+    /// <param name="zoneState">The neighbour state the zone's icon shows.</param>
+    public BenchOutcome AttemptBench(SObject bench, ApparatusRow zone, string? zoneState, IReadOnlyList<(Item Item, IInventory From)> inputs, Farmer who)
     {
-        ApparatusRow apparatus = ModServices.Content.ApparatusOf(table)!;
-        MachineContext context = this.Context(table, apparatus, State(table), LoadSource.Hand, who);
+        ApparatusRow benchRow = ModServices.Content.ApparatusOf(bench)!;
+        ConditionSnapshot where = Neighbours.Read(bench, benchRow, who);
+        ConditionSnapshot snapshot = new() { NeighbourState = zone == benchRow ? benchRow.NeighbourStates.FirstOrDefault()?.Id : zoneState, Neighbours = where.Neighbours, Queries = where.Queries };
         List<ItemStack> stacks = inputs.Select(i => new ItemStack(GameContent.ToInfo(i.Item), i.Item.Quality, 1)).ToList();
-        TableOutcome outcome = ModServices.Content.Pipeline.Resolver.AttemptAtTable(context, stacks, ModServices.Farm.Codex);
-        this.Trace(table, $"Table attempt {outcome.TriedSignature}: {outcome.Kind} {outcome.Recipe?.Id}");
+        BenchOutcome outcome = ModServices.Content.Pipeline.Resolver.AttemptAtBench(zone, snapshot, stacks, ModServices.Farm.Codex.Data.BenchGroupSize, ModServices.Farm.Codex);
+        this.Trace(bench, $"Bench attempt {outcome.TriedSignature}: {outcome.Kind} {outcome.Recipe?.Id}");
 
-        if (outcome.Kind is TableOutcomeKind.Blocked or TableOutcomeKind.TooManyInputs)
+        if (outcome.Kind is BenchOutcomeKind.Blocked or BenchOutcomeKind.TooManyInputs)
             return outcome;
+
+        if (outcome.Kind == BenchOutcomeKind.HandMade)
+        {
+            RecipeRow handRow = outcome.Recipe!.Row;
+            int handTier = ModServices.Content.Registry.Substances.TryGet(handRow.Output.Id, out SubstanceRow hs) ? hs.Tier : 1;
+            this.Discover(who, handRow.Id, null, handTier, null, handMade: true, celebrateItem: null, message: ModServices.T("bench.hand-made", new { name = ModServices.Content.NameOf(handRow.Output.Id) }));
+            return outcome;
+        }
 
         foreach ((Item item, IInventory from) in inputs)
             Consume(item, from);
 
-        if (outcome.Kind == TableOutcomeKind.Success)
+        if (outcome.Kind == BenchOutcomeKind.Success)
         {
             RecipeRow row = outcome.Recipe!.Row;
             int tier = ModServices.Content.Registry.Substances.TryGet(row.Output.Id, out SubstanceRow sub) ? sub.Tier : 1;
             string? itemId = ModServices.Content.Registry.ResolveItemId(row.Output.Id);
             bool isItem = sub?.Class == SubstanceClass.Item && itemId != null;
             Item? made = isItem ? ItemRegistry.Create(itemId!, Math.Max(1, row.Output.Count)) : null;
-            if (made != null && !who.addItemToInventoryBool(made))
-                Game1.createItemDebris(made, who.getStandingPosition(), who.FacingDirection, who.currentLocation);
+            if (made != null)
+                GiveOrDrop(who, made);
             if (!isItem)
-                table.Location?.temporarySprites.Add(new TemporaryAnimatedSprite(5, table.TileLocation * 64f + new Vector2(0, -32), Color.White, 8, false, 80f));
-            table.Location?.playSound(isItem ? "newArtifact" : "steam");
+                bench.Location?.temporarySprites.Add(new TemporaryAnimatedSprite(5, bench.TileLocation * 64f + new Vector2(0, -32), Color.White, 8, false, 80f));
+            bench.Location?.playSound(isItem ? "newArtifact" : "steam");
             this.Discover(who, row.Id, made, tier, null, handMade: true, celebrateItem: made,
-                message: isItem ? null : ModServices.T("table.power-reveal", new { name = ModServices.Content.NameOf(row.Output.Id) }));
+                message: isItem ? null : ModServices.T("bench.power-reveal", new { name = ModServices.Content.NameOf(row.Output.Id) }));
             return outcome;
         }
 
-        // Undefined: residue, a tried mark and a little XP once per pairing (doc 07).
+        // Undefined: residue, a tried mark and a little XP once per group and zone (doc 07).
         if (ModServices.Content.Registry.Settings.ResidueItem is string residue)
-        {
-            Item caput = ItemRegistry.Create(residue);
-            if (!who.addItemToInventoryBool(caput))
-                Game1.createItemDebris(caput, who.getStandingPosition(), who.FacingDirection, who.currentLocation);
-        }
-        table.Location?.playSound("dirtyHit");
-        List<string> fresh = ModServices.Farm.Record(who, new[] { CodexKeys.Tried(inputs.Select(i => i.Item.QualifiedItemId)) });
+            GiveOrDrop(who, ItemRegistry.Create(residue));
+        bench.Location?.playSound("dirtyHit");
+        string? zoneKey = RecipeResolver.ZoneOf(zone, snapshot.NeighbourState);
+        List<string> fresh = ModServices.Farm.Record(who, new[] { CodexKeys.Tried(inputs.Select(i => i.Item.QualifiedItemId), zoneKey) });
         ModServices.Skill.Grant(who, XpEvents.TriedKey, outcome.TriedSignature);
         if (fresh.Count > 0)
-            ModServices.Farm.Toast(ModServices.T("table.tried"));
+            ModServices.Farm.Toast(ModServices.T(outcome.Crowded ? "bench.crowded" : "bench.tried"));
         return outcome;
     }
 
-    private static void Consume(Item item, IInventory from)
+    /// <summary>Into the inventory, or dropped at the player's feet when it is full.</summary>
+    public static void GiveOrDrop(Farmer who, Item item)
+    {
+        if (!who.addItemToInventoryBool(item))
+            Game1.createItemDebris(item, who.getStandingPosition(), who.FacingDirection, who.currentLocation);
+    }
+
+    public static void Consume(Item item, IInventory from)
     {
         item.Stack -= 1;
         if (item.Stack <= 0)
@@ -710,7 +706,7 @@ internal sealed class MachineService
         return text;
     }
 
-    /// <summary>The machine's hover lines (doc 16 §2 tooltip order): status, recipe memory, tray, neighbour state, fuel.</summary>
+    /// <summary>The machine's hover lines, in doc 16 §5's fixed order: status, tasks, neighbour state, block, fuel.</summary>
     public List<string> Describe(SObject machine, Farmer who)
     {
         var lines = new List<string>();
@@ -719,39 +715,58 @@ internal sealed class MachineService
             return lines;
         MachineData state = State(machine);
 
-        if (HasHeldOutput(machine))
-            lines.Add(ModServices.T("tooltip.locked-ready"));
-        else if (machine.readyForHarvest.Value)
+        if (machine.readyForHarvest.Value)
             lines.Add(ModServices.T("tooltip.ready"));
         else if (machine.heldObject.Value is SObject working)
             lines.Add(ModServices.T("tooltip.working", new { name = working.DisplayName, minutes = machine.MinutesUntilReady }));
-        else if (this.LastRefusal.TryGetValue(machine, out StageRefusal why))
+        else if (this.LastRefusal.TryGetValue(machine, out StageRefusal why) && why != StageRefusal.NoTask)
             lines.Add(Reason(why));
 
-        if (apparatus.Kind != ApparatusKinds.Table)
-        {
-            string memory = state.RecipeMemory switch
-            {
-                null => ModServices.T("tooltip.memory-unset"),
-                Ids.DecomposeRecipe => ModServices.T("tooltip.memory-decompose"),
-                string id => ModServices.Content.NameOf(ModServices.Content.Registry.Recipes.Get(id)?.Output.Id ?? id),
-            };
-            lines.Add(ModServices.T("tooltip.memory", new { memory }) + (state.Pinned ? " " + ModServices.T("tooltip.pinned") : ""));
-        }
+        if (apparatus.Kind == ApparatusKinds.Bench)
+            return lines;
 
         IReadOnlyList<Item> tray = TrayItems(machine);
         if (tray.Count > 0)
             lines.Add(ModServices.T("tooltip.tray", new { items = string.Join(", ", tray.Select(i => i.Stack > 1 ? $"{i.DisplayName} x{i.Stack}" : i.DisplayName)) }));
 
+        // Tasks (doc 13 §6a): what Automate will feed it.
+        lines.Add(state.Tasks.Count == 0
+            ? ModServices.T("tooltip.no-task")
+            : ModServices.T("tooltip.tasks", new { tasks = string.Join(", ", state.Tasks.Select(t => TaskName(t.RecipeId)).Distinct()) }));
+
+        // Neighbour state and power (doc 16 §5 line 4).
         ConditionSnapshot snapshot = Neighbours.Read(machine, apparatus, who);
-        if (apparatus.NeighbourStates.Count > 1 && snapshot.NeighbourState != null)
+        (PowerSource? fed, PowerSource? cut) = ModServices.Blocks.PowerOf(machine);
+        if (fed != null && machine.Location != null && BlockService.ObjectAt(machine.Location, fed.Tile) is SObject source)
+            lines.Add(ModServices.T(fed.Kind == PowerKinds.Heat ? "tooltip.heated-by" : "tooltip.powered-by", new { name = source.DisplayName }));
+        else if (cut != null)
+            lines.Add(ModServices.T("tooltip.unpowered", new { count = cut.MaxConsumers }));
+        else if (apparatus.NeighbourStates.Count > 1 && snapshot.NeighbourState != null)
             lines.Add(ModServices.T("tooltip.state", new { state = ModServices.T("state." + snapshot.NeighbourState) }));
+
+        // Block (doc 16 §5 line 5).
+        Block block = ModServices.Blocks.BlockOf(machine);
+        lines.Add(ModServices.T(block.Benches.Count > 0 ? "tooltip.in-block" : "tooltip.no-block"));
+        if (machine.Location is GameLocation here)
+            foreach (ProcessRecord process in ModServices.Blocks.Processes(here).OnMachine(BlockService.Tile(machine)))
+            {
+                ProcessCheck check = ModServices.Content.ProcessRules.Check(process, ModServices.Blocks.Processes(here), ModServices.Blocks.World(here, ModServices.Blocks.BlockAt(here, BlockService.Tile(machine))), ModServices.Farm.Codex);
+                if (!check.IsOk)
+                    lines.Add(ModServices.T("tooltip.broken-step", new { reason = ModServices.T("process." + check.Problem) }));
+            }
+
         if (apparatus.Heat != null)
             lines.Add(ModServices.T(state.Kindled ? "tooltip.kindled" : "tooltip.not-kindled"));
         if (apparatus.Fuel is { } fuel)
             lines.Add(ModServices.T("tooltip.fuel", new { have = state.Fuel, max = fuel.Capacity }));
         return lines;
     }
+
+    /// <summary>A task's name: its output's, or "Take apart".</summary>
+    public static string TaskName(string recipeId)
+        => recipeId == Ids.DecomposeRecipe
+            ? ModServices.T("task.decompose")
+            : ModServices.Content.NameOf(ModServices.Content.Registry.Recipes.Get(recipeId)?.Output.Id ?? recipeId);
 
     private static SeededRandom ResidueRoll(SObject machine, string recipeId)
         => SeededRandom.ForRoll((int)Game1.stats.DaysPlayed, machine.Location?.NameOrUniqueName ?? "", (int)machine.TileLocation.X, (int)machine.TileLocation.Y, recipeId + Game1.timeOfDay);

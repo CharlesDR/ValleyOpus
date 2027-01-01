@@ -80,8 +80,11 @@ internal sealed class Commands
         var snapshot = Neighbours.Read(machine, apparatus, Game1.player);
         this.Info($"{machine.DisplayName} ({apparatus.Id}) at {machine.Location?.NameOrUniqueName} {machine.TileLocation}");
         this.Info($"  tray: {string.Join(", ", MachineService.TrayItems(machine).Select(i => $"{i.QualifiedItemId} x{i.Stack} q{i.Quality}"))}");
-        this.Info($"  recipe memory: {state.RecipeMemory ?? "(not set)"}; pinned: {state.Pinned}; owner: {state.Owner}");
-        this.Info($"  running: {state.Recipe ?? "nothing"}; locked: {state.Locked}; held in store: {MachineService.HasHeldOutput(machine)}; extras: {Engine.Machines.MachineData.FormatExtras(state.Extras)}");
+        this.Info($"  tasks: {(state.Tasks.Count == 0 ? "(none)" : Engine.Machines.MachineData.FormatTasks(state.Tasks))}; owner: {state.Owner}");
+        this.Info($"  running: {state.Recipe ?? "nothing"}; extras: {Engine.Machines.MachineData.FormatExtras(state.Extras)}");
+        (Engine.Blocks.PowerSource? fed, Engine.Blocks.PowerSource? cut) = ModServices.Blocks.PowerOf(machine);
+        Engine.Blocks.Block block = ModServices.Blocks.BlockOf(machine);
+        this.Info($"  block: {block.Machines.Count} machine(s), {block.Chests.Count} chest(s), {block.Benches.Count} bench(es); fed by: {(fed is null ? "nothing" : $"{fed.Kind} at {fed.Tile}")}; cut off by: {(cut is null ? "nothing" : $"{cut.Kind} at {cut.Tile}")}");
         this.Info($"  held: {machine.heldObject.Value?.QualifiedItemId ?? "nothing"}; ready: {machine.readyForHarvest.Value}; minutes left: {machine.MinutesUntilReady}");
         this.Info($"  neighbour state: {snapshot.NeighbourState ?? "(none)"}; kindled: {state.Kindled}; fuel: {state.Fuel}; neighbours with tags: {snapshot.Neighbours.Count}");
         foreach ((string query, bool value) in snapshot.Queries)
@@ -131,16 +134,19 @@ internal sealed class Commands
             case "kit":
                 foreach (string itemId in new[] { SatchelService.SatchelItemId, SatchelService.LensItemId })
                     who.addItemByMenuIfNecessary(ItemRegistry.Create(itemId));
-                foreach (string local in new[] { "ExperimentTable", "Athanor", "Alembic", "Retort", "HermeticVessel", "Calcinator" })
+                foreach (string local in new[] { "AlchemyBench", "Athanor", "Alembic", "Retort", "HermeticVessel", "Calcinator" })
                 {
                     who.addItemByMenuIfNecessary(ItemRegistry.Create("(BC)" + Ids.RowPrefix + local));
                     LearnRecipe(who, Ids.RowPrefix + local);
                 }
                 LearnRecipe(who, Ids.RowPrefix + "Satchel");
                 LearnRecipe(who, Ids.RowPrefix + "Lens");
+                LearnRecipe(who, Ids.RowPrefix + "EmptyElixirFlask");
+                LearnRecipe(who, Ids.RowPrefix + "EmptyPotionVial");
                 who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)" + Ids.RowPrefix + "Ignis", 4));
+                who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)" + Ids.RowPrefix + "EmptyPotionVial", 5));
                 who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)382", 10));
-                this.Info("Gave the slice kit: Satchel, Lens, the six apparatus (recipes learned), 4 Ignis and 10 Coal.");
+                this.Info("Gave the slice kit: Satchel, Lens, the Alchemy Bench and five apparatus (recipes learned), 4 Ignis, 5 Empty Potion Vials and 10 Coal.");
                 break;
 
             case "give" when args.Length >= 2:
@@ -182,8 +188,8 @@ internal sealed class Commands
     }
 
     /// <summary>
-    /// Places up to 50 Retorts in rows near the player, each with a chest of Terra below it and its recipe memory
-    /// set to Saxum (discovered), so chaining or Automate keeps them busy (S9, doc 09 §8).
+    /// Places up to 50 Retorts in rows near the player, each with a chest of Terra below it and a Saxum task
+    /// (discovered), so Automate keeps them busy (S9, doc 09 §8).
     /// </summary>
     public static int PlaceFifty(Farmer who)
     {
@@ -205,7 +211,7 @@ internal sealed class Commands
                 machine.TileLocation = tile;
                 location.objects.Add(tile, machine);
                 var state = MachineService.State(machine);
-                state.RecipeMemory = saxum;
+                state.Tasks.Add((saxum, "perf"));
                 state.Owner = who.UniqueMultiplayerID;
                 MachineService.Save(machine, state);
                 var chest = new Chest(playerChest: true, below);

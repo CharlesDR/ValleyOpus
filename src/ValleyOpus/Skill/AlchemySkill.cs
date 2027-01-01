@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewValley;
+using ValleyOpus.Engine.Codex;
 using ValleyOpus.Engine.Model;
 using ValleyOpus.Engine.Skill;
 using ValleyOpus.Framework;
@@ -67,7 +68,10 @@ internal sealed class AlchemySkill
             int whole = (int)Math.Floor(total);
             this.fractions[who.UniqueMultiplayerID] = total - whole;
             if (whole > 0)
+            {
                 SpaceCore.Skills.AddExperience(who, SkillId, whole);
+                this.GrantLevelRecipes(who);
+            }
             this.log.Trace($"XP: {who.Name} +{whole} for {xpEvent} ({subject}).");
             return whole;
         }
@@ -77,6 +81,34 @@ internal sealed class AlchemySkill
             return 0;
         }
     }
+
+    /// <summary>
+    /// Recipes taught by an Alchemy level (D42: Ash Fertilizer at 1, Living Humus at 2): learned the moment the level
+    /// is reached, and caught up each morning for saves that already passed it.
+    /// </summary>
+    public void GrantLevelRecipes(Farmer who)
+    {
+        try
+        {
+            int level = this.Level(who);
+            var learned = new List<string>();
+            foreach (RecipeRow row in LevelRecipes(level))
+                if (!ModServices.Farm.Codex.IsDiscovered(row.Id))
+                    learned.Add(row.Id);
+            if (learned.Count == 0)
+                return;
+            ModServices.Farm.Record(who, learned.Select(CodexKeys.Recipe));
+            foreach (string id in learned)
+                ModServices.Farm.Toast(ModServices.T("skill.learned", new { name = ModServices.Content.NameOf(ModServices.Content.Registry.Recipes.Get(id)!.Output.Id) }));
+        }
+        catch (Exception ex)
+        {
+            this.log.Error($"Couldn't grant level recipes to {who.Name}: {ex}");
+        }
+    }
+
+    private static IEnumerable<RecipeRow> LevelRecipes(int atOrBelow)
+        => ModServices.Content.Registry.Recipes.All.Where(r => r.Discovery.AlchemyLevel is int needed && needed <= atOrBelow);
 
     private static HashSet<string> Keys(Farmer who)
         => who.modData.TryGetValue(XpKeysKey, out string? raw) && raw.Length > 0
@@ -95,9 +127,14 @@ internal sealed class AlchemySkill
         public override string GetName() => ModServices.T("skill.name");
 
         public override List<string> GetExtraLevelUpInfo(int level)
-            => level == 2 ? new List<string> { ModServices.T("skill.level2") }
+        {
+            var lines = level == 2 ? new List<string> { ModServices.T("skill.level2") }
                 : level == 4 ? new List<string> { ModServices.T("skill.level4") }
                 : new List<string>();
+            foreach (RecipeRow row in LevelRecipes(level).Where(r => r.Discovery.AlchemyLevel == level))
+                lines.Add(ModServices.T("skill.level-recipe", new { name = ModServices.Content.NameOf(row.Output.Id) }));
+            return lines;
+        }
 
         public override string GetSkillPageHoverText(int level) => ModServices.T("skill.hover", new { level });
     }

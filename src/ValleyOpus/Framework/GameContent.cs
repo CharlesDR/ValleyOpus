@@ -8,6 +8,8 @@ using StardewValley.GameData.Buffs;
 using StardewValley.GameData.Machines;
 using StardewValley.GameData.Objects;
 using ValleyOpus.Engine;
+using ValleyOpus.Engine.Blocks;
+using ValleyOpus.Engine.Products;
 using ValleyOpus.Engine.Codex;
 using Stager = ValleyOpus.Engine.Machines.Stager;
 using ValleyOpus.Engine.Model;
@@ -57,6 +59,8 @@ internal sealed class GameContent
     public XpCalculator Xp { get; private set; } = null!;
     public CodexGrid Grid { get; private set; } = null!;
     public IReadOnlyDictionary<string, int> Prices { get; private set; } = new Dictionary<string, int>();
+    public ProcessRules ProcessRules { get; private set; } = null!;
+    public Infusion Infusion { get; private set; } = null!;
 
     /// <summary>Our registries load at exclusive priority as empty dictionaries; every pack, ours included, edits them.</summary>
     private void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
@@ -106,6 +110,8 @@ internal sealed class GameContent
         this.Xp = new XpCalculator(loaded.Registry);
         this.Grid = new CodexGrid(loaded.Registry);
         this.Prices = new PriceCalculator(loaded.Registry, catalog).ComputeAll();
+        this.ProcessRules = new ProcessRules(loaded.Registry, loaded.Index, catalog);
+        this.Infusion = new Infusion(loaded.Registry);
         this.log.Trace($"Loaded registries in {timer.ElapsedMilliseconds} ms: {loaded.Registry.Recipes.Count} recipes, {loaded.Registry.Apparatus.Count} apparatus, {loaded.Findings.Count} finding(s).");
         return loaded;
     }
@@ -174,7 +180,7 @@ internal sealed class GameContent
             ContentRegistry registry = RegistryLoader.Load(ReadRaw());
             foreach (ApparatusRow apparatus in registry.Apparatus.All)
             {
-                if (apparatus.ItemId is null || apparatus.Kind == ApparatusKinds.Table || data.ContainsKey(apparatus.ItemId))
+                if (apparatus.ItemId is null || apparatus.Kind == ApparatusKinds.Bench || data.ContainsKey(apparatus.ItemId))
                     continue;
                 data[apparatus.ItemId] = new MachineData
                 {

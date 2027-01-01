@@ -1,8 +1,8 @@
 {
   "Name": "ValleyOpus",
   "Author": "CharlesDR",
-  "Version": "0.1.0-alpha.2",
-  "Description": "Alchemy and automation for the Valley. Test build alpha.1: foundation and spikes, nothing playable yet.",
+  "Version": "0.1.0",
+  "Description": "Alchemy and automation for the Valley. Build 0.1.0: the Spring playtest, built around the Alchemy Bench.",
   "UniqueID": "CharlesDR.ValleyOpus",
   "EntryDll": "ValleyOpus.dll",
   "MinimumApiVersion": "4.0.0",
@@ -10,6 +10,6 @@
   "Dependencies": [
     { "UniqueID": "Pathoschild.ContentPatcher", "MinimumVersion": "2.4.0" },
     { "UniqueID": "spacechase0.SpaceCore", "MinimumVersion": "1.25.0" },
-    { "UniqueID": "Pathoschild.Automate", "IsRequired": false }
+    { "UniqueID": "Pathoschild.Automate", "MinimumVersion": "2.0.0" }
   ]
 }

@@ -6,7 +6,8 @@ using StardewValley.TerrainFeatures;
 using ValleyOpus.Engine.Conditions;
 using ValleyOpus.Engine.Machines;
 using ValleyOpus.Engine.Model;
-using ValleyOpus.Engine.Routes;
+using ValleyOpus.Blocks;
+using ValleyOpus.Engine.Blocks;
 using ValleyOpus.Framework;
 using SObject = StardewValley.Object;
 
@@ -14,8 +15,8 @@ namespace ValleyOpus.Machines;
 
 /// <summary>
 /// The <c>Neighbours</c> module (doc 09 §5b): reads an apparatus's surroundings once into a condition snapshot:
-/// its neighbour state (heat from a kindled Athanor), objects and crops within range 2 with their tags, and every
-/// game state query our conditions use.
+/// its neighbour state (heat or power from a source in its block, or a Lab hearth's warm tiles), objects and crops
+/// within range 2 with their tags, and every game state query our conditions use.
 /// </summary>
 internal static class Neighbours
 {
@@ -24,6 +25,9 @@ internal static class Neighbours
 
     /// <summary>The map tile property that makes a tile dark (Lab alcoves, doc 18).</summary>
     public const string DarkTileProperty = "ValleyOpus_Dark";
+
+    /// <summary>The map tile property a Lab hearth puts on the floor tiles beside it: heated (doc 18, doc 13 §5).</summary>
+    public const string HeatTileProperty = "ValleyOpus_Heat";
 
     private static readonly Dictionary<string, IReadOnlySet<string>> TagCache = new(StringComparer.OrdinalIgnoreCase);
 
@@ -50,11 +54,11 @@ internal static class Neighbours
             return ConditionSnapshot.Empty;
         var tile = ((int)machine.TileLocation.X, (int)machine.TileLocation.Y);
 
-        bool heat = ReceivesHeat(location, tile);
-        string? state = NeighbourStates.Resolve(apparatus, new HashSet<string>(), heat);
+        (bool heat, IReadOnlySet<string> power) = Supply(machine, location, tile);
+        string? state = NeighbourStates.Resolve(apparatus, power, heat);
 
         var facts = new List<NeighbourFact>();
-        foreach ((int x, int y) in ChainGeometry.Within(tile, 2))
+        foreach ((int x, int y) in BlockFinder.Within(tile, 2))
         {
             IReadOnlySet<string>? tags = TagsAt(location, x, y);
             if (tags is { Count: > 0 })
@@ -69,30 +73,20 @@ internal static class Neighbours
     }
 
     /// <summary>
-    /// Whether a kindled heat source next to this tile heats it: each heats at most its first two cardinal neighbours
-    /// that want heat, in N, E, S, W order (doc 13 §2).
+    /// What reaches this machine: heat from the source in its block that feeds it (nearest first, up to the source's
+    /// <c>MaxConsumers</c>, D40) or from a Lab hearth's warm floor, and the power kind feeding it, if any (D45).
     /// </summary>
-    public static bool ReceivesHeat(GameLocation location, (int X, int Y) tile)
+    public static (bool Heat, IReadOnlySet<string> Power) Supply(SObject machine, GameLocation location, (int X, int Y) tile)
     {
-        var sources = new List<(int X, int Y)>();
-        int maxConsumers = 2;
-        foreach ((int x, int y) in ChainGeometry.Cardinals(tile))
-        {
-            if (location.getObjectAtTile(x, y) is SObject source && ModServices.Content.ApparatusOf(source) is { Heat: { } heatSpec }
-                && (heatSpec.RequiresFlag is null || (heatSpec.RequiresFlag == "Kindled" && MachineService.State(source).Kindled)))
-            {
-                sources.Add((x, y));
-                maxConsumers = heatSpec.MaxConsumers;
-            }
-        }
-        return sources.Count > 0 && ChainGeometry.ReceivesHeat(tile, sources, t => WantsHeat(location, t), maxConsumers);
+        (PowerSource? fed, _) = ModServices.Blocks.PowerOf(machine);
+        bool heat = fed?.Kind == PowerKinds.Heat || IsWarmTile(location, tile);
+        IReadOnlySet<string> power = fed != null && fed.Kind != PowerKinds.Heat ? new HashSet<string> { fed.Kind } : new HashSet<string>();
+        return (heat, power);
     }
 
-    /// <summary>An apparatus with a heated neighbour state.</summary>
-    public static bool WantsHeat(GameLocation location, (int X, int Y) tile)
-        => location.getObjectAtTile(tile.X, tile.Y) is SObject obj
-            && ModServices.Content.ApparatusOf(obj) is { } apparatus
-            && apparatus.NeighbourStates.Any(s => s.Test.Heat == true);
+    /// <summary>A floor tile a Lab hearth heats (doc 18).</summary>
+    public static bool IsWarmTile(GameLocation location, (int X, int Y) tile)
+        => location.doesTileHaveProperty(tile.X, tile.Y, HeatTileProperty, "Back") != null;
 
     /// <summary>Tags of what stands on a tile: a placed object, or a crop's harvest item (flowers by tag).</summary>
     private static IReadOnlySet<string>? TagsAt(GameLocation location, int x, int y)

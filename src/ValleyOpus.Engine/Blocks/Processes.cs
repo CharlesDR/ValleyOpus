@@ -168,9 +168,12 @@ public sealed class ProcessBook
     public (int X, int Y)? EndChestFor((int X, int Y) machine)
         => this.Processes.FirstOrDefault(p => p.IsLastStep(machine) && p.To != null)?.To?.Tuple;
 
-    /// <summary>The input chests a machine may store in: only those its own process ends at (doc 13 §7).</summary>
+    /// <summary>
+    /// Where a machine may store its output (doc 13 §7, patch 10): a process's last machine only in its end chest;
+    /// any other machine anywhere but an input chest.
+    /// </summary>
     public bool MayStoreIn((int X, int Y) machine, (int X, int Y) chest)
-        => !this.IsInputChest(chest) || this.EndChestFor(machine) == chest;
+        => this.EndChestFor(machine) is (int X, int Y) end ? end == chest : !this.IsInputChest(chest);
 
     /// <summary>Removes one step's machine from a process, splitting nothing: the step stays, marked broken until changed.</summary>
     public bool Delete(string processId) => this.Processes.RemoveAll(p => p.Id == processId) > 0;
