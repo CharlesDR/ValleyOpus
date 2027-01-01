@@ -25,7 +25,7 @@ Research: [inspiration-discovery-moments.md](../research/inspiration-discovery-m
 
 #### Rituals and hand-made recipes
 Rituals, putrefactions and capstones (Tenebrae, Mors, Perditio, Prima Materia, Alkahest, Azoth, Lapis Philosophorum and other recipes without a T mark in doc 03a) are **learned at the Bench and performed at the altar**. The Bench works out the recipe; the altar is where the most powerful recipes are performed, by hand and under the right conditions (doc 04).
-- **Learning one** needs a Ritual Altar in the Bench's block, so its icon is on the canvas, and the recipe's inputs dropped in the altar's zone while its Required conditions hold. The Bench consumes nothing for a ritual or hand-made recipe: it plays the discovery and records the recipe (doc 12 §3).
+- **Learning one** needs a Ritual Altar placed somewhere, and the recipe's inputs dropped in the altar's zone on the canvas while its Required conditions hold. The altar works outside the Bench's block: once one stands anywhere, its icon is on every Bench's canvas (doc 13 §7). The Bench consumes nothing for a ritual or hand-made recipe: it plays the discovery and records the recipe (doc 12 §3).
 - **Where the inputs come from:** hint channels, never guesswork alone. Each such recipe has at least one hint that names its inputs: a Cyprian journal page, Oriel's advice once the right workshop room is restored, Hesper's almanac for timing, or residue divination.
 - **A near miss names the gap.** The right inputs in the altar's zone under the wrong conditions consume nothing, leave no "tried" mark, and the Bench says what is missing ("this wants the dark"). That one line is the payoff for a player who has worked the pair out.
 
