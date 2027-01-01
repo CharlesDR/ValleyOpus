@@ -18,7 +18,7 @@ Done when: Status has no "Differs" rows for these. Blocks: joins batch B3 by def
 Done when: Status shows doc 16 §11 as Built after B3's in-game check. Blocks: joins batch B3.
 
 <a id="pl23"></a>**PL23 · Build the Bench redesign.** Brings the code in line with doc 07 (Ways to discover, Rituals and hand-made recipes, Discovery gates automation), doc 12 §3, doc 13 §2, §3, §6, §6a and §7, doc 15 §2a, doc 16 §3, §3a, §5 and §6, doc 09 §14 (patch 10) and doc 17 §5h. In: the Alchemy Bench's three tabs (Transmute: the canvas, an Elements-only shelf from the inventory, Satchel and block chests, equipment zones from its block, the cues; Infuse: vials with a preview; Processes: drawing, tasks, input chests and no overlap, with patch 10), block-wide power and heat, the empty containers, the block finder, tasks, Automate as a required dependency, and the save step that turns Experiment Tables into Benches. Out: directional chaining and its route module, recipe memory and pinning, the locked-output store and its timer patch (doc 09 §13 patch 8).
-Done when: Status has no "Differs" rows from the redesign; S2 is re-run with tasks, S21 passes, and S23 passes or its fallback is taken; an `alpha.2` save loads with its Tables as Benches. Blocks: joins batch B3 by default, since build 1's finish line now runs through the Bench (doc 11). Waits on: Q47 for crossed power.
+Done when: Status has no "Differs" rows from the redesign; S2 is re-run with tasks, S21 passes, and S23 passes or its fallback is taken; an `alpha.2` save loads with its Tables as Benches. Blocks: joins batch B3 by default, since build 1's finish line now runs through the Bench (doc 11).
 
 <a id="pl6"></a>**PL6 · Batch B3: the workshop = build 1 (`0.1.0`).** Delivers doc 11's finish line (through the Bench, [PL23](#pl23)), doc 14 §2 and §4 (the Entrance Hall, the Furnace Room, Tobin), doc 16 §10 and §15, doc 17 §6 and doc 18's Laboratory T1. Scope details are under [Build 1 scope](#build-1-scope).
 - `World`: the Town warp behind the CC (vanilla and SVE), the one-screen workshop map with the Entrance Hall and the Furnace Room's area in both states (doc 14 §2), Laboratory T1 at Robin's with hearth, alcove and the Lab Bonus.
@@ -87,7 +87,7 @@ Moved from doc 11. Doc 11 keeps the first season as designed; this is what build
 | **Dark twins, metals, Tier 3** | none | Undercroft, Quarry Crucible, Great Work |
 | **Alchemy Bench** | Transmute: the canvas with two-tile groups, the Elements-only shelf (inventory, Satchel, block chests), equipment zones from its block, the cues, outcomes 1–3 (doc 07); Infuse: vials with a preview (doc 16 §3a); Processes (doc 16 §6) | three-tile groups (Library) |
 | **Apparatus** | **6**: Alchemy Bench; Athanor, Alembic, Retort, Hermetic Vessel (minor arcane ✦); Calcinator (engineered ⚙︎) | Process Vat, Press, Boiler, Lightning Coil, Pelican, Ritual Altar, Circle Sigil, Quarry Crucible, Ley Tap; the Furnace and Keg appended rules |
-| **Neighbour states** | *Cold* / *Heated* on the Alembic (heat from a kindled Athanor or a Lab hearth) | *Vapor*, *Fulgur*, *Crossed* (no sources yet) |
+| **Neighbour states** | *Cold* / *Heated* on the Alembic (heat from a kindled Athanor or a Lab hearth) | *Vapor*, *Fulgur* (no sources yet) |
 | **Conditions** | Required power (Flamma Viva, for kindling and heat), one Bonus adjacency (flowers by tag within range 2, on the Athanor, Retort and Hermetic Vessel), the Lab-tier Bonus, the darkness GSQ (built and tested, see §3 below) | weekday, weather, moon, ley node, catalysts, Shades |
 | **Blocks and processes** | **in**: the block finder, the Processes tab, tasks, the light block overlay (doc 13 §7, doc 16 §6) | the full overlay, with Tobin's first-line lesson (Cistern) |
 | **Automate** | **in, required** (doc 01): its own generic handler runs our apparatus (D25, doc 13 §6.3), feeding each machine only its tasks | — |
@@ -316,9 +316,6 @@ Recommendation: the content pass ([PL12](#pl12)) proposes a source for each, mos
 Options: the content pass places them, about two per level, each at or after the level where its apparatus, inputs and conditions are reachable; if a level holds too many, some move to a later level or to Oriel's letters.
 Recommendation: the content pass proposes the list for Charles to approve. Settles it: Charles, with the content pass. Blocks: the content pass's ritual list. Marked in: doc 07.
 
-<a id="q47"></a>**Q47 · Crossed power in a block.** Power reaches the whole block (D40), so a block with a Boiler and a Lightning Coil can reach one Process Vat with both. Today's rule makes that machine *Crossed*, running nothing.
-Options: (a) keep *Crossed*: the player keeps Vapor and Fulgur lines in separate blocks, or far enough apart that each source's cap is spent first; (b) the nearer source wins, ties broken by tile position, so *Crossed* never happens and one block can hold both lines.
-Recommendation: (b), since block-wide reach would otherwise make *Crossed* common in a busy Lab. Settles it: Charles (card sent). Blocks: PL23's power states. Marked in: doc 13 §1a.
 ## Ideas
 
 Not approved, so not in the design and never built. Full write-ups are in [research/ideas/ideas-backlog.md](research/ideas/ideas-backlog.md). An idea moves into the design only when Charles approves it.
