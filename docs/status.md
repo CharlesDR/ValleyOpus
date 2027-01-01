@@ -119,7 +119,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 - **Co-op:** the Bench takes Elements from block chests without the chest's mutex, and a farmhand's drawn processes are saved on that farmhand's screen. Both wait for the co-op runs.
 
 ## Known defects
-- None confirmed: 0.1.x has had no recorded in-game run, and 0.1.1's vial code compiles for the first time on Charles's PC, so fixes may be needed there.
+- None confirmed: 0.1.x has had no recorded in-game run. 0.1.1 compiled on Charles's PC on 2027-01-01 (one missing using) and reached the title screen with no errors, every vial patch installed.
 
 ## Checks
 The latest result of each check. A pass stands until something it covers changes.
