@@ -2,6 +2,10 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-01 · One-tile tries at the Bench (D47)
+
+- A lone tile dropped on an equipment icon is tried alone (D47; docs 07, 16 §3).
+
 ## 2027-01-01 · Power by block and process chests (D40 to D45)
 
 - Power and heat reach the whole block, nearest first (D40; docs 01, 03a, 04, 05, 09, 11, 12, 13, 14, 16, 18); Q42 and Q24 closed, ID23 dropped. The nearer source wins and the *Crossed* state goes (D45, doc 13 §1a); Q47 opened and closed.
