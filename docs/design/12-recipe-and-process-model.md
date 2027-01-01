@@ -60,7 +60,7 @@ Condition snapshots are taken **when inputs are loaded** for apparatus (matching
 **One recipe, many places.** A recipe lists every apparatus kind it can run on. On the Bench, the bare canvas is the Combination kind, and each equipment icon is its apparatus kind in the neighbour state it shows (doc 16 §3), so a pair dropped in the Alembic's zone attempts the Alembic's recipes. Discovering Ignis + Aqua → Vapor on the Bench is therefore the same discovery that lets a Boiler run it. What the Bench gives follows the recipe:
 - an **Item** output is made there, one batch at base quality;
 - a **Power** or **Process-state** output is revealed in the codex and leaves a harmless puff instead of an item;
-- a **ritual** (Ritual Altar or Circle kind) or **hand-made-only** recipe is learned, not made: the Bench consumes nothing, plays the discovery and records the recipe, and the player performs it at the altar or crafts it by hand.
+- a **hand-made-only** recipe is learned, not made: the Bench consumes nothing, plays the discovery and records the recipe, and the player crafts it by hand. A **ritual** (Ritual Altar or Circle kind) is never tried at the Bench: it is granted at an Alchemy level-up (doc 05, doc 07).
 
 **Undefined combinations.** Only the Bench accepts inputs that match no recipe; every apparatus rejects them, so automation can't waste materials. An undefined Bench attempt yields residue, a little XP, and records a **tried** key.
 

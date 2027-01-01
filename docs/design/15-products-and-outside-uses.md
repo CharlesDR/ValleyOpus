@@ -45,7 +45,7 @@ Every product has **Sell**. "Sellable compound" is the primary family of a produ
 | Gear: trinkets, rings, the alternate Bomb and Rain Totem recipes, décor (§5, §8) | the crafting menu | bars, gems, quartz, Fiber, Coal, Hardwood | a recipe source |
 | Fertilizers and field treatments (§4) | machines, by tasks | Sap, Moss, Clay | a recipe source |
 | Gifts and animal infusions (§7, §7a) | by hand at a minor arcane vessel (✋) | a flower, honey, a feed | a recipe source |
-| Ritual products: Phiala Stellarum, the strong trinkets, the capstones | by hand at the altar (✋) | set on the altar when it is performed | at the Bench, with their Elements (doc 07) |
+| Ritual products: Phiala Stellarum, the strong trinkets, the capstones | by hand at the altar (✋) | set on the altar when it is performed | at an Alchemy level-up (doc 07) |
 
 **No dead ends.** Every Item-class or in-machine substance must either feed a 1.0 recipe or carry an outside use. An intermediate that feeds nothing is bottled and sold until a recipe pass gives it a downstream. The audit in the content inventory lists the ten current gaps.
 
@@ -190,7 +190,7 @@ Undecided: how the weak-tier trinkets are worn before vanilla's trinket slot ope
 - **Gift products are hand-made** (✋): made by hand at an apparatus or altar, never automated or staged. Rosa Vitrea and Mel Vitae come from a recipe source (doc 14 §1). Three gift products (Undecided, see [Q35](../plan.md#q35)), all built from cheap, under-used inputs (the guiding star):
   - **Rosa Vitrea** (Glass Rose): Vitrum + any flower, Conjunction on a minor arcane vessel, ✋. Flavoured by its flower like vanilla honey ("Glass Tulip"). A broadly liked gift, loved by a few.
   - **Mel Vitae** (Living Honey): Vitae + any honey, Conjunction on a minor arcane vessel, ✋. A loved sweet for a few villagers, also edible (small health, Luck +1).
-  - **Phiala Stellarum** (Star Phial): Luna + Vitrum, with an Empty Vial set on the altar, a Ritual at night, ✋; learned at the Bench like any ritual (doc 07). Hesper, the Wizard, Emily and Abigail are natural fans.
+  - **Phiala Stellarum** (Star Phial): Luna + Vitrum, with an Empty Vial set on the altar, a Ritual at night, ✋; learned at a level-up like any ritual (doc 07). Hesper, the Wizard, Emily and Abigail are natural fans.
   Each recipe has its own input set, so none collides with an existing recipe (doc 13 §1a). The night condition is allowed because the ritual is hand-triggered.
 - **Quest items** (Ectoplasm, and any story delivery doc 08 adds) are ✋ and are only asked for by story quests. Contracts, bounties and workshop bundles never ask for a ✋ item.
 

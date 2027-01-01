@@ -326,6 +326,10 @@ Recommendation: (a), with (c) if Charles wants to try it before the build. Settl
 Options: (a) mostly Alchemy skill levels, with letters from Oriel, Tobin and Ivo for their own lines and a few from Finch; (b) mostly letters and friendship, as vanilla cooking does; (c) the content pass sets each one.
 Recommendation: (a) for the slice's two (Ash Fertilizer and Living Humus at levels 1 and 2), then (c) for the rest. Settles it: Charles. Blocks: PL23's slice products. Marked in: doc 07, doc 14 §1.
 
+<a id="q46"></a>**Q46 · Rituals at level-ups.** Charles moved ritual learning to Alchemy level-ups (D36), to be adjusted if there are too many. Two things are open. First, doc 05's guard 1 says no bundle, room or Great Work step may need a recipe that only a level grants, but the capstones are rituals. Second, which level teaches each ritual.
+Options for the guard: (a) rituals are the exception, and the sweep's pace check makes sure each arrives before anything needs it; (b) the rituals on the critical path also come from Oriel's letters. For the levels: the content pass places them, about two per level, and moves some to Oriel's letters if a level holds too many.
+Recommendation: (a). Settles it: Charles (card sent). Blocks: the content pass's ritual list. Marked in: doc 05, doc 07.
+
 ## Ideas
 
 Not approved, so not in the design and never built. Full write-ups are in [research/ideas/ideas-backlog.md](research/ideas/ideas-backlog.md). An idea moves into the design only when Charles approves it.

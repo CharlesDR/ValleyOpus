@@ -58,7 +58,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Discovery, codex and hints (doc 07)
 | Section | State |
 |---|---|
-| Ways to discover | Differs: the code discovers at an Experiment Table (slots and a Combine button) and by hand-loaded first attempts in machines, plus assaying; the design has the Bench's Transmute canvas, with equipment from its block, as the only place Element recipes and rituals are found, vials known with their Elements, and recipe sources for other products. No workshop research yet |
+| Ways to discover | Differs: the code discovers at an Experiment Table (slots and a Combine button) and by hand-loaded first attempts in machines, plus assaying; the design has the Bench's Transmute canvas, with equipment from its block, as the only place Element recipes are found, rituals learned at level-ups, vials known with their Elements, and recipe sources for other products. No workshop research yet |
 | Rituals and hand-made recipes | Not started: no rituals or hand-made-only recipes in the slice yet |
 | Celebration | Built: three tiers with the clock frozen (S5 passed) |
 | Hints | Partial: flavour text and the codex grid's warm cells; no Bench cues, NPC, journal, divination, Lunar Dream or Finch hints |

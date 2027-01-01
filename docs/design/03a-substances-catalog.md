@@ -59,7 +59,7 @@ Rules behind the assignments (Undecided, see [Q27](../plan.md#q27)); doc 13 can 
 - **Operation follows the classical process** the substance names: ash and smoke are Calcination, brines and solvents Dissolution, spirits and dews Distillation, fixed and crystalline things Coagulation, unions Conjunction, putrefaction Fermentation.
 - **Power outputs** (Flamma Viva, Vapor, Fulgur) run on the Bench only as a discovery: the Bench reveals them and leaves a puff (doc 12 §3). Their working source is the apparatus listed.
 - **Power is never an input** (doc 13 §5): a recipe that needs Vapor, Fulgur or Flamma Viva lists it as a Required **power** condition (marked ⚡ below), met by an adjacent source or, for Flamma Viva, a kindled Athanor.
-- **Recipes without a T mark** (dark twins, ✦A-only and ✋ capstones) are learned at the Bench, with a Ritual Altar in its block, and performed by hand at the altar; their inputs come from hints (doc 07).
+- **Recipes without a T mark** (dark twins, ✦A-only and ✋ capstones) are rituals and hand-made recipes: rituals are learned at Alchemy level-ups and performed by hand at the altar, and hand-made recipes are discovered at the Bench (doc 07).
 - **Capstones, quest items and gifts** carry ✋ and run only on altars, circles or crafting. Ectoplasm is ✋ because its main uses are the Curator's and the Witch's quests (the hand-made-only rule below).
 
 ---

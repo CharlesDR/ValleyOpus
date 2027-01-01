@@ -18,7 +18,7 @@ The Alchemy skill rewards the player for doing alchemy by hand and paces the two
 #### 1 · XP sources
 | Source | Amount | Notes |
 |---|---|---|
-| First discovery of a recipe | big (placeholder 100, scaled by tier) | at the Alchemy Bench, rituals included; once per recipe per player; **none for a recipe a profession granted** |
+| First discovery of a recipe | big (placeholder 100, scaled by tier) | at the Alchemy Bench; once per recipe per player; **none for a recipe a level or profession granted**, so none for rituals |
 | First discovery of a neighbour or Bonus effect (`effect:` key, doc 12) | medium (placeholder 25) | once per effect |
 | Triggering a ritual (altar or circle) | medium (placeholder 20, scaled by tier) | per trigger, to the triggering player |
 | Collecting apparatus output **by hand** | small (placeholder 2 per item, capped per collection) | to the collecting player |
@@ -49,7 +49,7 @@ Undecided: what the odd-level conveniences at levels 1, 3, 7 and 9 are, see [Q41
 
 **No bundle requires an Alchemy-level unlock**, so the skill and the workshop stay separate tracks and the bundle critical-path check (doc 14 §3) never depends on XP.
 
-**Recipes granted at a level-up**. Any level may also grant a recipe. It is recorded as known and gives no discovery XP. Levels are one of the recipe sources for kitchen, crafting and machine product recipes (doc 14 §1). Three guards keep the critical path intact:
+**Recipes granted at a level-up**. Any level may also grant a recipe. It is recorded as known and gives no discovery XP. Levels are one of the recipe sources for kitchen, crafting and machine product recipes (doc 14 §1), and the only source of rituals (doc 07). Undecided: how rituals fit guard 1 below, see [Q46](../plan.md#q46). Three guards keep the critical path intact:
 1. **Nothing important is locked behind a level.** No bundle, workshop room, story beat, Great Work step or other unlock may need a recipe that *only* a level grants. A level recipe is either optional (a convenience or an alternate route) or also reachable another way (discovery, or another recipe source, doc 14 §1).
 2. **Order of operations.** A level recipe's apparatus, inputs and conditions must already be reachable at that level's expected pace (§2). A recipe granted at L3 can't need a machine from a Tier III room, or it would sit unusable.
 3. **The same rules as any recipe.** It overlaps no existing recipe (doc 13 §1a), so it changes no existing setup, and it follows the wait-idle rule.
