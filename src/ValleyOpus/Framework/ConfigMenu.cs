@@ -15,6 +15,7 @@ internal static class ConfigMenu
         gmcm.AddBoolOption(manifest, () => ModServices.Config.ShowOverlay, v => ModServices.Config.ShowOverlay = v, () => ModServices.T("config.overlay"), () => ModServices.T("config.overlay.desc"));
         gmcm.AddTextOption(manifest, () => ModServices.Config.Toasts, v => ModServices.Config.Toasts = v, () => ModServices.T("config.toasts"), () => ModServices.T("config.toasts.desc"), new[] { "All", "FirstOnly", "None" });
         gmcm.AddTextOption(manifest, () => ModServices.Config.ElementRow, v => ModServices.Config.ElementRow = v, () => ModServices.T("config.element-row"), () => ModServices.T("config.element-row.desc"), new[] { "Always", "WithLens", "Never" });
+        gmcm.AddNumberOption(manifest, () => ModServices.Config.DecomposeTimePercent, v => ModServices.Config.DecomposeTimePercent = v, () => ModServices.T("config.decompose-time"), () => ModServices.T("config.decompose-time.desc"), 10, 300, 10, v => v + "%");
         gmcm.AddBoolOption(manifest, () => ModServices.Config.Verbose, v => ModServices.Config.Verbose = ModServices.Log.Verbose = v, () => ModServices.T("config.verbose"), () => ModServices.T("config.verbose.desc"));
     }
 }

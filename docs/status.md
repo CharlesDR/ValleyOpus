@@ -98,7 +98,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 | §6 The Processes tab and the block overlay | Built (not verified in game) |
 | §7 The codex | Partial: see doc 07 |
 | §8 Celebrations and notices | Partial: no codex flourish on milestones, no Cauda Pavonis shimmer, and a merged toast doesn't open the codex |
-| §10 The bundle board; §15 GMCM options | Built (not verified in game): the board shows only open rooms' bundles; GMCM has the codex key, overlay, notices, the Element row and verbose logging |
+| §10 The bundle board; §15 GMCM options | Built (not verified in game): the board shows only open rooms' bundles; GMCM has the codex key, overlay, notices, the Element row, breakdown time and verbose logging. Breakdown time is read from each player's own config, since the host's farm settings don't sync yet (doc 17 §3c); the other options in the table are not built |
 | §9 Finch's shop; §12 Altars and rituals | Not started |
 | §11 The Assayer's Lens | Built (not verified in game): the tooltip Element row, icons only with a "?" before assaying and the full profile after |
 | §13 Skill, Lab and Familiars; §14 Products and buffs | Partial: skill and buffs only |
