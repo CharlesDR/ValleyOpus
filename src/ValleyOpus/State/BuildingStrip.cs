@@ -25,7 +25,7 @@ internal sealed class BuildingStrip
 
     public BuildingStrip(SmapiLog log) => this.log = log;
 
-    private static bool IsOurs(Building building) => building.buildingType.Value?.StartsWith(Ids.RowPrefix, StringComparison.Ordinal) == true;
+    public static bool IsOurs(Building building) => building.buildingType.Value?.StartsWith(Ids.RowPrefix, StringComparison.Ordinal) == true;
 
     private static XmlSerializer Serializer => SaveSerializer.GetSerializer(typeof(Building));
 
@@ -118,7 +118,7 @@ internal sealed class BuildingStrip
     }
 
     /// <summary>Every item inside a building: placed objects (with chest contents), furniture.</summary>
-    private static IEnumerable<Item> Contents(Building building)
+    public static IEnumerable<Item> Contents(Building building)
     {
         GameLocation? indoors = building.GetIndoors();
         if (indoors is null)
@@ -140,7 +140,7 @@ internal sealed class BuildingStrip
     }
 
     /// <summary>Puts items into new chests on free tiles near the farmhouse door; returns how many chests.</summary>
-    private static int PlaceInChests(List<Item> items)
+    public static int PlaceInChests(List<Item> items)
     {
         if (items.Count == 0)
             return 0;

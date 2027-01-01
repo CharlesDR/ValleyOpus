@@ -795,6 +795,7 @@ internal sealed class BenchMenu : IClickableMenu
         MachineService.GiveOrDrop(Who, made);
         ModServices.Farm.Record(Who, new[] { CodexKeys.Item(vial.Vial) }, new Dictionary<string, int> { [CodexKeys.HandCount(vial.Vial)] = plan.Count });
         ModServices.Skill.Grant(Who, XpEvents.HandCollect, vial.Id, count: plan.Count);
+        Diagnostics.SliceReport.Count(Who, "hand:infuse");
         this.bench.Location?.playSound("bubbles");
         ModServices.Log.Trace($"Infused {plan.Count} x {vial.Vial} with {plan.ElementsUsed} x {this.stagedElement.Id} and {plan.ContainersUsed} x {this.stagedContainer.Id}.");
         this.stagedElement = null;

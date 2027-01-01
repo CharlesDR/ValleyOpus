@@ -73,6 +73,7 @@ internal sealed class AlchemySkill
                 this.GrantLevelRecipes(who);
             }
             this.log.Trace($"XP: {who.Name} +{whole} for {xpEvent} ({subject}).");
+            Diagnostics.SliceReport.Count(who, "xp:" + xpEvent, whole);
             return whole;
         }
         catch (Exception ex)

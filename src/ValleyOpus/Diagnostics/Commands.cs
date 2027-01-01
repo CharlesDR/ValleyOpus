@@ -20,10 +20,13 @@ namespace ValleyOpus.Diagnostics;
 internal sealed class Commands
 {
     private readonly IMonitor monitor;
+    private readonly IModHelper helper;
+    private bool removalArmed;
     private bool devMode;
 
     public Commands(IModHelper helper, IMonitor monitor)
     {
+        this.helper = helper;
         this.monitor = monitor;
         helper.ConsoleCommands.Add("valleyopus_validate", "Prints the validator's report for every loaded ValleyOpus registry.", this.Validate);
         helper.ConsoleCommands.Add("valleyopus_verbose", "Toggles verbose logging (every resolver decision, chaining transfer and Automate load).", (_, _) =>
@@ -32,7 +35,8 @@ internal sealed class Commands
             this.Info($"Verbose logging {(ModServices.Log.Verbose ? "on" : "off")}.");
         });
         helper.ConsoleCommands.Add("valleyopus_inspect", "Prints the faced or hovered machine's tray, recipe memory, pin, neighbour state, lock, fuel and kindling.", this.Inspect);
-        helper.ConsoleCommands.Add("valleyopus_report", "Prints this farm's codex, skill and Satchel numbers.", this.Report);
+        helper.ConsoleCommands.Add("valleyopus_report", "Prints this farm's codex, skill, Satchel and world numbers. 'valleyopus_report csv' writes the slice report (doc 11 §4) to slice-report.csv in the mod's folder.", this.Report);
+        helper.ConsoleCommands.Add("valleyopus_prepare_removal", "Host only: moves Satchels, machine trays and Lab contents into labelled chests beside the farmhouse, so the mod can be removed with nothing stranded (doc 17 §6). Type it twice to confirm.", this.PrepareRemoval);
         helper.ConsoleCommands.Add("valleyopus_dev", "Developer commands for test builds. 'valleyopus_dev on', then: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | off", this.Dev);
     }
 
@@ -91,6 +95,31 @@ internal sealed class Commands
             this.Info($"  query {query}: {value}");
     }
 
+    /// <summary>
+    /// "Prepare for removal" (doc 17 §6): the host moves every Satchel (offline farmhands' too), every machine tray and
+    /// every Lab's contents into labelled chests beside the farmhouse. It never deletes anything. Asks for a second
+    /// run as the confirmation. Worn items and fertilizer are left alone in this build.
+    /// </summary>
+    private void PrepareRemoval(string name, string[] args)
+    {
+        if (!Ready(this.monitor))
+            return;
+        if (!Context.IsMainPlayer)
+        {
+            this.Info("Only the host can prepare the farm for removal.");
+            return;
+        }
+        if (!this.removalArmed)
+        {
+            this.removalArmed = true;
+            this.Info("This moves every Satchel's contents, every machine tray and every Lab's contents into chests beside the farmhouse. Nothing is deleted. Type the command again to go ahead.");
+            return;
+        }
+        this.removalArmed = false;
+        int moved = State.RemovalPrep.Run(this.monitor);
+        this.Info($"Done: {moved} stack(s) moved into labelled chests beside the farmhouse. Save the game before removing the mod.");
+    }
+
     private static void LearnRecipe(Farmer who, string id)
     {
         if (!who.craftingRecipes.ContainsKey(id))
@@ -101,6 +130,11 @@ internal sealed class Commands
     {
         if (!Ready(this.monitor))
             return;
+        if (args.FirstOrDefault() == "csv")
+        {
+            this.Info($"Slice report written to {SliceReport.WriteCsv(this.helper)}.");
+            return;
+        }
         var codex = ModServices.Farm.Codex;
         var registry = ModServices.Content.Registry;
         int recipes = registry.Recipes.All.Count(r => codex.IsDiscovered(r.Id));

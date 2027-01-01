@@ -230,6 +230,7 @@ internal sealed class BlockService
     /// <summary>Saves a location's processes and rewrites every machine's tasks from them (doc 13 §6a). Host only.</summary>
     public void SaveProcesses(GameLocation location, ProcessBook book, Farmer by)
     {
+        Diagnostics.SliceReport.Count(by, "hand:process");
         location.modData[ProcessBook.LocationKey] = book.Write();
         LocationCache cache = this.Cache(location);
         cache.ProcessJson = location.modData[ProcessBook.LocationKey];

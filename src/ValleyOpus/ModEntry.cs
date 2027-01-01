@@ -55,6 +55,7 @@ public sealed class ModEntry : Mod
         World.Npcs.Patch(harmony);
         World.Workshop.Register(helper);
         World.StarterQuests.Register(helper);
+        SliceReport.Register(helper);
 
         AlchemySkill.Register();
         Neighbours.RegisterQueries();

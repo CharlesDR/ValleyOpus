@@ -319,6 +319,8 @@ internal sealed class MachineService
             state.Fuel = Math.Max(0, state.Fuel - fuel.PerRun);
         Save(machine, state);
         this.Trace(machine, $"started {run.RecipeId}: {run.OutputItemId} x{run.Count} q{run.Quality} in {run.Minutes} min{(run.Extras.Count > 0 ? ", extras " + MachineData.FormatExtras(run.Extras) : "")}");
+        if (manual)
+            Diagnostics.SliceReport.Count(who, "hand:load");
         Notify(() => RunStarted?.Invoke(machine, run.RecipeId, who));
     }
 
@@ -432,6 +434,19 @@ internal sealed class MachineService
         Save(machine, state);
         this.openRuns.Remove(machine);
 
+        Diagnostics.SliceReport.Count(who, handMade ? "hand:collect" : "auto:collect");
+        if (recipe == Ids.DecomposeRecipe)
+        {
+            string source = ModServices.Content.ApparatusOf(machine)?.Id is string id ? id[(id.LastIndexOf('_') + 1)..] : "other";
+            string? residue = ModServices.Content.Registry.Settings.ResidueItem is string r ? ModServices.Content.Registry.ResolveItemId(r) : null;
+            foreach (Item item in items)
+            {
+                if (item.QualifiedItemId == residue)
+                    Diagnostics.SliceReport.Count(who, "residue:made", item.Stack);
+                else if (ModServices.Content.Registry.PrimeForItem(item.QualifiedItemId) != null)
+                    Diagnostics.SliceReport.Count(who, "primes:" + source, item.Stack);
+            }
+        }
         if (recipe != null && recipe != Ids.DecomposeRecipe && items.FirstOrDefault() is Item output)
         {
             int tier = ModServices.Content.Registry.Recipes.Get(recipe) is { } row && ModServices.Content.Registry.Substances.TryGet(row.Output.Id, out SubstanceRow sub) ? sub.Tier : 1;
@@ -464,6 +479,7 @@ internal sealed class MachineService
         if (fresh.Contains(CodexKeys.Recipe(recipeId)))
         {
             this.log.Info($"Discovery: {who.Name} made {recipeId} for the first time.");
+            Diagnostics.SliceReport.Count(who, "discoveries");
             if (who.IsLocalPlayer)
             {
                 string name = output?.DisplayName ?? ModServices.Content.NameOf(ModServices.Content.Registry.Recipes.Get(recipeId)?.Output.Id ?? recipeId);
@@ -661,6 +677,7 @@ internal sealed class MachineService
         List<ItemStack> stacks = inputs.Select(i => new ItemStack(GameContent.ToInfo(i.Item), i.Item.Quality, 1)).ToList();
         BenchOutcome outcome = ModServices.Content.Pipeline.Resolver.AttemptAtBench(zone, snapshot, stacks, ModServices.Farm.Codex.Data.BenchGroupSize, ModServices.Farm.Codex);
         this.Trace(bench, $"Bench attempt {outcome.TriedSignature}: {outcome.Kind} {outcome.Recipe?.Id}");
+        Diagnostics.SliceReport.Count(who, "hand:bench");
 
         if (outcome.Kind is BenchOutcomeKind.Blocked or BenchOutcomeKind.TooManyInputs)
             return outcome;
@@ -697,7 +714,10 @@ internal sealed class MachineService
 
         // Undefined: residue, a tried mark and a little XP once per group and zone (doc 07).
         if (ModServices.Content.Registry.Settings.ResidueItem is string residue)
+        {
             GiveOrDrop(who, ItemRegistry.Create(residue));
+            Diagnostics.SliceReport.Count(who, "residue:made");
+        }
         bench.Location?.playSound("dirtyHit");
         string? zoneKey = RecipeResolver.ZoneOf(zone, snapshot.NeighbourState);
         List<string> fresh = ModServices.Farm.Record(who, new[] { CodexKeys.Tried(inputs.Select(i => i.Item.QualifiedItemId), zoneKey) });
