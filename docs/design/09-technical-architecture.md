@@ -38,7 +38,7 @@ Three rules hold everywhere:
 | Familiar bonds and hearts | own bond points (doc 18 §4) | own (D22): Familiars are spirits, not villagers, and their hearts give no power |
 | Skill, XP, professions, level-up | SpaceCore | framework |
 | Machines, timers, ready bubble, collection | `Data/Machines` with `OutputMethod` | vanilla; our minutes are the base, and vanilla `ReadyTimeModifiers` (ours empty, other mods' kept) apply on top (spike S19) |
-| Crafting recipes and learning | `Data/CraftingRecipes`, each farmer's `craftingRecipes` | vanilla |
+| Crafting and cooking recipes and learning | `Data/CraftingRecipes`, `Data/CookingRecipes`, each farmer's `craftingRecipes` and `cookingRecipes` | vanilla |
 | Buffs and effects | `Data/Buffs`, the `Buffs` field on objects | vanilla; custom handlers only for effects vanilla lacks |
 | Prices and profession bonuses | vanilla prices and categories (Artisan for sellables) | vanilla, so price and profession mods apply |
 | Fertilizer | vanilla `HoeDirt` fertilizer, with postfixes only for our IDs | vanilla |
@@ -139,6 +139,7 @@ Dependencies run one way: `UI` → adapter services → `Engine`. No engine type
 | `Data/Objects` | derived `Price`; `Buffs` and edibility from `Effects` and `Uses`; `valleyopus_reagent` / `valleyopus_product` tags | docs 12, 15 |
 | `Data/Machines` | one `ItemPlacedInMachine` rule per `Apparatus` row with our `OutputMethod`; `DayUpdate` for the Ley Tap; `AdditionalConsumedItems` for fuel; appended Furnace and Keg rules with `VALLEYOPUS_DISCOVERED` | doc 13 |
 | `Data/CraftingRecipes` | one entry per `Craft` recipe | doc 12 §9 |
+| `Data/CookingRecipes` | one entry per `Cook` recipe | doc 12 §9 |
 | `Data/Buffs` | one row per effect; custom ones name their handler in `CustomFields` | doc 15 |
 
 When a registry is invalidated, the compiler invalidates exactly the vanilla assets it writes. The validator warns when an Item-class substance has no authored `Data/Objects` row.
@@ -175,7 +176,7 @@ Vanilla then runs the timer, ready bubble, sprite frames and collection. The res
 
 **h. World.** The workshop is a CP location whose rooms change through map patches keyed on our unlock flags, entered by a warp on a minimal Town tile patch at Town tile 53,9, behind the Community Center (spike S13 passed, vanilla and SVE; Charles's rule: behind the CC or a side stairwell, never its front door; doc 17 §7a). Labs are `Data/Buildings` entries with nested interiors; their tier is read from `CustomFields` and their Familiar from the building's `modData` mirror. Ley nodes are `LeyNodes` rows read by the Ley Tap's `DayUpdate` rule. The Gloam Lantern listens for monster kills near its carrier and fills its own `modData`.
 
-**i. UI.** Menus subclass the vanilla menu base with clickable components and neighbour IDs, so the game's own snapping drives the controller (doc 16 §16). All runtime UI state is `PerScreen<T>`, never static. The block overlay, the Bench's process view and block tooltips read the **per-location blocks** (§5d), rebuilt only on placement, removal and location change, never per frame.
+**i. UI.** Menus subclass the vanilla menu base with clickable components and neighbour IDs, so the game's own snapping drives the controller (doc 16 §16). All runtime UI state is `PerScreen<T>`, never static. The block overlay, the Bench's Processes tab and block tooltips read the **per-location blocks** (§5d), rebuilt only on placement, removal and location change, never per frame.
 
 #### 6 · State, sync and saves
 Doc 17 owns the rules; this is how they are built.
@@ -285,6 +286,7 @@ Every platform question below is a spike, run in the first build that needs it a
 | S18 | Hover cost of power links and the Lab mark in large Labs | 13, 18 | computed on hovered-tile change only (already the plan) |
 | S20 | The vanilla special-orders board menu showing only our `OrderType` when opened from our tile action | 09 §1a, 15 | a small board menu of our own over the same vanilla special-order data |
 | S21 | A Bench (a `Data/Machines` object with no output rules) counts in Automate's group, so it never splits one; our block finder matches Automate's groups, connector paths included | 13 §6.8 | the Bench as an Automate connector by name in its settings, or the guide tells players to place a Bench at a block's edge |
+| S22 | Vanilla cooking and crafting can use Elements held in the Reagent Satchel (a postfix on the ingredient lookup), Better Crafting included | 15 §2a, 12 §9 | the player takes the Elements out of the Satchel first, and the kitchen and crafting menu name what is missing |
 | S19 | Vanilla `ReadyTimeModifiers` (other mods' machine-speed edits) applying on top of our `OutputMethod` minutes | 09 §1a | apply the rule's modifiers ourselves after setting minutes |
 
 **Harmony patches** (the compatibility surface). Each is registered in one place with an ID and a guard that logs and disables the patch on error, and each is checked against the configuration-6 and 8 mods (doc 17 §8a):

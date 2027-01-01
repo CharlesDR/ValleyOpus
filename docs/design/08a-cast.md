@@ -63,7 +63,7 @@ Names also avoid vanilla and SVE NPC names (e.g. Robin, Maru, Marnie, Morgan, Vi
 
 #### 4. Ivo: the Reagent Hunter (combat)
 - **Who:** a scarred Adventurer's Guild regular who harvests monster parts "for the gentlemen in the city"; gruff and practical. *(See the trope check above.)*
-- **Does:** posts **monster-reagent bounties**, trades combat reagents, and teaches bombs, blade coatings and combat elixirs.
+- **Does:** posts **monster-reagent bounties**, trades combat reagents, and teaches the bomb recipes, and trades the Elements behind blade coatings and combat elixirs.
 - **Function:** gives **combat** players a reason to engage and points them to the shadow substances (Mors, Tenebrae). Per the inventory rule, reagents come from **existing vanilla monster loot**, not new drops (doc 03b). Hosts the combat capstone.
 
 #### 5. Delta: the Tide-Pool Naturalist (fishing)

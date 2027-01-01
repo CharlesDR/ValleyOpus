@@ -23,9 +23,9 @@ The model is invisible; the player meets it through four touchpoints:
 |---|---|---|
 | **Prime** | one of the base essences (eight by default) | always (R4), held in the Satchel |
 | **Substance** | anything made from Primes or other substances: Tier 1–3, dark twins, metals, residue | depends on its **class** (doc 03b): Item, Power, Process state, or In-machine intermediate |
-| **Product** | an Item-class substance with outside uses (food, buffs, fertilizer, combat, sale, gifts) | yes; its uses are owned by doc 15, not here |
-| **Operation** | a kind of transformation: Calcination, Dissolution, Separation, Conjunction, Fermentation (incl. Putrefaction), Distillation, Coagulation, Combination (the Bench), Ritual, Craft | no; a label recipes and apparatus share |
-| **Apparatus kind** | Engineered ⚙︎, Minor arcane ✦, Ritual altar ✦, Ritual circle ✦, Alchemy Bench, Vanilla machine, Specialist, Crafting | no; sets the default quality cap and automation class |
+| **Product** | an item made from at least one Element (its active ingredient) and at least one input that isn't an Element (its base), with outside uses: vials, food, fertilizer, gear, gifts (doc 15 §1) | yes; its uses are owned by doc 15, not here |
+| **Operation** | a kind of transformation: Calcination, Dissolution, Separation, Conjunction, Fermentation (incl. Putrefaction), Distillation, Coagulation, Combination (the Bench), Ritual, Craft, Cook, Fill | no; a label recipes and apparatus share |
+| **Apparatus kind** | Engineered ⚙︎, Minor arcane ✦, Ritual altar ✦, Ritual circle ✦, Alchemy Bench, Vanilla machine, Specialist, Crafting, Kitchen | no; sets the default quality cap and automation class |
 | **Recipe** | inputs + operation + kinds + conditions → output, with quality, residue and discovery rules | no |
 | **Condition** | a named, reusable test (GSQ, adjacency, location, catalyst, power) | no |
 
@@ -98,14 +98,16 @@ Each recipe has a **residue rule** with three amounts (count and chance): on suc
 
 #### 9 · Hand-made only, gifts and crafting
 - `HandMadeOnly` on a recipe: Automate can neither stage nor load it, nor collect its output, and no process can make it a task; only the player loads, crafts or triggers it. Codex counts only hand-made crafts for it (doc 07).
-- Recipes with operation `Craft` compile into vanilla crafting recipes (so Better Crafting and the crafting menu see them), still discovery-gated by our codex.
+- Recipes with operation `Craft` compile into vanilla crafting recipes and `Cook` into vanilla cooking recipes, so the crafting menu, the kitchen and Better Crafting see them. Both are learned from a recipe source (doc 14 §1), never at the Bench.
+- A `Fill` recipe is one Element and one Empty Vial. It is known once its Element's `item:` key is set (doc 15 §2a), and runs by hand on the Bench's Infuse tab or as an Alembic task.
+- **Products need a base.** A recipe whose output is a product takes at least one Element and at least one input that isn't an Element; the load-time validator disables any that doesn't (doc 15 §1).
 
 #### 10 · Discovery state
 Discovery is keyed by **namespaced IDs**, stored once per farm in host save data, and synced to farmhands (doc 07). Keys:
 | Key | Set when | Unlocks |
 |---|---|---|
-| `recipe:<RecipeId>` | the recipe is completed at the Bench | running it on machines, by hand or by Automate, and as a task |
-| `item:<ItemId>` | the item is first obtained or revealed (the Bench, decomposing, assaying, a gift or a shop) | its codex entry and silhouette |
+| `recipe:<RecipeId>` | the recipe is completed at the Bench, or taught by a recipe source (doc 14 §1) | running it on machines, by hand or by Automate, and as a task |
+| `item:<ItemId>` | the item is first obtained or revealed (the Bench, decomposing, assaying, a gift or a shop) | its codex entry and silhouette; for an Element, its vial (doc 15 §2a) |
 | `tried:<signature>` | an undefined Bench attempt | the "tried" mark; signature = the sorted list of input item IDs |
 | `assay:<ItemId>` | first Assayer's Lens use on it | its tooltip row gains the units and loses the "?", becoming the full profile (doc 16 §11) |
 | `effect:<ConditionId>` | a Bonus condition or adjacency effect first fires, at the Bench or on a machine's batch | its "?" replaced in the codex |
@@ -166,7 +168,7 @@ All registries are **public Content Patcher assets** under `CharlesDR.ValleyOpus
 ### Tech hooks
 - **Resolver in C#.** One recipe resolver serves the Bench, every apparatus, Automate input acceptance, the codex and Lookup Anything. Approved (details in doc 13): apparatus are `Data/Machines` entries with a C# `OutputMethod` that calls the resolver, and Automate's own generic handler runs them (D25; doc 13 §6.3), so the discovery gate, the task filter, hand-made-only refusal and ritual staging live in our staging layer, which every loader goes through (doc 09 §5a, §9).
 - **Custom GSQs** registered in C# (`VALLEYOPUS_DISCOVERED`, moon phase, planetary hour, darkness, ley node, Lab tier) so conditions also work inside plain `Data/Machines` rules and other packs' data.
-- **Crafting** recipes compile into `Data/CraftingRecipes`; vanilla-machine rules are appended to `Data/Machines`, never replacing.
+- **Crafting** and **cooking** recipes compile into `Data/CraftingRecipes` and `Data/CookingRecipes`; vanilla-machine rules are appended to `Data/Machines`, never replacing.
 - **Validation at load:** unresolved references, ambiguous matches, missing Tier 1 cells, equivalent-exchange clamps and hand-made-only recipes on automatable-only apparatus are reported in the SMAPI log; a console command dumps the report.
 - **Risks:** resolver cost when Automate polls many machines (cache matches per apparatus and input signature; invalidate on discovery or data reload); `OutputMethod` plus Automate behaviour to verify (S2).
 - **1.7 migration:** 1.7's `Data/ContextTags` and data-model crafting recipes affect only the tag reader and the crafting compiler; the recipe asset itself is ours and stays.

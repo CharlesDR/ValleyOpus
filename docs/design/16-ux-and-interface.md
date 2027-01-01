@@ -40,7 +40,7 @@ The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock froz
 #### 1 · Screen inventory
 | Screen | Kind | Slice | Owner of its rules |
 |---|---|---|---|
-| Alchemy Bench: canvas and process view | custom menu | ✓ (canvas and process view) | doc 07, doc 12 §3, doc 13 §7 |
+| Alchemy Bench: Transmute, Infuse and Processes tabs | custom menu | ✓ (all three tabs) | doc 07, doc 12 §3, doc 13 §7 |
 | Satchel tooltip, grid and picker | tooltip + custom menus | ✓ | doc 03b |
 | Machine tooltip, tray view, in-world indicators | tooltip, small panel, sprites | ✓ | doc 13 |
 | Block overlay | world overlay | ✓ (light: block outlines) | doc 13 §7 |
@@ -65,9 +65,9 @@ The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock froz
 - **The one-line reason.** Refusals, waits and failures use one i18n line drawn from a small fixed set (missing apparatus, missing neighbour state, wrong day, wrong weather, wrong moon, no fuel, no task, hand-made only, not discovered yet), so the wording is consistent everywhere.
 
 #### 3 · The Alchemy Bench
-The Bench is where every recipe is discovered (doc 07) and where processes are drawn (§6). It opens on the **canvas**; a tab switches to the **process view**.
+The Bench has three tabs: **Transmute**, where every Element recipe and ritual is discovered (doc 07) and higher Elements are made by hand; **Infuse**, where Elements become vials (§3a); and **Processes**, where processes are drawn (§6). It opens on Transmute. Transmute and Infuse are both canvases but do opposite jobs, so they look different: Transmute is dark slate with chalk circles, glowing zones, smoke and sparks, and Infuse is a bright worktop with ghost previews. The rest of this section is the Transmute tab.
 
-**Layout.** The canvas fills the middle and a **shelf** of tiles runs along the bottom. The shelf has one tile per Element on hand, with its count: the player's inventory and Satchel, plus the chests in the Bench's block (a small chest mark shows counts that come from there). A discovered Element with none on hand shows greyed at zero, so the player knows what to fetch. Undecided: whether vanilla items appear on the shelf, see [Q43](../plan.md#q43). On the canvas sits one icon for each kind of equipment in the Bench's block (doc 13 §7), each with a soft glowing **zone**; power sources appear the same way. A Ritual Altar's icon shows once an altar stands anywhere, in the block or not (doc 13 §7). An icon with more than one neighbour state names the one it shows ("Heated", "Fulgur: 3 charges").
+**Layout.** The Transmute canvas fills the middle and a **shelf** of tiles runs along the bottom. The shelf holds Elements only, never other items: one tile per Element on hand, with its count: the player's inventory and Satchel, plus the chests in the Bench's block (a small chest mark shows counts that come from there). A discovered Element with none on hand shows greyed at zero, so the player knows what to fetch. On the canvas sits one icon for each kind of equipment in the Bench's block (doc 13 §7), each with a soft glowing **zone**; power sources appear the same way. A Ritual Altar's icon shows once an altar stands anywhere, in the block or not (doc 13 §7). An icon with more than one neighbour state names the one it shows ("Heated", "Fulgur: 3 charges").
 
 **Combining.** Drag a tile from the shelf onto the canvas, then drop another tile onto it; once the Library is restored, a third tile can join a pair to make a group of three. Where the group sits decides the attempt: on the bare canvas, or inside one equipment's zone. While a dragged tile hovers over another, the canvas shows what the drop would do from what the codex already knows: a known recipe shows its output and "Known"; a group already tried there shows "Tried before: residue" and asks once before trying again; anything else shows nothing. The canvas never reveals an unknown recipe before the drop.
 
@@ -81,9 +81,20 @@ The Bench is where every recipe is discovered (doc 07) and where processes are d
 - **The empty partner outline.** A tile in a zone that has a combination there whose partner the player hasn't discovered yet gets a faint dashed tile with a "?" beside it, pulsing slowly. It follows the tile while dragged and disappears when the tile leaves the zone or the partner is found.
 - **Near misses.** A failed group with one tile that belongs to an undiscovered recipe in that zone turns the smoke gold and says "Something stirs". Each further near miss on the same recipe makes the line a little clearer, without ever naming the answer.
 
-**Convenience.** After a result, the same tiles can be tried again in one drag while the player still holds them. Results go to the Satchel (reagents) or the inventory (products) by doc 03b's rule; if both are full, the result waits on the canvas until there is room.
+**Convenience.** After a result, the same tiles can be tried again in one drag while the player still holds them. Results go to the Satchel by doc 03b's rule; if it and the inventory are full, the result waits on the canvas until there is room.
 
-**Controller.** The cursor starts on the shelf; A picks up a tile, the stick moves it, and equipment zones and tiles on the canvas are snap targets; A drops it, B puts it back. The shoulder buttons switch between the canvas and the process view.
+**Controller.** The cursor starts on the shelf; A picks up a tile, the stick moves it, and equipment zones and tiles on the canvas are snap targets; A drops it, B puts it back. The shoulder buttons switch between the three tabs.
+
+#### 3a · The Infuse tab
+Infuse makes products straight from Elements. One Element and one **Empty Vial** make a vial, and the Element decides whether it is an elixir, a potion or a coating (doc 15 §2a). The tab shows the result before anything is used, and nothing is used until the player presses **Infuse**, as at an anvil.
+
+**Layout.** A bright oak-and-brass worktop fills the middle, so the tab never looks like Transmute's dark slate. Two shelf rows run along the bottom, Elements and Empty Vials, drawn from the same places as Transmute's shelf (the inventory, the Satchel and the block's chests). There are no equipment zones: the Bench does this alone.
+
+**Staging.** The player drags a stack of Empty Vials anywhere on the worktop, and can lay out several. Bringing an Element to a stack draws a thin pour line and raises a **ghost card** over it: the result's icon and name, its Uses line ("Drink: Speed +1, 4 min"), its quality, and the cost ("5 Motus, 5 Empty Vials"). Setting the Element down stages the pair under a glass bell; dragging it off undoes it. Changing a stack's count updates the card. An Element with no vial form shows "No effect" and won't stay; a pair short of Elements shows "Needs 2 more Motus" and waits.
+
+**Infuse.** The button strikes every staged pair that has what it needs, each with a short pour, and a line above it totals what will be used. Results go to the inventory, each pair gives a little Alchemy XP (doc 05), and a first result plays its toast and enters the codex (doc 07). There is no failure and no residue on this tab.
+
+**Controller.** As on Transmute: A picks up a stack or a tile, the stick moves it, stacks are snap targets, A stages and B puts back; X presses Infuse.
 
 #### 4 · The Reagent Satchel
 **Tooltip** (hovering the Satchel in the toolbar or inventory): a compact grid of the contents with counts, in the sort order of doc 03b rule 5, capped at three rows with "+12 more" when longer. The icon shows a fill state and a count badge (types held / capacity).
@@ -117,8 +128,8 @@ The Bench is where every recipe is discovered (doc 07) and where processes are d
 - **Task icons**: small output icons on the machine's front, one per task. GMCM chooses when they are drawn: always, only with the overlay (default), or never. The default keeps a large Lab from looking cluttered.
 - **Feedback styles** when a cycle completes: arcane glow and shimmer, engineered clunk and steam puff, blended machines both (doc 07).
 
-#### 6 · The process view and the block overlay (doc 13 §7)
-**The process view** is the Bench's second tab. It shows the block's machines and chests as icons, placed as they stand in the world, and every process drawn there as arrows: chest, machine, machine, chest.
+#### 6 · The Processes tab and the block overlay (doc 13 §7)
+**The Processes tab** is the Bench's third tab. It shows the block's machines and chests as icons, placed as they stand in the world, and every process drawn there as arrows: chest, machine, machine, chest.
 - **Drawing.** The player starts at a chest and drags to a machine, then picks one of that machine's known recipes; from there they drag to the next machine, which offers the known recipes that take the step before's output, and so on, ending at a chest. Each machine on the finished process gets its step's recipe as a task (doc 13 §6a). Undecided: the exact drawing controls, see [Q44](../plan.md#q44).
 - **Reading it.** A solid arrow is a step that has run today, a dashed arrow a step waiting for inputs, and a red ✕ a broken step with its reason (a machine gone from the block, a recipe the step before can't feed, crossed power). Machines with no task are greyed. A machine on several processes shows a small count badge.
 - **Editing.** Selecting a step offers "Change recipe" and "Remove step"; selecting a process offers "Delete". Removing a step takes that task off its machine.
@@ -137,9 +148,9 @@ States use shape as well as colour: solid arrow (working), dashed (idle), ✕ (b
 
 **Placement preview.** While placing a machine or chest, the block it would join is outlined, so the player sees which Bench will gain it before it lands.
 
-**The slice** (doc 11) has the canvas, the process view and the light overlay. The full overlay arrives with Tobin's first-line lesson (Cistern).
+**The slice** (doc 11) has all three Bench tabs and the light overlay. The full overlay arrives with Tobin's first-line lesson (Cistern).
 
-**Teaching moment** (doc 02, doc 13): Tobin's first-line lesson has the player place three machines and a chest beside a Bench, open the process view and draw their first process, then ends with a one-line card naming the overlay key and "or hold your Satchel".
+**Teaching moment** (doc 02, doc 13): Tobin's first-line lesson has the player place three machines and a chest beside a Bench, open the Processes tab and draw their first process, then ends with a one-line card naming the overlay key and "or hold your Satchel".
 
 #### 7 · The codex
 **Opening it.** The codex key, the button in the Satchel grid, or the bookstand in the Entrance Hall. It opens on the last page viewed (per player), except for the one-time auto-open on a tier's first discovery (doc 07).
@@ -211,7 +222,7 @@ Undecided: whether the divination panel lets the player pick the target or draws
 - **Familiars:** the Lab door's hover names the bonded Familiar and its element; greeting and gifts use the vanilla talk and gift verbs; a boosted machine sparkles faintly while the Familiar is near (doc 18).
 
 #### 14 · Products and buffs
-Products follow doc 15 with no new UI beyond the **Uses** line in tooltips and the codex, and the **Apply** prompt for non-edible products, which reuses vanilla's eat prompt. Buffs, including the custom ones, use the vanilla buff bar with an icon, timer and tooltip.
+Products follow doc 15 with no new UI beyond the Infuse tab (§3a), the **Uses** line in tooltips and the codex, and the **Apply** prompt for non-edible products, which reuses vanilla's eat prompt. Buffs, including the custom ones, use the vanilla buff bar with an icon, timer and tooltip.
 
 #### 15 · GMCM options
 Grouped as the GMCM page shows them. **Per player** options are saved locally; **farm** options are the host's (their sync is doc 17's).
@@ -237,7 +248,7 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 
 #### 16 · Controller and split-screen
 - **Menus** are built on the vanilla menu base with clickable components and neighbour IDs on every control, so the game's own snapping moves the cursor; every menu sets a default component when it opens. Text entry uses the vanilla on-screen keyboard.
-- **Button map** inside our menus: A select or place, B back, X search (codex) or take back (tray), Y switches canvas and process view (Bench) or moves a stack (Satchel), shoulders switch tab or page, Start closes. Outside menus, nothing new is bound on the controller by default: the Satchel covers the overlay and codex (§ interaction model).
+- **Button map** inside our menus: A select or place, B back, X search (codex) or take back (tray), Y switches the Bench's tabs or moves a stack (Satchel), shoulders switch tab or page, Start closes. Outside menus, nothing new is bound on the controller by default: the Satchel covers the overlay and codex (§ interaction model).
 - **Selected-tile tooltips:** the machine tooltip follows the controller's grab tile as well as the mouse.
 - **Split-screen:** every menu, overlay, toast and tooltip is per screen (per-screen state, sized to that screen's viewport); one player's overlay or celebration never draws on the other's screen. Menus are laid out to fit the smallest split-screen viewport at the default zoom.
 - **Testing:** until Charles can test in game, the controller and split-screen rules above are kept by construction and by code review (every control has neighbour IDs, every menu a default component, nothing reads the mouse directly); in-game checks join the test plan once he can run them (the same deferral covers online co-op, doc 17 §8b).
@@ -255,7 +266,7 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 | Refill a line | visit every machine | a process drawn once on the Bench, with Automate: fill one chest in the block (doc 13 §7) |
 | Collect a line's output | visit every machine | Automate puts every output in the block's chests: one place to empty |
 | Check what is ready | walk to look | status icons, staged-altar notices and the waiting reason in tooltips (§2, §5, §8) |
-| Find a broken step | trial and error | the process view's and the full overlay's red ✕ with its reason (§6) |
+| Find a broken step | trial and error | the Processes tab's and the full overlay's red ✕ with its reason (§6) |
 | Trigger several altars | one prompt each | the Mystic perk's grouped prompt (§12) |
 | Look up a recipe | walk to the workshop | the codex anywhere, from the Satchel (§7) |
 | Retry an experiment | rebuild the group | one drag while the tiles are still held (§3) |
@@ -278,9 +289,9 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 - **Other UI mods:** UI Info Suite 2 and Experience Bars show our skill through SpaceCore; Lookup Anything shows machine state and generic descriptions only (§9); Chests Anywhere does not treat the Satchel as a chest; Better Crafting draws from the Satchel (doc 09). Each is a doc 17 test item.
 
 ### Content inventory
-- **Custom menus:** 5 (the Bench with its canvas and process view, Satchel grid, picker, codex, tray view), plus the divination panel and the Lens panel.
+- **Custom menus:** 5 (the Bench with its three tabs, Satchel grid, picker, codex, tray view), plus the divination panel and the Lens panel.
 - **World overlays:** the block overlay (two levels), placement preview, the Lab layout guide.
-- **Icons:** one per Element (with rune), the kind marks, five status icons, the process-step shapes (solid, dashed, ✕), about ten reason icons.
+- **Icons:** one per Element (with rune), three vial shapes (elixir, potion, coating), the kind marks, five status icons, the process-step shapes (solid, dashed, ✕), about ten reason icons.
 - **Sounds:** vanilla cues where one fits (page turn, hold-up, puff, clunk); a few new ones for the anticipation beat and Cauda Pavonis (doc 21).
 - **Strings:** about 200 UI keys (menus, reasons, notices, GMCM), separate from item and hint text.
 

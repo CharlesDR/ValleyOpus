@@ -58,7 +58,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Discovery, codex and hints (doc 07)
 | Section | State |
 |---|---|
-| Ways to discover | Differs: the code discovers at an Experiment Table (slots and a Combine button) and by hand-loaded first attempts in machines, plus assaying; the design has the Alchemy Bench canvas, with equipment from its block, as the only place recipes are found. No workshop research yet |
+| Ways to discover | Differs: the code discovers at an Experiment Table (slots and a Combine button) and by hand-loaded first attempts in machines, plus assaying; the design has the Bench's Transmute canvas, with equipment from its block, as the only place Element recipes and rituals are found, vials known with their Elements, and recipe sources for other products. No workshop research yet |
 | Rituals and hand-made recipes | Not started: no rituals or hand-made-only recipes in the slice yet |
 | Celebration | Built: three tiers with the clock frozen (S5 passed) |
 | Hints | Partial: flavour text and the codex grid's warm cells; no Bench cues, NPC, journal, divination, Lunar Dream or Finch hints |
@@ -70,10 +70,10 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Products and economy (docs 06, 15)
 | Section | State |
 |---|---|
-| 15 §1, §2 Families and consumables | Partial: Sal Volatile and Vigor (energy); "drinks over food" not yet testable |
+| 15 §1, §2, §2a Families, consumables and vials | Differs: the code has Sal Volatile and Vigor drunk straight, and the design fills them into vials first; no Empty Vial or kitchen recipes yet |
 | 15 §3 The effect system | Partial: one custom buff handler (Undine's Gift, weak tier); S15 not run |
 | 15 §3a Tiered effects | Not started, beyond Undine's Gift |
-| 15 §4 Fertilizers | Partial: Caput Mortuum and Terra Viva; S15 not run |
+| 15 §4 Fertilizers | Differs: the code spreads Caput Mortuum and Terra Viva directly, and the design makes Ash Fertilizer and Living Humus from them; S15 not run |
 | 15 §5 Combat, trinkets and rings | Not started |
 | 15 §6 Sellables and prices | Partial: prices derived from inputs (engine tests); the Blacksmith patch can't be checked until metal bars ship |
 | 15 §7 Gifts and quest items; §7a Animal infusions; §10 Bundles and contracts | Not started |
@@ -94,8 +94,8 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 | Section | State |
 |---|---|
 | §2, §5 Building blocks, the machine panel | Differs: the panel shows recipe memory, the pin and the locked-output sparkle where the design shows tasks and the block (not verified in game) |
-| §3 The Alchemy Bench | Differs: the code has the Experiment Table menu; the canvas, shelf, equipment zones and cues are not built |
-| §6 The process view and the block overlay | Not started: the code has a minimal chain overlay instead (see 13 §7) |
+| §3 The Alchemy Bench (Transmute); §3a The Infuse tab | Differs: the code has the Experiment Table menu; the three tabs, the shelf, equipment zones, cues and vials are not built |
+| §6 The Processes tab and the block overlay | Not started: the code has a minimal chain overlay instead (see 13 §7) |
 | §7 The codex | Partial: see doc 07 |
 | §8 Celebrations and notices | Partial: no codex flourish on milestones, no Cauda Pavonis shimmer, and a merged toast doesn't open the codex |
 | §9 Finch's shop; §10 The bundle board; §12 Altars and rituals; §15 GMCM options | Not started |

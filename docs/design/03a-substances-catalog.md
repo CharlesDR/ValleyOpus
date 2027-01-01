@@ -10,10 +10,11 @@ Parent doc: [03-essences-and-decomposition.md](03-essences-and-decomposition.md)
 ### Naming rule: Latin first
 - **Every alchemical material** (Primes, substances, compounds, products, metals, residue) is named **Latin or classical first, English gloss second**: **Ignis** (Fire), **Vapor** (Steam), **Sal Marinum** (Brine). The gloss is never another Latin word.
 - In play, the Latin name is the item's display name, and the English gloss appears as its subtitle in tooltips and the codex, so cozy players are never lost. Translations translate the gloss, not the Latin.
-- A name that already *is* the classical term with no useful gloss stands alone (Calx is glossed, Magma, Electrum, Rebis, Azoth and Elixir aren't).
+- A name that already *is* the classical term with no useful gloss stands alone (Calx is glossed, Magma, Electrum, Rebis and Azoth aren't).
 - Families stay consistent: Sal Fixum, Sal Marinum and Sal Volatile all build on **Sal**; Mercurius Fixus, Mercurius Currens and Mercurius Philosophorum on **Mercurius**; Flamma Viva, Terra Viva and Sulphur Vivum share *vivus*, "living".
 - **Out of scope, deliberately:** machines and apparatus (their own scheme: classical vessels like Athanor and Alembic, plain English for Tobin's engineered machines), tools and the Gloam Lantern's Shades, NPCs and places. The research files keep their original names as inspiration.
 - **Renamed in the sweep:** the eight Primes (Ignis, Aqua, Terra, Aer, Sal, Sulphur, Mercurius, Aether), Flamma Viva, Ros Maialis, Sal Fixum, Sulphur Vivum, Mercurius Currens, Quinta Essentia, Vapor, Limus, Pulvis, Sal Marinum, Mercurius Fixus, Cinnabaris, Mercurius Philosophorum, Pulvis Pyrius, Cinis Phoenicis, Lapis Philosophorum, Radicula (the Rootling), Argentum, Stannum and Plumbum (the planetary metals). Glosses fixed to English: Sol (Sunlight), Spiritus (Spirit), Miasma (Smoke), Aether (the Fifth Element).
+- **Balsamum (Balm):** the health restorative is not called Elixir, because an elixir is one of the three kinds of vial (doc 15 §2a).
 - **Vigor (Vigour):** the energy restorative was "Ether", which nearly collided with the Prime **Aether**. Under the consistency principle it's renamed **Vigor**: Latin for liveliness, and it says what it does.
 
 Sourcing rule: classical alchemy lore plus well-known or moderately well-known media, **nothing more obscure than Thaumcraft** unless it's an unusually good fit. Each entry notes its inspiration:
@@ -157,8 +158,8 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 | **Rebis** ✦ | Sol + Luna in Conjunction | [C][W3] | the "double thing": the same two inputs give a magical result, conditional and higher-tier | Conjunction · T ✦A (planetary day Required) |
 | **Orichalcum** | Metallum, ⚡ Fulgur | [C] (Plato's lost metal; common in games) | late metal; tool/weapon forging sidegrade | Conjunction · T S (Quarry Crucible; on the Bench, in a charged Lightning Coil's zone) |
 | **Vigor** (Vigour) | Spiritus + Ros Maialis | [FF][C] | restores energy (Stardew's "mana" analog) | Distillation · T ⚙︎ ✦ |
-| **Elixir** | Vitae + Anima | [FF][C] | restores health | Distillation · T ✦ |
-| **Panacea** | Elixir + Ordo | [C] | cures debuffs | Coagulation · T ✦ ✦A |
+| **Balsamum** (Balm) | Vitae + Anima | [FF][C] the balsam of life | restores health; its vial is an elixir (doc 15 §2a) | Distillation · T ✦ |
+| **Panacea** | Balsamum + Ordo | [C] | cures debuffs | Coagulation · T ✦ ✦A |
 | **Cinis Phoenicis** (Phoenix Ash) | Vitae, ⚡ Flamma Viva | [FF Phoenix Down][C] | combat: softens the death penalty (with a tradeoff); held to the combat cap below | Calcination · T ✦ (a kindled Athanor, or on the Bench in its zone) |
 | **Terra Viva** (Living Soil) | Limus + Vitae | [C] | premium fertilizer that competes with deluxe fertilizer, not above it | Fermentation · T ⚙︎ ✦ |
 | **Gelum** (Frost) | Tempestas + Sal Fixum | [TC][C] (salt-ice freezing mixtures) | preservation; Frozen Tear tie-in; winter content | Coagulation · T ⚙︎ ✦ |

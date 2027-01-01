@@ -29,7 +29,7 @@ Inspired by Minecraft's bundle (hover to see contents), with a proper menu.
 ### Item census
 - 8 Primes (items)
 - ~12 bottled Tier 1 substances; the other ~24 Tier 1 substances are power, process states or in-machine only
-- ~15 Tier 2 products with outside uses (elixirs, fertilizers, bombs, coatings, glass); doc 15 lists them by family
+- ~15 Tier 2 substances with outside uses; the products made from them are separate items: the Empty Vial and about 17 vials, about 3 fertilizer and field products, the kitchen's food and drinks, and the crafted gear (doc 15 lists them by family)
 - 3 gift products (Rosa Vitrea, Mel Vitae, Phiala Stellarum; Undecided, see [Q35](../plan.md#q35)) and 2–3 glazed décor Furniture pieces (Undecided, see [Q32](../plan.md#q32); doc 15)
 - 3 planetary metals (Argentum, Stannum, Plumbum)
 - 4 Tier 3 capstone items

@@ -30,7 +30,7 @@ A player who controls the arrangement and the inputs must be able to **guarantee
 - **Other selecting conditions follow the same rule.** A Variant (doc 12 §4) is a partition too: the named-product recipe requires its condition, and the base recipe requires the negation. Bonus conditions only change quality, yield or speed, so they never select.
 - **The environment never switches an automated line's output**. For automatable recipes (everything except hand-triggered rituals and ✋), conditions the player doesn't control, such as weekday, weather, season, moon and time, may only **gate** a recipe (Required: it runs or it doesn't; storm-only and storm-excluded recipes are both fine) or add a **Bonus**. They may never be a Variant: two automatable recipes may not be identical apart from such a condition. A setup valid only in a storm does nothing in other weather; it never makes something else, so lines built on its output don't break. On those days the machine **waits idle**: it refuses inputs, consumes nothing, makes no residue, and resumes when the condition returns. "Residue instead of failure" covers failed experiments and hand rituals, not a machine that is simply waiting. Variants on automatable recipes use player-controlled factors only: neighbour states, catalysts, location (a ley node; a Lab tier is Bonus only, doc 18 §1a). Environmental Variants stay allowed on **hand-triggered** rituals and hand-made recipes, where the player chooses the moment.
 - **Neighbour state is arrangement, not charge.** A Boiler or Lightning Coil puts its neighbours in the *Vapor* or *Fulgur* state whenever it is adjacent, charged or not. An empty source only pauses recipes that need its power. So a storm charging a Coil never flips a Vat from one recipe to another.
-- **Crossed power** runs nothing, and the machine says "crossed power" on hover and in the Bench's process view (§7). That gives a clear failure state, not a hidden precedence rule.
+- **Crossed power** runs nothing, and the machine says "crossed power" on hover and on the Bench's Processes tab (§7). That gives a clear failure state, not a hidden precedence rule.
 - **Overclock as a state.** The Lightning Coil's overclock is a recipe that lists the *Fulgur* state with a speed and residue effect. It isn't a blanket bonus, so a Coil never silently changes which recipe a machine runs.
 
 Three rules keep it readable:
@@ -69,7 +69,7 @@ Kinds and caps follow doc 12 §5. Names are working names; unlock sources are se
 | Apparatus | Always on | Enabled by a neighbour | Notes | Unlock (doc 14) |
 |---|---|---|---|---|
 | **Athanor** | Calcination; **decomposition** | — | slow, better profile (top two Primes), little residue. Fed Ignis + Ignis it **kindles** (Flamma Viva) and stays lit for good, and is then an arcane **heat** source for up to 2 neighbours | one given by Oriel at the intro; recipe from the Furnace Room |
-| **Alembic** | Dissolution | **Distillation** with heat (a kindled Athanor or a Boiler) | starter glassware | intro (recipe + one) |
+| **Alembic** | Dissolution; Fill | **Distillation** with heat (a kindled Athanor or a Boiler) | starter glassware; fills Empty Vials as a task, the bulk route for vials (doc 15 §2a) | intro (recipe + one) |
 | **Retort** | Separation; Coagulation | — | starter glassware; the neighbour-sensitive one (most adjacency Bonus effects target it) | intro (recipe + one) |
 | **Hermetic Vessel** (Vas Hermeticum) | Conjunction; Fermentation | — | the sealed egg of the Work: unions in the light, putrefaction in darkness (darkness is the Required condition of every putrefaction recipe) | Furnace Room |
 | **Pelican** | Distillation | — | Bennet's advanced shape: runs `Advance` recipes (doc 12 §5) up to gold, a slow arcane route to quality | Bennet, after the bus repair |
@@ -83,11 +83,11 @@ Kinds and caps follow doc 12 §5. Names are working names; unlock sources are se
 **Specialists and discovery**
 | Apparatus | Offers | Notes | Unlock (doc 14) |
 |---|---|---|---|
-| **Alchemy Bench** | Combination on the bare canvas, plus every operation offered by the equipment in its block (§7) | two-tile groups, three after a workshop unlock (a flag, not a new item); every Bench in a block shows the same canvas | intro; three-tile groups from the Library |
+| **Alchemy Bench** | Combination on the bare canvas, plus every operation offered by the equipment in its block (§7); Fill on its Infuse tab (doc 15 §2a) | two-tile groups, three after a workshop unlock (a flag, not a new item); every Bench in a block shows the same canvas | intro; three-tile groups from the Library |
 | **Quarry Crucible** | Conjunction for metals (S) | planetary metals on their weekday; Orichalcum with Fulgur | Agnes, after the Quarry bridge |
 | **Ley Tap** | none (world tap) | placeable only on a ley-node tile; yields that node's Primes daily | Hesper, 2 hearts |
 
-**Appended vanilla rules:** Furnace (Gold Bar + Argentum → Electrum; Metallum rules), Keg (Vitae + Ros Maialis → Aqua Vitae). They only accept discovered recipes, which are discovered at the Bench like any other, with a Furnace or Keg in its block.
+**Appended vanilla rules:** Furnace (Gold Bar + Argentum → Electrum; Metallum rules), Keg (Vitae + Ros Maialis → Aqua Vitae). They only accept known recipes. The Keg's is discovered at the Bench like any other, with a Keg in its block; the Furnace's takes a Gold Bar, so it comes from a recipe source (doc 14 §1).
 
 **Every operation stays reachable on both lines** where Aether allows:
 | Operation | Engineered ⚙︎ | Minor arcane ✦ | Ritual ✦A |
@@ -136,7 +136,7 @@ Automate moves every item that moves on its own. ValleyOpus has no logistics of 
 - **Multi-input recipes** fill over several Automate passes, one item each (doc 09 §9).
 - **Power sources** are refuelled by a task like any machine: a Boiler with a Vapor task takes Ignis and Aqua from the block's chests.
 - **Altars and hand-made-only recipes:** an altar works anywhere. One inside a block can be staged by a task, never triggered; one outside any block is staged by hand. Hand-made-only recipes can't be tasks at all (doc 04).
-- **Readable in play:** the Bench's process view is where a block is read. Every process shows as arrows between machine and chest icons, machines with no task are greyed out, and a broken step (a machine that left the block, a recipe the step before can't feed, crossed power) shows in red (doc 16 §6). Hovering a machine in the world says "Tasks: Calx, Vitrum".
+- **Readable in play:** the Bench's Processes tab is where a block is read. Every process shows as arrows between machine and chest icons, machines with no task are greyed out, and a broken step (a machine that left the block, a recipe the step before can't feed, crossed power) shows in red (doc 16 §6). Hovering a machine in the world says "Tasks: Calx, Vitrum".
 - **Teaching moment:** Tobin's first-line lesson (doc 02, Summer) walks the player through placing three machines and a chest beside a Bench, then drawing their first process.
 
 #### 8 · Edge cases

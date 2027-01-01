@@ -38,7 +38,7 @@ Arcane apparatus come in two kinds:
 - **Quarry Crucible** (Agnes; after the Quarry bridge): advanced metal transmutation and planetary-metal production.
 - **Ley Tap** (Hesper; ley nodes, below): slowly gathers location-specific Primes.
 - **Alchemy Bench** and **Assayer's Lens**: discovery (doc 07). The Bench also draws its block's processes (below).
-- **Combat preparations** (Ivo): bombs, blade coatings and combat elixirs, made at existing apparatus, not a new machine family. Useful, but **never more impactful than a Combat Mastery trinket** (doc 03a).
+- **Combat preparations** (Ivo): bombs, blade coatings and combat elixirs, made in the crafting menu and, for coatings and elixirs, as vials on the Bench's Infuse tab (doc 15 §2a), not a new machine family. Useful, but **never more impactful than a Combat Mastery trinket** (doc 03a).
 
 ### Ley nodes (from Hesper)
 - Fixed spots across the world map that **yield Primes** (doc 14; e.g. Secret Woods → Terra, Mountain lake → Aqua, beach → Sal, desert → Ignis; later the Volcano → Ignis and Terra and Ginger Island's jungle → Terra and Aether), revealed by Hesper, the Wizard or by assaying (doc 14 §2, §5). Rows live in doc 13's `LeyNodes` asset.

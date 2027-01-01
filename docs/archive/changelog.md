@@ -2,10 +2,11 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
-## 2026-12-31 · The Bench redesign (D26 to D31)
+## 2026-12-31 · The Bench redesign (D26 to D35)
 
 - Docs 01, 02, 03a, 04, 05, 07, 09, 11, 12, 13, 14, 15, 16, 17 and 18 rewritten around the Alchemy Bench: discovery on its canvas, blocks, drawn processes and tasks, Automate required. Directional chaining, recipe memory and pinning, and locked outputs are gone from the design.
 - 2027-01-01: the Ritual Altar works outside the Bench's block (D31; docs 07, 13 §7, 16 §3).
+- 2027-01-01: products take an Element plus a base; the Bench gets Transmute, Infuse and Processes tabs; vials are learned with their Element and other product recipes from vanilla's recipe sources; 1.0 infuses vials only (D32 to D35; docs 01, 03a, 03b, 04, 05, 07, 08a, 09, 11, 12, 13, 14, 15, 16). The Element Elixir is now Balsamum. Status marks 15 §1–§2a and §4 Differs; the plan closes Q43 and adds Q45, S22 and ID44.
 - Status marks the redesigned sections Differs or Not started; the plan gains PL23 (build it) and Q42 to Q44, and loses PL2, Q8, Q11, ID11, ID12, ID22 and ID35.
 
 ## 2026-12-30 · Weekly docs audit

@@ -18,7 +18,7 @@ When and how each part of ValleyOpus opens up: every apparatus, tool, Bench upgr
 #### What the player sees
 - **The bundle board** shows each room's bundles with vanilla items as icons and Elements as **silhouettes with a one-line hint** until discovered. Asking for an Element counts as an `Existence` hint (doc 07): a bundle never asks for something the player can't find out how to make.
 - **Restoration scenes** are short (clock frozen, skippable after the first view) and end on a hold-up of what was unlocked, or a letter the next morning.
-- **New crafting recipes** appear in the vanilla crafting menu with a "learned" notice, as vanilla skill recipes do. Robin's menu gains each Lab tier when it unlocks.
+- **New crafting and cooking recipes** appear in the crafting menu and the kitchen with a "learned" notice, as vanilla recipes do. Robin's menu gains each Lab tier when it unlocks.
 - **The codex has an Unlocks page** listing every unlock as a silhouette with its source ("Restore the Cistern", "Hesper, 2 hearts", "Repair the Quarry bridge"), so the path forward is always readable in-game.
 - **Failure state:** none. An unlock never expires or closes again; missing a weekday or a storm only waits for the next one.
 
@@ -42,9 +42,9 @@ An **unlock** is one farm-wide flag plus the things it grants. Kinds:
 
 **Curio** (term): a collectible keepsake with **no gameplay effect**, placed as Furniture or kept on a shelf, whose value is story and display, like vanilla's Prize Machine trophies. Each Sorenson curio is a piece of her Joja past (an early "synthetic essence" vial, a redacted lab notebook) with a line of lore on hover. A curio is not a hint item: Finch's weekly **curiosity** (doc 07) is a different thing, a stock item whose flavour text hints at a recipe.
 
-**Recipes are never unlocked.** A recipe becomes *reachable* when (a) an apparatus kind that runs it is unlocked (and, to be discovered, built into a Bench's block), (b) its inputs can be obtained and (c) its Required conditions can be met; it becomes *known* only through discovery (doc 07), and *automatable* only through `recipe:` (doc 12 §10). The one exception is story order: Tier 3 recipes carry a `RequiresUnlock` of **the Great Work**, so the capstones can't be stumbled on before the story reaches them. No other recipe carries an unlock requirement.
+**Element recipes are never unlocked.** An Element recipe or ritual becomes *reachable* when (a) an apparatus kind that runs it is unlocked (and, to be discovered, built into a Bench's block), (b) its inputs can be obtained and (c) its Required conditions can be met; it becomes *known* only through discovery (doc 07), and *automatable* only through `recipe:` (doc 12 §10). The one exception is story order: Tier 3 recipes carry a `RequiresUnlock` of **the Great Work**, so the capstones can't be stumbled on before the story reaches them. No other recipe carries an unlock requirement.
 
-**Crafting recipes for products** (trinkets, rings, décor, the alternate Bomb and Rain Totem recipes; doc 12 §9 `Craft`) are learned when their **defining substance is discovered** (its `item:` key): discovering Pulvis Pyrius teaches the Bomb and Mega Bomb recipes, discovering Smaltum teaches the glazed décor set. Apparatus and tool recipes are the only crafting recipes that come from unlocks.
+**Product recipes** are learned two ways (doc 07). A **vial** (doc 15 §2a) is known as soon as its Element's `item:` key is set. Every other recipe with an ingredient that isn't an Element, whether in the kitchen, the crafting menu or a machine (trinkets, rings, décor, the alternate Bomb and Rain Totem recipes, fertilizers, gifts, animal infusions, the Furnace's Electrum), comes from one of **vanilla's recipe sources**: an Alchemy skill level (doc 05), a letter, a villager's friendship, a shop such as Finch's, or a story or workshop unlock (below). Apparatus and tool recipes come from unlocks, and the Alchemy Bench's own recipe also teaches the Empty Vial. Undecided: which source teaches each recipe, see [Q45](../plan.md#q45).
 
 #### 2 · The workshop's rooms
 Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal order, plus the sealed Great Work chamber. Each room's motif is the operation the matching season introduces; it doesn't mean the operation was unavailable before (the Alembic dissolves from day one).
@@ -95,7 +95,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | II | same | Library | *First Fires*: Calx ×10 at silver (an Athanor with a flower Bonus), Magma ×5, Vitrum (the first Tier 2) | *Curios*: any 3 different artifacts, one of them donated (Gunther) | *Bindings*: Fiber ×50, Clay ×10, any 2 different Spring flowers |
 | III | one-third mod products (Tier 1 and 2, automatable) | Sanctum | *Unions*: Vitrum ×20 (volume: a small automated line or a patient week), Vigor (Aether), any 3 different Tier 2 at silver | *Offerings*: Honey ×5 (bee houses), any 3 different flowers, a gold-quality crop | *Summer Light*: Sunflower, Melon, Solar Essence ×5 |
 | III | same | Undercroft | *Rot and Return*: Caput Mortuum ×50, Miasma ×10, Bitumen ×10 (volume with no Aether, since this room can open before the Sanctum's ley node) | *Night Harvest*: Purple Mushroom (Mines 81+), Void Essence ×5, Bat Wing ×10 | *Dark Things*: any 3 different monster loot |
-| IV | two-thirds mod products, some at a quality stage | Observatory | *Star Chart*: any 2 of Luna, Sol and Spiritus, ×3 each (an Aether supply: the Sanctum's ley node, or Void and Solar Essence decomposed) | *Clear Spirits*: Aqua Vitae ×5, Elixir at gold (arcane quality), any Wine or Mead | *Winter Sky*: any 4 different Winter forage |
+| IV | two-thirds mod products, some at a quality stage | Observatory | *Star Chart*: any 2 of Luna, Sol and Spiritus, ×3 each (an Aether supply: the Sanctum's ley node, or Void and Solar Essence decomposed) | *Clear Spirits*: Aqua Vitae ×5, Balsamum at gold (arcane quality), any Wine or Mead | *Winter Sky*: any 4 different Winter forage |
 | IV | same | Crystal Vault | *Fixed Salts*: Sal Fixum ×10, Mercurius Fixus at silver, Gelum ×5 | *Gems*: Diamond, Emerald, Vitreus ×10 | *Metals of the Week*: 2 of 3: Argentum or Stannum or Plumbum, Gold Bar ×5, Iron Bar ×10 |
 | ★ | mostly mod products at a stage | Great Work Chamber | *Nigredo*: each dark twin ×3 · *Albedo*: any 5 different Tier 2 at silver · *Citrinitas*: any 3 different Tier 2 at gold · *Rubedo*: one Tier 2 at iridium (altar) | | |
 
@@ -155,7 +155,7 @@ The sweep checks that the Aether a diligent player can collect by each season co
 |---|---|---|---|
 | **Spring** | Bench (2), Athanor, Alembic, Retort, Hermetic Vessel, Calcinator; Lab T1 | the Tier 1 grid (Aether cells only rarely); first Tier 2 by hand (Vitrum, Terra Viva, Vigor) | Sal Volatile, Ros Maialis, Caput Mortuum fertilizer, Calx; first gifts by hand |
 | **Summer** | Process Vat, Press, Boiler, Lightning Coil; Bench (3); Ley Tap | Tier 1 automated; most Tier 2 without Aether; Pulvis Pyrius; Electrum (Furnace) | bombs, Terra Viva fertilizer, Sorenson's contracts, Mors weed control |
-| **Fall** | Ritual Altar, Gloam Lantern; Lab T2; Quarry Crucible (if the bridge is repaired) | bright substances, dark twins, Rebis, planetary metals, Panacea, animal infusions | Elixir, Panacea, Venenum coatings, the first trinkets and the Planetary Band, infusions |
+| **Fall** | Ritual Altar, Gloam Lantern; Lab T2; Quarry Crucible (if the bridge is repaired) | bright substances, dark twins, Rebis, planetary metals, Panacea, animal infusions | Balsamum, Panacea and Venenum vials, the first trinkets and the Planetary Band, infusions |
 | **Winter** | Circle Sigil; Pelican (if the bus is repaired) | ritual batches, stage advances to gold, Gelum, Quinta Essentia, Mercurius Philosophorum | gold-quality products, the strong-tier effects, the secret recipe's first hints |
 | **Year 2** | Lab T3, Familiars | Tier 3 (Prima Materia, Alkahest, Azoth, Lapis Philosophorum), Perpetuum Mobile, the farm's secret | capstones, the Great Work's ending (doc 02's finished state) |
 
@@ -192,7 +192,7 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 | `WorkshopRooms` | CP data | `Id`, `Tier`, `Motif` (operation), `Host`, `Opens` {`AnyOf` or `AllOf` room IDs}, `Bundles` [bundle IDs], `Unlocks` [unlock IDs], `RestoreEvent`, `MapArea` |
 | `WorkshopBundles` | CP data | `Id`, `Room`, `Slots` [doc 12 ingredient specs: item, tag or category, `Count`, `MinQuality`], `Required` (N of M), `Reward` {item, count}, `NameKey`, `HintKeys` (shown for undiscovered Elements) |
 | Recipe field | CP data (doc 12 `Recipes`) | `RequiresUnlock` (optional; only Tier 3 uses it) |
-| Craft-recipe learning | CP data (doc 12 `Craft` recipes) | `LearnedBy` {`Item` (an `item:` key) or `Unlock` (an unlock ID)} |
+| Recipe learning | CP data (doc 12 `Craft` and `Cook` recipes, and machine recipes with an input that isn't an Element) | `LearnedBy` {`Level` (an Alchemy level), `Mail` (a mail flag), `Friendship` (an NPC and hearts), `Shop` (a shop entry) or `Unlock` (an unlock ID)}; `Fill` recipes need none (doc 15 §2a) |
 | Farm unlock state | C# state, host save data | unlocked IDs with day and player; bundle slot progress; rooms restored; mirrored as mail flags `CharlesDR.ValleyOpus_Unlock_<Id>` on every player |
 
 **Derived, never stored:** recipe reachability per season (from apparatus unlocks, input sources and conditions), the codex Unlocks page, and the sweep's pace report.
