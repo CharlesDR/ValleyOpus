@@ -8,6 +8,7 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2027-01-01** · The tool was ChatGPT (Charles, project chat). OpenAI's terms of use (effective 2026-01-01) assign the output to the user and forbid presenting it as human-made, so the icons may ship with a credit line that says they are AI-generated. Closes Q48.
 - **2027-01-01** · The Element icon sheet was made by Charles with an AI image tool (Charles, card). Narrows Q48 to the tool and its terms.
 - **2027-01-01** · **D46** · Element icons come in the four styles of Charles's icon sheet, swappable in the mod settings (Charles, thread message). Claude's calls: the original vials stay as a fifth choice and as the fallback for an icon a style lacks; the default is the Stardew-inspired style; the option lives on the content pack's GMCM page. Adds to the 2026-10-18 placeholder-art rule.
 - **2027-01-01** · **D45** · A machine that a Vapor and a Fulgur source could both reach takes the nearer source's power, ties broken by tile position, so there is no *Crossed* state (Charles, card). Answers Q47; replaces the crossed-power rule from doc 13 §1a.
