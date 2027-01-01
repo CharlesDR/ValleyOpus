@@ -1,7 +1,9 @@
 using StardewModdingAPI;
 using StardewValley;
 using StardewValley.Buildings;
+using StardewValley.Inventories;
 using StardewValley.Objects;
+using ValleyOpus.Engine.Machines;
 using ValleyOpus.Framework;
 using ValleyOpus.Machines;
 using SObject = StardewValley.Object;

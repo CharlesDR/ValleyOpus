@@ -1,6 +1,7 @@
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Internal;
 using StardewValley.Inventories;
 using ValleyOpus.Engine.Codex;
 using ValleyOpus.Engine.Machines;
