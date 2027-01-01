@@ -43,9 +43,12 @@ Done when: the scripts in the build are his. Blocks: nothing in code.
 
 **Not ordered:**
 
+<a id="pl24"></a>**PL24 · Vials by container** (doc 15 §2a, doc 15a). The container sets the form and the Element the bonus: potions that stack with everything, elixirs in their own slot, coatings on melee weapons for 6 in-game hours (doc 09 patches 11 and 12); then doc 15a's 103 vials for Tiers 1 and 2, with their effect rows and handlers, and Alembic "Fill vials" per form. B3 (0.1.0) still ships the one-form rule. Suggested split: the rules and the Spring Elements' vials join the next build, the rest of doc 15a joins the build that ships each Element.
+Done when: Status shows doc 15 §2a and doc 15a as Built for the Elements in a build, the validator checks every vial row, and the sweep reports each coating and elixir against the combat cap. Blocks: nothing else.
+
 <a id="pl12"></a>**PL12 · Content pass** (docs 19 and 20). Player-facing text names quality the vanilla way (doc 16 §2).
 - The six profession signature recipes, each with inputs and adjacency that overlap no existing recipe, and the odd-level conveniences at levels 1, 3, 7 and 9 (doc 05).
-- Effect and infusion carriers: which item carries each Prime's bonus, and recipes for the new items (Midas Draught, Hourglass, the worn and placed items, Brimstone Egg, Golden Fleece); Giant's Catalyst and Divining Rod rows; gift tastes for the gift products (doc 15).
+- Effect and infusion carriers: the Primes' and Tier 3 Elements' vials (doc 15a covers Tiers 1 and 2), which item carries Kindled (Ignis's self-pair is power, so it has no vials), and recipes for the new items (Midas Draught, Hourglass, the worn and placed items, Brimstone Egg, Golden Fleece); Giant's Catalyst and Divining Rod rows; gift tastes for the gift products (doc 15).
 - Capstone effects for Perpetuum Mobile, Lapis Philosophorum and the other Tier 3 items (doc 19, after Q18).
 - Hint wording and counts per recipe (doc 20, from doc 07).
 - Bundle contents, rewards and NPC arrival scenes, and the contract-reward list (doc 20, from doc 14).
@@ -191,9 +194,9 @@ Recommendation: (a), the adversarial review's overview. Settles it: Charles (on 
 Options: (a) the player picks the target and the cost scales with distance (doc 16 §10's panel); (b) one is drawn at random at a flat price (what the sos.3 build does).
 Recommendation: (a). Settles it: Charles (on a card). Blocks: divination pricing and hint content. Marked in: doc 07 Hints, doc 16 §10.
 
-<a id="q4"></a>**Q4 · Drinks and Coffee.**
-Options: (a) drinks share vanilla's one drink buff, so a new drink replaces Coffee (doc 15 §2 as written); (b) each drink has its own buff and stacks with Coffee (what sos.3 does).
-Recommendation: (b), since Fixative and Volatile only work stacked. Settles it: Charles (on a card). Blocks: consumable rows. Marked in: doc 15 §2.
+<a id="q4"></a>**Q4 · Kitchen drinks and Coffee.** Vials are settled (doc 15 §2a: elixirs have their own slot, potions stack); this is only about drinks made at the kitchen.
+Options: (a) kitchen drinks share vanilla's one drink buff, so a new drink replaces Coffee (doc 15 §2 as written); (b) each drink has its own buff and stacks with Coffee (what sos.3 does).
+Recommendation: (a) now, since Fixative and Volatile moved to vials and no longer need drinks to stack. Settles it: Charles (on a card). Blocks: consumable rows. Marked in: doc 15 §2.
 
 <a id="q5"></a>**Q5 · Early alchemy earning below the raw crop.** Base Tier 1 earns about 0.96× shipping the raw crop, and about 1.2× with the flower Bonus.
 Options: (a) allowed, since money isn't the early hook (doc 06 Targets); (b) raise early markups to at least 1×.

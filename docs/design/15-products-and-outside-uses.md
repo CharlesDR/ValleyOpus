@@ -10,10 +10,10 @@ What leaves the mod. Every alchemical item either feeds another recipe or does s
 ### Player-facing spec
 - **Six exits.** A product is eaten or drunk, spread on tilled soil, used in combat, sold, given, or used as a material in a vanilla system (a dye, a fuel, an alternate crafting recipe). The tooltip and codex entry show a **Uses** line for each ("Drink: Speed +1, 4 min" · "Dye: strong blue" · "Sold at Agnes's"), so the player never has to guess why an item exists.
 - **Elements plus a base.** Every product is made from at least one Element, which decides what it does, and at least one material that isn't an Element, which decides what kind of thing it is (§1). Vials are made on the Bench's Infuse tab, food and drinks at the kitchen, gear in the crafting menu, and the rest by machines or by hand at an apparatus.
-- **Familiar handling.** Every exit uses a vanilla verb: eat from the toolbar, place fertilizer on hoed dirt, ship in the bin, give with the gift button, drop into a dye pot. The one new verb is **Apply** (right-click a non-edible product to apply its effect, used by coatings), which shows the same prompt as eating.
+- **Familiar handling.** Every exit uses a vanilla verb: eat from the toolbar, place fertilizer on hoed dirt, ship in the bin, give with the gift button, drop into a dye pot. The one new verb is **Apply**: a coating goes onto a melee weapon the way bait goes onto a rod, by dropping it on the weapon in the inventory.
 - **Buffs look vanilla.** Alchemical effects appear in the buff bar with an icon, a timer and a tooltip, including the three custom ones.
 - **Where products go.** The Reagent Satchel auto-collects **reagents** (Primes and inputs). Finished products whose main use is outside the mod (food, fertilizer, combat, gifts) go to the main inventory, where the player uses them; the player can still put them in the Satchel by hand (doc 03b).
-- **Failure state:** none new. A product can't be used wrongly; fertilizer follows vanilla's one-per-tile rule, and an Apply item says why it can't be applied (no weapon equipped).
+- **Failure state:** none new. A product can't be used wrongly; fertilizer follows vanilla's one-per-tile rule, and a coating dropped on anything but a melee weapon says so and stays put.
 
 ### Rules & systems
 
@@ -23,7 +23,7 @@ A **product** is an item made from at least one Element, its **active ingredient
 | Use | What it does | Vanilla plumbing |
 |---|---|---|
 | **Edible** | restores energy and health, applies effects | `Data/Objects` `Edibility`, `IsDrink`, `Buffs` |
-| **Apply** | applies effects without eating (coatings) | our use action, same buff path |
+| **Apply** | puts an on-hit effect on a melee weapon for a time (coatings, §2a) | our inventory attach action; state in the weapon's `modData` |
 | **Fertilizer** | quality, speed and water-retention boosts on one tile | vanilla fertilizer placement; our fertilizer handler (§4) |
 | **Field treatment** | acts on an area of the world (clears weeds) | our use action |
 | **Equip** | passive effects while worn (trinket or ring) | `Data/Trinkets` / ring hooks (§5) |
@@ -52,20 +52,24 @@ Every product has **Sell**. "Sellable compound" is the primary family of a produ
 #### 2 · Consumables
 - **Benchmarks** (Charles's baselines, above). Early and mid game: energy, health and buffs per item are compared with vanilla foods at the same stage (early: Salad, Field Snack; mid: Seafoam Pudding-class buff foods). Late game: the ceiling is SVE's top consumables (its late-game foods and drinks, listed in the sweep), not vanilla's Triple Shot Espresso or Squid Ink Ravioli. An alchemical consumable may match the benchmark of its tier on one axis, never beat the best item of its tier on all of them.
 - **Effects** come from the effect registry (§3), so a product names effect IDs, not buff fields.
-- **Stacking** follows vanilla: one food buff and one drink buff at a time; a new one of the same kind replaces the old. Custom effects ride on those same buffs (§3), so they follow the same rule.
+- **Stacking** follows vanilla for kitchen food and drinks: one food buff and one drink buff at a time; a new one of the same kind replaces the old. Custom effects ride on those same buffs (§3), so they follow the same rule. Vials have their own rules (§2a): elixirs have a slot of their own, potions stack with everything, and coatings sit on the weapon.
 - **Drinks over food:** there are more drinks than foods, and every food carries at least one custom effect.
 - **Automatable** unless marked ✋: consumables are ordinary production goods, and Sorenson's contracts may ask for them.
 
 Undecided: whether drinks share vanilla's one drink buff with Coffee or stack as separate buffs, see [Q4](../plan.md#q4).
 
 #### 2a · Vials
-- **One Element and one empty container make a vial.** Every Element with a drink or Apply effect has exactly one **vial form**, so the Element decides which of three it makes: an **elixir** restores at once (Sal Volatile, Vigor, Balsamum), a **potion** gives a timed effect (Motus, Sol, Panacea and most others), and a **coating** goes on the weapon through Apply for a timed combat buff (Venenum). Each form has its own container: an elixir fills an **Empty Elixir Flask**, a potion an **Empty Potion Vial**, a coating an **Empty Coating Ampule**. Where §3 says an effect is drunk from an Element, the drink is that Element's vial, or a kitchen drink made with it.
-- **Learned with the Element.** A vial needs no discovery of its own: it is known once its Element's `item:` key is set (doc 12 §10).
+- **One Element and one empty container make a vial. The container sets the kind of effect, the Element sets the exact bonus, and the Element's tier sets roughly how strong it is.** So one Element can make up to three vials, one per container, each with its own bonus: an **Empty Potion Vial** makes a potion, an **Empty Elixir Flask** an elixir, an **Empty Coating Ampule** a coating. Which Elements fill which containers, and with what, is the catalogue in [doc 15a](15a-infusion-catalogue.md); a form an Element lacks shows "No effect". Where §3 says an effect is drunk from an Element, the drink is that Element's vial, or a kitchen drink made with it.
+- **Potions** are instant (a restore, a burst, a cleanse) or last at most 30 seconds. They **stack with everything**: food, drinks, the elixir, coatings and other potions. Each potion is its own buff, so drinking the same one again restarts its timer instead of adding a second.
+- **Elixirs** are long buffs (placeholder: 8 in-game hours at Tier 1, 12 at Tier 2) in **their own slot**, separate from vanilla's food and drink buffs, so an elixir never replaces a meal or a coffee. **One elixir at a time:** drinking another replaces it.
+- **Coatings** go on a melee weapon, not on the player: drop the coating on the weapon in the inventory, the way bait goes on a rod. A coating lasts **6 in-game hours**, or until the day ends, and works whenever that weapon hits, whoever holds it. **One coating per weapon:** a new one asks before it replaces the old. A coating **stacks with the weapon's enchantments** (innate, Forge and Prismatic) and never changes them: its effect is added on its own hit hook, and the weapon's tooltip shows the coating and its time left under the enchantments. Slingshots take no coatings.
+- **Power Elements make no vials.** Vapor, Fulgur and Flamma Viva exist only as power (doc 03b rule 3).
+- **Learned with the Element.** A vial needs no discovery of its own: every form an Element has is known once its Element's `item:` key is set (doc 12 §10).
 - **Made** on the Bench's Infuse tab, which shows the result and its cost before anything is used (doc 16 §3a), or in bulk by an Alembic given "Fill vials" as a task (doc 13 §2), which makes exactly what the preview shows. Vials are consumables, so they are automatable, and contracts and bundles may ask for them.
 - **Quality:** the Element's quality sets the vial's.
-- **Names:** a vial takes its Element's name and its form (Motus Potion, Vigor Elixir, Venenum Coating), unless §3 names it (the Midas Draught, the Hourglass of Mercury).
-- **Vials and kitchen drinks.** A vial holds one Element's effect and nothing else. A kitchen drink mixes an Element into a real drink, so it also restores energy and health like food and usually lasts longer or adds a second effect. Both are drinks for vanilla's one-drink-buff rule (Q4).
-- **The three containers** are crafting-menu materials (placeholder: 1 Refined Quartz makes 5 of any one), all learned with the Alchemy Bench's own recipe. Drinking or applying a vial uses it up.
+- **Names:** a vial takes its Element's name and its form (Motus Potion, Motus Elixir, Venenum Coating), unless §3 or doc 15a names it (the Midas Draught, the Hourglass of Mercury).
+- **Vials and kitchen drinks.** A vial holds one Element's effect and nothing else. A kitchen drink mixes an Element into a real drink, so it also restores energy and health like food and usually lasts longer or adds a second effect. Kitchen drinks use vanilla's drink buff (Q4); vials don't.
+- **The three containers** are crafting-menu materials (placeholder: 1 Refined Quartz makes 5 of any one), all learned with the Alchemy Bench's own recipe. Drinking a vial or applying a coating uses it up.
 - **Icons:** each vial form has its own shape: a round flask for an elixir, a tall bottle for a potion, a slim sealed ampule for a coating. Each empty container has its form's shape.
 
 #### 3 · The effect system (P2)
@@ -78,9 +82,9 @@ One registry, used by consumables, Apply items, trinkets, rings and any pack:
 **The first three custom effects** (kept, alongside the catalogue in §3a):
 | Effect | Does | Carried by | Why custom |
 |---|---|---|---|
-| **Second Wind** | while active, the next time health hits zero the player stays up at low health instead of passing out; the buff ends and leaves a vanilla Weakness debuff for the rest of the day | Cinis Phoenicis (Apply) | vanilla has no death softening; the Weakness debuff is the tradeoff doc 03a asks for |
+| **Second Wind** | while active, the next time health hits zero the player stays up at low health instead of passing out; the buff ends and leaves a vanilla Weakness debuff for the rest of the day | Cinis Phoenicis (its elixir) | vanilla has no death softening; the Weakness debuff is the tradeoff doc 03a asks for |
 | **Cleanse** | removes active debuffs (Slimed, Jinxed, Darkness, Nauseous, Weakness, Tipsy and pack-added ones) and grants a short vanilla Immunity bonus | Panacea | vanilla can resist debuffs but can't remove them |
-| **Glow** | a light circle around the player, like a Glow Ring, for the duration | Sol (drink), the Smouldering Censer (passive) | vanilla light comes only from rings and placed objects |
+| **Glow** | a light circle around the player, like a Glow Ring, for the duration | Sol (its elixir), the Smouldering Censer (passive) | vanilla light comes only from rings and placed objects |
 
 Everything else uses vanilla stats: Speed, Defense, Attack, Immunity, MaxStamina, MagneticRadius, the skill levels, Luck, and the 1.6 multipliers (attack, crit chance, crit power, weapon speed, knockback).
 
@@ -92,8 +96,8 @@ Everything else uses vanilla stats: Speed, Defense, Attack, Immunity, MaxStamina
 **Effects carried by consumables**
 | Effect | Carrier | Weak tier | Strong tier adds | Feas. |
 |---|---|---|---|---|
-| **Fixative** | drink from Sal Fixum; strong from Mercurius Fixus | pauses food and drink buff timers for 2 min | 8 min, and debuff timers run twice as fast | L |
-| **Volatile** | drink from Mercurius Currens | active buffs' stats ×1.5, remaining time halved | ×2, and time only drops by a third | L |
+| **Fixative** | Sal Fixum's elixir; strong from Mercurius Fixus's | food and drink buff timers run at half speed | they stop entirely, and debuff timers run twice as fast | L |
+| **Volatile** | Mercurius Currens's potion | active buffs' stats ×1.5, remaining time halved | ×2, and time only drops by a third | L |
 | **Lunar Dream** | food or drink from Luna, taken before bed | a vague codex hint toward one undiscovered recipe | a precise hint naming one input, and sleep restores 10% more energy | L (doc 07's hint pool, never a repeat) |
 | **Undine's Gift** (Aqua) | drink from Ros Maialis | 50% chance each watering uses no water | no water used, and each swing waters one extra tile | L |
 | **Midas Draught** | drink, mid-late game (Metallum line) | 5% chance mined ore comes out one metal higher | 12%, and gold can become iridium at a lower chance | L |
@@ -106,7 +110,7 @@ Everything else uses vanilla stats: Speed, Defense, Attack, Immunity, MaxStamina
 | **Second Wind** | Cinis Phoenicis | as §3 | survive at higher health, with no Weakness | L |
 | **Cleanse** | Panacea | as §3 | also immune to new debuffs for a while | L |
 
-**One bonus per Prime** (each Prime's signature effect; carriers are the Prime's bottled self-pair or a drink from it, set in the content pass)
+**One bonus per Prime** (each Prime's signature effect; its weak tier is the elixir or potion of the Prime's self-pair, doc 15a, except Ignis's, whose self-pair Flamma Viva is power: its carrier is set in the content pass)
 | Prime | Effect | Weak tier | Strong tier adds |
 |---|---|---|---|
 | Ignis | **Kindled** | your hits set monsters burning on 20% of hits | every hit, and no lava or burn damage |
@@ -164,11 +168,11 @@ Undecided: what Living Humus adds on sprinkled tiles, where water retention does
 #### 5 · Combat preparations, trinkets and rings
 - **The cap.** Each item is benchmarked against the **Combat Mastery trinkets** (Basilisk Paw, Fairy Box, Frog Egg, Golden Spur, Ice Rod, Magic Hair Gel, Magic Quiver, Parrot Egg). Early and mid-game items are also held to vanilla equipment of their stage (rings, the Mines' weapons' buffs). At the top end, SVE's late equipment and consumables set the ceiling; where SVE's ceiling sits above the trinkets, the trinket cap still holds until Charles says otherwise. A passive item is held to the weakest-to-middle of the trinket set; a consumable's whole-day impact (effect × uptime, counting its cost) may not exceed wearing one trinket all day. The sweep reports both (doc 06).
 - **Explosives through vanilla bombs.** Pulvis Pyrius is a **Material**: alternate crafting recipes turn it into vanilla **Bombs** and **Mega Bombs**, more per craft than the vanilla recipe; the discount is justified by Pulvis Pyrius being a three-input compound made from other Elements (Decisions locked: alternate recipes). No custom explosive in 1.0, because vanilla bomb behaviour is hard-coded by item ID and a custom one needs its own C#. Custom-effect bombs (Miasma smoke, frost) are `[2.0]`.
-- **Coatings (Venenum's vial, §2a).** An **Apply** item: a timed buff on vanilla stats (attack and crit-chance multipliers). It is a buff, not a weapon enchantment, so it ends with its timer and works with any weapon.
-- **Phoenix Ash (Cinis Phoenicis's vial, a potion).** Drunk for Second Wind (§3). Benchmarked against Fairy Box-class sustain.
+- **Coatings** (§2a; the list is doc 15a). An on-hit effect on one melee weapon for 6 in-game hours, one per weapon, stacking with its enchantments without changing them.
+- **Phoenix Ash (Cinis Phoenicis's elixir).** Drunk for Second Wind (§3); the elixir ends when it saves you. Benchmarked against Fairy Box-class sustain.
 - **Trinkets:** the **Vial Pendant**, the **Smouldering Censer** and the **Rebis Amulet** (§3a), each in a weak and a strong version (the strong one is made by upgrading the weak one at the altar). Crafted, never dropped (doc 03b rule 1 doesn't apply). They use one C# trinket class that applies the trinket's effect rows while equipped, so a new trinket is a data row plus art.
 - **Rings:** the **Planetary Band**, the **Ring of the Seven** and the **Ouroboros Ring** (§3a), through the ring equip and unequip hooks.
-- The Balsamum and Vigor elixirs (health, energy) are combat-useful but sit in the vial family.
+- The Balsamum and Vigor potions (health, energy) and the other vials are combat-useful but sit in the vial family, and the sweep counts them against the cap like any consumable.
 
 Undecided: how the weak-tier trinkets are worn before vanilla's trinket slot opens with Combat Mastery, see [Q6](../plan.md#q6).
 
@@ -258,7 +262,7 @@ Working counts for 1.0 (Undecided: the names and numbers, see [Q36](../plan.md#q
 **Products by family**
 | Family | Products |
 |---|---|
-| **Vial** (§2a) | elixirs: Sal Volatile (quick small energy), Vigor (large energy), Balsamum (health, then Vitality); potions: Motus (Speed +1), Sol (Glow), Panacea (Cleanse), Sal Fixum and Mercurius Fixus (Fixative), Mercurius Currens (Volatile), Luna (Lunar Dream), Ros Maialis (Undine's Gift), Sal Marinum (Savour), Aqua Vitae (Good Cheer), Cinis Phoenicis (Second Wind), the Midas Draught, the Hourglass of Mercury; coating: Venenum |
+| **Vial** (§2a) | 103 vials from 48 Tier 1 and Tier 2 Elements: potions, elixirs and coatings, listed in doc 15a; the Primes' and Tier 3 vials come in the content pass |
 | **Consumable** (kitchen) | food and drinks made with an Element, more drinks than foods (§2); names in the content pass |
 | **Fertilizer** | Ash Fertilizer (Caput Mortuum + Sap: weak quality), Living Humus (Terra Viva + Moss: quality + retention); field treatment: Pulvis Mortis (Mors + Clay: weed clearing) |
 | **Combat and worn** | Pulvis Pyrius (→ vanilla bombs), Vial Pendant, Smouldering Censer and Rebis Amulet (weak and strong), Ouroboros Ring, Planetary Band, Ring of the Seven (✋, capstone) |
@@ -270,7 +274,7 @@ Working counts for 1.0 (Undecided: the names and numbers, see [Q36](../plan.md#q
 | **Placeable** | Radicula (✋, doc 03a): waters or nudges one small crop patch; never better than the sprinkler of its tier |
 | **Capstone** | Perpetuum Mobile, the four Tier 3 items: their outside effects belong to doc 19 |
 
-New items this doc adds to the census: the three empty containers (Elixir Flask, Potion Vial, Coating Ampule) and about 17 vials (one per Element with a drink or Apply effect), the kitchen's food and drinks, 3 fertilizer and field products, 3 gifts, 2–3 décor Furniture pieces, and the trinkets and rings doc 03b already counts. Effects: 3 custom, about 10 vanilla-stat rows.
+New items this doc adds to the census: the three empty containers (Elixir Flask, Potion Vial, Coating Ampule) and 103 vials (doc 15a), the kitchen's food and drinks, 3 fertilizer and field products, 3 gifts, 2–3 décor Furniture pieces, and the trinkets and rings doc 03b already counts. Effects: 3 custom, about 10 vanilla-stat rows.
 
 **No dead ends:** ten substances whose only other use is sale (Pneuma, Sulphur Vivum, Hydragenum, Mercurius Currens, Magma, Phlogiston, Vitreus, Vitriol, Aqua Regia, Tenebrae) each carry an animal infusion (§7a), and Mercurius Currens also carries Volatile. They stay sellable, and doc 03a's content pass may still give them recipe downstreams.
 
@@ -285,7 +289,7 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 | Asset | Kind | Key fields |
 |---|---|---|
 | `Products` | CP data | `ItemId` (key), `Family` (Vial / Consumable / Fertilizer / Combat / Sellable / Gift / AnimalInfusion / Reagent / pack-defined), `Uses` [typed records below], `Price` {`Mode` (Derived / Fixed), `Markup`, `Flat`, `Value`, `ReferenceRecipe`}, `CategoryRole` (Artisan / Reagent / MetalBar), `SoldAt` [Shipping, Finch, Agnes, pack-defined] (where it can be sold; the price is always the shipping price), `AutoCollect` (null = from `Family`: only Reagent goes to the Satchel), `GiftDefault` (Love / Like / Neutral / Dislike / Hate), `UsesKeys` (i18n for the Uses line) |
-| `Effects` | CP data | `Id`, `Kind` (VanillaStats / Custom), `Stats` {vanilla buff fields} or `Handler` + `Params`, `Tiers` {`Weak`, `Strong`, pack-defined: {`Strength`, `Augment` (bool or params)}}, `DaySchedule` (optional: weekday → effect ID, for Planetary Influence), `Duration` (minutes, or `Passive`), `Slot` (Food / Drink / Apply / Passive), `IconKey`, `NameKey`, `DescKey`, `CombatBenchmark` (a trinket ID, for the sweep) |
+| `Effects` | CP data | `Id`, `Kind` (VanillaStats / Custom), `Stats` {vanilla buff fields} or `Handler` + `Params`, `Tiers` {`Weak`, `Strong`, pack-defined: {`Strength`, `Augment` (bool or params)}}, `DaySchedule` (optional: weekday → effect ID, for Planetary Influence), `Duration` (minutes, or `Passive`), `Slot` (Food / Drink / Potion / Elixir / Coating / Passive), `IconKey`, `NameKey`, `DescKey`, `CombatBenchmark` (a trinket ID, for the sweep) |
 | `Data/Buffs` entries | CP data (generated from `Effects`) | one row per effect; custom ones carry `CustomFields` naming the handler |
 | `Data/Objects` entries | CP data (generated from `Products` + doc 12 `Substances`) | `Price`, `Category`, `Edibility`, `IsDrink`, `Buffs`, `ContextTags` (color and dye tags, `valleyopus_reagent` or `valleyopus_product`) |
 | `Data/Trinkets` / ring data | CP data | one row per trinket; `TrinketEffectClass` = our passive-effect class; effect IDs in `CustomFields` |
@@ -296,14 +300,16 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 | Effect handler registry | C# | handler ID → class; public API for C# mods |
 | Player effect state | C# state, none saved | derived each tick from the player's vanilla buffs |
 
-Typed use records in `Uses`: `AnimalInfusion` {`Animals`, `Effects` []}, `Edible` {`Energy`, `Health`, `IsDrink`, `Effects` []}, `Apply` {`Effects` [], `Requires` (e.g. a weapon)}, `Fertilizer` {`QualityLevel`, `QualityChance`, `SpeedBoost`, `WaterRetention`}, `FieldTreatment` {`Target` (Weeds / pack-defined), `Radius`}, `Equip` {`Slot` (Trinket / Ring), `Effects` []}, `Placeable` {`ObjectId`}, `Material` {`System` (Dye / Fuel / Crafting), `Ref`}, `Gift` {`Taste`}, `Quest` {`QuestKey`}.
+Typed use records in `Uses`: `AnimalInfusion` {`Animals`, `Effects` []}, `Edible` {`Energy`, `Health`, `IsDrink`, `Slot` (Food / Drink / Potion / Elixir), `Effects` []}, `Apply` {`Effects` [], `Requires` (MeleeWeapon), `Hours` (6)}, `Fertilizer` {`QualityLevel`, `QualityChance`, `SpeedBoost`, `WaterRetention`}, `FieldTreatment` {`Target` (Weeds / pack-defined), `Radius`}, `Equip` {`Slot` (Trinket / Ring), `Effects` []}, `Placeable` {`ObjectId`}, `Material` {`System` (Dye / Fuel / Crafting), `Ref`}, `Gift` {`Taste`}, `Quest` {`QuestKey`}.
 
 **Derived, never stored:** derived prices (recomputed on asset reload), the Uses line, value-add per chain and per tile-day (the sweep), and each combat item's benchmark ratio.
 
 ### Tech hooks
 - **Buffs:** each effect is a row: an ID, a kind, its stat changes or handler ID with parameters, a duration, an icon and its text keys. Vanilla-stat effects are `Data/Buffs` rows. A custom effect is also a `Data/Buffs` row, carrying a `CustomFields` entry that names its handler; our C# watches each player's active buffs and runs the handler while the buff is active. `Data/Buffs` and the `Buffs` field on `Data/Objects` carry every effect. C# reads active buffs each tick (cheap: a handful per player).
+- **Vial slots:** an elixir's buff always uses one shared buff ID (`CharlesDR.ValleyOpus_Elixir`), so vanilla's same-ID rule makes a new elixir replace the old one and leaves the `food` and `drink` buffs alone. Each potion uses its own buff ID, so potions stack with everything and a repeat restarts its timer.
+- **Coatings:** the coating's ID and its end time (in-game time, cleared at day end) live in the weapon's `modData`, so a coating travels with the weapon, syncs in multiplayer and is inert after an uninstall. Attaching uses doc 09 patch 12 (the vanilla bait-on-rod gesture, extended to melee weapons and our coatings); on-hit effects run from doc 09 patch 11, a postfix on monster damage that reads the weapon's coating and never touches its enchantments.
 - **Fertilizer:** 1.6 hard-codes fertilizer behaviour by item ID, so one Harmony postfix per fertilizer query (quality, speed, retention) returns our data for our IDs. Vanilla placement and one-per-tile rules stay. *Risk:* other fertilizer mods patch the same methods; test with the popular ones (doc 17).
-- **Apply and field-treatment actions:** one use-action handler for non-edible products.
+- **Field-treatment actions:** one use-action handler for non-edible products other than coatings.
 - **Kitchen and crafting menu reach the Satchel:** vanilla cooking and crafting look in the inventory and fridges, not in the Satchel; spike S22 checks that a postfix can offer the Satchel's Elements too (doc 09 §14).
 - **Trinkets:** one `TrinketEffect` subclass for all our trinkets. **Rings:** Harmony on equip and unequip, or a framework if doc 09 picks one.
 - **Dyes:** color and dye-strength context tags (exact tag names to verify against 1.6).

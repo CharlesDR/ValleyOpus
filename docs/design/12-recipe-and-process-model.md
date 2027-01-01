@@ -99,7 +99,7 @@ Each recipe has a **residue rule** with three amounts (count and chance): on suc
 #### 9 · Hand-made only, gifts and crafting
 - `HandMadeOnly` on a recipe: Automate can neither stage nor load it, nor collect its output, and no process can make it a task; only the player loads, crafts or triggers it. Codex counts only hand-made crafts for it (doc 07).
 - Recipes with operation `Craft` compile into vanilla crafting recipes and `Cook` into vanilla cooking recipes, so the crafting menu, the kitchen and Better Crafting see them. Both are learned from a recipe source (doc 14 §1), never at the Bench.
-- A `Fill` recipe is one Element and the empty container of its vial form (Elixir Flask, Potion Vial or Coating Ampule). It is known once its Element's `item:` key is set (doc 15 §2a), and runs by hand on the Bench's Infuse tab or as an Alembic task.
+- A `Fill` recipe is one Element and one empty container (Potion Vial, Elixir Flask or Coating Ampule) that doc 15a gives it a form for; an Element can have up to three. It is known once its Element's `item:` key is set (doc 15 §2a), and runs by hand on the Bench's Infuse tab or as an Alembic task.
 - **Products need a base.** A recipe whose output is a product takes at least one Element and at least one input that isn't an Element; the load-time validator disables any that doesn't (doc 15 §1).
 
 #### 10 · Discovery state

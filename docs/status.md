@@ -70,7 +70,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Products and economy (docs 06, 15)
 | Section | State |
 |---|---|
-| 15 §1, §2, §2a Families, consumables and vials | Partial (not verified in game): vials infused at the Bench from an Element and an Empty Elixir Flask or Potion Vial; no coatings, Alembic filling or kitchen recipes yet |
+| 15 §1, §2, §2a Families, consumables and vials; doc 15a | Differs (not verified in game): vials are infused at the Bench from an Element and an Empty Elixir Flask or Potion Vial, but each Element has one form (Sal Volatile and Vigor elixirs restore energy, the Ros Maialis potion gives Undine's Gift) where doc 15 §2a now lets the container set the form, with elixirs in their own slot; none of doc 15a's other vials, no coatings, Alembic filling or kitchen recipes yet ([PL24](plan.md#pl24)) |
 | 15 §3 The effect system | Partial: one custom buff handler (Undine's Gift, weak tier); S15 not run |
 | 15 §3a Tiered effects | Not started, beyond Undine's Gift |
 | 15 §4 Fertilizers | Built (not verified in game): Ash Fertilizer and Living Humus as Hermetic Vessel recipes; S15 not run |
