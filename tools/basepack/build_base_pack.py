@@ -392,16 +392,32 @@ def main():
         {"Action": "EditData", "Target": "Data/BigCraftables", "Entries": big},
         {"Action": "EditData", "Target": "Data/CraftingRecipes", "Entries": crafting},
     ]}, header)
+    import build_art
+    styles = build_art.ICON_STYLES + ["Original"]
+    # The "Element icon style" setting (doc 16 §15): Content Patcher shows it on the pack's config page, in GMCM.
+    i18n["config.ElementIconStyle.name"] = "Element icon style"
+    i18n["config.ElementIconStyle.description"] = "How Element icons look. Other items keep their icons. Best changed from the title screen."
+    for style, label in zip(styles, ["Stardew-inspired pixel", "Flat and minimal pixel", "Hand-drawn painterly pixel",
+                                     "Bold and expressive", "Original placeholder vials"]):
+        i18n["config.ElementIconStyle.values." + style] = label
     write_json(os.path.join(PACK, "i18n", "default.json"), i18n)
+    loads = [OrderedDict([("Action", "Load"), ("Target", TEXTURE),
+                          ("FromFile", "assets/objects.png" if style == "Original" else "assets/objects-" + style.lower() + ".png"),
+                          ("When", {"ElementIconStyle": style})]) for style in styles]
     write_json(os.path.join(PACK, "content.json"), OrderedDict([
         ("Format", "2.4.0"),
-        ("Changes", [
-            {"Action": "Load", "Target": "Mods/CharlesDR.ValleyOpus/Objects", "FromFile": "assets/objects.png"},
+        ("ConfigSchema", {"ElementIconStyle": OrderedDict([
+            ("AllowValues", ", ".join(styles)), ("Default", "Stardew")])}),
+        ("Changes", loads + [
             {"Action": "Include", "FromFile": "data/registries.json, data/items.json"},
         ])]), ["The base pack fills ValleyOpus's registries through the same door as every other pack (doc 09 §4a)."] + header)
 
-    import build_art
-    build_art.build(args.art_root, sprites, os.path.join(PACK, "assets", "objects.png"))
+    objects_png = os.path.join(PACK, "assets", "objects.png")
+    build_art.build(args.art_root, sprites, objects_png)
+    kept = build_art.build_styles(sprites, objects_png, os.path.dirname(objects_png))
+    for style, locals_ in kept.items():
+        if locals_:
+            print(f"{style} icons: no icon for {', '.join(locals_)}; those keep the placeholder.")
     print(f"Wrote {len(objects)} objects, {len(big)} big craftables, {len(registries['Recipes'])} recipes, {len(i18n)} strings.")
 
 

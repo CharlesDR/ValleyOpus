@@ -159,5 +159,12 @@
   "milestone.FirstTier1": "Your first Tier 1 substance!",
   "milestone.FirstTier2": "A Tier 2 compound: two substances made one.",
   "milestone.Kindled": "The Athanor is lit, and will stay lit.",
-  "milestone.Tier1Complete": "Every cell of the First Work is filled."
+  "milestone.Tier1Complete": "Every cell of the First Work is filled.",
+  "config.ElementIconStyle.name": "Element icon style",
+  "config.ElementIconStyle.description": "How Element icons look. Other items keep their icons. Best changed from the title screen.",
+  "config.ElementIconStyle.values.Stardew": "Stardew-inspired pixel",
+  "config.ElementIconStyle.values.Flat": "Flat and minimal pixel",
+  "config.ElementIconStyle.values.Painterly": "Hand-drawn painterly pixel",
+  "config.ElementIconStyle.values.Bold": "Bold and expressive",
+  "config.ElementIconStyle.values.Original": "Original placeholder vials"
 }

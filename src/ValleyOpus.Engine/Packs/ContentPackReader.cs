@@ -22,7 +22,8 @@ public sealed class PackReadResult
 /// A small reader for our Content Patcher packs, so CI validates the same rows the game loads (doc 09 §4d). It
 /// understands <c>EditData</c> with <c>Entries</c>, <c>Include</c>, and the two tokens base-pack rows may use,
 /// <c>{{ModId}}</c> and <c>{{i18n:…}}</c>. <c>When</c> is only understood for <c>HasMod</c>, which integration
-/// packs use; anything else is reported, never guessed.
+/// packs use; anything else is reported, never guessed. Asset patches (<c>Load</c>, <c>EditImage</c>, <c>EditMap</c>) aren't
+/// read, so their <c>When</c> may use the pack's own config.
 /// </summary>
 public static class ContentPackReader
 {
@@ -87,10 +88,14 @@ public static class ContentPackReader
             string where = $"{fileName} change #{index++}";
             if (node is not JsonObject change)
                 continue;
+            string action = change["Action"]?.GetValue<string>() ?? "";
+            // Asset patches may depend on the pack's own config (the Element icon style, doc 16 §15): the reader
+            // doesn't read them, so their When isn't checked. Registry rows stay unconditional (doc 09 §4d).
+            if (action is "Load" or "EditImage" or "EditMap")
+                continue;
             if (!WhenHolds(change, where, context))
                 continue;
 
-            string action = change["Action"]?.GetValue<string>() ?? "";
             switch (action)
             {
                 case "Include":

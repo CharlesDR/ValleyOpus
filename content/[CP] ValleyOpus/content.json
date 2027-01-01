@@ -3,11 +3,52 @@
 // Base-pack rows write the CharlesDR.ValleyOpus_ prefix literally (doc 12): {{ModId}} here is the CP pack's ID.
 {
   "Format": "2.4.0",
+  "ConfigSchema": {
+    "ElementIconStyle": {
+      "AllowValues": "Stardew, Flat, Painterly, Bold, Original",
+      "Default": "Stardew"
+    }
+  },
   "Changes": [
     {
       "Action": "Load",
       "Target": "Mods/CharlesDR.ValleyOpus/Objects",
-      "FromFile": "assets/objects.png"
+      "FromFile": "assets/objects-stardew.png",
+      "When": {
+        "ElementIconStyle": "Stardew"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/CharlesDR.ValleyOpus/Objects",
+      "FromFile": "assets/objects-flat.png",
+      "When": {
+        "ElementIconStyle": "Flat"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/CharlesDR.ValleyOpus/Objects",
+      "FromFile": "assets/objects-painterly.png",
+      "When": {
+        "ElementIconStyle": "Painterly"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/CharlesDR.ValleyOpus/Objects",
+      "FromFile": "assets/objects-bold.png",
+      "When": {
+        "ElementIconStyle": "Bold"
+      }
+    },
+    {
+      "Action": "Load",
+      "Target": "Mods/CharlesDR.ValleyOpus/Objects",
+      "FromFile": "assets/objects.png",
+      "When": {
+        "ElementIconStyle": "Original"
+      }
     },
     {
       "Action": "Include",
