@@ -5,13 +5,13 @@ Depends on: 01, 03, 03a, 03b, 04, 07 · Feeds: 03/03a (data shape, apparatus col
 ## Product
 
 ### Purpose
-One model for everything that turns items into other items: decomposition into Primes, combination at the Experiment Table, apparatus and ritual recipes, quality stages, conditions, residue, and the discovery state that gates automation. Every other system reads or writes it, so this doc fixes its **shape**; names, numbers and exact recipes stay content. It serves pillar 1 (mechanical and arcane routes are two kinds of recipe over the same data), pillar 2 (everything decomposes by context tag), pillar 4 (discovery is keyed per recipe, and automation only runs discovered ones), and the extensibility promise in doc 01 (content packs add Primes, substances and recipes as rows, never code).
+One model for everything that turns items into other items: decomposition into Primes, combination at the Alchemy Bench, apparatus and ritual recipes, quality stages, conditions, residue, and the discovery state that gates automation. Every other system reads or writes it, so this doc fixes its **shape**; names, numbers and exact recipes stay content. It serves pillar 1 (mechanical and arcane routes are two kinds of recipe over the same data), pillar 2 (everything decomposes by context tag), pillar 4 (discovery is keyed per recipe, and automation only runs discovered ones), and the extensibility promise in doc 01 (content packs add Primes, substances and recipes as rows, never code).
 
 ### Player-facing spec
 The model is invisible; the player meets it through four touchpoints:
 1. **Decomposing.** Any item goes into a decomposing apparatus and comes out as a few Prime items plus a little Caput Mortuum. The same item always gives the same profile; better apparatus or routes shift the yield and residue, not the profile.
-2. **Experimenting.** Two (later three) items or substances go on the Experiment Table. A defined combination plays the anticipation beat, reveals the result and records the recipe. An undefined one gives residue, a tiny bit of XP, and marks that combination "tried" so it's never repeated by accident (doc 07).
-3. **Running apparatus.** A discovered recipe runs on any apparatus that offers its operation, by hand, by directional chaining or by Automate. Conditions (weekday, weather, moon, darkness, neighbours, catalysts) either gate a recipe or improve its quality and yield. When conditions are wrong, a ritual altar says which ones are missing and what would help.
+2. **Experimenting.** At the Alchemy Bench the player combines two (later three) Elements they really hold, on the bare canvas or inside the zone of a piece of equipment in the Bench's block. A defined combination plays the discovery, gives the result and records the recipe. An undefined one gives residue, a tiny bit of XP, and marks that combination "tried" so it's never repeated by accident (doc 07).
+3. **Running apparatus.** A discovered recipe runs on any apparatus that offers its operation, loaded by hand or by Automate following a process drawn on the Bench (doc 13 §7). Conditions (weekday, weather, moon, darkness, neighbours, catalysts) either gate a recipe or improve its quality and yield. When conditions are wrong, a ritual altar says which ones are missing and what would help.
 4. **The codex.** Every recipe and every item has a codex entry. Silhouettes show what's still to find; "tried" marks show dead ends; twin routes show side by side (⚙︎ / ✦).
 
 **Failure state:** never a total loss. An undefined experiment gives residue. A ritual triggered under partly wrong conditions (where its recipe allows it) gives a lower stage plus extra residue. A machine never accepts inputs for a recipe it can't run, so automation can't waste materials.
@@ -23,9 +23,9 @@ The model is invisible; the player meets it through four touchpoints:
 |---|---|---|
 | **Prime** | one of the base essences (eight by default) | always (R4), held in the Satchel |
 | **Substance** | anything made from Primes or other substances: Tier 1–3, dark twins, metals, residue | depends on its **class** (doc 03b): Item, Power, Process state, or In-machine intermediate |
-| **Product** | an Item-class substance with outside uses (food, buffs, fertilizer, combat, sale, gifts) | yes; its uses are owned by doc 15, not here |
-| **Operation** | a kind of transformation: Calcination, Dissolution, Separation, Conjunction, Fermentation (incl. Putrefaction), Distillation, Coagulation, Combination (the Table), Ritual, Craft | no; a label recipes and apparatus share |
-| **Apparatus kind** | Engineered ⚙︎, Minor arcane ✦, Ritual altar ✦, Ritual circle ✦, Experiment Table, Vanilla machine, Specialist, Crafting | no; sets the default quality cap and automation class |
+| **Product** | an item made from at least one Element (its active ingredient) and at least one input that isn't an Element (its base), with outside uses: vials, food, fertilizer, gear, gifts (doc 15 §1) | yes; its uses are owned by doc 15, not here |
+| **Operation** | a kind of transformation: Calcination, Dissolution, Separation, Conjunction, Fermentation (incl. Putrefaction), Distillation, Coagulation, Combination (the Bench), Ritual, Craft, Cook, Fill | no; a label recipes and apparatus share |
+| **Apparatus kind** | Engineered ⚙︎, Minor arcane ✦, Ritual altar ✦, Ritual circle ✦, Alchemy Bench, Vanilla machine, Specialist, Crafting, Kitchen | no; sets the default quality cap and automation class |
 | **Recipe** | inputs + operation + kinds + conditions → output, with quality, residue and discovery rules | no |
 | **Condition** | a named, reusable test (GSQ, adjacency, location, catalyst, power) | no |
 
@@ -42,26 +42,29 @@ Decomposition is a single built-in rule rather than a recipe per item, because i
 7. **ValleyOpus items** decompose by a pinned override at a loss; Caput Mortuum refuses decomposition (doc 15 §6). Hand-made-only items and capstones refuse decomposition.
 
 #### 3 · Recipes
-A recipe is one row. Its inputs are a **multiset** of any length (only the Table limits how many it accepts, so four or more need no rework): order never matters, and each input is an **ingredient spec**:
+A recipe is one row. Its inputs are a **multiset** of any length (only the Bench limits how many it accepts, so four or more need no rework): order never matters, and each input is an **ingredient spec**:
 - an exact item ID (a Prime, a substance, or a vanilla item), or
 - a context tag or category (`category_fish`, `color_red`, `flower_item`), so modded items work without patches,
 - each with a count and an optional minimum quality.
 
 **Matching.** Given the apparatus (its operation, kind and modifiers), the loaded inputs and the current context, the resolver:
-1. keeps recipes whose operation and kind the apparatus offers, and whose input specs can be satisfied one-to-one by the loaded items, with **exact count of inputs** (no partial matches: a three-item Table load containing a defined pair is not that pair);
-2. drops recipes that are disabled on this farm (unselected secret candidates, broken pack references) or not discovered, unless this is a manual first attempt (below);
+1. keeps recipes whose operation and kind the apparatus offers, and whose input specs can be satisfied one-to-one by the loaded items, with **exact count of inputs** (no partial matches: a three-tile Bench group containing a defined pair is not that pair);
+2. drops recipes that are disabled on this farm (unselected secret candidates, broken pack references) or not discovered, unless this is an attempt at the Bench (below);
 3. drops recipes whose **Required** conditions fail;
 4. returns the **single** survivor. By construction there is never more than one: no two recipes may share an apparatus kind, a neighbour state and an input set, where tags overlap if any real item satisfies both. Selecting conditions (neighbour states, Variants) are partitions, and no recipe matches "any" state. A pair that could both match is a **load-time validation error** for the pack that added the later one, so the resolver never ranks candidates and ambiguity never reaches play (doc 13 §1a).
 
-Condition snapshots are taken **when inputs are loaded** for apparatus (matching doc 04's adjacency rule) and **at trigger time** for rituals. The snapshot is stored with the machine, so reloads, chaining and multiplayer all see the same result.
+Condition snapshots are taken **when inputs are loaded** for apparatus (matching doc 04's adjacency rule) and **at trigger time** for rituals. The snapshot is stored with the machine, so reloads, Automate and multiplayer all see the same result.
 
-**Manual first attempts.** A recipe the farm hasn't discovered can still run when the player loads it by hand (or at the Table). The output is then **locked**: Automate, chaining and other extractors can't take it, and the machine shows the "something new inside" sparkle. Unloading by hand discovers the recipe. Automate and chaining only ever load inputs for **discovered** recipes, so they can't start an undiscovered one.
+**Discovery happens at the Bench.** Every recipe is discovered at the Alchemy Bench (doc 07): an attempt there is the only time the resolver considers an undiscovered recipe. A machine accepts inputs, by hand or from Automate, only for recipes the farm has discovered, so no machine ever starts or finishes an undiscovered recipe.
 
-**One recipe, many places.** A recipe lists every apparatus kind it can run on, the Experiment Table included. Discovering Ignis + Aqua → Vapor at the Table is therefore the same discovery that lets a Boiler arrangement run it. Output on the Table follows the output's class: an Item is produced; a Power or Process-state output is revealed in the codex and leaves a harmless puff instead of an item.
+**One recipe, many places.** A recipe lists every apparatus kind it can run on. On the Bench, the bare canvas is the Combination kind, and each equipment icon is its apparatus kind in the neighbour state it shows (doc 16 §3), so a pair dropped in the Alembic's zone attempts the Alembic's recipes. Discovering Ignis + Aqua → Vapor on the Bench is therefore the same discovery that lets a Boiler run it. What the Bench gives follows the recipe:
+- an **Item** output is made there, one batch at base quality;
+- a **Power** or **Process-state** output is revealed in the codex and leaves a harmless puff instead of an item;
+- a **hand-made-only** recipe is learned, not made: the Bench consumes nothing, plays the discovery and records the recipe, and the player crafts it by hand. A **ritual** (Ritual Altar or Circle kind) is never tried at the Bench: it is granted at an Alchemy level-up (doc 05, doc 07).
 
-**Undefined combinations.** Only the Experiment Table (and Combination-capable apparatus) accept inputs that match no recipe; every other apparatus rejects them, so automation can't waste materials. An undefined Table attempt yields residue, a little XP, and records a **tried** key.
+**Undefined combinations.** Only the Bench accepts inputs that match no recipe; every apparatus rejects them, so automation can't waste materials. An undefined Bench attempt yields residue, a little XP, and records a **tried** key.
 
-**Input counts.** The Table's capacity is data (2, then 3 after the workshop unlock). Recipes with more inputs than the current capacity are not attemptable; the codex shows them as "needs a larger table" once hinted.
+**Input counts.** The Bench's group size is data (2, then 3 after the workshop unlock). Recipes with more inputs than the current size are not attemptable; the codex shows them as "needs a larger bench" once hinted.
 
 #### 4 · Conditions
 A condition is a named record with a **kind** and a **use**:
@@ -91,21 +94,23 @@ The Great Work is a chain of ordinary recipes, not a special system: a **stage-a
 - **Dark twins:** a substance may name its `Polarity` twin. Putrefaction recipes (bright → dark) are ordinary Fermentation recipes with a darkness condition and, for higher tiers, a Shades catalyst.
 
 #### 8 · Residue
-Each recipe has a **residue rule** with three amounts (count and chance): on success, on a partial ritual (wrong Bonus conditions, or a Required condition the recipe marks as *soft*), and on failure. The Table's undefined-combination residue is a global default. Residue chances use a deterministic seed (day, location, tile, recipe), so reloading or a farmhand's view never changes the result.
+Each recipe has a **residue rule** with three amounts (count and chance): on success, on a partial ritual (wrong Bonus conditions, or a Required condition the recipe marks as *soft*), and on failure. The Bench's undefined-combination residue is a global default. Residue chances use a deterministic seed (day, location, tile, recipe), so reloading or a farmhand's view never changes the result.
 
 #### 9 · Hand-made only, gifts and crafting
-- `HandMadeOnly` on a recipe: Automate and chaining can neither stage nor load it, nor collect its output; only the player loads, crafts or triggers it. Codex counts only hand-made crafts for it (doc 07).
-- Recipes with operation `Craft` compile into vanilla crafting recipes (so Better Crafting and the crafting menu see them), still discovery-gated by our codex.
+- `HandMadeOnly` on a recipe: Automate can neither stage nor load it, nor collect its output, and no process can make it a task; only the player loads, crafts or triggers it. Codex counts only hand-made crafts for it (doc 07).
+- Recipes with operation `Craft` compile into vanilla crafting recipes and `Cook` into vanilla cooking recipes, so the crafting menu, the kitchen and Better Crafting see them. Both are learned from a recipe source (doc 14 §1), never at the Bench.
+- A `Fill` recipe is one Element and the empty container of its vial form (Elixir Flask, Potion Vial or Coating Ampule). It is known once its Element's `item:` key is set (doc 15 §2a), and runs by hand on the Bench's Infuse tab or as an Alembic task.
+- **Products need a base.** A recipe whose output is a product takes at least one Element and at least one input that isn't an Element; the load-time validator disables any that doesn't (doc 15 §1).
 
 #### 10 · Discovery state
 Discovery is keyed by **namespaced IDs**, stored once per farm in host save data, and synced to farmhands (doc 07). Keys:
 | Key | Set when | Unlocks |
 |---|---|---|
-| `recipe:<RecipeId>` | the recipe is completed at the Table, or its locked output is unloaded by hand | automation of that recipe |
-| `item:<ItemId>` | the item is first obtained or revealed by any manual route | its codex entry and silhouette; releases any locked output of that item |
-| `tried:<signature>` | an undefined Table attempt | the "tried" mark; signature = the sorted list of input item IDs |
+| `recipe:<RecipeId>` | the recipe is completed at the Bench, or taught by a recipe source (doc 14 §1) | running it on machines, by hand or by Automate, and as a task |
+| `item:<ItemId>` | the item is first obtained or revealed (the Bench, decomposing, assaying, a gift or a shop) | its codex entry and silhouette; for an Element, its vial (doc 15 §2a) |
+| `tried:<signature>` | an undefined Bench attempt | the "tried" mark; signature = the sorted list of input item IDs |
 | `assay:<ItemId>` | first Assayer's Lens use on it | its tooltip row gains the units and loses the "?", becoming the full profile (doc 16 §11) |
-| `effect:<ConditionId>` | a Bonus condition or adjacency effect first fires on a hand-unloaded batch | its "?" replaced in the codex |
+| `effect:<ConditionId>` | a Bonus condition or adjacency effect first fires, at the Bench or on a machine's batch | its "?" replaced in the codex |
 | `count:<ItemId>` (+ hand-made count) | each craft | codex depth lines at 1, 10 and 50 |
 
 Each key records the day and the discovering player for the shared-codex notice. A key whose ID no longer resolves (a removed pack) is kept but hidden, so reinstalling the pack restores it.
@@ -113,7 +118,7 @@ Each key records the day and the discovering player for the shared-codex notice.
 Undecided: whether a discovery should unlock more than its own recipe if completing the codex proves too slow, see [Q12](../plan.md#q12).
 
 #### 11 · The per-farm secret recipe
-- Recipes flagged `SecretCandidate` belong to a named **pool**. On a new save, the farm seed (`hash(game unique ID, reroll count)`) picks the pool's set number of recipes (1–2) for this farm. Unpicked candidates are **disabled**: the resolver ignores them and the Table treats their inputs as undefined.
+- Recipes flagged `SecretCandidate` belong to a named **pool**. On a new save, the farm seed (`hash(game unique ID, reroll count)`) picks the pool's set number of recipes (1–2) for this farm. Unpicked candidates are **disabled**: the resolver ignores them and the Bench treats their inputs as undefined.
 - The pick and the re-roll count live in the farm's codex data, so every player shares it.
 - Hesper's almanac and readables reference the picked recipe by ID, so hints follow the seed automatically.
 - **Re-roll:** the re-roll ritual (doc 07) increments the count and re-picks. A discovered secret is **replaced** on re-roll, and its codex entry stays as lore.
@@ -122,7 +127,7 @@ Undecided: whether a discovery should unlock more than its own recipe if complet
 - **Multiplayer:** the host is authoritative for discovery and the secret seed; machines resolve recipes where they are, from the same synced data. Seeded residue makes results identical on every screen.
 - **Joja route:** no recipe references a CC-only flag directly; it references unlock flags that doc 14 sets on both routes.
 - **SVE and tie-in mods:** they add tag weights, overrides and, where needed, recipes as pack rows. Tag-based input specs mean most of their items need nothing.
-- **Automate and chaining:** both ask the resolver "is this a valid input here?" before moving an item, so discovery gating, hand-made-only refusal and condition checks live in one place.
+- **Automate and hand loads:** both ask the resolver "is this a valid input here?" before moving an item, so discovery gating, hand-made-only refusal and condition checks live in one place.
 - **Walk of Life:** perks only touch quality, speed, residue and yield modifiers through the additive-then-clamp rule; no perk adds or removes recipes.
 - **Uninstall (S3):** recipes are data; machines keep only a recipe ID and a snapshot in `modData`, which is inert without the mod.
 
@@ -155,15 +160,15 @@ All registries are **public Content Patcher assets** under `CharlesDR.ValleyOpus
 | `Decomposition/Overrides` | CP data | `ItemId` → {`Profile`, `Units`, `Refuse`} |
 | `Decomposition/Settings` | CP data (GMCM economy knobs read it) | `k`, `e`, `QualityBonus`, `Threshold`, `ExchangeRatio`, default residue |
 | `SecretPools` | CP data | `Id`, `PickCount` |
-| Farm codex | C# state, host save data | discovery keys (section 10), secret picks, re-roll count, Table capacity flag |
-| Machine state | C# state, object `modData` | recipe ID, condition snapshot, locked flag, stage, staged inputs |
+| Farm codex | C# state, host save data | discovery keys (section 10), secret picks, re-roll count, Bench group-size flag |
+| Machine state | C# state, object `modData` | recipe ID, condition snapshot, stage, staged inputs, tasks (doc 13) |
 
 **Derived, never stored:** the Tier 1 grid (n Primes give n(n+1)/2 cells; missing pairings are undefined combinations and flagged by the validator), the codex layout, per-recipe "days a year it can run", and the sweep tables.
 
 ### Tech hooks
-- **Resolver in C#.** One recipe resolver serves the Table, every apparatus, chaining, Automate input acceptance, the codex and Lookup Anything. Approved (details in doc 13): apparatus are `Data/Machines` entries with a C# `OutputMethod` that calls the resolver, and Automate's own generic handler runs them (D25; doc 13 §6.3), so the discovery lock, hand-made-only refusal and ritual staging live in our staging layer, which every loader goes through (doc 09 §5a, §9).
+- **Resolver in C#.** One recipe resolver serves the Bench, every apparatus, Automate input acceptance, the codex and Lookup Anything. Approved (details in doc 13): apparatus are `Data/Machines` entries with a C# `OutputMethod` that calls the resolver, and Automate's own generic handler runs them (D25; doc 13 §6.3), so the discovery gate, the task filter, hand-made-only refusal and ritual staging live in our staging layer, which every loader goes through (doc 09 §5a, §9).
 - **Custom GSQs** registered in C# (`VALLEYOPUS_DISCOVERED`, moon phase, planetary hour, darkness, ley node, Lab tier) so conditions also work inside plain `Data/Machines` rules and other packs' data.
-- **Crafting** recipes compile into `Data/CraftingRecipes`; vanilla-machine rules are appended to `Data/Machines`, never replacing.
+- **Crafting** and **cooking** recipes compile into `Data/CraftingRecipes` and `Data/CookingRecipes`; vanilla-machine rules are appended to `Data/Machines`, never replacing.
 - **Validation at load:** unresolved references, ambiguous matches, missing Tier 1 cells, equivalent-exchange clamps and hand-made-only recipes on automatable-only apparatus are reported in the SMAPI log; a console command dumps the report.
-- **Risks:** resolver cost when Automate polls many machines (cache matches per apparatus and input signature; invalidate on discovery or data reload); `OutputMethod` plus Automate behaviour to verify for locked outputs.
+- **Risks:** resolver cost when Automate polls many machines (cache matches per apparatus and input signature; invalidate on discovery or data reload); `OutputMethod` plus Automate behaviour to verify (S2).
 - **1.7 migration:** 1.7's `Data/ContextTags` and data-model crafting recipes affect only the tag reader and the crafting compiler; the recipe asset itself is ours and stays.

@@ -37,8 +37,8 @@ Arcane apparatus come in two kinds:
 #### Specialist stations
 - **Quarry Crucible** (Agnes; after the Quarry bridge): advanced metal transmutation and planetary-metal production.
 - **Ley Tap** (Hesper; ley nodes, below): slowly gathers location-specific Primes.
-- **Experiment Table** and **Assayer's Lens**: discovery (doc 07).
-- **Combat preparations** (Ivo): bombs, blade coatings and combat elixirs, made at existing apparatus, not a new machine family. Useful, but **never more impactful than a Combat Mastery trinket** (doc 03a).
+- **Alchemy Bench** and **Assayer's Lens**: discovery (doc 07). The Bench also draws its block's processes (below).
+- **Combat preparations** (Ivo): bombs, blade coatings and combat elixirs, made in the crafting menu and, for coatings and elixirs, as vials on the Bench's Infuse tab (doc 15 §2a), not a new machine family. Useful, but **never more impactful than a Combat Mastery trinket** (doc 03a).
 
 ### Ley nodes (from Hesper)
 - Fixed spots across the world map that **yield Primes** (doc 14; e.g. Secret Woods → Terra, Mountain lake → Aqua, beach → Sal, desert → Ignis; later the Volcano → Ignis and Terra and Ginger Island's jungle → Terra and Aether), revealed by Hesper, the Wizard or by assaying (doc 14 §2, §5). Rows live in doc 13's `LeyNodes` asset.
@@ -52,15 +52,15 @@ Doc 13 §1 and §1a own the adjacency rules; in short:
 - Checks the 4 orthogonal neighbours (8 is a tuning knob), evaluated when input is loaded.
 - **Mode switches:** the same inputs give a different recipe in a different **neighbour state**: an Alembic dissolves *Cold* and distills *Heated* (beside a kindled Athanor or a Boiler). Only power and heat make up neighbour states, and every recipe names the states it runs in, so a layout always guarantees one output (Charles's uniqueness rule, doc 13 §1a).
 - **No modifier blocks** (final): neighbours are other apparatus, never decorations. There is no Salt Lamp, Bellows or Cooling Coil: Sal Fixum as a catalyst, the Lightning Coil's overclock and Coagulation recipes do those jobs, and the room (Lab tier, Familiar, hearths, alcoves) and range-2 conditions (flowers, darkness) give Bonus effects (doc 13 §1a, doc 18 §2b).
-- **Shared resources:** one Boiler powers up to N adjacent machines with Vapor (a Factorio-style ratio).
+- **Shared resources:** one Boiler powers up to N adjacent machines with Vapor (a Factorio-style ratio). Undecided: whether power and heat reach the machines a source touches or every machine in its block, see [Q42](../plan.md#q42).
 - **Cost, cycles and area:** compact arrangements are slower or lower-yield; sprawling ones are faster but use more tiles (doc 06 counts tiles).
 - **Readability:** hover tooltips; codex pages list known neighbour effects, with "?" until discovered.
 - **Implementation:** the one C# resolver behind `OutputMethod` (doc 13 §6), reading neighbour states and conditions from data.
 
 ### Automation stance
-**Automate is expected but technically optional** (doc 01). Every 1.0 apparatus must be fully usable by hand plus directional chaining, without Automate installed; Automate is the expected tool for scale and gets first-class support. **Automation is heavily encouraged after the first tier of recipes:** Spring is hand work and discovery, and from Summer Tobin's engineered lines make automating discovered Tier 1 recipes the natural next step (doc 02).
+**Automate is required** (doc 01), and it is the only thing that moves items on its own. Every apparatus can still be loaded and emptied by hand; Automate feeds a machine once a process drawn on the Alchemy Bench gives it a task (doc 13 §6a, §7). **Automation is heavily encouraged after the first tier of recipes:** Spring is hand work and discovery, and from Summer Tobin's engineered lines make automating discovered Tier 1 recipes the natural next step (doc 02).
 
-| Kind | Automate loads inputs? | Automate collects output? | Player action needed |
+| Kind | Automate loads inputs (for its tasks)? | Automate collects output? | Player action needed |
 |---|---|---|---|
 | Engineered apparatus ⚙︎ | yes | yes | none |
 | Minor arcane apparatus ✦ | yes | yes | none (conditions still matter) |
@@ -70,9 +70,9 @@ Doc 13 §1 and §1a own the adjacency rules; in short:
 
 There is **no attunement decay** in this model; the manual trigger replaces it.
 
-**Hand-made only (doc 01):** gifts, quest items and capstones are always hand-made, by crafting recipe or, preferably, by ritual. Such recipes carry a hand-made-only flag: machines refuse them from Automate and from chaining, and they never run unattended. **Decided:** Automate can't even *stage* materials for these rituals. Capstone rituals are manual from loading to trigger, to keep their gravitas.
+**Hand-made only (doc 01):** gifts, quest items and capstones are always hand-made, by crafting recipe or, preferably, by ritual. Such recipes carry a hand-made-only flag: machines refuse them from Automate, no process can make them a task, and they never run unattended. **Decided:** Automate can't even *stage* materials for these rituals. Capstone rituals are manual from loading to trigger, to keep their gravitas.
 
-**Discovery gate (all kinds):** automation can't make discoveries and requires them. A machine only accepts inputs for recipes the farm has discovered, and any undiscovered output is locked in the machine until the player unloads it by hand (doc 07).
+**Discovery gate (all kinds):** automation can't make discoveries and requires them. Every recipe is discovered at the Alchemy Bench, and a machine only accepts inputs, by hand or from Automate, for recipes the farm has discovered (doc 07).
 
 #### Staged rituals
 1. **Staging:** an altar accepts inputs and catalysts until its recipe is complete, then shows a *ready* glow. A Lab HUD notice says "Conjunction Altar is staged" (GMCM toggle).
@@ -103,22 +103,16 @@ A **Gloam Lantern** collects **Shades**, the currency of the dark arts (names ch
 ### Late-game blended machines
 Some late-game apparatus deliberately **blend the two disciplines**, looking and behaving partly engineered and partly arcane (clockwork that shimmers, an altar with gauges). They symbolize approaching the ideal harmony of the two, and fit the Great Work's ending. Undecided: which apparatus these are, designed with the capstones, see [Q18](../plan.md#q18).
 
-### Directional chaining (1.0)
-Adjacent ValleyOpus machines pass items along a **west-to-east** line, so a production line can be laid out without a chest between every step.
-
-| Priority | Input comes from | Output goes to |
-|---|---|---|
-| 1 | the machine to the **West**, if it is a ValleyOpus machine holding output that is a valid input here | the machine to the **East**, if it is a ValleyOpus machine that accepts the item |
-| 2 | a **chest to the South** | a **chest to the South** |
-| 3 | any direction, by Automate's normal rules | any direction, by Automate's normal rules |
-
-- Undiscovered outputs never move along a chain; they stay locked in the machine (doc 07).
-- Staged ritual altars accept chained inputs as staging but still need a hand trigger.
-- **Confirmed:** chaining is ValleyOpus's own logic, so priorities 1 and 2 work **without Automate installed**; priority 3 only applies when Automate is present.
-- **Built to be superseded:** arcane logistics (2.0) will **replace or extend** chaining.
+### Blocks and processes (1.0)
+An **Alchemy Bench** and the machines and chests joined to it (touching, diagonals included, or linked by Automate's connector paths) form a **block** (doc 13 §7).
+- The Bench's canvas shows the block's equipment, so building a machine into the block is how new reactions reach the Bench (doc 07).
+- On the Bench the player **draws processes**: chest, machine, machine, chest. Each machine on a process gets that step's recipe as a **task**, and takes nothing from Automate without one (doc 13 §6a).
+- **Automate does all the moving.** Machines pull their tasks' inputs from the block's chests and put their outputs back there, where the next task picks them up. There is no machine-to-machine transfer of our own.
+- Staged ritual altars accept staging from a task but still need a hand trigger.
+- **Why:** logistics of our own beside Automate would be clunky and would fight its model, which already joins machines and chests into groups, so ValleyOpus builds on Automate instead of competing with it.
 
 ### Arcane logistics (2.0; taught by Hesper)
-Long-range, low-bandwidth magical transport (paired sympathetic vessels; aether conduits between ley nodes) versus Automate's short-range, high-bandwidth chests and conveyors. **Moved to 2.0**; directional chaining above covers 1.0.
+Long-range, low-bandwidth magical transport (paired sympathetic vessels; aether conduits between ley nodes) versus Automate's short-range, high-bandwidth chests and conveyors. **Moved to 2.0**; Automate and the Bench's processes cover 1.0.
 
 ### Vanilla machines
 We **append** rules to vanilla machines (e.g. the Furnace accepts Metallum; the Keg accepts Vitae for Aqua Vitae) and never overwrite them.
@@ -128,6 +122,6 @@ A setup producing every endgame item **spreads across several T3 Labs**. One T3 
 
 ## Technical
 
-### Directional chaining
-- The transfer logic sits behind a general "item route" interface, so a later logistics system (arcane logistics, 2.0) can plug into it.
-- Automate normally moves items only through chests in a connected group, so direct machine-to-machine transfer is ours to build. With Automate installed, Automate's own generic handler also loads and empties our apparatus (D25, doc 13 §6.3); chaining and Automate share the same staging rules, and neither pass has priority on a machine both reach (doc 09 §5d).
+### Blocks and Automate
+- ValleyOpus ships no item-moving code of its own. Automate's own generic handler loads and empties our apparatus (D25, doc 13 §6.3), and our staging layer accepts only discovered recipes among a machine's tasks.
+- A later logistics system (arcane logistics, 2.0) works within the same staging rules.

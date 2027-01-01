@@ -5,7 +5,7 @@ Depends on: 01, 02, 03b, 04, 05, 07, 11, 12, 13, 14, 15, 18 · Feeds: 09 (the ar
 ## Product
 
 ### Purpose
-Every screen, prompt, tooltip and in-world indicator the player meets, and the input model that ties them together. The goal is a mod that is **learnable by looking**: the first evening is playable without a wiki, chaining is understood from the machines themselves, and a heavily invested mid-game day stays near a quarter of the player's time with no busywork. It serves the approachability pillar (gentle failure, readable hints, clock freeze), discovery over shopping (the codex as the recipe browser and the record of every find), internal consistency (one look and one set of verbs for every apparatus) and U1 (controller and split-screen). Multiplayer sync, save storage and the compatibility test matrix are doc 17's; this doc only says what each player sees.
+Every screen, prompt, tooltip and in-world indicator the player meets, and the input model that ties them together. The goal is a mod that is **learnable by looking**: the first evening is playable without a wiki, blocks and processes are understood from the Bench and the machines themselves, and a heavily invested mid-game day stays near a quarter of the player's time with no busywork. It serves the approachability pillar (gentle failure, readable hints, clock freeze), discovery over shopping (the codex as the recipe browser and the record of every find), internal consistency (one look and one set of verbs for every apparatus) and U1 (controller and split-screen). Multiplayer sync, save storage and the compatibility test matrix are doc 17's; this doc only says what each player sees.
 
 ### Player-facing spec
 
@@ -14,36 +14,36 @@ Every screen, prompt, tooltip and in-world indicator the player meets, and the i
 2. **One verb, one meaning.** The same button does the same kind of thing on every apparatus (the interaction model below). A new apparatus never introduces a new control.
 3. **Nothing needs a mouse.** Every action has a controller path; nothing depends on hover alone, since every hover tooltip also appears for the controller's selected tile or slot.
 4. **Silhouette means "not yet known", red means "broken".** Undiscovered things are never shown in red, and a red mark always names what is wrong.
-5. **Shape and colour together.** Every state that uses colour (link working, idle, broken; Element identity) also has a shape or icon, for colour-blind players.
-6. **Say why.** When something refuses (a machine rejects an item, an altar won't trigger, the Table can't make a pair), one line says why and, where the rules allow, what would help.
+5. **Shape and colour together.** Every state that uses colour (a process step working, idle, broken; Element identity) also has a shape or icon, for colour-blind players.
+6. **Say why.** When something refuses (a machine rejects an item, an altar won't trigger, the Bench can't make a pair), one line says why and, where the rules allow, what would help.
 7. **No busywork.** No task needs the same menu twice, a walk between buildings to move intermediates, or a trip to check whether something is ready (§17).
 
 #### The interaction model
 | Input (keyboard and mouse / controller) | On an apparatus | Elsewhere |
 |---|---|---|
-| **Action** (right-click / A), holding an item | hand-load it (doc 13 §6.1); if the item can't extend the tray toward any recipe here, the machine shakes and says "This doesn't belong here" | vanilla behaviour |
+| **Action** (right-click / A), holding an item | hand-load it (doc 13 §6.1); if the item can't extend the tray toward any discovered recipe here, the machine shakes and says "This doesn't belong here" | vanilla behaviour |
 | **Action**, holding the **Satchel** | open the **picker** (§4) | open the Satchel grid |
-| **Action**, empty-handed or holding a tool | collect a ready or locked output; on a loading machine, open the **tray view** (§5); on a staged altar, the **trigger prompt** (§12); on the Experiment Table, the **Table menu** (§3) | vanilla behaviour |
+| **Action**, empty-handed or holding a tool | collect a ready output; on a loading machine, open the **tray view** (§5); on a staged altar, the **trigger prompt** (§12); on an Alchemy Bench, the **Bench** (§3) | vanilla behaviour |
 | **Use tool** (left-click / X), holding the Satchel | open the Satchel grid | open the Satchel grid |
 | **Use tool**, holding the **Assayer's Lens** | assay the apparatus (its codex entry and known neighbour effects) | assay the item, place or fixture (§11) |
 | **Hover** (mouse) / **selected tile** (controller) | the machine tooltip (§5) | item tooltips show the item's Elements (§11) |
 | **Codex key** (GMCM keybind) / the codex button in the Satchel grid | open the codex (§7) | same |
-| **Overlay key** (GMCM keybind) / the overlay toggle in the Satchel grid; holding the Satchel | full / light chain overlay (§6) | — |
+| **Overlay key** (GMCM keybind) / the overlay toggle in the Satchel grid; holding the Satchel | full / light block overlay (§6) | — |
 
 The Satchel is the controller player's home base: holding it gives the light overlay, its grid has a codex button and a full-overlay toggle, and its picker loads machines. A controller player never needs a keybind they don't have.
 
 #### The first evening, as the player sees it
-The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock frozen, skippable after the first view); the quest log entry for *Take it apart*; the Satchel's tooltip and its first "+2 Ignis" HUD notice; the Athanor tooltip ("Decomposes: any item"); the Table menu and its anticipation beat; the first toast; the codex opening once to the Tier 1 grid (skippable). Every one of these screens is a slice screen (§2) and must work on a controller in the first build.
+The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock frozen, skippable after the first view); the quest log entry for *Take it apart*; the Satchel's tooltip and its first "+2 Ignis" HUD notice; the Athanor tooltip ("Decomposes: any item"); the Bench's canvas and its anticipation beat; the first toast; the codex opening once to the Tier 1 grid (skippable). Every one of these screens is a slice screen (§2) and must work on a controller in the first build.
 
 ### Rules & systems
 
 #### 1 · Screen inventory
 | Screen | Kind | Slice | Owner of its rules |
 |---|---|---|---|
-| Experiment Table menu | custom menu | ✓ | doc 07, doc 12 §3 |
+| Alchemy Bench: Transmute, Infuse and Processes tabs | custom menu | ✓ (all three tabs) | doc 07, doc 12 §3, doc 13 §7 |
 | Satchel tooltip, grid and picker | tooltip + custom menus | ✓ | doc 03b |
 | Machine tooltip, tray view, in-world indicators | tooltip, small panel, sprites | ✓ | doc 13 |
-| Chain overlay | world overlay | ✓ (minimal: arrows and broken links) | doc 13 §7 |
+| Block overlay | world overlay | ✓ (light: block outlines) | doc 13 §7 |
 | Codex | custom menu | ✓ (Primes, Tier 1, Tier 2, Apparatus, Unlocks, Notes) | doc 07 |
 | Toasts, hold-ups, flourishes, HUD notices | HUD and vanilla hold-up | ✓ (no Cauda Pavonis) | doc 07 |
 | Bundle board | bundle menu | ✓ (the Furnace Room only) | doc 14 |
@@ -61,29 +61,40 @@ The slice's first ten minutes (doc 11) touch, in order: the cutscene (clock froz
 - **Kind marks.** ⚙︎ engineered, ✦ arcane, both marks for blended machines; shown after every apparatus name in tooltips and the codex, matching doc 13's `FeedbackStyle`.
 - **Silhouettes.** An unknown item, recipe or unlock is its icon filled flat in a dark tint, with "?" for its name. A silhouette may carry one hint line when a hint channel has revealed it (`hint:` set).
 - **Quality is shown the vanilla way**: in game, quality is always "base quality" and the vanilla silver, gold and iridium star icons, on items, in tooltips, the codex, recipe rows and bonus lines ("chance of a higher quality"). The design docs' stage names (Nigredo, Albedo, Citrinitas, Rubedo = quality 0, 1, 2, 4; doc 12 R1) are internal terms only and never label quality on screen.
-- **Status icons** (small, top-right of a machine sprite, never more than one at a time, in this priority): locked "something new inside" sparkle → ready bubble (vanilla) → staged glow (altars) → waiting icon (a gated recipe waiting idle for its day, weather or moon; doc 12) → no-fuel icon → nothing. The sparkle and the ready bubble look clearly different, since one means "collect by hand to discover".
-- **The one-line reason.** Refusals, waits and failures use one i18n line drawn from a small fixed set (missing apparatus, missing neighbour state, wrong day, wrong weather, wrong moon, no fuel, output locked, hand-made only, not discovered yet), so the wording is consistent everywhere.
+- **Status icons** (small, top-right of a machine sprite, never more than one at a time, in this priority): ready bubble (vanilla) → staged glow (altars) → waiting icon (a gated recipe waiting idle for its day, weather or moon; doc 12) → no-fuel icon → nothing.
+- **The one-line reason.** Refusals, waits and failures use one i18n line drawn from a small fixed set (missing apparatus, missing neighbour state, wrong day, wrong weather, wrong moon, no fuel, no task, hand-made only, not discovered yet), so the wording is consistent everywhere.
 
-#### 3 · The Experiment Table menu
-**Layout.** A vessel in the middle with **two input slots** around it (three once the Library is restored: the third slot fades in with a short flourish the first time). Below it, the player's inventory with a Satchel tab beside it, so both sources are one press away. To the right, a **result panel** and a **Combine** button. Above the vessel, a **neighbour line** naming the Table's current neighbour state ("Beside: a charged Lightning Coil (East)"), since the Table respects neighbours (doc 13 §5).
+#### 3 · The Alchemy Bench
+The Bench has three tabs: **Transmute**, where every Element recipe is discovered (doc 07) and higher Elements are made by hand; **Infuse**, where Elements become vials (§3a); and **Processes**, where processes are drawn (§6). It opens on Transmute. Transmute and Infuse are both canvases but do opposite jobs, so they look different: Transmute is dark slate with chalk circles, glowing zones, smoke and sparks, and Infuse is a bright worktop with ghost previews. The rest of this section is the Transmute tab.
 
-**Before Combine**, the result panel already tells the player what the press will do, so nothing is wasted by accident:
-| Slots hold | Result panel shows | Combine |
-|---|---|---|
-| a known recipe (`recipe:` set) | its output icon and name, "Known" | makes it at base quality (doc 07) |
-| a signature already tried here (`tried:` set) | "Tried before: residue" with the residue icon | allowed, but asks once ("You tried this. Try again?") |
-| anything else | a question-mark vessel | plays the attempt |
+**Layout.** The Transmute canvas fills the middle and a **shelf** of tiles runs along the bottom. The shelf holds Elements only, never other items: one tile per Element on hand, with its count: the player's inventory and Satchel, plus the chests in the Bench's block (a small chest mark shows counts that come from there). A discovered Element with none on hand shows greyed at zero, so the player knows what to fetch. On the canvas sits one icon for each kind of equipment in the Bench's block (doc 13 §7), each with a soft glowing **zone**; power sources appear the same way. An icon with more than one neighbour state names the one it shows ("Heated", "Fulgur: 3 charges").
 
-The panel never reveals an unknown recipe before Combine; it only reflects what the codex already knows.
+**Combining.** Drag a tile from the shelf onto the canvas, then drop another tile onto it; once the Library is restored, a third tile can join a pair to make a group of three. Where the group sits decides the attempt: on the bare canvas, or inside one equipment's zone. While a dragged tile hovers over another, the canvas shows what the drop would do from what the codex already knows: a known recipe shows its output and "Known"; a group already tried there shows "Tried before: residue" and asks once before trying again; anything else shows nothing. The canvas never reveals an unknown recipe before the drop.
 
-**After Combine**, in doc 07's outcome order:
-1. **A defined, Table-attemptable recipe with its Required conditions met:** the anticipation beat (1–2 seconds of simmer and glow, clock frozen because a menu is open), then the result rises from the vessel into the result panel, the toast (or hold-up, for firsts that matter) plays and the codex records it. A Power or Process-state result plays a puff and a reveal card instead of an item.
-2. **The inputs of a defined recipe that isn't Table-attemptable, or whose Required conditions fail:** nothing is consumed; the vessel hums and the reason line names the missing apparatus or condition kind ("This wants an altar, and the dark").
-3. **Otherwise:** a comic puff, residue into the result panel, a small XP number, and the signature marked tried. With three inputs containing a defined pair, the crowded line follows: *"Something here is feeling crowded."*
+**After the drop**, in doc 07's outcome order:
+1. **A defined recipe for that zone, with its Required conditions met:** the anticipation beat (1–2 seconds of simmer and glow, with the equipment's own flair: the Athanor puffs embers, the Alembic bubbles, the Vessel sparks), then the result tile rises, the toast (or hold-up, for firsts that matter) plays and the codex records it. A Power or Process-state result plays a puff and a reveal card instead of an item. A hand-made-only recipe shows its recipe card, "Make it by hand", and the tiles stay where they were.
+2. **The inputs of a defined recipe that can't be made there:** nothing is consumed; the zone hums and the reason line names the missing equipment or condition kind ("This wants heat, and the dark").
+3. **Otherwise:** a comic puff, the tiles used up, residue to the Satchel, a small XP number and the group marked tried. Three tiles containing a defined pair add the crowded line: *"Something here is feeling crowded."*
 
-**Convenience.** After a result, the slots keep the same items if the player still holds them, so trying a variant is one swap. Results go to the Satchel (reagents) or the inventory (products) by doc 03b's rule; if both are full, the result stays in the result panel until there is room.
+**Cues** (doc 07 hint layer 2), the stronger one winning when two apply:
+- **Equipment stirs.** An equipment icon wakes, glowing and pulsing, when a tile in its zone has a combination there whose other tiles the player has discovered. When that combination is still undiscovered, it pulses faster and gives off its flair. With no such tile in its zone, it stays dim.
+- **The empty partner outline.** A tile in a zone that has a combination there whose partner the player hasn't discovered yet gets a faint dashed tile with a "?" beside it, pulsing slowly. It follows the tile while dragged and disappears when the tile leaves the zone or the partner is found.
+- **Near misses.** A failed group with one tile that belongs to an undiscovered recipe in that zone turns the smoke gold and says "Something stirs". Each further near miss on the same recipe makes the line a little clearer, without ever naming the answer.
 
-**Controller.** The cursor starts on the first empty slot; A on an inventory item places it in the next empty slot; A on a filled slot returns it; Y is Combine; the shoulder buttons switch between inventory and Satchel.
+**Convenience.** After a result, the same tiles can be tried again in one drag while the player still holds them. Results go to the Satchel by doc 03b's rule; if it and the inventory are full, the result waits on the canvas until there is room.
+
+**Controller.** The cursor starts on the shelf; A picks up a tile, the stick moves it, and equipment zones and tiles on the canvas are snap targets; A drops it, B puts it back. The shoulder buttons switch between the three tabs.
+
+#### 3a · The Infuse tab
+Infuse makes products straight from Elements. One Element and one empty container make a vial. The Element decides whether it is an elixir, a potion or a coating, and each form has its container: an **Empty Elixir Flask**, an **Empty Potion Vial** or an **Empty Coating Ampule** (doc 15 §2a). The tab shows the result before anything is used, and nothing is used until the player presses **Infuse**, as at an anvil.
+
+**Layout.** A bright oak-and-brass worktop fills the middle, so the tab never looks like Transmute's dark slate. Two shelf rows run along the bottom, Elements and containers, drawn from the same places as Transmute's shelf (the inventory, the Satchel and the block's chests). Each item has one tile with its total count, never split by where it is: Infuse uses what the player carries first, then the block's chests. There are no equipment zones: the Bench does this alone.
+
+**Staging.** The player drags a stack of containers anywhere on the worktop, and can lay out several. Bringing an Element to a stack draws a thin pour line and raises a **ghost card** over it: the result's icon and name, its Uses line ("Drink: Speed +1, 4 min"), its quality, and the cost ("5 Motus, 5 Empty Potion Vials"). Setting the Element down stages the pair under a glass bell; dragging it off undoes it. Changing a stack's count updates the card. An Element with no vial form shows "No effect" and won't stay, and one brought to the wrong container names the right one ("Motus makes a potion: use an Empty Potion Vial") and won't stay either; a pair short of Elements shows "Needs 2 more Motus" and waits.
+
+**Infuse.** The button strikes every staged pair that has what it needs, each with a short pour, and a line above it totals what will be used. Results go to the inventory, each pair gives a little Alchemy XP (doc 05), and a first result plays its toast and enters the codex (doc 07). There is no failure and no residue on this tab.
+
+**Controller.** As on Transmute: A picks up a stack or a tile, the stick moves it, stacks are snap targets, A stages and B puts back; X presses Infuse.
 
 #### 4 · The Reagent Satchel
 **Tooltip** (hovering the Satchel in the toolbar or inventory): a compact grid of the contents with counts, in the sort order of doc 03b rule 5, capped at three rows with "+12 more" when longer. The icon shows a fill state and a count badge (types held / capacity).
@@ -93,21 +104,20 @@ The panel never reveals an unknown recipe before Combine; it only reflects what 
 - **Tobin's capacity upgrades** (later builds) add slots the same way.
 
 **Picker** (Action on an apparatus while holding the Satchel): a small panel anchored beside the machine.
-- **Recipes row:** the discovered recipes this apparatus can run in its **current neighbour state**, as output icons. Selecting one loads its whole input multiset from the Satchel and inventory in one press and sets the machine's **recipe memory** (doc 13 §6a). Recipes whose inputs the player doesn't hold appear dimmed with the missing input named on hover. Undiscovered recipes never appear here.
-- **Items grid:** every carried item that can extend this machine's tray toward a recipe it can run now, discovered or not, for manual building and first attempts. This filter is the same deliberate gentle hint as hand-loading acceptance (doc 13 §6.7).
+- **Recipes row:** the discovered recipes this apparatus can run in its **current neighbour state**, as output icons. Selecting one loads its whole input multiset from the Satchel and inventory in one press. Recipes whose inputs the player doesn't hold appear dimmed with the missing input named on hover. Undiscovered recipes never appear here.
+- **Items grid:** every carried item that can extend this machine's tray toward a discovered recipe it can run now, for building a load by hand (doc 13 §6.7).
 - **Tray strip:** what is already staged, with a take-back button per item (§5).
-- **Pin toggle:** a pin icon; a pinned machine asks before a different recipe is loaded (doc 13 §6a).
-- **Controller:** opens with the cursor on the remembered recipe, so "refill this machine" is two presses (A, A).
+- **Controller:** opens with the cursor on the machine's first task, so "refill this machine" is two presses (A, A).
 
 **HUD notice.** "+3 Ignis" with the item icon, merged for pickups within about two seconds ("+3 Ignis, +1 Aqua"), toggle in GMCM (doc 03b).
 
 #### 5 · Machines: tooltip, tray view and in-world indicators
 **Tooltip**, in a fixed order so every apparatus reads alike; lines that don't apply are omitted:
 1. Name and kind mark ("Alembic ✦").
-2. **Status:** Empty · Loading (1 of 2 inputs) · Processing (2h 10m) · Ready · Something new inside (collect by hand) · Staged (trigger by hand) · Waiting: the recipe runs on Sundays (or another one-line reason, §2).
-3. **Recipe memory:** the remembered output's icon and name, with the pin mark when pinned; "Not set: load a recipe by hand once" on a fresh machine (doc 13 §6a; the D4 default).
+2. **Status:** Empty · Loading (1 of 2 inputs) · Processing (2h 10m) · Ready · Staged (trigger by hand) · Waiting: the recipe runs on Sundays (or another one-line reason, §2).
+3. **Tasks:** each task's output icon and name; "No task: draw a process at a Bench" on a machine without one (doc 13 §6a).
 4. **Neighbour state:** "Heated by: Athanor (West)" · "Cold" · "Powered by: Boiler (North), 4h left".
-5. **Links** (doc 13 §7): "Takes from: Calcinator (West), chest (South) · Sends to: Process Vat (East)". A broken link reads in red with its reason: "Sends to: Retort (East): can't use Calx".
+5. **Block:** "In the block of a Bench" or "In no block" (doc 13 §7). A broken process step reads in red with its reason: "Process step: no heat for Calx".
 6. **Room bonus:** "Laboratory I: 10% faster, 5% chance of a higher quality" (doc 18), and a Familiar's boost when it applies.
 7. For power sources: what they emit, charges or time left, and which machines they feed, numbered in their fixed N, E, S, W order (doc 13 §5).
 
@@ -115,37 +125,39 @@ The panel never reveals an unknown recipe before Combine; it only reflects what 
 
 **In-world indicators.**
 - The **status icon** (§2) above the sprite.
-- The **recipe-memory icon**: a small output icon on the machine's front, with a pin dot when pinned. GMCM chooses when it is drawn: always, only with the overlay (default), or never. The default keeps a large Lab from looking cluttered.
-- **Sprites show direction**: an intake on the West face and a spout on the East face of every ValleyOpus machine, in both art styles and in placeholder art (doc 13 §7, doc 11).
+- **Task icons**: small output icons on the machine's front, one per task. GMCM chooses when they are drawn: always, only with the overlay (default), or never. The default keeps a large Lab from looking cluttered.
 - **Feedback styles** when a cycle completes: arcane glow and shimmer, engineered clunk and steam puff, blended machines both (doc 07).
 
-#### 6 · Chaining visual aids (doc 13 §7)
-**Live links.** While an item passes between two machines, or between a machine and its South chest, a short flowing-particle line runs along the link for about a second, in the moving item's Element colour. GMCM can turn the particles off.
+#### 6 · The Processes tab and the block overlay (doc 13 §7)
+**The Processes tab** is the Bench's third tab. It shows the block's machines and chests as icons, placed as they stand in the world, and every process drawn there as arrows: chest, machine, machine, chest.
+- **Drawing.** The player starts at a chest and drags to a machine, then picks one of that machine's known recipes; from there they drag to the next machine, which offers the known recipes that take the step before's output, and so on, ending at a chest. Each machine on the finished process gets its step's recipe as a task (doc 13 §6a). Undecided: the exact drawing controls, see [Q44](../plan.md#q44).
+- **Reading it.** A solid arrow is a step that has run today, a dashed arrow a step waiting for inputs, and a red ✕ a broken step with its reason (a machine gone from the block, a recipe the step before can't feed, crossed power). Machines with no task are greyed. A machine on several processes shows a small count badge.
+- **Editing.** Selecting a step offers "Change recipe" and "Remove step"; selecting a process offers "Delete". Removing a step takes that task off its machine.
+- **Plan, not pipes.** One line under the view says so the first time: Automate carries every item through the block's chests, and the arrows say which machine takes it next.
 
-**The chain overlay** has two levels:
+**The block overlay** has two levels:
 | | Light (holding the Satchel) | Full (the overlay key, or the toggle in the Satchel grid; stays on until toggled off or the player leaves the location) |
 |---|---|---|
-| Links | arrows for active links: machine → machine (West to East) and chest → machine (South) | the same, plus idle links as dashed arrows |
-| Machines | none | machines that receive nothing are greyed; broken links get a red ✕ with the reason icon |
+| Blocks | each Bench's block outlined | the same |
+| Machines | none | each machine's task icons; machines with no task greyed; a broken process step marked with a red ✕ and its reason icon |
 | Power | none | each power source's reach, numbered in its N, E, S, W order, with "full" when `MaxConsumers` is reached |
 | Room | none | hearth-heated tiles tinted warm, dark tiles shaded (doc 18), the Familiar's boosted machines outlined |
-| Recipe memory | none | every machine's remembered-output icon and pin |
-| Layout guide (Labs only) | none | optional faint marks of the default floorplan's line rows and walkways (doc 18 §2d), GMCM toggle, off by default |
+| Layout guide (Labs only) | none | optional faint marks of the default floorplan's rows and walkways (doc 18 §2d), GMCM toggle, off by default |
 
-Link states use shape as well as colour: solid arrow (working), dashed (idle), ✕ (broken).
+States use shape as well as colour: solid arrow (working), dashed (idle), ✕ (broken).
 
-**Placement preview.** While placing a ValleyOpus machine, its ghost shows the arrows it would form with its West, East and South neighbours and marks a link that could never work (for example, an East neighbour with no recipe taking this machine's outputs) with a faint ✕. This teaches the West-in, East-out rule at the moment the player decides where things go.
+**Placement preview.** While placing a machine or chest, the block it would join is outlined, so the player sees which Bench will gain it before it lands.
 
-**The slice's minimal overlay** (doc 11): the light level plus broken-link marks, and the tooltip links line. Particles, power reach, room tints, the layout guide and the placement preview arrive with the full overlay before Tobin's chaining lesson (Cistern).
+**The slice** (doc 11) has all three Bench tabs and the light overlay. The full overlay arrives with Tobin's first-line lesson (Cistern).
 
-**Teaching moment** (doc 02, doc 13): Tobin's first-line lesson turns the full overlay on for the scene, has the player place three machines in a row, and ends with a one-line card naming the overlay key and "or hold your Satchel".
+**Teaching moment** (doc 02, doc 13): Tobin's first-line lesson has the player place three machines and a chest beside a Bench, open the Processes tab and draw their first process, then ends with a one-line card naming the overlay key and "or hold your Satchel".
 
 #### 7 · The codex
 **Opening it.** The codex key, the button in the Satchel grid, or the bookstand in the Entrance Hall. It opens on the last page viewed (per player), except for the one-time auto-open on a tier's first discovery (doc 07).
 
 **Pages**, in this order (doc 07's `Codex/Pages` groups; pack pages slot in by `SortOrder`): Primes · Tier 1 grid · Tier 2 · Dark twins · Metals · Great Work · Apparatus · Places · **Unlocks** (doc 14) · **Notes**. The shoulder buttons (or tabs on the left edge) move between pages; pages with nothing discovered yet still show, filled with silhouettes, so the scope is visible from day one.
 
-**The Tier 1 grid** is a triangle with the Primes along both edges (n(n+1)/2 cells, derived from the `Primes` asset, so a pack-added Prime grows it). Each cell is one of: **discovered** (the output icon), **warm** (a shimmering silhouette, for a pair adjacent to known ones; doc 07 layer 2), **tried** (a small residue mark: this pair failed at the Table), or **unknown** (blank). The grid is the codex's front door and the Tier 1 row-complete flourish plays on it.
+**The Tier 1 grid** is a triangle with the Primes along both edges (n(n+1)/2 cells, derived from the `Primes` asset, so a pack-added Prime grows it). Each cell is one of: **discovered** (the output icon), **warm** (a shimmering silhouette, for a pair adjacent to known ones; doc 07 layer 2), **tried** (a small residue mark: this pair failed at the Bench), or **unknown** (blank). The grid is the codex's front door and the Tier 1 row-complete flourish plays on it.
 
 **An entry** (selecting any cell or item):
 - Icon, name, class (Item, Power, Process state) and flavour text.
@@ -171,11 +183,11 @@ Link states use shape as well as colour: solid arrow (working), dashed (idle), �
 
 **Cauda Pavonis**: an iridescent shimmer on the machine and the item icon the first time an item is raised from base quality to silver (the design docs' Nigredo → Albedo).
 
-**Clock freeze, precisely.** In single player the clock already stops while a menu is open, so menu-borne celebrations (the Table, the codex flourish) freeze it for free. World-borne ones (the hold-up, a restoration scene) pause the clock for their duration; to verify that the vanilla hold-up path does so. With farmhands connected, nothing pauses the shared clock: the hold-up plays as a non-blocking overlay and world animations stay under about one second (doc 07; the multiplayer test is doc 17's).
+**Clock freeze, precisely.** In single player the clock already stops while a menu is open, so menu-borne celebrations (the Bench, the codex flourish) freeze it for free. World-borne ones (the hold-up, a restoration scene) pause the clock for their duration; to verify that the vanilla hold-up path does so. With farmhands connected, nothing pauses the shared clock: the hold-up plays as a non-blocking overlay and world animations stay under about one second (doc 07; the multiplayer test is doc 17's).
 
 **HUD notices** (non-celebratory) share one style and merge like toasts: the Satchel pickup notice, "Conjunction Altar is staged" (doc 04), "Learned: Calcinator" for crafting recipes (doc 14), "Your next level arrives in a later build" (slice, doc 11). Never more than three notices stack; older ones fold into "+2 more".
 
-#### 9 · Finch's shop (enforces doc 07 layer 4)
+#### 9 · Finch's shop (enforces doc 07 layer 5)
 Finch's shop is the vanilla shop menu, so buying feels like any travelling merchant.
 - A curiosity's item **Description** is a generic line ("A curiosity from the road. Its secret is for its owner."). The **hint text** is a separate i18n key, never in the item data.
 - Our tooltip code appends the hint text only when the item is **owned**: in the player's inventory, the Satchel, a chest, or as its codex Notes entry. A shop's for-sale list is never "owned", so neither vanilla's shop tooltip nor a mod that reads the item's description (Lookup Anything on the shop stock) can show it.
@@ -199,6 +211,7 @@ Undecided: whether the divination panel lets the player pick the target or draws
 - **Level 4, a whole chest** (doc 05): one panel listing every newly assayed item in the chest with its profile, scrollable.
 
 #### 12 · Altars and rituals
+- **Learning:** a level-up that teaches a ritual lists it on the level-up screen (§13), and its codex entry shows the recipe card (doc 07).
 - **Staging:** a staged altar shows its ready glow and, if enabled, the HUD notice (doc 04).
 - **Trigger prompt** (Action on a staged altar): a vanilla question box listing the recipe and each condition with ✓ or ✕ ("Full moon ✓ · Thunderstorm ✕"), then Trigger / Not yet. If a Required condition fails it says what would help ("Hesper's almanac lists the next storm") and the materials stay staged (doc 04). If the recipe allows a partly wrong trigger, the prompt says it will give a lower stage plus residue.
 - **Grand rituals** run for a day or more with a world animation; only their start (under a second) can't be skipped.
@@ -210,7 +223,7 @@ Undecided: whether the divination panel lets the player pick the target or draws
 - **Familiars:** the Lab door's hover names the bonded Familiar and its element; greeting and gifts use the vanilla talk and gift verbs; a boosted machine sparkles faintly while the Familiar is near (doc 18).
 
 #### 14 · Products and buffs
-Products follow doc 15 with no new UI beyond the **Uses** line in tooltips and the codex, and the **Apply** prompt for non-edible products, which reuses vanilla's eat prompt. Buffs, including the custom ones, use the vanilla buff bar with an icon, timer and tooltip.
+Products follow doc 15 with no new UI beyond the Infuse tab (§3a), the **Uses** line in tooltips and the codex, and the **Apply** prompt for non-edible products, which reuses vanilla's eat prompt. Buffs, including the custom ones, use the vanilla buff bar with an icon, timer and tooltip.
 
 #### 15 · GMCM options
 Grouped as the GMCM page shows them. **Per player** options are saved locally; **farm** options are the host's (their sync is doc 17's).
@@ -226,8 +239,7 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 | | Warm hints on the codex grid | on | player | ✓ |
 | Overlay | Overlay key | unbound *(placeholder; checked against vanilla and common mods' binds)* | player | ✓ |
 | | Holding the Satchel shows the light overlay | on | player | ✓ |
-| | Recipe-memory icons on machines: always / with the overlay / never | with the overlay | player | ✓ |
-| | Link particles | on | player | — |
+| | Task icons on machines: always / with the overlay / never | with the overlay | player | ✓ |
 | | Lab layout guide | off | player | — |
 | Controls | Codex key | unbound *(placeholder)* | player | ✓ |
 | Accessibility | Reduced motion (no shimmer, shake or particles; still images instead) | off | player | ✓ |
@@ -237,28 +249,28 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 
 #### 16 · Controller and split-screen
 - **Menus** are built on the vanilla menu base with clickable components and neighbour IDs on every control, so the game's own snapping moves the cursor; every menu sets a default component when it opens. Text entry uses the vanilla on-screen keyboard.
-- **Button map** inside our menus: A select or place, B back, X search (codex) or take back (tray), Y Combine (Table) or move stack (Satchel), shoulders switch tab or page, Start closes. Outside menus, nothing new is bound on the controller by default: the Satchel covers the overlay and codex (§ interaction model).
+- **Button map** inside our menus: A select or place, B back, X search (codex) or take back (tray), Y switches the Bench's tabs or moves a stack (Satchel), shoulders switch tab or page, Start closes. Outside menus, nothing new is bound on the controller by default: the Satchel covers the overlay and codex (§ interaction model).
 - **Selected-tile tooltips:** the machine tooltip follows the controller's grab tile as well as the mouse.
 - **Split-screen:** every menu, overlay, toast and tooltip is per screen (per-screen state, sized to that screen's viewport); one player's overlay or celebration never draws on the other's screen. Menus are laid out to fit the smallest split-screen viewport at the default zoom.
 - **Testing:** until Charles can test in game, the controller and split-screen rules above are kept by construction and by code review (every control has neighbour IDs, every menu a default component, nothing reads the mouse directly); in-game checks join the test plan once he can run them (the same deferral covers online co-op, doc 17 §8b).
-- **Two players at one Table** (co-op or split-screen): the Table opens for one player at a time and says "Alex is using this", like a chest. How that is synced is doc 17's.
+- **Two players at one Bench** (co-op or split-screen): the Bench opens for one player at a time and says "Alex is using this", like a chest. How that is synced is doc 17's.
 
 #### 17 · The hand-action budget (doc 02, doc 06)
-**The target.** A Stardew day runs 6:00am to 2:00am, about 14 real minutes. A heavily invested mid-game player spends **about a quarter of it, roughly 5 in-game hours, on alchemy**, counting walking to and inside Labs and the workshop, loading, collecting, triggering, Table attempts and menu time. **"Heavily invested" means the top tenth of players**: someone who strongly prioritizes alchemy over other activities, at about the 90th percentile of investment, not a middle-ground player. The reference setup is sized to match (placeholder: Summer to Fall of Year 1, the largest Labs and lines a diligent alchemy-first player has by then, about 30 apparatus and an altar or two; the sweep sets the real size). A typical player spends well under a quarter of the day.
+**The target.** A Stardew day runs 6:00am to 2:00am, about 14 real minutes. A heavily invested mid-game player spends **about a quarter of it, roughly 5 in-game hours, on alchemy**, counting walking to and inside Labs and the workshop, loading, collecting, triggering, Bench attempts and menu time. **"Heavily invested" means the top tenth of players**: someone who strongly prioritizes alchemy over other activities, at about the 90th percentile of investment, not a middle-ground player. The reference setup is sized to match (placeholder: Summer to Fall of Year 1, the largest Labs and lines a diligent alchemy-first player has by then, about 30 apparatus and an altar or two; the sweep sets the real size). A typical player spends well under a quarter of the day.
 
-**How it is measured.** The slice report (doc 11 §4) logs per day: hand loads, collections, Table attempts, altar triggers, menus opened, and in-game minutes spent in Labs and the workshop. The sweep (doc 06) compares a representative setup against the target. Spring is hand work and may run higher for a player who chooses it; the target is for the mid-game.
+**How it is measured.** The slice report (doc 11 §4) logs per day: hand loads, collections, Bench attempts, processes drawn, altar triggers, menus opened, and in-game minutes spent in Labs and the workshop. The sweep (doc 06) compares a representative setup against the target. Spring is hand work and may run higher for a player who chooses it; the target is for the mid-game.
 
 **The levers**, each a rule for the screens above:
 | Chore | Without the lever | With it |
 |---|---|---|
 | Load a recipe by hand | one press per input | one press from the picker's Recipes row (§4) |
-| Refill a line | visit every machine | recipe memory + chaining or Automate: refill only the first machine's South chest (doc 13) |
-| Collect a line's output | visit every machine | the last machine sends East to nothing, so its output lands in its South chest: one chest to empty |
+| Refill a line | visit every machine | a process drawn once on the Bench, with Automate: fill one chest in the block (doc 13 §7) |
+| Collect a line's output | visit every machine | Automate puts every output in the block's chests: one place to empty |
 | Check what is ready | walk to look | status icons, staged-altar notices and the waiting reason in tooltips (§2, §5, §8) |
-| Find a broken link | trial and error | the full overlay's red ✕ with its reason (§6) |
+| Find a broken step | trial and error | the Processes tab's and the full overlay's red ✕ with its reason (§6) |
 | Trigger several altars | one prompt each | the Mystic perk's grouped prompt (§12) |
 | Look up a recipe | walk to the workshop | the codex anywhere, from the Satchel (§7) |
-| Retry an experiment | rebuild the slots | slots keep the last items (§3) |
+| Retry an experiment | rebuild the group | one drag while the tiles are still held (§3) |
 | Undo a mis-load | a removal command | the tray view's take-back (§5) |
 
 **Busywork test** for any new screen or mechanic: if a routine daily task needs the same menu twice, a walk between buildings to move intermediates, or a trip just to check a state, it fails and needs a lever.
@@ -272,15 +284,15 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 - **Multiplayer:** all our menus are local to a player; the codex, unlocks and bundle board read the host's farm state (doc 17). Toasts go to the discoverer, quieter notices to everyone else. Clock freeze becomes non-blocking with farmhands (§8).
 - **Joja route:** the bundle board and Unlocks page read doc 14's flags, set on both routes; no screen names the CC.
 - **SVE and tie-ins:** our screens list pack and tie-in content by the same rules (codex pages by `SortOrder`, sort order by doc 03b rule 5); no screen assumes eight Primes or vanilla items only.
-- **Automate:** machine tooltips show the same status and links whether Automate is installed or not; the links line reads "Automate" for the third priority (doc 13 §7).
+- **Automate:** it is required (doc 01); without it SMAPI doesn't load ValleyOpus, so no screen handles its absence. Automate's own chest options still decide which chest an output lands in.
 - **Walk of Life:** a respec changes no menu; level-granted recipes stay visible in the codex (doc 05).
 - **Uninstall (S3):** only GMCM config and per-player codex view state are ours; nothing in this doc is stored in the save beyond doc 07's codex keys.
 - **Other UI mods:** UI Info Suite 2 and Experience Bars show our skill through SpaceCore; Lookup Anything shows machine state and generic descriptions only (§9); Chests Anywhere does not treat the Satchel as a chest; Better Crafting draws from the Satchel (doc 09). Each is a doc 17 test item.
 
 ### Content inventory
-- **Custom menus:** 5 (Experiment Table, Satchel grid, picker, codex, tray view), plus the divination panel and the Lens panel.
-- **World overlays:** the chain overlay (two levels), live link particles, placement preview, the Lab layout guide.
-- **Icons:** one per Element (with rune), the kind marks, six status icons, the link shapes (solid, dashed, ✕), the pin, about ten reason icons.
+- **Custom menus:** 5 (the Bench with its three tabs, Satchel grid, picker, codex, tray view), plus the divination panel and the Lens panel.
+- **World overlays:** the block overlay (two levels), placement preview, the Lab layout guide.
+- **Icons:** one per Element (with rune), three vial shapes (elixir, potion, coating), the kind marks, five status icons, the process-step shapes (solid, dashed, ✕), about ten reason icons.
 - **Sounds:** vanilla cues where one fits (page turn, hold-up, puff, clunk); a few new ones for the anticipation beat and Cauda Pavonis (doc 21).
 - **Strings:** about 200 UI keys (menus, reasons, notices, GMCM), separate from item and hint text.
 
@@ -297,17 +309,17 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 | Player UI config | GMCM config, per player, local file | the per-player rows of §15, keybinds |
 | Farm config | GMCM config, host (sync by doc 17) | the economy knobs of §15 |
 | Codex view state | C# state, per player, local mod data | last page, search text, filters |
-| Per-screen UI state | C# state, not saved | open menu, overlay level, notice queue, cached link graph for the current location |
+| Per-screen UI state | C# state, not saved | open menu, overlay level, notice queue, cached blocks for the current location |
 | Reason lines | i18n | one key per reason in §2's fixed set |
 | `Hints` (doc 07) | CP data | unchanged; Finch's curiosities use `Channel` = Finch, and the curiosity item's `Description` is the generic line (§9) |
-| Machine display | reads doc 13's `modData` | no new fields: status, recipe memory, pin, neighbour state and links all come from doc 13's machine state |
+| Machine display | reads doc 13's `modData` | no new fields: status, tasks, neighbour state and processes all come from doc 13's machine and process state |
 
 The UI adds no save data and no CP asset of its own; it reads the assets of docs 07, 12, 13, 14 and 15.
 
 ### Tech hooks
 - **Menus:** subclasses of the vanilla menu base with clickable components for controller snapping; these are UI classes, never saved, so uninstall safety is unaffected.
-- **Tooltips:** our machine tooltip draws on hover through a SMAPI render event; item tooltip lines (profiles, the Finch hint) are appended through a Harmony postfix on the item tooltip path. Link and power lines are computed when the hovered tile changes, from a per-location link graph cached and rebuilt on object placement, removal and location change (doc 13 and doc 18 both list hover cost as a risk).
-- **Overlay:** drawn on the rendered-world event from the cached link graph; particles are temporary sprites, capped per screen.
+- **Tooltips:** our machine tooltip draws on hover through a SMAPI render event; item tooltip lines (profiles, the Finch hint) are appended through a Harmony postfix on the item tooltip path. Block and power lines are computed when the hovered tile changes, from the per-location blocks (doc 13 §6.8) and power reach, cached and rebuilt on object placement, removal and location change (doc 13 and doc 18 both list hover cost as a risk).
+- **Overlay:** drawn on the rendered-world event from the cached blocks and processes.
 - **HUD:** toasts and notices extend vanilla HUD messages; the hold-up uses vanilla's hold-up path.
 - **SpaceCore** for the skill page; **GMCM** API for §15.
 - **Per-screen state** with SMAPI's per-screen wrapper for everything in the per-screen record.

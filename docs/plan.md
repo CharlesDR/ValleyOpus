@@ -6,27 +6,27 @@ Ids are stable and never reused: PL for plan items, Q for open questions, ID for
 
 ## Now
 
-<a id="pl2"></a>**PL2 · Trial: the Bench minigame prototype** (an ongoing side experiment outside the repo and outside the build sequence). What we want to learn: whether combining Elements by drag and drop could become the core mechanic. Next round: equipment stirs when a tile with an undiscovered recipe enters its glow, and near-miss hints sharpen on each retry.
-Delivers: nothing in the design until Charles decides. Done when: Charles keeps it (a design change through the docs) or drops it. Blocks: nothing; no plan item waits on it.
-
 <a id="pl3"></a>**PL3 · Trial: play through sos.3** (draft PR #25). Charles plays; Claude sorts the feedback into bugs, design changes, questions and ideas. The trial's `EASY_BUNDLES` setting stays on for trial rounds and must be off in any build meant for others.
 Done when: the feedback list is sorted and each part has a home. Blocked by: Charles's play-through.
 
 ## Next
 
-<a id="pl4"></a>**PL4 · Bring alpha.2's deliberate differences in line.** A pinned machine asks before switching recipe (doc 13 §6a; doc 16 §5); trace the "sealed run ignores speed-up modifiers" note to its design section and fix whichever side is wrong; Flamma Viva follows doc 11's kindling (Ignis + Ignis on the Athanor; doc 13 §3). Check each against the sos.3 code first; where the build's way should win, propose a docs change instead.
+<a id="pl4"></a>**PL4 · Bring alpha.2's deliberate differences in line.** Trace the "sealed run ignores speed-up modifiers" note to its design section and fix whichever side is wrong; Flamma Viva follows doc 11's kindling (Ignis + Ignis on the Athanor; doc 13 §3). Check each against the sos.3 code first; where the build's way should win, propose a docs change instead.
 Done when: Status has no "Differs" rows for these. Blocks: joins batch B3 by default (fixes first).
 
 <a id="pl5"></a>**PL5 · The tooltip Element row** (doc 16 §11): before an item is assayed, its tooltip shows the farm-discovered Elements as icons with no amounts, plus a "?"; assaying adds the units and clears the "?".
 Done when: Status shows doc 16 §11 as Built after B3's in-game check. Blocks: joins batch B3.
 
-<a id="pl6"></a>**PL6 · Batch B3: the workshop = build 1 (`0.1.0`).** Delivers doc 11's finish line, doc 14 §2 and §4 (the Entrance Hall, the Furnace Room, Tobin), doc 16 §10 and §15, doc 17 §6 and doc 18's Laboratory T1. Scope details are under [Build 1 scope](#build-1-scope).
+<a id="pl23"></a>**PL23 · Build the Bench redesign.** Brings the code in line with doc 07 (Ways to discover, Rituals and hand-made recipes, Discovery gates automation), doc 12 §3, doc 13 §2, §3, §6, §6a and §7, doc 15 §2a, doc 16 §3, §3a, §5 and §6, and doc 17 §5h. In: the Alchemy Bench's three tabs (Transmute: the canvas, an Elements-only shelf from the inventory, Satchel and block chests, equipment zones from its block, the cues; Infuse: vials with a preview; Processes: drawing and tasks), the empty containers, the block finder, tasks, Automate as a required dependency, and the save step that turns Experiment Tables into Benches. Out: directional chaining and its route module, recipe memory and pinning, the locked-output store and its timer patch (doc 09 §13 patch 8).
+Done when: Status has no "Differs" rows from the redesign; S2 is re-run with tasks and S21 passes; an `alpha.2` save loads with its Tables as Benches. Blocks: joins batch B3 by default, since build 1's finish line now runs through the Bench (doc 11). Waits on: Q42 for the canvas; Q44 for the Processes tab's controls; Q45 for the slice's recipe sources.
+
+<a id="pl6"></a>**PL6 · Batch B3: the workshop = build 1 (`0.1.0`).** Delivers doc 11's finish line (through the Bench, [PL23](#pl23)), doc 14 §2 and §4 (the Entrance Hall, the Furnace Room, Tobin), doc 16 §10 and §15, doc 17 §6 and doc 18's Laboratory T1. Scope details are under [Build 1 scope](#build-1-scope).
 - `World`: the Town warp behind the CC (vanilla and SVE), the one-screen workshop map with the Entrance Hall and the Furnace Room's area in both states (doc 14 §2), Laboratory T1 at Robin's with hearth, alcove and the Lab Bonus.
 - The bundle board (our own, D20) in vanilla's bundle style, showing only open rooms' bundles (doc 16 §10), the Furnace Room's three bundles, `Unlocks` with mail flags and recipe grants.
 - Oriel, Tobin and the Curator, workshop-bound; the soft-start cutscene, the Furnace Room scene, Tobin's arrival, the Lab blueprint mail, the five-quest starter chain, the Cyprian journal pages and the slice hints. **Draft scripts** are written for this batch (Charles rewrites them, [PL7](#pl7); doc 20 replaces the rest later).
 - GMCM page, the slice report CSV, "prepare for removal", the full `TESTING.md` (setup per configuration, log locations, commands, low-confidence areas, bug template).
 - **Done when:** the doc 11 finish line is walked on configurations 1, 2 and 3 (CC route on 1 and 2, Joja late install on 3); the uninstall test passes on configuration 1; an `alpha.2` save carries into `0.1.0` (the first migration check); CI is green and the validator reports zero findings; the spike table has every build-1 spike filled.
-- Also in this batch: verify the CC-opening event ID and the Quarry bridge and bus repair flags on both routes (doc 14 §5); validator checks of the NPC data enums (Age, Gender, Manner, SocialAnxiety, Optimism, HomeRegion), since an invalid Age dropped Bennet in a trial build; the checks alpha.2 never ran (the S3 fix, S9 with 50 apparatus, S15); the doc 22 comments in `Spikes.cs`, `SpikeRunner.cs`, `BasePackTests.cs` and the Spikes pack's `content.json`; PL4 and PL5.
+- Also in this batch: verify the CC-opening event ID and the Quarry bridge and bus repair flags on both routes (doc 14 §5); validator checks of the NPC data enums (Age, Gender, Manner, SocialAnxiety, Optimism, HomeRegion), since an invalid Age dropped Bennet in a trial build; the checks alpha.2 never ran (the S3 fix, S9 with 50 apparatus, S15); the doc 22 comments in `Spikes.cs`, `SpikeRunner.cs`, `BasePackTests.cs` and the Spikes pack's `content.json`; PL4, PL5 and PL23.
 Blocked by: Charles's yes on the batch card (the build gate).
 
 <a id="pl7"></a>**PL7 · Charles rewrites the cutscene scripts** (the soft start, the Furnace Room scene, Tobin's arrival); the draft dialogue is awkward. Owner: Charles. B3 ships drafts until then, and doc 20 replaces the rest later.
@@ -36,7 +36,7 @@ Done when: the scripts in the build are his. Blocks: nothing in code.
 
 **Builds after build 1, in this order** (each is one season of a diligent Year 1, following doc 14's room tiers; villager dialogue and the sweep's tooling grow a little in every build rather than all waiting for build 5):
 
-<a id="pl8"></a>**PL8 · Build 2, Summer.** Tier II rooms (Cistern, Library): Process Vat, Press, Boiler, Lightning Coil, the Table's third slot, Sorenson's contracts, Hesper and her Ley Tap; the Spring and Summer arrivals Finch, Ivo, Delta, Lark and Agnes; professions at level 5; the SVE integration pack. New spike: S20. Delivers: doc 14 Tier II and §4, doc 13 §3, doc 05 §4, doc 15 §10. Done when: its rooms' finish line is walked in the test configurations.
+<a id="pl8"></a>**PL8 · Build 2, Summer.** Tier II rooms (Cistern, Library): Process Vat, Press, Boiler, Lightning Coil, the Bench's three-tile groups, Sorenson's contracts, Hesper and her Ley Tap; the Spring and Summer arrivals Finch, Ivo, Delta, Lark and Agnes; professions at level 5; the SVE integration pack. New spike: S20. Delivers: doc 14 Tier II and §4, doc 13 §3, doc 05 §4, doc 15 §10. Done when: its rooms' finish line is walked in the test configurations.
 
 <a id="pl9"></a>**PL9 · Build 3, Fall.** Tier III (Sanctum, Undercroft): Ritual Altar, Gloam Lantern, dark twins, Lab T2, the Witch. New spike: S4. Delivers: doc 14 Tier III, doc 04 Gloam Lanterns, doc 03a dark twins, doc 18 T2. Blocked by: Q2.
 
@@ -55,7 +55,7 @@ Done when: the scripts in the build are his. Blocks: nothing in code.
 - The opening cutscene spec (doc 02); Familiar gift lists and heart events (doc 20, from doc 18).
 Done when: each row passes the validator and its doc's checks. Each part joins the build that needs it.
 
-<a id="pl13"></a>**PL13 · Art and sound** (doc 21): icons, overlay shapes, chaining visual aids and the recipe-memory icon (doc 13 §6a, §7; doc 16 §5–§6), the anticipation beat; a second look at the Element and substance icon style, which Charles finds fine as placeholders but not more; then the commissioned art before the 1.0 publish (doc 01 Releases).
+<a id="pl13"></a>**PL13 · Art and sound** (doc 21): icons, overlay shapes, the Bench's three tabs and the three vial shapes, and task icons (doc 13 §6a, §7; doc 16 §3, §5–§6), the anticipation beat; a second look at the Element and substance icon style, which Charles finds fine as placeholders but not more; then the commissioned art before the 1.0 publish (doc 01 Releases).
 
 <a id="pl14"></a>**PL14 · Balance sweep** (doc 06): build its tooling (it grows from the engine, doc 09 §12), compute the vanilla benchmarks, refine doc 03b's item census, and run it whenever data changes. Items it owes: every Lab, Familiar, perk and price number (docs 05, 15, 18); whether Lab T1's 25,000g is reachable in late Spring Y1 (the slice report measures it, doc 11 §4); recalibrating the Tier IV bundles, whose stretch assumed a Fall Quarry bridge though on the CC route it usually comes in Winter (doc 14 §3); Aether yield by source rarity (placeholder 1 : 15–20 per item; docs 03, 14 §7). Settles Q5, Q12, Q14, Q22, Q23.
 
@@ -69,7 +69,7 @@ Done when: each row passes the validator and its doc's checks. Each part joins t
 
 <a id="pl19"></a>**PL19 · Dependency re-checks** (doc 09 §15): Stardew 1.7's status and what it changes for us; macOS and Linux; GMCM, Lookup Anything, Better Crafting and the three unchecked tie-ins; whether SpaceCore custom-skill XP feeds 1.6 Mastery XP, and whether Walk of Life's resets see SpaceCore professions (doc 05 Technical). Reduces the risk that a game or framework update breaks the mod unnoticed.
 
-<a id="pl20"></a>**PL20 · Celebration extras** (doc 16 §8): the codex flourish on milestones (it needs a safe moment to open, such as after the Table menu closes), the Cauda Pavonis shimmer on the first quality raise (needs a hook for it), and a merged "3 new discoveries" toast that opens the codex; also the look of ley-node markers and Finch's wagon. Each joins the build that ships its system.
+<a id="pl20"></a>**PL20 · Celebration extras** (doc 16 §8): the codex flourish on milestones (it needs a safe moment to open, such as after the Bench closes), the Cauda Pavonis shimmer on the first quality raise (needs a hook for it), and a merged "3 new discoveries" toast that opens the codex; also the look of ley-node markers and Finch's wagon. Each joins the build that ships its system.
 
 <a id="pl21"></a>**PL21 · 2.0.** Everything doc 01's Releases table puts in 2.0, planned once 1.0 is out.
 
@@ -82,17 +82,17 @@ Moved from doc 11. Doc 11 keeps the first season as designed; this is what build
 |---|---|---|
 | **Primes** (doc 03a) | all 8, as items | — |
 | **Decomposition** (docs 03, 12 §2) | the full engine: tag weights for every Spring-obtainable vanilla item, category defaults for everything else, overrides, the equivalent-exchange clamp, the Aether source list weighted by rarity (doc 11, edges of the slice). **SVE items decompose from day one** through their context tags and category defaults, with no SVE-specific rows yet | SVE, RSV, East Scarp and Alecto **integration overrides** (hand-tuned profiles and late-area reagents); the SVE integration pack is out, SVE itself is a test configuration from the start (doc 11 §6) |
-| **Tier 1 grid** | **all 36 rows** *(default)*: 33 items plus 3 Power substances (Flamma Viva runs the Athanor; Vapor and Fulgur are Table reveals with a puff, since no Boiler or Coil exists yet) | — |
+| **Tier 1 grid** | **all 36 rows** *(default)*: 33 items plus 3 Power substances (Flamma Viva runs the Athanor; Vapor and Fulgur are Bench reveals with a puff, since no Boiler or Coil exists yet) | — |
 | **Tier 2** | 4 rows: **Vitrum**, **Terra Viva**, **Vigor**, **Smaltum** | the other ~21; Pulvis Pyrius and anything needing three inputs |
 | **Dark twins, metals, Tier 3** | none | Undercroft, Quarry Crucible, Great Work |
-| **Experiment Table** | 2 slots; Table outcomes 1–3 (doc 07); neighbours respected | the third slot (Library) |
-| **Apparatus** | **6**: Experiment Table; Athanor, Alembic, Retort, Hermetic Vessel (minor arcane ✦); Calcinator (engineered ⚙︎) | Process Vat, Press, Boiler, Lightning Coil, Pelican, Ritual Altar, Circle Sigil, Quarry Crucible, Ley Tap; the Furnace and Keg appended rules |
+| **Alchemy Bench** | Transmute: the canvas with two-tile groups, the Elements-only shelf (inventory, Satchel, block chests), equipment zones from its block, the cues, outcomes 1–3 (doc 07); Infuse: vials with a preview (doc 16 §3a); Processes (doc 16 §6) | three-tile groups (Library) |
+| **Apparatus** | **6**: Alchemy Bench; Athanor, Alembic, Retort, Hermetic Vessel (minor arcane ✦); Calcinator (engineered ⚙︎) | Process Vat, Press, Boiler, Lightning Coil, Pelican, Ritual Altar, Circle Sigil, Quarry Crucible, Ley Tap; the Furnace and Keg appended rules |
 | **Neighbour states** | *Cold* / *Heated* on the Alembic (heat from a kindled Athanor or a Lab hearth) | *Vapor*, *Fulgur*, *Crossed* (no sources yet) |
 | **Conditions** | Required power (Flamma Viva, for kindling and heat), one Bonus adjacency (flowers by tag within range 2, on the Athanor, Retort and Hermetic Vessel), the Lab-tier Bonus, the darkness GSQ (built and tested, see §3 below) | weekday, weather, moon, ley node, catalysts, Shades |
-| **Directional chaining** | **in** (Charles, 2026-10-18): West in, East out, South chest second, behind the item-route interface; a minimal chain overlay | the full overlay and teaching visuals (doc 16), Tobin's chaining lesson (Cistern) |
-| **Automate** | **in** (Charles, 2026-10-18): Automate's own generic handler runs our apparatus (D25, doc 13 §6.3), recipe memory, locked outputs held out of its reach | — |
+| **Blocks and processes** | **in**: the block finder, the Processes tab, tasks, the light block overlay (doc 13 §7, doc 16 §6) | the full overlay, with Tobin's first-line lesson (Cistern) |
+| **Automate** | **in, required** (doc 01): its own generic handler runs our apparatus (D25, doc 13 §6.3), feeding each machine only its tasks | — |
 | **Codex** | pages: Primes, Tier 1 grid, Tier 2, Apparatus, Unlocks; silhouettes, "tried" marks, warm hints, lore lines at 1/10/50 | Dark twins, Metals, Great Work and Places pages (they exist but stay empty) |
-| **Hints** | layer 1 (flavour, acceptance), layer 2 (grid warmth), layer 4 (Oriel, Tobin and the Curator, a few lines each), layer 5 (a handful of Cyprian journal pages in the Entrance Hall) | residue divination (Library), Lunar Dream, Hesper, Finch, Lark |
+| **Hints** | layer 1 (flavour), layer 2 (the Bench's cues), layer 3 (grid warmth), layer 5 (Oriel, Tobin and the Curator, a few lines each), layer 6 (a handful of Cyprian journal pages in the Entrance Hall) | residue divination (Library), Lunar Dream, Hesper, Finch, Lark |
 | **Celebrations** | all three tiers, the anticipation beat, clock freeze, feedback styles (arcane and mechanical) | Cauda Pavonis (first stage advance needs an altar) |
 | **Satchel** (doc 03b) | full spec: auto-fill, tabs, picker, ≈24 types; the level 2 extra tab | Tobin's capacity upgrades |
 | **Assayer's Lens** | items, places, fixtures; the level 4 whole-chest assay | — |
@@ -102,32 +102,32 @@ Moved from doc 11. Doc 11 keeps the first season as designed; this is what build
 | **NPCs** | **Oriel**, **Tobin**, **the Curator** as workshop-bound characters (Charles, 2026-10-18): the cutscene, short daily presence in the workshop, a few hint and reaction lines; no hearts, gifts or schedules outside the workshop | full villager treatment for all three; Finch, Ivo and every other arrival |
 | **Unlocks** (doc 14 §1) | the Intro and Furnace Room rows, with every grant; Finch's and Ivo's unlock flags are set but nothing appears yet | every later row |
 | **Laboratory** (doc 18) | T1 at Robin's: cost, interior map, hearth and alcove, Speed +10% and the 5% step chance | T2, T3, Familiars |
-| **Products** (doc 15) | energy (Sal Volatile, Vigor), **Undine's Gift** weak tier (Ros Maialis), fertilizers (Caput Mortuum, Terra Viva), the blue dye (Smaltum), derived prices and the Artisan category; every other slice item is sellable only | Second Wind, Cleanse, Glow and the rest of doc 15 §3a; trinkets, rings, combat items, gifts, contracts, the décor set |
+| **Products** (doc 15) | energy vials (Sal Volatile, Vigor), **Undine's Gift** weak tier (the Ros Maialis vial), the Empty Elixir Flask and Empty Potion Vial, fertilizers (Ash Fertilizer, Living Humus), the blue dye (Smaltum), derived prices and the Artisan category; every other slice item is sellable only | Second Wind, Cleanse, Glow and the rest of doc 15 §3a; trinkets, rings, combat items, gifts, contracts, the décor set |
 | **Villager integration** | none | dialogue, gift tastes and events for vanilla and SVE villagers |
 | **GMCM** | toast frequency, the Satchel HUD notice, celebration skip, and the `Decomposition/Settings` economy knobs | hint and economy knobs for later systems |
 | **Console commands** | "prepare for removal"; the slice report (doc 11 §4); developer commands (doc 11 §4) | — |
 
-**Why these six apparatus.** They are exactly what doc 14 gives a Spring player (intro plus Furnace Room), and together they offer every operation but Ritual: Calcination and decomposition (Athanor, Calcinator), Dissolution and Distillation (Alembic), Separation and Coagulation (Retort), Conjunction and Fermentation (Hermetic Vessel), Combination (the Table). Every Item-class Tier 1 recipe except Quinta Essentia and Mercurius Philosophorum (Table and altar only, doc 03a) therefore runs on a slice apparatus, so the slice tests the full minor-arcane class. The Calcinator is the one engineered machine, which is enough to test the engineered feedback style, fuel as an `AdditionalConsumedItems`, and a mixed line.
+**Why these six apparatus.** They are exactly what doc 14 gives a Spring player (intro plus Furnace Room), and together they offer every operation but Ritual: Calcination and decomposition (Athanor, Calcinator), Dissolution and Distillation (Alembic), Separation and Coagulation (Retort), Conjunction and Fermentation (Hermetic Vessel), Combination (the Bench). Every Item-class Tier 1 recipe except Quinta Essentia and Mercurius Philosophorum (Bench and altar only, doc 03a) therefore runs on a slice apparatus, so the slice tests the full minor-arcane class. The Calcinator is the one engineered machine, which is enough to test the engineered feedback style, fuel as an `AdditionalConsumedItems`, and a mixed line.
 
-**Why chaining and Automate are in.** Neither is gated by an unlock in doc 13 or doc 14: Tobin's lesson teaches chaining, it doesn't switch it on. Leaving them out would make Spring play differ from 1.0, and they carry the resolver's biggest technical risks (doc 13 §6: Automate claiming our machines, polling cost, locked-output refusal). They ship in the slice so those risks surface in the first build.
+**Why the Bench and Automate are in.** Both are the core loop from the first evening: every recipe is discovered at the Bench, and Automate is required (doc 01). Neither is gated by an unlock in doc 13 or doc 14: Tobin's lesson teaches processes, it doesn't switch them on. They also carry the resolver's biggest technical risks (doc 13 §6: Automate claiming our machines, polling cost, the task filter, a Bench inside an Automate group), so they ship in the first build.
 
 ### 1a · Critical-path check
 Each finish-line step, checked against what the table above actually gives a Spring player (doc 01's internal-consistency rule, doc 14's critical-path rule):
 | Step | Reachable with | Result |
 |---|---|---|
 | 1 · Cutscene and gifts | the soft-start trigger (doc 14) | ✓ |
-| 2 · Ten Tier 1 discoveries | the 28 non-Aether cells, all Table-attemptable with two slots; Primes from Spring forage, crops, fish, stone, clay and Mines loot (Sal from minerals, Sulphur from sap and mushrooms, Mercurius from slime) | ✓ A full Tier 1 row needs Aether, so the codex flourish "a Tier 1 row complete" is a milestone, not a finish-line step |
+| 2 · Ten Tier 1 discoveries | the 28 non-Aether cells, all made on the Bench's bare canvas with two tiles; Primes from Spring forage, crops, fish, stone, clay and Mines loot (Sal from minerals, Sulphur from sap and mushrooms, Mercurius from slime) | ✓ A full Tier 1 row needs Aether, so the codex flourish "a Tier 1 row complete" is a milestone, not a finish-line step |
 | 3 · Furnace Room | *Kindling* (Hardwood needs the copper axe, Coal, Sap), *Mine Salts* (Copper Bars, Frozen Tear and Earth Crystal by Mines 40), *Spring Gleanings*: all vanilla, all Spring | ✓ |
 | 4 · Tobin and the Calcinator | the day after step 3 | ✓ **requirement:** the Calcinator's crafting cost must use only Spring materials (Stone, Copper Bars, Saxum) |
 | 5 · Lab T1 with a recipe run inside | 25,000g, 400 Wood, 20 Refined Quartz, 10 Copper Bars and 10 Saxum (Terra + Terra Coagulation on the intro Retort) | ✓ for a diligent player, but **tight:** 25,000g in late Spring Y1 comes from ordinary farming, since mod products sit at or below vanilla. Logged as a pace risk; the slice report measures it, and the cost stays as doc 18 set it unless playtests show it out of reach |
-| 6 · An unattended run | a discovered recipe, one hand load to set recipe memory, then two adjacent apparatus with a South chest (for example Athanor decomposing into an East Retort making Saxum); Automate in its own configuration | ✓ |
-| 7 · A Tier 2 discovery | Vitrum (Pulvis + Calx) and Smaltum (Caput Mortuum + Calx) need no Aether and fit the two-slot Table | ✓ |
+| 6 · An unattended run | a discovered recipe and a block: a Bench, two apparatus and a chest touching (for example an Athanor decomposing and a Retort making Saxum), with a process drawn on the Bench and run by Automate | ✓ |
+| 7 · A Tier 2 discovery | Vitrum (Pulvis + Calx) and Smaltum (Caput Mortuum + Calx) need no Aether and fit two-tile groups | ✓ |
 | The starter chain | Ignis, Aqua and Coal rewards cover quests 2–4; the Alembic's *Heated* state from a kindled Athanor | ✓ |
 | Skill pace | about 75 XP a day from about day 7 gives level 4 by the end of Spring | ✓ level 4 at the end of Spring, 5 in early Summer (doc 05 §2) |
 
 ### 2 · The slice's recipe rows
 Content for the build, listed here so the scope is countable:
-- **Tier 1:** the 36 rows of doc 03a, each on the Table plus its listed ✦ and ⚙︎ kinds. Cells with no slice apparatus are made at the Table only: Vapor and Fulgur (⚙︎ plus Table) reveal with a puff and wait for the Boiler and Coil; Quinta Essentia and Mercurius Philosophorum (✦A plus Table) come out of the Table at Nigredo and wait for the altar.
+- **Tier 1:** the 36 rows of doc 03a, each on the Bench plus its listed ✦ and ⚙︎ kinds. Cells with no slice apparatus are made on the Bench only: Vapor and Fulgur (⚙︎ plus T) reveal with a puff and wait for the Boiler and Coil; Quinta Essentia and Mercurius Philosophorum (✦A plus T) come off the Bench at Nigredo and wait for the altar.
 - **Tier 2:** Vitrum (Pulvis + Calx, Calcination), Terra Viva (Limus + Vitae, Fermentation), Vigor (Spiritus + Ros Maialis, Distillation, so it needs heat), Smaltum (Caput Mortuum + Calx, Calcination). Vitrum and Smaltum need no Aether, so every player sees a Tier 2 discovery in Spring; Terra Viva and Vigor reward a player who found an Aether source.
 - **Kindling:** Ignis + Ignis on the Athanor sets its permanent Flamma Viva state (doc 13 §3).
 - **Neighbour-state pairs on the Alembic:** every Dissolution recipe lists *Cold*, every Distillation recipe lists *Heated*, and no row lists both unless it means it (doc 13 §1a). This is the slice's test of the uniqueness validator.
@@ -149,7 +149,7 @@ The slice adds **no new tables**. It fills the assets other docs define with Spr
 | `Decomposition/*` (12) | tag weights for Spring's vanilla items and every category default; overrides only as playtests need |
 | `Apparatus`, `Data/Machines`, `Data/BigCraftables` (13) | 6 apparatus |
 | `Unlocks`, `WorkshopRooms`, `WorkshopBundles` (14) | Intro and Furnace Room unlocks; all 7 rooms plus the Great Work Chamber as rows (later rooms have no bundles, so the board doesn't show them); 3 bundles |
-| `Effects` and fertilizer rows (15) | energy edibility on Sal Volatile and Vigor, Undine's Gift (weak), Caput Mortuum and Terra Viva fertilizer profiles, Smaltum dye |
+| `Effects` and fertilizer rows (15) | energy edibility on the Sal Volatile and Vigor vials, Undine's Gift (weak), Ash Fertilizer and Living Humus profiles, Smaltum dye |
 | `Codex/Pages`, `Codex/Lore`, `Hints`, `Milestones` (07) | 5 pages; lore lines for slice items; about 40 hints; about 6 milestones (first discovery, first Tier 1 row (a milestone only), first Tier 2, first kindling, Furnace Room restored, first Lab) |
 | `Data/Buildings` (18) | Laboratory T1 |
 | Skill (05) | the SpaceCore skill, levels 1–4 unlocks |
@@ -161,7 +161,7 @@ The slice adds **no new tables**. It fills the assets other docs define with Spr
 
 ### Content inventory
 - **Items:** 8 Primes, 33 Tier 1 items, 4 Tier 2 items and Caput Mortuum (46 objects), 2 tools (Satchel, Lens), 6 BigCraftables.
-- **Recipes:** 41 resolver recipes; 6 apparatus and 2 tool crafting recipes (Table, Alembic, Retort, Athanor, Hermetic Vessel, Calcinator; Satchel and Lens recipes for replacements).
+- **Recipes:** 41 resolver recipes; 6 apparatus and 2 tool crafting recipes (Bench, Alembic, Retort, Athanor, Hermetic Vessel, Calcinator; Satchel and Lens recipes for replacements).
 - **Locations:** the workshop (one screen-sized map: the Entrance Hall and the Furnace Room's area in two states, doc 14 §2), the Town warp patch, the Lab T1 interior.
 - **Building:** Laboratory T1.
 - **NPCs:** Oriel, Tobin, the Curator (workshop-bound, with portraits and sprites reused or tinted from vanilla).
@@ -206,27 +206,19 @@ Recommendation: (a). Settles it: Charles (on a card). Blocks: early price rows. 
 Options: (a) the weak tier ships as rings and vanilla's Mastery gate stays; (b) the first trinkets arrive later; (c) open the slot early.
 Recommendation: (a), the adversarial review's default. Settles it: Charles. Blocks: combat rows, doc 14 §8. Marked in: doc 15 §5, doc 14 §8.
 
-<a id="q7"></a>**Q7 · Terra Viva on sprinkled tiles.** Water retention does nothing there, so it is plain Quality Fertilizer.
+<a id="q7"></a>**Q7 · Living Humus on sprinkled tiles.** Water retention does nothing there, so it is plain Quality Fertilizer.
 Options: (a) accept it; (b) give it a second effect that still works on sprinkled tiles (a proposal is [ID24](#id24)).
 Recommendation: (b), since most mid-game fields are sprinkled. Settles it: Charles. Blocks: fertilizer rows. Marked in: doc 15 §4.
-
-<a id="q8"></a>**Q8 · Fuel for lines that chain without Automate.** A Boiler refuels itself only from its own South chest (doc 13 §7), but in doc 18's Vapor spine each Boiler's South tile is its Vat, so those Boilers are refuelled by hand.
-Options: (a) adopt a fuel route that fits the 3-row line ([ID22](#id22)); (b) accept hand refuelling; (c) change the spine layout.
-Recommendation: (a). Settles it: Charles. Blocks: Lab line layouts. Marked in: doc 13 §7, doc 18 §2b.
 
 <a id="q9"></a>**Q9 · Same-input mode switches.** Doc 13 §1 describes them, but the sos.3 base content has none (only a test fixture).
 Options: (a) ship one in the base pack; (b) reword §1 so it doesn't promise one.
 Recommendation: (a), picked in the content pass. Settles it: Charles. Blocks: nothing in code. Marked in: doc 13 §1.
 
 <a id="q10"></a>**Q10 · The hearth corner.** Doc 18's T1 hearth corner can't be built as drawn.
-Options: (a) redraw the layout; (b) move T1's hearth tiles so both hearth Alembics chain East with their chests outside line 1's power row.
+Options: (a) redraw the layout; (b) move T1's hearth tiles so the hearth block's Retort, chest and Bench fit outside line 1's power row.
 Recommendation: (a), since it leaves the Lab map alone. Settles it: Charles. Blocks: the T1 Lab map. Marked in: doc 18 §2b.
 
-<a id="q11"></a>**Q11 · A fresh machine and automation (D4).** A machine takes nothing from automation until it's set once by hand.
-Options: (a) keep it; (b) run the first satisfiable recipe in codex order.
-Recommendation: (a) until Charles has playtested it. Settles it: Charles, after playtesting. Blocks: nothing now. Marked in: doc 13 §6a.
-
-<a id="q12"></a>**Q12 · What a discovery unlocks.** A Table discovery unlocks only its own recipe, revisited if completing the codex proves too slow.
+<a id="q12"></a>**Q12 · What a discovery unlocks.** A Bench discovery unlocks only its own recipe, revisited if completing the codex proves too slow.
 Options: (a) keep it; (b) a discovery also unlocks the same output's twin route; (c) cheaper divination for already-known items.
 Recommendation: (a) unless the balance pass shows a problem. Settles it: the balance pass, then Charles. Blocks: nothing now. Marked in: doc 07 Discovery gates automation, doc 12 §10.
 
@@ -322,6 +314,22 @@ Recommendation: the content pass (doc 20) proposes places, each checked in the t
 <a id="q41"></a>**Q41 · The odd-level conveniences.** Skill levels 1, 3, 7 and 9 each give a small convenience, not yet named.
 Recommendation: the content pass ([PL12](#pl12)) proposes four, each a convenience rather than power. Settles it: Charles. Blocks: those level-ups. Marked in: doc 05 §3.
 
+<a id="q42"></a>**Q42 · Power and heat in a block.** A Boiler, Lightning Coil or kindled Athanor powers or heats only the machines it touches (doc 13 §5), but the Bench's canvas shows one icon per kind of equipment in the block, so a zone's state can disagree with some machines in the world.
+Options: (a) keep touch, and the canvas shows a kind as powered when any machine of that kind in the block is; (b) a source reaches every machine in its block, nearest first, up to `MaxConsumers`.
+Recommendation: (b), so the canvas and the world agree; it also gives `MaxConsumers` a reason to bind (Q24). Settles it: Charles. Blocks: PL23's canvas states, Lab layouts (doc 18 §2). Marked in: doc 04 Adjacency, doc 13 §5.
+
+<a id="q44"></a>**Q44 · The process-drawing controls.** Charles chose drawing whole processes on the Bench (D28); the exact controls are open.
+Options: (a) as doc 16 §6 sketches: chest, then a machine and one of its recipes, then the next machine, ending at a chest; (b) start from a product: pick a known output and the Bench lays out the steps for the player to assign to machines; (c) a Bench prototype round tries both first.
+Recommendation: (a), with (c) if Charles wants to try it before the build. Settles it: Charles. Blocks: PL23's Processes tab. Marked in: doc 13 §7, doc 16 §6.
+
+<a id="q45"></a>**Q45 · Which source teaches each product recipe.** Charles decided (D34) that recipes with an ingredient that isn't an Element come from vanilla's recipe sources, not the Bench.
+Options: (a) mostly Alchemy skill levels, with letters from Oriel, Tobin and Ivo for their own lines and a few from Finch; (b) mostly letters and friendship, as vanilla cooking does; (c) the content pass sets each one.
+Recommendation: (a) for the slice's two (Ash Fertilizer and Living Humus at levels 1 and 2), then (c) for the rest. Settles it: Charles. Blocks: PL23's slice products. Marked in: doc 07, doc 14 §1.
+
+<a id="q46"></a>**Q46 · Which level teaches each ritual.** Rituals are learned at Alchemy level-ups (D36), and levels are their only source, checked by the pace report (D37, doc 05 guard 1). Open: which level teaches each ritual, and what moves elsewhere if a level holds too many.
+Options: the content pass places them, about two per level, each at or after the level where its apparatus, inputs and conditions are reachable; if a level holds too many, some move to a later level or to Oriel's letters.
+Recommendation: the content pass proposes the list for Charles to approve. Settles it: Charles, with the content pass. Blocks: the content pass's ritual list. Marked in: doc 07.
+
 ## Ideas
 
 Not approved, so not in the design and never built. Full write-ups are in [research/ideas/ideas-backlog.md](research/ideas/ideas-backlog.md). An idea moves into the design only when Charles approves it.
@@ -341,22 +349,19 @@ Not approved, so not in the design and never built. Full write-ups are in [resea
 
 **Noticed during the sos.3 art pass:**
 - <a id="id10"></a>**ID10 · Workshop furniture that does something:** the telescope tells tomorrow's moon phase, a bookshelf opens a lore page, the hall cauldron shows the discovery count.
-- <a id="id11"></a>**ID11 · Near-miss hints at the Table:** a failed mix that shares an input with an undiscovered recipe tints its puff warm.
 
 **From the adversarial review** (findings against the sos.3 trial; verdict files in the project's `adversarial-review/` folder). Build fixes:
-- <a id="id12"></a>**ID12:** the Table accepts the vanilla items a recipe uses (Gold Bar for Electrum, vegetables for Radicula).
 - <a id="id13"></a>**ID13:** hint rows for the four Bond recipes; divination priced by distance, and not every hint reveals the inputs.
 - <a id="id14"></a>**ID14:** the Calcinator takes a whole stack per Coal ("fast bulk decomposition").
-- <a id="id15"></a>**ID15:** the Ritual Circle runs the stage advance, one trigger per stack; the altar chains for staging only, and the stager honours `Trigger: Hand`.
+- <a id="id15"></a>**ID15:** the Ritual Circle runs the stage advance, one trigger per stack; a task only stages the altar, and the stager honours `Trigger: Hand`.
 - <a id="id16"></a>**ID16:** Transmutation and Volatile behave as doc 15 says.
-- <a id="id17"></a>**ID17:** hover names the cause when a heat cap leaves a machine Cold; the overlay shows heat links; with Automate, "Sends to" says the item may go to the Automate group.
+- <a id="id17"></a>**ID17:** hover names the cause when a heat cap leaves a machine Cold; the overlay shows heat links.
 - <a id="id18"></a>**ID18:** Kindling's Hardwood ×10 becomes a smaller count or an "any of" slot.
 
 Design changes:
 - <a id="id19"></a>**ID19:** residue only for a new tried combination, none for single-item misses; divination climbs a hint ladder (Existence, Apparatus, Condition, Inputs).
-- <a id="id20"></a>**ID20:** a pairing cue in the flavour text for every Tier 2 Table pair; the picker lists discovered recipes only.
+- <a id="id20"></a>**ID20:** a pairing cue in the flavour text for every Tier 2 pair on the Bench.
 - <a id="id21"></a>**ID21:** teach chest-fed decomposition in Spring, not in Tobin's Summer lesson.
-- <a id="id22"></a>**ID22:** a fuel route for powered lines that works with chaining alone (see Q8).
 - <a id="id23"></a>**ID23:** Boiler and Coil `MaxConsumers` below 4, or a Mechanist perk that can fire (see Q24).
 - <a id="id24"></a>**ID24:** Terra Viva's second axis for sprinkled tiles, such as quality 2 plus a small speed boost (see Q7).
 - <a id="id25"></a>**ID25:** the weak tier of passive combat items is wearable before Combat Mastery, as rings by default (see Q6).
@@ -366,13 +371,12 @@ Doc and test fixes:
 - <a id="id27"></a>**ID27:** redraw doc 18's T1 hearth corner; drop doc 13 §1's mode-switch promise unless one ships (see Q9, Q10).
 - <a id="id28"></a>**ID28:** add pickup and mining effects to doc 06's sweep; match doc 14's trinket text to the trinket fix.
 - <a id="id29"></a>**ID29:** the Automate test step: Automate stages the altar and stops; the player triggers.
-- <a id="id31"></a>**ID31:** build the slice report's per-day log first (hand loads, Table tries, residue, refused loads, triggers, fuel, workshop minutes).
+- <a id="id31"></a>**ID31:** build the slice report's per-day log first (hand loads, Bench tries, processes drawn, residue, refused loads, triggers, fuel, workshop minutes).
 - <a id="id32"></a>**ID32:** a fresh player, not Charles, plays Spring to Summer Y1 with `EASY_BUNDLES` off and the 30/10-minute decompose times.
 - <a id="id33"></a>**ID33:** sweep calculations: Tier 2 hint cost against a cued blind find, Calcinator gold per load after Coal, comb against stencil layouts and a binding power cap, early and late gold per tile-day, the wait for stacked ritual conditions, Spring coal supply against demand.
-- <a id="id34"></a>**ID34:** in-game checks: Coffee, Tailwind, Fixative and Volatile stacking; a Starfruit in a mixed South chest under a decomposing Athanor; the comb layout under Automate.
+- <a id="id34"></a>**ID34:** in-game checks: Coffee, Tailwind, Fixative and Volatile stacking; a Starfruit in a mixed chest in a decomposing Athanor's block; the comb layout under Automate.
 
 **Moonshots** (post-1.0; write-up: Claude Doc "ValleyOpus moonshot ideas", https://claude.ai/artifact/J8AbR3ULPutcMFSdvTiLVM):
-- <a id="id35"></a>**ID35 · The Bench:** a pop-up minigame on the Tend action where each operation in the setup adds a module; quality, yield and residue only. Being tried as PL2.
 - <a id="id36"></a>**ID36 · The Lab that sings:** adaptive Lab music, a stem per working apparatus type.
 - <a id="id37"></a>**ID37 · Ley lines and geomancy:** an elemental field over every map, then late reagents that reshape terrain, reversibly.
 - <a id="id38"></a>**ID38 · Living cultivars:** breed seed lines with up to two traits; Evelyn's quests.
@@ -382,4 +386,5 @@ Doc and test fixes:
 - <a id="id42"></a>**ID42 · The Opus API:** a public framework for apparatus, Bench modules, Primes and codex chapters.
 
 **The Bench in the game** (write-up: Claude Doc "The Bench in the game", https://claude.ai/artifact/T4m8QxXEYD4kQeGtmWSvzA):
-- <a id="id43"></a>**ID43:** reading items into Elements, near-miss hints, rumour tiles, a setup mirror, equipment icons as adjacency, recipe cards onto machines, chain drawing, blueprint ghosts, orders, and a ten-step growth ladder ending in the Great Work.
+- <a id="id43"></a>**ID43:** reading items into Elements at the Bench, rumour tiles, a setup mirror, blueprint ghosts, orders, and a ten-step growth ladder ending in the Great Work.
+- <a id="id44"></a>**ID44 · Infusing other items** (Charles kept 1.0 to vials, D35): on the Infuse tab, an Element added to a flower or honey makes a gift, to Hay or Corn an animal infusion, to a weapon a hit effect, to a tool a side effect, and to a hat, boots or a ring a mild passive; also elemental slingshot shot, seeds with a trait, and Warp Totems to the Laboratory. Examples: Claude Doc "Products: Elements plus materials", https://claude.ai/artifact/JC7E9MCFxjN5cKKmwut6Ac.

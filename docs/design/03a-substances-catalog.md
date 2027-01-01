@@ -10,10 +10,11 @@ Parent doc: [03-essences-and-decomposition.md](03-essences-and-decomposition.md)
 ### Naming rule: Latin first
 - **Every alchemical material** (Primes, substances, compounds, products, metals, residue) is named **Latin or classical first, English gloss second**: **Ignis** (Fire), **Vapor** (Steam), **Sal Marinum** (Brine). The gloss is never another Latin word.
 - In play, the Latin name is the item's display name, and the English gloss appears as its subtitle in tooltips and the codex, so cozy players are never lost. Translations translate the gloss, not the Latin.
-- A name that already *is* the classical term with no useful gloss stands alone (Calx is glossed, Magma, Electrum, Rebis, Azoth and Elixir aren't).
+- A name that already *is* the classical term with no useful gloss stands alone (Calx is glossed, Magma, Electrum, Rebis and Azoth aren't).
 - Families stay consistent: Sal Fixum, Sal Marinum and Sal Volatile all build on **Sal**; Mercurius Fixus, Mercurius Currens and Mercurius Philosophorum on **Mercurius**; Flamma Viva, Terra Viva and Sulphur Vivum share *vivus*, "living".
 - **Out of scope, deliberately:** machines and apparatus (their own scheme: classical vessels like Athanor and Alembic, plain English for Tobin's engineered machines), tools and the Gloam Lantern's Shades, NPCs and places. The research files keep their original names as inspiration.
 - **Renamed in the sweep:** the eight Primes (Ignis, Aqua, Terra, Aer, Sal, Sulphur, Mercurius, Aether), Flamma Viva, Ros Maialis, Sal Fixum, Sulphur Vivum, Mercurius Currens, Quinta Essentia, Vapor, Limus, Pulvis, Sal Marinum, Mercurius Fixus, Cinnabaris, Mercurius Philosophorum, Pulvis Pyrius, Cinis Phoenicis, Lapis Philosophorum, Radicula (the Rootling), Argentum, Stannum and Plumbum (the planetary metals). Glosses fixed to English: Sol (Sunlight), Spiritus (Spirit), Miasma (Smoke), Aether (the Fifth Element).
+- **Balsamum (Balm):** the health restorative is not called Elixir, because an elixir is one of the three kinds of vial (doc 15 §2a).
 - **Vigor (Vigour):** the energy restorative was "Ether", which nearly collided with the Prime **Aether**. Under the consistency principle it's renamed **Vigor**: Latin for liveliness, and it says what it does.
 
 Sourcing rule: classical alchemy lore plus well-known or moderately well-known media, **nothing more obscure than Thaumcraft** unless it's an unusually good fit. Each entry notes its inspiration:
@@ -41,7 +42,7 @@ The last column of every table below says how a substance is made, in doc 12's t
 
 | Mark | Apparatus kind |
 |---|---|
-| **T** | Experiment Table (two inputs); **T³** needs the three-input Table after the workshop unlock. T means the recipe is Table-attemptable, so a Table discovery also unlocks it on the other kinds listed (doc 12, *One recipe, many places*) |
+| **T** | made on the Alchemy Bench (two tiles), on the bare canvas or in the zone of the equipment the entry names; **T³** needs three-tile groups after the workshop unlock. A Bench discovery also unlocks the recipe on the other kinds listed (doc 12, *One recipe, many places*) |
 | **⚙︎** | Engineered apparatus (Tobin): reliable, bulk, quality capped at silver (gold with perks) |
 | **✦** | Minor arcane apparatus: automatable, conditions give bonuses, quality up to gold |
 | **✦A** | Ritual altar: staged by Automate, triggered by hand, quality up to iridium |
@@ -49,16 +50,16 @@ The last column of every table below says how a substance is made, in doc 12's t
 | **V** | an appended rule on a vanilla machine (named) |
 | **S** | a specialist station (named) |
 | **Cr** | a crafting recipe |
-| **✋** | hand-made only: Automate and chaining never load, stage or collect it (doc 12 §9) |
+| **✋** | hand-made only: Automate never loads, stages or collects it, and it is never a task (doc 12 §9) |
 | **⚡** | a Required power condition (Vapor, Fulgur or Flamma Viva from a neighbour), never an input |
 
 Rules behind the assignments (Undecided, see [Q27](../plan.md#q27)); doc 13 can move a row with a reason:
 - **Aether stays arcane.** Anything with Aether in its recipe has no ⚙︎ kind. Engineering focuses magic but can't reach the heavens, which keeps pillar 1's two routes distinct.
 - **Tier 1 is runnable on both lines** wherever Aether isn't involved, so a mechanical player never hits a wall at the first tier. A few Tier 1 cells are arcane-only by theme (Flamma Viva, Tempestas, Phlogiston, Motus).
 - **Operation follows the classical process** the substance names: ash and smoke are Calcination, brines and solvents Dissolution, spirits and dews Distillation, fixed and crystalline things Coagulation, unions Conjunction, putrefaction Fermentation.
-- **Power outputs** (Flamma Viva, Vapor, Fulgur) run on the Table only as a discovery: the Table reveals them and leaves a puff (doc 12 §3). Their working source is the apparatus listed.
+- **Power outputs** (Flamma Viva, Vapor, Fulgur) run on the Bench only as a discovery: the Bench reveals them and leaves a puff (doc 12 §3). Their working source is the apparatus listed.
 - **Power is never an input** (doc 13 §5): a recipe that needs Vapor, Fulgur or Flamma Viva lists it as a Required **power** condition (marked ⚡ below), met by an adjacent source or, for Flamma Viva, a kindled Athanor.
-- **Recipes without a T mark** (dark twins, ✦A-only and ✋ capstones) are discovered by performing them by hand, with their inputs learned from hints; the Table names the apparatus they need but doesn't make them (doc 07).
+- **Recipes without a T mark** (dark twins, ✦A-only and ✋ capstones) are rituals and hand-made recipes: rituals are learned at Alchemy level-ups and performed by hand at the altar, and hand-made recipes are discovered at the Bench (doc 07).
 - **Capstones, quest items and gifts** carry ✋ and run only on altars, circles or crafting. Ectoplasm is ✋ because its main uses are the Curator's and the Witch's quests (the hand-made-only rule below).
 
 ---
@@ -155,11 +156,11 @@ Tier 2 is open-ended. These are the ones with clear gameplay purpose. "Twin rout
 | **Aqua Vitae** | Vitae + Ros Maialis (distilled) | [C] | spirits; a distillation upgrade path off the Keg | Distillation · T ✦ V (Keg) |
 | **Electrum** ⚙︎ | Gold + Argentum smelted | [C] | mechanical alloy; reliable and bulk | Conjunction · T ⚙︎ V (Furnace) |
 | **Rebis** ✦ | Sol + Luna in Conjunction | [C][W3] | the "double thing": the same two inputs give a magical result, conditional and higher-tier | Conjunction · T ✦A (planetary day Required) |
-| **Orichalcum** | Metallum, ⚡ Fulgur | [C] (Plato's lost metal; common in games) | late metal; tool/weapon forging sidegrade | Conjunction · T S (Quarry Crucible; on the Table, beside a charged Lightning Coil) |
+| **Orichalcum** | Metallum, ⚡ Fulgur | [C] (Plato's lost metal; common in games) | late metal; tool/weapon forging sidegrade | Conjunction · T S (Quarry Crucible; on the Bench, in a charged Lightning Coil's zone) |
 | **Vigor** (Vigour) | Spiritus + Ros Maialis | [FF][C] | restores energy (Stardew's "mana" analog) | Distillation · T ⚙︎ ✦ |
-| **Elixir** | Vitae + Anima | [FF][C] | restores health | Distillation · T ✦ |
-| **Panacea** | Elixir + Ordo | [C] | cures debuffs | Coagulation · T ✦ ✦A |
-| **Cinis Phoenicis** (Phoenix Ash) | Vitae, ⚡ Flamma Viva | [FF Phoenix Down][C] | combat: softens the death penalty (with a tradeoff); held to the combat cap below | Calcination · T ✦ (a kindled Athanor, or the Table beside one) |
+| **Balsamum** (Balm) | Vitae + Anima | [FF][C] the balsam of life | restores health; its vial is an elixir (doc 15 §2a) | Distillation · T ✦ |
+| **Panacea** | Balsamum + Ordo | [C] | cures debuffs | Coagulation · T ✦ ✦A |
+| **Cinis Phoenicis** (Phoenix Ash) | Vitae, ⚡ Flamma Viva | [FF Phoenix Down][C] | combat: softens the death penalty (with a tradeoff); held to the combat cap below | Calcination · T ✦ (a kindled Athanor, or on the Bench in its zone) |
 | **Terra Viva** (Living Soil) | Limus + Vitae | [C] | premium fertilizer that competes with deluxe fertilizer, not above it | Fermentation · T ⚙︎ ✦ |
 | **Gelum** (Frost) | Tempestas + Sal Fixum | [TC][C] (salt-ice freezing mixtures) | preservation; Frozen Tear tie-in; winter content | Coagulation · T ⚙︎ ✦ |
 | **Venenum** (Poison) | Miasma + Mors | [TC] | weed and pest control; combat coatings | Fermentation · T ⚙︎ ✦ |
@@ -216,7 +217,7 @@ It refuses decomposition (doc 15 §6). Prices and every product's outside uses: 
 The plants-only rule is relaxed slightly for **animal infusions**: tonics fed to a farm animal that change how it lives or what it gives, never what it is. They are hand-made, one per animal, and washed out by Panacea. Guard rails and shape: doc 15 §7a.
 
 ### Hand-made only (doc 01)
-**Gifts, quest items and capstones are always hand-made**: through a crafting recipe or, preferably, a ritual. Automate and directional chaining never produce them (doc 04). In this catalog that covers the four Tier 3 substances, Perpetuum Mobile, the Radicula, and any product whose main use is gifting or a quest. The recipe model marks this with a hand-made-only flag (doc 12).
+**Gifts, quest items and capstones are always hand-made**: through a crafting recipe or, preferably, a ritual. Automate never produces them (doc 04). In this catalog that covers the four Tier 3 substances, Perpetuum Mobile, the Radicula, and any product whose main use is gifting or a quest. The recipe model marks this with a hand-made-only flag (doc 12).
 
 ### Combat cap (doc 01)
 Combat preparations (Pulvis Pyrius, Venenum coatings, Cinis Phoenicis, combat elixirs) give useful consumables and passive effects, but **none is more impactful than a Combat Mastery trinket**. The sweep benchmarks each against the trinkets (doc 06).

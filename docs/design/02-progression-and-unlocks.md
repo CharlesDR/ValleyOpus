@@ -14,7 +14,7 @@
 - **No hard calendar gates.** Every unlock is gated by progress: a workshop bundle, skill level, friendship, a base-game milestone, or a discovery. Recurring conditions (planetary weekday, weather, season, moon phase) are allowed, since they come round again. No content may require "Year 2" or later as such.
 - **Time share:** a heavily invested mid-game player (the top tenth: one who strongly prioritizes alchemy over other activities, doc 16 §17) spends about **a quarter of their day** on alchemy. Alchemy competes for time naturally, as any new activity does, but never asks for busywork (walking back and forth, repeated menus, waiting with nothing to do). Doc 16 (UX) budgets hand actions against this.
 - **Escalating conditions.** The number of conditions a recipe needs grows as the player advances (Tier 1 needs none or one, Tier 2 one or two, Tier 3 and capstones two or more). There's no hard upper bound for now; condition stacking is flagged as a likely place to rebalance later (doc 06).
-- **Automation is encouraged after the first tier.** Spring is hand work and discovery. From Summer, Tobin's engineered lines make automating discovered Tier 1 recipes the natural next step (doc 04).
+- **Automation is encouraged after the first tier.** Spring is hand work and discovery at the Alchemy Bench. From Summer, Tobin's engineered lines make automating discovered Tier 1 recipes the natural next step: his first-line lesson has the player build a block around a Bench and draw a first process for Automate to run (doc 04, doc 13 §7).
 
 ### Two places, two jobs
 | | **Derelict workshop** (under the CC) | **Farm and Laboratories** |
@@ -59,4 +59,4 @@ Multiple capstones in different areas (farming, combat, exploration, economy, au
 Rules:
 - **The ending is a mix** of powerful items, story conclusions and aesthetic changes to the world.
 - **Capstones change the valley or its residents in visible ways.** Compatibility rule (Undecided, see [Q26](../plan.md#q26)): changes happen in places we own (the workshop, ley-node sites, our NPCs), through new decorations on tiles no common mod edits, or through vanilla NPCs' dialogue, events and outfits. They never redraw shared map areas such as Town or the Mountain. Each change gets a compatibility check against SVE, RSV and East Scarp (doc 17).
-- **Capstones are always hand-made**, by crafting or preferably by ritual. They are never produced by Automate or chaining (doc 04).
+- **Capstones are always hand-made**, by crafting or preferably by ritual. They are never produced by Automate (doc 04).

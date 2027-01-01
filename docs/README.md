@@ -36,5 +36,5 @@ Start here. These docs follow the design-doc-control skill: a **Design** (what w
 Ids are stable and never reused.
 - **PL** plan items, **Q** open questions and **ID** ideas live in the [plan](plan.md).
 - **D1–D25** (decisions) and doc 00's scope ids, written "doc 00 S1", are in the [decision log](archive/decisions.md).
-- **S1–S20** are the spikes in doc 09 §14; their results are in [Status](status.md#checks).
+- **S1–S21** are the spikes in doc 09 §14; their results are in [Status](status.md#checks).
 - Code and content cite docs by number and section ("doc 12 §3"), so those numbers stay put. Doc numbers 00, 10 and 22 are retired; 19 (capstones), 20 (content script) and 21 (art and audio list) are reserved.

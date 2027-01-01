@@ -20,15 +20,15 @@ Most of this doc is invisible when it works. What players notice:
 #### 2 · Multiplayer rules
 **a. The host decides farm-wide facts.** The codex, secret seed, unlocks, bundles, Familiars and one-time XP keys are written only by the host. A farmhand's client sends a request ("I discovered `recipe:X`", "I filled bundle slot Y"); the host checks it, records it with the day and player, and broadcasts the change. Two requests for the same key in one tick: both players get their toast, and the first one recorded wins attribution (doc 07).
 
-**b. Clients act on what is in front of them.** Hand loading, collecting, Table attempts, using items and equipping run on the acting player's own client, as vanilla does, and read the synced codex. Results agree on every screen because residue and other rolls use doc 12's deterministic seed (day, location, tile, recipe).
+**b. Clients act on what is in front of them.** Hand loading, collecting, Bench attempts, using items and equipping run on the acting player's own client, as vanilla does, and read the synced codex. Results agree on every screen because residue and other rolls use doc 12's deterministic seed (day, location, tile, recipe).
 
-**c. Automation runs on the host only.** Automate already works only for the main player; our directional chaining and power ticks run on the host too, so nothing moves twice. Farmhands see the results through vanilla's location sync.
+**c. Automation runs on the host only.** Automate already works only for the main player; our power ticks and the block finder run on the host too, so nothing moves twice. Farmhands see the results through vanilla's location sync.
 
 **d. Concurrent hands.** Two players at one machine is rare but possible:
-- The **Experiment Table** and the **Satchel picker on a machine** take a short **use lock**: the client asks the host, the host grants it to one player, and it's released when the menu closes or the player disconnects. The other player sees the machine as busy (doc 16 shows how).
-- A **hand load racing a host chain transfer** into the same tray is the same race vanilla has with Automate and kegs. The resolver re-validates the tray when it completes a match. If the tray no longer matches any recipe, the extra item goes back to its loader's Satchel or inventory, or drops at the machine; **it is never deleted**. Verbose logging records every such case (test item, §8).
+- The **Alchemy Bench** and the **Satchel picker on a machine** take a short **use lock**: the client asks the host, the host grants it to one player, and it's released when the menu closes or the player disconnects. The other player sees the machine as busy (doc 16 shows how).
+- A **hand load racing an Automate load** into the same tray is the same race vanilla has with Automate and kegs. The resolver re-validates the tray when it completes a match. If the tray no longer matches any recipe, the extra item goes back to its loader's Satchel or inventory, or drops at the machine; **it is never deleted**. Verbose logging records every such case (test item, §8).
 
-**e. Ownership.** Each apparatus records `Owner` (the placing player's ID) in its `modData` when placed; vanilla's own owner field isn't relied on. The owner's perks apply to chain and Automate loads (doc 05 §6) **whether or not the owner is online**, read from their saved farmer data, so a line's output doesn't change when someone logs off. **XP** from automated output goes to the owner only while they're in the game and is never banked (doc 05). A machine picked up and placed again takes the new placer as owner.
+**e. Ownership.** Each apparatus records `Owner` (the placing player's ID) in its `modData` when placed; vanilla's own owner field isn't relied on. The owner's perks apply to Automate loads (doc 05 §6) **whether or not the owner is online**, read from their saved farmer data, so a line's output doesn't change when someone logs off. **XP** from automated output goes to the owner only while they're in the game and is never banked (doc 05). A machine picked up and placed again takes the new placer as owner.
 
 **f. Places and buildings.** Labs are built, upgraded and used by anyone, like Sheds. The Lab bonus a machine gets is the Lab it stands in, whoever loaded it (doc 18). The workshop is a story location: players can't place objects or chests in it, so it never holds items that could be lost on uninstall.
 
@@ -36,7 +36,7 @@ Most of this doc is invisible when it works. What players notice:
 
 **h. Time.** The clock is shared in co-op and in split-screen. Solo, mandatory celebrations freeze it (doc 07); with anyone else in the game, they play as non-blocking overlays of about one second, and **the mod never pauses the game for others**. The Hourglass of Mercury is inert whenever another player is in the game, split-screen included. Power and other durations use in-game time, never per-screen timers.
 
-**i. Split-screen.** Every piece of per-player runtime state (open menus, the chain overlay, hover tooltips, toast queues, input bindings, the Satchel picker) is held per screen (`PerScreen<T>`), never in a static field. Events, toasts and celebrations go to the screen of the player they're about. Both local players share one GMCM config file, so personal preferences are shared on that machine (acceptable; noted for doc 16).
+**i. Split-screen.** Every piece of per-player runtime state (open menus, the block overlay, hover tooltips, toast queues, input bindings, the Satchel picker) is held per screen (`PerScreen<T>`), never in a static field. Events, toasts and celebrations go to the screen of the player they're about. Both local players share one GMCM config file, so personal preferences are shared on that machine (acceptable; noted for doc 16).
 
 #### 4 · Satchel storage
 Each player's Satchel contents live in a **1.6 global inventory keyed by the owning player**: `CharlesDR.ValleyOpus_Satchel_<UniqueMultiplayerID>`. Charles chose this over the alternatives below.
@@ -63,7 +63,7 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 
 **Labs are stripped on every save**. Before each save the host takes every ValleyOpus building (Labs) off the farm and serializes it, contents included, into the envelope's `StrippedBuildings` with `StrippedAtDay`; it restores them right after saving and on load. The saved farm never holds a building the game can't load, so removing the mod can't crash a save or leave an Error building. This replaces spike S3's original fallback ("prepare for removal also removes emptied Labs").
 
-**Without the command**, removal is still safe, only lossier: worn items become Error Items; tray, Satchel and locked-output contents stay in the save, unreachable.
+**Without the command**, removal is still safe, only lossier: worn items become Error Items; tray and Satchel contents stay in the save, unreachable.
 
 **Reinstalled after playing without the mod:** if the save was played (saved) without ValleyOpus, `StrippedAtDay` is older than the save, so the Lab stays gone, but everything that was inside it (machines, chests and their contents, items) is put into labelled chests beside the farmhouse.
 
@@ -90,7 +90,7 @@ Each player's Satchel contents live in a **1.6 global inventory keyed by the own
 
 **c. Items from other mods** decompose through tags and category defaults, never through hard-coded IDs, so SVE, Item Extensions, Producer Framework Mod and Json Assets items need no rows (doc 12). An item with no usable data yields nothing and logs a Warn once.
 
-**d. Dependencies are declared with minimum versions** in the manifest (SMAPI, Content Patcher, SpaceCore required; Automate, GMCM and the tie-ins optional). An optional API is looked up once at launch; if it's missing or too old, that integration switches off with one log line and the rest of the mod works.
+**d. Dependencies are declared with minimum versions** in the manifest (SMAPI, Content Patcher, SpaceCore and Automate required; GMCM and the tie-ins optional). An optional API is looked up once at launch; if it's missing or too old, that integration switches off with one log line and the rest of the mod works.
 
 ### Content inventory
 - One save envelope, one backup, about 14 message types, one console command and its GMCM button.
@@ -115,9 +115,9 @@ Every piece of ValleyOpus state, in one table. *Host save data* means SMAPI's `W
 | Skill XP, levels, professions | 05 | SpaceCore's per-farmer data | the acting player's client | SpaceCore | ignored by SpaceCore (test item) |
 | One-time XP keys | 05 | the farmer's own `modData` `CharlesDR.ValleyOpus/XpKeys`, so they travel with the farmhand | host, on the acting player's request | vanilla (farmer sync) | ignored |
 | Familiar state (`Met`, `BondedLab`, `BondPoints`, `GreetedToday`) | 18 | host save data, mirrored in the Lab's `modData` | host | Familiar messages; the Lab mirror syncs with the building | ignored; Labs gone |
-| Machine state: recipe ID, condition snapshot, locked flag, stage, power state, kindled flag, `RecipeMemory`, `Pinned`, **`Owner`**, tray guid `CharlesDR.ValleyOpus/Tray` | 12, 13 | the object's `modData` | the client acting on it (§3d) | vanilla location sync | inert BigCraftable or Error Item |
+| Machine state: recipe ID, condition snapshot, stage, power state, kindled flag, `Tasks`, **`Owner`**, tray guid `CharlesDR.ValleyOpus/Tray` | 12, 13 | the object's `modData` | the client acting on it (§3d) | vanilla location sync | inert BigCraftable or Error Item |
 | Staging tray contents | 12, 13 | a per-machine global inventory `CharlesDR.ValleyOpus_Tray_<guid>` (full item fidelity: flavour, quality, `modData`) | the client acting on the machine, under the inventory's mutex | vanilla team sync | items stay in the save, unreachable; return on reinstall; gathered by §6 |
-| Locked outputs taken from machines | 13 §6 | the global inventory `CharlesDR.ValleyOpus_LockedOutputs`, so they never reach Automate's chests | host | vanilla team sync | items stay in the save, unreachable |
+| Processes drawn on a Bench | 13 §7 | the location's `modData` `CharlesDR.ValleyOpus/Processes` | host (a farmhand's drawing is sent to the host) | vanilla location sync | inert strings |
 | Staged altar inputs | 04, 13 | the altar's tray global inventory, as other apparatus | as machine state | vanilla team sync | unreachable unless gathered |
 | Gloam Lantern fill | 04 | the lantern item's `modData` | its carrier's client | vanilla (item in an inventory or chest) | inert |
 | Animal infusion | 15 §7a | the animal's `modData` | the client using the item | vanilla | inert; produce returns to vanilla |
@@ -170,19 +170,21 @@ All messages go through SMAPI's multiplayer API, filtered to our mod ID, and car
 
 **g. The slice.** Schema version 1 is the slice's envelope. Build 2 must load a played slice save from one of the build's solo configurations (doc 11 §6); the migration fixtures come from that save.
 
+**h. The Bench redesign step.** Saves from builds before the Bench (the `alpha.2` and `sos` trials) get one step: each Experiment Table becomes an Alchemy Bench on the same tile (an ID alias), `RecipeMemory` and `Pinned` are dropped so machines start with no task, and anything in the old locked-output store goes back to its machine as a ready output, with its recipe recorded as discovered.
+
 ### 8 · The test matrix
 **a. The configuration pool.** Each build's test plan picks **at most four** configurations from this pool (Charles's rule). Configurations 1–4 are the slice's (doc 11 §6).
 
 | # | Mods | Play | What it covers |
 |---|---|---|---|
-| 1 | ValleyOpus only | solo, new save, CC | the core loop with **chaining only**; remove and reload |
+| 1 | ValleyOpus + Automate | solo, new save, CC | the core loop, blocks and processes; remove and reload |
 | 2 | + SVE | solo, new save, CC | Town warp, SVE items decomposing, event collisions, SVE-aware schedules |
-| 3 | + Automate | solo, late install, Joja | Automate's generic handler on our machines (D25), locked outputs, polling cost, late-install soft start |
+| 3 | + Automate | solo, late install, Joja | Automate's generic handler on our machines (D25), a Bench inside a large Automate group (S21), polling cost, late-install soft start |
 | 4 | + SVE + Automate | online co-op and split-screen with a controller (**in-game runs deferred**, §8b) | codex sync, late joiners, use locks, clock freeze with farmhands, per-screen menus, controller play |
 | 5 | + SVE + Ridgeside Village + East Scarp + Alecto the Witch | solo | the four tie-ins together: map touchpoints, the Witch switching to Alecto, tie-in nodes and lines |
 | 6 | + the utility stack: Chests Anywhere, Convenient Inventory, Better Crafting, Lookup Anything, UI Info Suite 2, Experience Bars, Wear More Rings, Walk of Life | solo | Satchel and global-inventory handling, quick-stack, crafting from the Satchel, HUD display, ring stacking, profession resets |
 | 7 | + the dialogue and NPC stack: Canon-Friendly Dialogue Expansion, Miss Coriel's Unique Courtship Responses, Romanceable Rasmodia | solo | dialogue keys, Wizard content |
-| 8 | + legacy and resource mods: Producer Framework Mod, Json Assets, Item Extensions, Skull Cavern Elevator, a popular fertilizer mod, a machine-harvesting mod | solo | decomposition of their items, fertilizer patches, third-party extractors and locked outputs |
+| 8 | + legacy and resource mods: Producer Framework Mod, Json Assets, Item Extensions, Skull Cavern Elevator, a popular fertilizer mod, a machine-harvesting mod | solo | decomposition of their items, fertilizer patches, third-party extractors taking our outputs |
 
 **b. Rotation.** *(D14)*
 - **Every build** includes an SVE configuration (2, 4 or 5) and repeats the remove-and-reload check in one of its configurations.
@@ -199,8 +201,7 @@ All messages go through SMAPI's multiplayer API, filtered to our mod ID, and car
 - SpaceCore ignores a skill that's no longer registered; its XP returns on reinstall (doc 05).
 - Error Items of our BigCraftables turn back into machines on reinstall (§6).
 - Clock freeze solo, and its overlay form with a farmhand and in split-screen (doc 07).
-- The hand-load and chain race keeps every item (§2d).
-- Third-party machine harvesters taking a locked output: at worst a skipped celebration (doc 13 §6.5).
+- The hand-load and Automate race keeps every item (§2d).
 - Global inventories per player sync and stay out of chest mods' lists (§4).
 - Other fertilizer mods patching the same fertilizer methods (doc 15).
 
@@ -212,7 +213,7 @@ All messages go through SMAPI's multiplayer API, filtered to our mod ID, and car
 | Object records | C# state, `modData` | `CharlesDR.ValleyOpus/Schema` plus each owning doc's keys; apparatus add `CharlesDR.ValleyOpus/Owner` and `CharlesDR.ValleyOpus/Tray` (the tray guid); farmers carry `CharlesDR.ValleyOpus/XpKeys` |
 | Satchel bags | vanilla global inventory | `CharlesDR.ValleyOpus_Satchel_<UniqueMultiplayerID>` |
 | Staging trays | vanilla global inventory | `CharlesDR.ValleyOpus_Tray_<guid>`, one per apparatus |
-| Locked outputs | vanilla global inventory | `CharlesDR.ValleyOpus_LockedOutputs` |
+| Processes | location `modData` | `CharlesDR.ValleyOpus/Processes` |
 | `IdAliases` | CP data | `OldId`, `NewId`, `Kind` (Item / Recipe / Unlock / Prime / pack-defined), `Since` (schema version); expected to stay empty |
 | Sync messages | C# | `CodexRequest`, `CodexDelta`, `CodexSnapshot`; the same three for Unlocks, Familiars and Satchel capacity; `LockRequest`, `LockGrant`, `LockRelease`; `ConfigSync`; `VersionHello`; each carries `SchemaVersion` |
 | Touchpoint register | design table (§7a) | not shipped |
@@ -220,8 +221,8 @@ All messages go through SMAPI's multiplayer API, filtered to our mod ID, and car
 ### Tech hooks
 - **SMAPI:** `Helper.Data.ReadSaveData`/`WriteSaveData` (host only), `Helper.Multiplayer.SendMessage` and `ModMessageReceived`, `PeerConnected` (the version handshake), `GetConnectedPlayer(id).GetMod` (peer mod info), `PerScreen<T>` for split-screen, `Saving`/`SaveLoaded`/`DayStarted` for migration and mirroring.
 - **Vanilla 1.6:** `modData` on objects, buildings, animals and items; `FarmerTeam` global inventories and their mutexes for the Satchel; `mailReceived` and `craftingRecipes` per farmer; the shared clock (`Game1.shouldTimePass`, never forced for others).
-- **Automate:** runs on the host. Its generic machine handler runs our machines through `Data/Machines`, so ValleyOpus ships no Automate integration code (D25); a patched `AttemptAutoLoad` marks loads as automated so our staging layer still sees every one, and locked outputs move to `CharlesDR.ValleyOpus_LockedOutputs` (doc 13 §6).
+- **Automate:** runs on the host. Its generic machine handler runs our machines through `Data/Machines`, (D25); it is a required dependency, and our only other contact with it is reading its connector settings for blocks (doc 13 §6.8). A patched `AttemptAutoLoad` marks loads as automated so our staging layer still sees every one and applies each machine's tasks (doc 13 §6).
 - **SpaceCore:** per-farmer skill data and its own sync.
 - **Unit tests:** every migration step, the envelope round trip, the snapshot/delta merge, and the alias sweep run in the plain C# test project (doc 11 §6).
-- **Risks:** global-inventory behaviour with farmhands and chest mods; the building-removal test; Error Item round trips on reinstall; the hand-load and chain race; message volume when many `tried:` keys arrive at once (batch them per tick).
+- **Risks:** global-inventory behaviour with farmhands and chest mods; the building-removal test; Error Item round trips on reinstall; the hand-load and Automate race; message volume when many `tried:` keys arrive at once (batch them per tick).
 - **1.7:** nothing here depends on 1.7. When `Data/ContextTags` and data-model crafting recipes arrive, the change is to data and loaders, not to the save envelope; if a 1.7 change does touch saved state, it ships as a normal migration step.

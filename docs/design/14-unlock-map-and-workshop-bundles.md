@@ -5,12 +5,12 @@ Depends on: 01, 02, 03a, 05, 07, 08, 08a, 12, 13, 15 · Feeds: 05, 06, 09, 11, 1
 ## Product
 
 ### Purpose
-When and how each part of ValleyOpus opens up: every apparatus, tool, Table upgrade, Lab tier, NPC, hint channel, ley node and story beat, mapped to its source (a workshop room, an NPC, a skill level, a base-game milestone or a discovery), on both the Community Center and Joja routes. It also defines the **derelict workshop's rooms and bundles**. The map serves pillar 4 (wonder first, then scale: Spring is hand work and discovery, Summer brings Tobin's lines), the discovery pillar (unlocks open *means*, never recipes, so knowledge still comes from experimenting), and doc 02's pacing targets: a diligent player sees most of the mod in Year 1 and all of it by the end of Year 2, with no calendar gate anywhere.
+When and how each part of ValleyOpus opens up: every apparatus, tool, Bench upgrade, Lab tier, NPC, hint channel, ley node and story beat, mapped to its source (a workshop room, an NPC, a skill level, a base-game milestone or a discovery), on both the Community Center and Joja routes. It also defines the **derelict workshop's rooms and bundles**. The map serves pillar 4 (wonder first, then scale: Spring is hand work and discovery, Summer brings Tobin's lines), the discovery pillar (unlocks open *means*, never recipes, so knowledge still comes from experimenting), and doc 02's pacing targets: a diligent player sees most of the mod in Year 1 and all of it by the end of Year 2, with no calendar gate anywhere.
 
 ### Player-facing spec
 
 #### The shape of a playthrough
-1. **The Encounter** (Spring, a few days in). Oriel's cutscene, the walk behind the CC, the ruined workshop. The player leaves with a Reagent Satchel, an Assayer's Lens, an Experiment Table, an Alembic, a Retort and Oriel's own old **Athanor**, so they can decompose and experiment on the first evening.
+1. **The Encounter** (Spring, a few days in). Oriel's cutscene, the walk behind the CC, the ruined workshop. The player leaves with a Reagent Satchel, an Assayer's Lens, an Alchemy Bench, an Alembic, a Retort and Oriel's own old **Athanor**, so they can decompose and experiment on the first evening.
 2. **Restoring the workshop.** The Curator's bundle board works like the CC's: each room has three bundles, which appear only once the room is open; restoring a room plays a short scene and grants its unlocks. Rooms open in four tiers, and each tier after the first opens when **any one** room of the tier before it is restored, so a player can lean toward Tobin's or Oriel's side and come back for the other.
 3. **People arrive** as the workshop comes back: Tobin with the first restored room, Hesper and Dr. Sorenson with the second tier, the Wizard and the Witch with the third. Agnes, Bennet, Delta, Ivo, Finch and Lark each have their own trigger (below).
 4. **The Great Work.** Once all seven rooms are restored, the sealed chamber opens: the Curator's identity, the Great Work quest, Laboratory T3 and the Familiars.
@@ -18,7 +18,7 @@ When and how each part of ValleyOpus opens up: every apparatus, tool, Table upgr
 #### What the player sees
 - **The bundle board** shows each room's bundles with vanilla items as icons and Elements as **silhouettes with a one-line hint** until discovered. Asking for an Element counts as an `Existence` hint (doc 07): a bundle never asks for something the player can't find out how to make.
 - **Restoration scenes** are short (clock frozen, skippable after the first view) and end on a hold-up of what was unlocked, or a letter the next morning.
-- **New crafting recipes** appear in the vanilla crafting menu with a "learned" notice, as vanilla skill recipes do. Robin's menu gains each Lab tier when it unlocks.
+- **New crafting and cooking recipes** appear in the crafting menu and the kitchen with a "learned" notice, as vanilla recipes do. Robin's menu gains each Lab tier when it unlocks.
 - **The codex has an Unlocks page** listing every unlock as a silhouette with its source ("Restore the Cistern", "Hesper, 2 hearts", "Repair the Quarry bridge"), so the path forward is always readable in-game.
 - **Failure state:** none. An unlock never expires or closes again; missing a weekday or a storm only waits for the next one.
 
@@ -30,7 +30,7 @@ An **unlock** is one farm-wide flag plus the things it grants. Kinds:
 |---|---|---|
 | **Apparatus** | a crafting recipe for a BigCraftable (plus, for the intro, a free copy) | Process Vat |
 | **Tool** | a tool or its crafting recipe | Assayer's Lens, Gloam Lantern |
-| **Capacity** | a data flag on an existing system | Experiment Table third slot (R2) |
+| **Capacity** | a data flag on an existing system | the Alchemy Bench's three-tile groups (R2) |
 | **Building** | a Robin blueprint | Laboratory T1, T2, T3 |
 | **NPC** | an NPC's arrival, schedule or shop | Hesper's visiting days |
 | **Hint channel** | a source of doc 07 hints | Cyprian's journal pages, Hesper's almanac, residue divination |
@@ -42,9 +42,9 @@ An **unlock** is one farm-wide flag plus the things it grants. Kinds:
 
 **Curio** (term): a collectible keepsake with **no gameplay effect**, placed as Furniture or kept on a shelf, whose value is story and display, like vanilla's Prize Machine trophies. Each Sorenson curio is a piece of her Joja past (an early "synthetic essence" vial, a redacted lab notebook) with a line of lore on hover. A curio is not a hint item: Finch's weekly **curiosity** (doc 07) is a different thing, a stock item whose flavour text hints at a recipe.
 
-**Recipes are never unlocked.** A recipe becomes *reachable* when (a) an apparatus kind that runs it is unlocked, (b) its inputs can be obtained and (c) its Required conditions can be met; it becomes *known* only through discovery (doc 07), and *automatable* only through `recipe:` (doc 12 §10). The one exception is story order: Tier 3 recipes carry a `RequiresUnlock` of **the Great Work**, so the capstones can't be stumbled on before the story reaches them. No other recipe carries an unlock requirement.
+**Element recipes are never unlocked.** An Element recipe becomes *reachable* when (a) an apparatus kind that runs it is unlocked (and, to be discovered, built into a Bench's block), (b) its inputs can be obtained and (c) its Required conditions can be met; it becomes *known* only through discovery (doc 07), and *automatable* only through `recipe:` (doc 12 §10). The one exception is story order: Tier 3 recipes carry a `RequiresUnlock` of **the Great Work**, so the capstones can't be stumbled on before the story reaches them. Rituals are learned at Alchemy level-ups (doc 07); a level that grants a Tier 3 ritual early records it, and it can be performed once the Great Work opens. No other recipe carries an unlock requirement.
 
-**Crafting recipes for products** (trinkets, rings, décor, the alternate Bomb and Rain Totem recipes; doc 12 §9 `Craft`) are learned when their **defining substance is discovered** (its `item:` key): discovering Pulvis Pyrius teaches the Bomb and Mega Bomb recipes, discovering Smaltum teaches the glazed décor set. Apparatus and tool recipes are the only crafting recipes that come from unlocks.
+**Product recipes** are learned two ways (doc 07). A **vial** (doc 15 §2a) is known as soon as its Element's `item:` key is set. Every other recipe with an ingredient that isn't an Element, whether in the kitchen, the crafting menu or a machine (trinkets, rings, décor, the alternate Bomb and Rain Totem recipes, fertilizers, gifts, animal infusions, the Furnace's Electrum), comes from one of **vanilla's recipe sources**: an Alchemy skill level (doc 05), a letter, a villager's friendship, a shop such as Finch's, or a story or workshop unlock (below). Apparatus and tool recipes come from unlocks, and the Alchemy Bench's own recipe also teaches the three empty containers (Elixir Flask, Potion Vial, Coating Ampule). Undecided: which source teaches each recipe, see [Q45](../plan.md#q45).
 
 #### 2 · The workshop's rooms
 Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal order, plus the sealed Great Work chamber. Each room's motif is the operation the matching season introduces; it doesn't mean the operation was unavailable before (the Alembic dissolves from day one).
@@ -53,10 +53,10 @@ Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal orde
 
 | Tier | Room | Motif | Host | Opens when | Pace (diligent) | Unlocks on restoration |
 |---|---|---|---|---|---|---|
-| — | **Entrance Hall** | — | Oriel, the Curator | the soft-start cutscene | Spring | Reagent Satchel, Assayer's Lens, Experiment Table (2 slots), Alembic and Retort (recipes + one each), one Athanor (gift only), the bundle board, the codex |
+| — | **Entrance Hall** | — | Oriel, the Curator | the soft-start cutscene | Spring | Reagent Satchel, Assayer's Lens, Alchemy Bench (2 tiles), Alembic and Retort (recipes + one each), one Athanor (gift only), the bundle board, the codex |
 | I | **Furnace Room** | Calcination | the Curator | the cutscene | Spring | Athanor and Hermetic Vessel recipes; **Tobin arrives** next day with the Calcinator recipe; **Laboratory T1** at Robin's; Finch starts his weekly route; Ivo appears at the Guild |
-| II | **Cistern** | Dissolution | Tobin | Furnace Room | Summer | Process Vat, Press and Boiler recipes; Tobin's **chaining lesson** (doc 13 §7); **Dr. Sorenson** arrives (contracts); the **Lightning Coil** recipe by Tobin's letter the morning after the next storm |
-| II | **Library** | Separation | the Curator, Oriel | Furnace Room | Summer | **Experiment Table third slot** (R2); Cyprian's journal series as a hint channel; **Hesper** starts her visiting days and the weekly almanac; **residue divination** at the bundle board |
+| II | **Cistern** | Dissolution | Tobin | Furnace Room | Summer | Process Vat, Press and Boiler recipes; Tobin's **first-line lesson**: a block and a drawn process (doc 13 §7); **Dr. Sorenson** arrives (contracts); the **Lightning Coil** recipe by Tobin's letter the morning after the next storm |
+| II | **Library** | Separation | the Curator, Oriel | Furnace Room | Summer | **the Bench's three-tile groups** (R2); Cyprian's journal series as a hint channel; **Hesper** starts her visiting days and the weekly almanac; **residue divination** at the bundle board |
 | III | **Sanctum** | Conjunction | Oriel, the Wizard | any Tier II room | Fall | **Ritual Altar** recipe; the Wizard's bright-substance lesson, which reveals the **first Aether-bearing ley node**; **Laboratory T2** at Robin's |
 | III | **Undercroft** | Fermentation | the Witch | any Tier II room | Fall | the Witch's letter and hut visit; **Gloam Lantern** recipe; Shades catalysts in recipes become usable; her dark-twin hints |
 | IV | **Observatory** | Distillation | Hesper | any Tier III room | Winter | Hesper's star rituals and celestial-event hints; the **farm-secret** almanac thread (doc 07); the remaining valley ley nodes revealed |
@@ -67,7 +67,7 @@ Seven rooms, one for each operation of the Magnum Opus in doc 02's seasonal orde
 
 **Why "any one" between tiers:** it keeps pillar 1's choice real. A player drawn to rituals can restore the Library, then the Sanctum, and leave the Cistern for later; a factory builder can go Cistern then Undercroft. The finale still needs all seven, so nobody skips a side for good.
 
-**Why the Athanor is a gift at the intro** *(doc 13)*: decomposition is the first verb of the mod, and without a decomposer the Table has nothing to combine. Oriel's own old Athanor makes the first evening playable; its crafting recipe still comes with the Furnace Room, so a second one is the room's reward.
+**Why the Athanor is a gift at the intro** *(doc 13)*: decomposition is the first verb of the mod, and without a decomposer the Bench has nothing to combine. Oriel's own old Athanor makes the first evening playable; its crafting recipe still comes with the Furnace Room, so a second one is the room's reward.
 
 Undecided: the workshop's floor plan beyond one large rectangle, see [Q19](../plan.md#q19).
 
@@ -82,9 +82,9 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 **What a diligent player likely has when each room opens** (the stretch is measured against this):
 | Room opens | Base game | Alchemy |
 |---|---|---|
-| Furnace Room (Spring, about day 7) | copper tools coming, Mines to about 20, Spring crops, no animals | Athanor, Alembic, Retort, Table (2), a handful of Tier 1 discoveries |
+| Furnace Room (Spring, about day 7) | copper tools coming, Mines to about 20, Spring crops, no animals | Athanor, Alembic, Retort, Bench (2), a handful of Tier 1 discoveries |
 | Tier II (late Spring) | copper tools, Mines to about 40, a coop or the first sprinklers | the full Spring kit (Hermetic Vessel, Calcinator, Lab T1), most non-Aether Tier 1 cells, residue piling up |
-| Tier III (Summer) | steel tools, Mines to about 80, bee houses, first kegs | Tobin's line (Vat, Press, Boiler, Coil) **or** Table (3), Hesper and the Ley Tap; first Tier 2 by hand; Aether still rare |
+| Tier III (Summer) | steel tools, Mines to about 80, bee houses, first kegs | Tobin's line (Vat, Press, Boiler, Coil) **or** Bench (3), Hesper and the Ley Tap; first Tier 2 by hand; Aether still rare |
 | Tier IV (Fall) | Mines bottom or close, Skull Cavern not yet; the Quarry bridge by now only on the Joja route (on the CC route it waits for the Crafts Room, whose Winter Foraging bundle usually holds it until Winter) | the Ritual Altar **or** the Gloam Lantern; Lab T2; Aether as a daily trickle if the Sanctum is done |
 | Great Work Chamber (Winter) | Mines done, the desert open, Skull Cavern started | all seven rooms: altars, the Circle, the Pelican if the bus is repaired, quality stages up to iridium |
 
@@ -95,7 +95,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | II | same | Library | *First Fires*: Calx ×10 at silver (an Athanor with a flower Bonus), Magma ×5, Vitrum (the first Tier 2) | *Curios*: any 3 different artifacts, one of them donated (Gunther) | *Bindings*: Fiber ×50, Clay ×10, any 2 different Spring flowers |
 | III | one-third mod products (Tier 1 and 2, automatable) | Sanctum | *Unions*: Vitrum ×20 (volume: a small automated line or a patient week), Vigor (Aether), any 3 different Tier 2 at silver | *Offerings*: Honey ×5 (bee houses), any 3 different flowers, a gold-quality crop | *Summer Light*: Sunflower, Melon, Solar Essence ×5 |
 | III | same | Undercroft | *Rot and Return*: Caput Mortuum ×50, Miasma ×10, Bitumen ×10 (volume with no Aether, since this room can open before the Sanctum's ley node) | *Night Harvest*: Purple Mushroom (Mines 81+), Void Essence ×5, Bat Wing ×10 | *Dark Things*: any 3 different monster loot |
-| IV | two-thirds mod products, some at a quality stage | Observatory | *Star Chart*: any 2 of Luna, Sol and Spiritus, ×3 each (an Aether supply: the Sanctum's ley node, or Void and Solar Essence decomposed) | *Clear Spirits*: Aqua Vitae ×5, Elixir at gold (arcane quality), any Wine or Mead | *Winter Sky*: any 4 different Winter forage |
+| IV | two-thirds mod products, some at a quality stage | Observatory | *Star Chart*: any 2 of Luna, Sol and Spiritus, ×3 each (an Aether supply: the Sanctum's ley node, or Void and Solar Essence decomposed) | *Clear Spirits*: Aqua Vitae ×5, Balsamum at gold (arcane quality), any Wine or Mead | *Winter Sky*: any 4 different Winter forage |
 | IV | same | Crystal Vault | *Fixed Salts*: Sal Fixum ×10, Mercurius Fixus at silver, Gelum ×5 | *Gems*: Diamond, Emerald, Vitreus ×10 | *Metals of the Week*: 2 of 3: Argentum or Stannum or Plumbum, Gold Bar ×5, Iron Bar ×10 |
 | ★ | mostly mod products at a stage | Great Work Chamber | *Nigredo*: each dark twin ×3 · *Albedo*: any 5 different Tier 2 at silver · *Citrinitas*: any 3 different Tier 2 at gold · *Rubedo*: one Tier 2 at iridium (altar) | | |
 
@@ -114,7 +114,7 @@ Three bundles per room, four in the Great Work Chamber, CC-style: each slot is a
 | **The Curator** | in the workshop from the start | the bundle board; workshop-lore hints; revealed as Cyprian at the Great Work Chamber, in a cutscene |
 | **Tobin** | the day after the Furnace Room | Calcinator; the Cistern's machines; machine and layout tips (hint channel); the Lightning Coil letter |
 | **Finch** | the week after the Furnace Room | his weekly route: sells rare reagents, buys surplus, stocks a curiosity hint (doc 07). His wagon stands out in the world, never in the workshop, at a spot that is open with and without SVE (doc 17 §7a) |
-| **Ivo** | the Guild, once the Furnace Room is restored and the Guild is open | bounties (vanilla loot); his Pulvis Pyrius hints wait for the Table's third slot |
+| **Ivo** | the Guild, once the Furnace Room is restored and the Guild is open | bounties (vanilla loot); his Pulvis Pyrius hints wait for the Bench's three-tile groups |
 | **Hesper** | the Library | visiting days, the weekly almanac; **Ley Tap** recipe at 2 hearts; Observatory content |
 | **Dr. Sorenson** | the Cistern | bulk contracts that pay above shipping or reward an optional unlock (doc 15 §6, §1 above); her Joja arc runs through the Great Work |
 | **Agnes** | in Clint's shop, the first visit after any Tier II room | assaying; a place to sell metals (at the shipping price); the **Quarry Crucible** once the **Quarry bridge** is repaired |
@@ -141,11 +141,11 @@ Each gate reads the vanilla milestone, whichever route reached it (the flags are
 | **Mr. Qi** | Qi's Walnut Room | same | a few Qi special orders for alchemical feats; the hard Qi Bean / Radioactive Ore recipe becomes reachable through its inputs |
 
 #### 6 · Skill-level unlocks
-Adopted and owned by **doc 05 §3**: levels give capacity and tool upgrades (Satchel tab, chest-wide assaying, the upgraded Gloam Lantern, multi-machine pinning), professions at 5 and 10, and may also grant recipes under doc 05's critical-path guard (the exception in Decisions locked). No bundle requires an Alchemy-level unlock. Level 10 never means everything is unlocked (P4): rooms, NPCs and the Great Work are separate tracks.
+Adopted and owned by **doc 05 §3**: levels give capacity and tool upgrades (Satchel tab, chest-wide assaying, the upgraded Gloam Lantern), professions at 5 and 10, and may also grant recipes under doc 05's critical-path guard (the exception in Decisions locked). No bundle requires an Alchemy-level unlock. Level 10 never means everything is unlocked (P4): rooms, NPCs and the Great Work are separate tracks.
 
 #### 7 · Aether is the main pacing valve
 Every bright substance, every dark twin and most of Tier 2's arcane side need **Aether**. Its sources open in a fixed order of effort, which paces the arcane mid-game without a gate on any recipe:
-1. **Spring:** rare vanilla sources only (Prismatic Shard, Solar and Void Essence, legendary fish), enough to discover a few Aether pairs at the Table, not to run them. Yield follows source rarity: the essences give a trace, Prismatic Shards and legendary fish the bulk (doc 03).
+1. **Spring:** rare vanilla sources only (Prismatic Shard, Solar and Void Essence, legendary fish), enough to discover a few Aether pairs at the Bench, not to run them. Yield follows source rarity: the essences give a trace, Prismatic Shards and legendary fish the bulk (doc 03).
 2. **Summer–Fall:** the Ley Tap (Hesper, 2 hearts) on ordinary nodes gives elemental Primes; the **Sanctum** reveals the first Aether-bearing node, which turns Aether into a daily trickle.
 3. **Winter onward:** the Observatory reveals the remaining valley nodes; Ginger Island adds richer ones.
 The sweep checks that the Aether a diligent player can collect by each season covers what that season's bundles and featured products ask for (balance hooks).
@@ -153,9 +153,9 @@ The sweep checks that the Aether a diligent player can collect by each season co
 #### 8 · Year 1 at a diligent pace (what's reachable)
 | Season | Apparatus | Recipes reachable | Products that matter |
 |---|---|---|---|
-| **Spring** | Table (2), Athanor, Alembic, Retort, Hermetic Vessel, Calcinator; Lab T1 | the Tier 1 grid (Aether cells only rarely); first Tier 2 by hand (Vitrum, Terra Viva, Vigor) | Sal Volatile, Ros Maialis, Caput Mortuum fertilizer, Calx; first gifts by hand |
-| **Summer** | Process Vat, Press, Boiler, Lightning Coil; Table (3); Ley Tap | Tier 1 automated; most Tier 2 without Aether; Pulvis Pyrius; Electrum (Furnace) | bombs, Terra Viva fertilizer, Sorenson's contracts, Mors weed control |
-| **Fall** | Ritual Altar, Gloam Lantern; Lab T2; Quarry Crucible (if the bridge is repaired) | bright substances, dark twins, Rebis, planetary metals, Panacea, animal infusions | Elixir, Panacea, Venenum coatings, the first trinkets and the Planetary Band, infusions |
+| **Spring** | Bench (2), Athanor, Alembic, Retort, Hermetic Vessel, Calcinator; Lab T1 | the Tier 1 grid (Aether cells only rarely); first Tier 2 by hand (Vitrum, Terra Viva, Vigor) | Sal Volatile, Ros Maialis, Caput Mortuum fertilizer, Calx; first gifts by hand |
+| **Summer** | Process Vat, Press, Boiler, Lightning Coil; Bench (3); Ley Tap | Tier 1 automated; most Tier 2 without Aether; Pulvis Pyrius; Electrum (Furnace) | bombs, Terra Viva fertilizer, Sorenson's contracts, Mors weed control |
+| **Fall** | Ritual Altar, Gloam Lantern; Lab T2; Quarry Crucible (if the bridge is repaired) | bright substances, dark twins, Rebis, planetary metals, Panacea, animal infusions | Balsamum, Panacea and Venenum vials, the first trinkets and the Planetary Band, infusions |
 | **Winter** | Circle Sigil; Pelican (if the bus is repaired) | ritual batches, stage advances to gold, Gelum, Quinta Essentia, Mercurius Philosophorum | gold-quality products, the strong-tier effects, the secret recipe's first hints |
 | **Year 2** | Lab T3, Familiars | Tier 3 (Prima Materia, Alkahest, Azoth, Lapis Philosophorum), Perpetuum Mobile, the farm's secret | capstones, the Great Work's ending (doc 02's finished state) |
 
@@ -192,7 +192,7 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 | `WorkshopRooms` | CP data | `Id`, `Tier`, `Motif` (operation), `Host`, `Opens` {`AnyOf` or `AllOf` room IDs}, `Bundles` [bundle IDs], `Unlocks` [unlock IDs], `RestoreEvent`, `MapArea` |
 | `WorkshopBundles` | CP data | `Id`, `Room`, `Slots` [doc 12 ingredient specs: item, tag or category, `Count`, `MinQuality`], `Required` (N of M), `Reward` {item, count}, `NameKey`, `HintKeys` (shown for undiscovered Elements) |
 | Recipe field | CP data (doc 12 `Recipes`) | `RequiresUnlock` (optional; only Tier 3 uses it) |
-| Craft-recipe learning | CP data (doc 12 `Craft` recipes) | `LearnedBy` {`Item` (an `item:` key) or `Unlock` (an unlock ID)} |
+| Recipe learning | CP data (doc 12 `Craft` and `Cook` recipes, and machine recipes with an input that isn't an Element) | `LearnedBy` {`Level` (an Alchemy level), `Mail` (a mail flag), `Friendship` (an NPC and hearts), `Shop` (a shop entry) or `Unlock` (an unlock ID)}; `Fill` recipes need none (doc 15 §2a) |
 | Farm unlock state | C# state, host save data | unlocked IDs with day and player; bundle slot progress; rooms restored; mirrored as mail flags `CharlesDR.ValleyOpus_Unlock_<Id>` on every player |
 
 **Derived, never stored:** recipe reachability per season (from apparatus unlocks, input sources and conditions), the codex Unlocks page, and the sweep's pace report.

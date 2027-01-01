@@ -18,13 +18,13 @@ The Alchemy skill rewards the player for doing alchemy by hand and paces the two
 #### 1 · XP sources
 | Source | Amount | Notes |
 |---|---|---|
-| First discovery of a recipe | big (placeholder 100, scaled by tier) | Table, apparatus or ritual reveal; once per recipe per player; **none for a recipe a profession granted** |
+| First discovery of a recipe | big (placeholder 100, scaled by tier) | at the Alchemy Bench; once per recipe per player; **none for a recipe a level or profession granted**, so none for rituals |
 | First discovery of a neighbour or Bonus effect (`effect:` key, doc 12) | medium (placeholder 25) | once per effect |
 | Triggering a ritual (altar or circle) | medium (placeholder 20, scaled by tier) | per trigger, to the triggering player |
 | Collecting apparatus output **by hand** | small (placeholder 2 per item, capped per collection) | to the collecting player |
-| Output moved by **directional chaining or Automate** | reduced (placeholder 25% of the hand amount) | to the machine's owner, only while they are in the game; like vanilla crab pots, automation still trains the skill, just slower |
+| Output moved by **Automate** | reduced (placeholder 25% of the hand amount) | to the machine's owner, only while they are in the game; like vanilla crab pots, automation still trains the skill, just slower |
 | Assaying a new item with the Lens | small (placeholder 5) | once per item |
-| Failed Table attempt (undefined combination) | tiny (placeholder 3) | once per tried key, so it can't be farmed |
+| Failed Bench attempt (undefined combination) | tiny (placeholder 3) | once per tried key, so it can't be farmed |
 
 Hand collection and rituals are the full-rate repeatable sources, and both cost player time against doc 02's quarter-of-the-day budget. Automated output earns a quarter of that, so a large setup helps the skill along without replacing hand work. The level cap of 10 bounds any surplus.
 
@@ -49,15 +49,15 @@ Undecided: what the odd-level conveniences at levels 1, 3, 7 and 9 are, see [Q41
 
 **No bundle requires an Alchemy-level unlock**, so the skill and the workshop stay separate tracks and the bundle critical-path check (doc 14 §3) never depends on XP.
 
-**Recipes granted at a level-up**. Any level may also grant a recipe. It is recorded as known and gives no discovery XP. Three guards keep the critical path intact:
-1. **Nothing important is locked behind a level.** No bundle, workshop room, story beat, Great Work step or other unlock may need a recipe that *only* a level grants. A level recipe is either optional (a convenience or an alternate route) or also reachable through discovery.
+**Recipes granted at a level-up**. Any level may also grant a recipe. It is recorded as known and gives no discovery XP. Levels are one of the recipe sources for kitchen, crafting and machine product recipes (doc 14 §1), and the only source of rituals (doc 07). Three guards keep the critical path intact:
+1. **Nothing important is locked behind a level.** No bundle, workshop room, story beat, Great Work step or other unlock may need a recipe that *only* a level grants. A level recipe is either optional (a convenience or an alternate route) or also reachable another way (discovery, or another recipe source, doc 14 §1). **Rituals are the exception:** levels are their only source, so the pace report checks that each ritual's level arrives, at the expected pace (§2), before any bundle, room or Great Work step needs it.
 2. **Order of operations.** A level recipe's apparatus, inputs and conditions must already be reachable at that level's expected pace (§2). A recipe granted at L3 can't need a machine from a Tier III room, or it would sit unusable.
 3. **The same rules as any recipe.** It overlaps no existing recipe (doc 13 §1a), so it changes no existing setup, and it follows the wait-idle rule.
 
-The sweep's pace report (doc 14, Balance hooks) checks guards 1 and 2 for every level and profession recipe, alongside the bundle critical-path check.
+The sweep's pace report (doc 14, Balance hooks) checks guards 1 and 2 for every level and profession recipe, rituals' arrival included, alongside the bundle critical-path check.
 
 #### 4 · Professions
-Numbers are placeholders. ⚙︎ = Engineered kind, ✦ = Minor arcane kind, ✦A / ✦C = altar and circle (doc 12, doc 13 §3). Specialists (Table, Quarry Crucible, Ley Tap) take no perks.
+Numbers are placeholders. ⚙︎ = Engineered kind, ✦ = Minor arcane kind, ✦A / ✦C = altar and circle (doc 12, doc 13 §3). Specialists (Alchemy Bench, Quarry Crucible, Ley Tap) take no perks.
 
 | L5 | L10 A (deepen) | L10 B (bridge) |
 |---|---|---|
@@ -65,7 +65,7 @@ Numbers are placeholders. ⚙︎ = Engineered kind, ✦ = Minor arcane kind, ✦
 | **Mystic**: rituals use one fewer catalyst (never below one); triggering an altar also triggers every other staged altar of yours within 3 tiles | **Hermeticist**: met Bonus conditions on ✦, ✦A and ✦C apparatus count twice for quality; circle batches hold 25% more | **Theurgist**: ⚙︎ apparatus within 2 tiles of a kindled Athanor get +1 quality step (still capped at silver, or gold with Engineer) |
 
 Why the perks read as they do:
-- **Engineer's second perk** lowers fuel cost for any ⚙︎ apparatus fed by another machine, rather than residue: residue is the consolation for a failure, so less of it is no reward, and Automate is optional (doc 04). A chain neighbour, a chest or Automate all count, so the wording never has to name Automate.
+- **Engineer's second perk** lowers fuel cost for any ⚙︎ apparatus Automate feeds through a task, rather than residue: residue is the consolation for a failure, so less of it is no reward.
 - **Artificer's altar perk** reads a Boiler beside the altar, the same blended picture as Perpetuum Mobile (doc 13 §3), so it works without Automate.
 - **Theurgist** reads a kindled Athanor nearby, never where an input was made: tagging an item by where it was made splits stacks (items with different mod data don't stack).
 - **Hermeticist** doubles the Bonus conditions each recipe already defines (doc 12 §4) instead of adding its own calendar. It also holds the grand-ritual batch bonus, so each L5 has two perks.
@@ -93,7 +93,7 @@ A player may own **all six** professions through Walk of Life resets. To keep th
 | Power reach | Mechanist | Boiler N, Coil charges (doc 13) | add |
 
 #### 6 · Whose perks apply
-- **Hand load:** the player who loaded the machine. **Chain or Automate load:** the machine's owner, the player who placed it.
+- **Hand load:** the player who loaded the machine. **Automate load:** the machine's owner, the player who placed it.
 - **Ritual trigger:** the triggering player's perks (catalyst saving, trigger radius, quality). Altars set off by the Mystic radius use that same player's perks.
 - XP goes to the acting player; a farmhand's action never credits the host. XP from automated output goes to the machine's owner while they are in the game, and is not banked while they are away.
 
@@ -125,7 +125,7 @@ In 1.0 the six profession rows are fixed, but every perk value and XP amount is 
 ### Tech hooks
 - **SpaceCore** `Skills.RegisterSkill`: levels, professions, the level-up menu and multiplayer sync. The choice at 5 and 10 uses SpaceCore's two-option menu.
 - **Perk evaluation** lives in the one resolver behind `OutputMethod` (docs 12, 13): when it computes speed, quality, fuel use and batch size, it asks a small perk service for each variable's total, which applies the combine table. Ritual triggers call the same service.
-- **Automated XP:** the resolver credits `AutoCollect` XP to the owner when a chain or Automate takes output, using the same hook that applies the owner's perks.
-- **Speed** sets the machine's `MinutesUntilReady` at load, so Automate and chaining see ordinary machines.
+- **Automated XP:** the resolver credits `AutoCollect` XP to the owner when Automate takes output, using the same hook that applies the owner's perks.
+- **Speed** sets the machine's `MinutesUntilReady` at load, so Automate sees ordinary machines.
 - **Risks:** confirm whether SpaceCore custom-skill XP feeds 1.6 Mastery XP (default if not: it doesn't, and nothing else changes); confirm Walk of Life's resets see SpaceCore professions; the all-six fixture joins the test suite (doc 17).
 - **1.7:** no known migration beyond SpaceCore's own.

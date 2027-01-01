@@ -2,6 +2,16 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2026-12-31 · The Bench redesign (D26 to D39)
+
+- Docs 01, 02, 03a, 04, 05, 07, 09, 11, 12, 13, 14, 15, 16, 17 and 18 rewritten around the Alchemy Bench: discovery on its canvas, blocks, drawn processes and tasks, Automate required. Directional chaining, recipe memory and pinning, and locked outputs are gone from the design.
+- 2027-01-01: the Ritual Altar works outside the Bench's block (D31; docs 07, 13 §7, 16 §3).
+- 2027-01-01: products take an Element plus a base; the Bench gets Transmute, Infuse and Processes tabs; vials are learned with their Element and other product recipes from vanilla's recipe sources; 1.0 infuses vials only (D32 to D35; docs 01, 03a, 03b, 04, 05, 07, 08a, 09, 11, 12, 13, 14, 15, 16). The Element Elixir is now Balsamum. Status marks 15 §1–§2a and §4 Differs; the plan closes Q43 and adds Q45, S22 and ID44.
+- 2027-01-01: rituals are learned at Alchemy level-ups, and the altar leaves the Bench's canvas (D36; docs 01, 05, 07, 12, 13, 14, 15, 16); Q46 opened.
+- 2027-01-01: rituals are the exception to the level-recipe guard, checked by the pace report (D37; docs 05, 07); Q46 narrowed.
+- 2027-01-01: one tile per item on the Infuse shelf, carried items used first (D38, doc 16 §3a); three empty containers, Elixir Flask, Potion Vial and Coating Ampule (D39; docs 03b, 07, 11, 12, 13, 14, 15, 16).
+- Status marks the redesigned sections Differs or Not started; the plan gains PL23 (build it) and Q42 to Q44, and loses PL2, Q8, Q11, ID11, ID12, ID22 and ID35.
+
 ## 2026-12-30 · Weekly docs audit
 
 - First audit under the design-doc-control method: stale doc 10 pointers in docs 14 and 18 and history wording in docs 09, 11, 13, 14 and 16 fixed; holes in docs 04 and 05 marked; new Q41 (odd-level conveniences), and Q40 (chaining and Automate on one machine) opened and withdrawn the same week; the arrivals no build named (Finch, Ivo, Delta, Bennet, Lark, Agnes) placed in PL8 and PL10 by Charles's card; ID30 removed as done (its doc fixes merged 2026-11-16, its recalibration is PL14) and ID27 trimmed; Status gained two rows and the 2026-12-30 version check. Full report in the audit PR.
