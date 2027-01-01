@@ -1,6 +1,6 @@
 # Testing ValleyOpus
 
-**This build:** `0.1.0` (batch B3, the Spring playtest, build 1). It is the game rebuilt around the **Alchemy Bench**: you discover recipes on the Bench's canvas, make vials on its Infuse tab, and draw processes on its Processes tab for Automate to run. It also has the workshop under the Community Center, the Furnace Room with three bundles, Oriel, Tobin and the Curator, the five starter quests, Laboratory T1 and the swappable Element icon styles. **alpha.2 farms carry forward:** the first load turns their Experiment Tables into Alchemy Benches.
+**This build:** `0.1.1` (batch B3, the Spring playtest, build 2). It is the game rebuilt around the **Alchemy Bench**: you discover recipes on the Bench's canvas, make potions, elixirs and weapon coatings on its Infuse tab (each Element's bonuses from doc 15a), and draw processes on its Processes tab for Automate to run. It also has the workshop under the Community Center, the Furnace Room with three bundles, Oriel, Tobin and the Curator, the five starter quests, Laboratory T1 and the swappable Element icon styles. **alpha.2 farms carry forward:** the first load turns their Experiment Tables into Alchemy Benches.
 
 **Checked with:** Stardew Valley 1.6.15, SMAPI 4.x, Content Patcher 2.4+, SpaceCore 1.25+, Automate 2.x, Stardew Valley Expanded (VO-2 only). Write the exact versions you used in the spike table's notes.
 
@@ -49,16 +49,16 @@ If a window asks how to sign in, choose **Sign in with your browser**, approve i
 When the build is ready, Claude asks for a Remote Control session on your PC in the `Documents\ValleyOpus` folder; allow it when the card appears. That session:
 1. fetches the build's branch and runs `dotnet build src/ValleyOpus/ValleyOpus.csproj -c Release`, which compiles the mod and copies it into your game's `Mods\ValleyOpus` folder;
 2. copies `[CP] ValleyOpus` and `[CP] ValleyOpus - Spikes` (it only holds the spike Lab building for S3) from the repo's `content` folder into `Mods`;
-3. writes one zip of the same files with the packaging tool, `ValleyOpus-0.1.0.zip`.
+3. writes one zip of the same files with the packaging tool, `ValleyOpus-0.1.1.zip`.
 
-**It worked if** your `Mods` folder holds `ValleyOpus`, `[CP] ValleyOpus` and `[CP] ValleyOpus - Spikes`, and SMAPI's window at launch lists `ValleyOpus 0.1.0` with no red lines under it.
+**It worked if** your `Mods` folder holds `ValleyOpus`, `[CP] ValleyOpus` and `[CP] ValleyOpus - Spikes`, and SMAPI's window at launch lists `ValleyOpus 0.1.1` with no red lines under it.
 
 ### 2b · By hand (only if you ever want to)
 From the `Documents\ValleyOpus` folder in PowerShell:
 ```
 git pull
 dotnet build src/ValleyOpus/ValleyOpus.csproj -c Release
-dotnet run --project src/ValleyOpus.Tools -c Release -- package --mod "<your Mods folder>\ValleyOpus" --content content --out ValleyOpus-0.1.0.zip --with-spikes
+dotnet run --project src/ValleyOpus.Tools -c Release -- package --mod "<your Mods folder>\ValleyOpus" --content content --out ValleyOpus-0.1.1.zip --with-spikes
 ```
 Copy the two `[CP] …` folders from `content` into `Mods` too. The last line only writes the zip (it needs the .NET 8 SDK).
 
@@ -127,7 +127,11 @@ Play normally until the Community Center opens (the wizard's letter, then the CC
 - [ ] **Clock stops at the Bench.** Note the time, open the Bench and stay in it for a real-time minute or two (any tab): the clock hasn't moved when you close it. (Solo only: with another player connected, no menu stops the shared clock, as in vanilla.)
 - [ ] **Transmute (quest 2).** Open the Bench. The shelf shows only Elements, from your backpack, the Satchel and the block's chests (carried ones used first). Try Ignis + Ignis in the Athanor zone. A discovery gives a toast and XP, and quest 2 gives 4 Aqua. A pair that makes nothing gives Caput Mortuum and says so; trying it again says it was tried. An undiscovered combo makes the zone icon stir, and a retry's hint gets clearer.
 - [ ] **Kindling (quest 3).** Load Ignis + Ignis into the Athanor by hand: it's kindled for good (`valleyopus_inspect`). With the Alembic in the same block, its zone on the Bench shows it heated; Aqua + Aqua there makes Ros Maialis and quest 3 completes. Move the Alembic out of the block and the heated zone is gone.
-- [ ] **Infuse.** On the Infuse tab, put Ros Maialis (or any Element with a vial) and Empty Potion Vials on the worktop: the ghost preview shows the vial and count before you press Infuse; the wrong container names the right one.
+- [ ] **Infuse.** The Bench recipe also teaches the three containers (Empty Potion Vial, Empty Elixir Flask, Empty Coating Ampule). On the Infuse tab, put Saxum and Empty Potion Vials on the worktop: the ghost preview shows the Saxum Potion, its count and its bonus before you press Infuse. Swap in the flask and then the ampule: each makes that container's form (Saxum Elixir, Saxum Coating). An Element with no vial of that form, such as Limus in a potion vial, says "No effect" and names the containers it does fill.
+- [ ] **Potions.** `valleyopus_dev vials Motus` gives 3 of each Motus vial. Drink a Motus Potion: a buff with the vial's icon says Sprint for 15 seconds and you run faster. Drink a second one and its timer restarts (no second buff). Eat a food with a buff too: the potion sits beside it, neither replaces the other. `valleyopus_dev vials QuintaEssentia`, then drink its potion tired and hurt: energy and health fill up.
+- [ ] **Elixirs.** Drink a Motus Elixir (Swift, Speed +2 for 8 hours), then a Pneuma Elixir: Tailwind replaces Swift (one elixir at a time), and your food or coffee buff stays. Drink Ros Maialis Elixir and water: about half the waterings use no water.
+- [ ] **Coatings.** Open the inventory, pick up a Saxum Coating and drop it on your sword: the sword's tooltip says "Coated: Saxum Coating, about 6 h left", and holding the sword shows a buff named after the coating. Drop a Motus Coating on it: it asks first; drop it again to replace. Dropping a coating on a slingshot says slingshots take none. In the mines, with a Tempestas Coating, some hits arc to nearby monsters; with a Sulphur Vivum Coating, a kill sets its neighbours burning. Coatings are gone the next morning.
+- [ ] **A few bonuses in the field.** Pick any three of: Vitreus Elixir on a mine floor (one stone shimmers, and breaking it opens a ladder), Spiritus Potion (artifact spots and forage glow for 30 s), Sol Elixir (a light circle around you), Ordo Potion (the next hit on you is blocked), Hydragenum Elixir (fish bite sooner), Luna Elixir before bed (a dream message the next morning). Note any that do nothing.
 - [ ] **Processes and Automate.** Put a chest touching the Retort, fill it with Terra, and discover Saxum at the Bench in the Retort's zone. On the Processes tab draw chest → Retort (Saxum) → a second chest. Within a couple of in-game hours Automate fills the Retort from the first chest only and puts the Saxum in the end chest only. A machine with no task stays idle (its hover says so).
 - [ ] **Furnace Room (quest 4).** The Curator's board in the Furnace Room corner opens with three bundles. Donate from the board; a finished room plays the Furnace Room scene the next time you enter. Quest 4 gives 10 Refined Quartz; the Athanor and Hermetic Vessel recipes are learned and Robin's letter about the Laboratory arrives.
 - [ ] **Tobin (quest 5).** The day after the room is restored, Tobin arrives (scene), the Calcinator recipe is learned and his shop opens when you talk to him again. Villagers give at most one hint a day when you talk twice.
@@ -138,7 +142,7 @@ Play normally until the Community Center opens (the wizard's letter, then the CC
 - [ ] **Settings.** With GMCM: the ValleyOpus page has the codex key, overlay, notices, Elements in tooltips, breakdown time and verbose logging; the `[CP] ValleyOpus` page has **Element icon style**. From the title screen try each style, load the farm and check the Element icons change in the Satchel and Bench while vials, fertilizers, Satchel and Lens don't (Bold keeps the old vial for Anima, Mercurius Philosophorum, Caput Mortuum and Smaltum).
 - [ ] **Saves carry over.** Sleep, quit to title and load again: Satchel, trays, tasks and processes, codex, XP, quests, bundles and unlocks are all still there.
 - [ ] **Slice report.** `valleyopus_report csv` writes `slice-report.csv`; open it in Excel and check each day has rows.
-- [ ] **S15 spike.** Drink Ros Maialis, then `valleyopus_spike S15`; face tilled empty soil and run it again. You want PASS both times, then do the LOOK step.
+- [ ] **S15 spike.** `valleyopus_spike S15` (it drinks a Ros Maialis Elixir for you); face tilled empty soil and run it again. You want PASS both times, then do the LOOK step.
 - [ ] **S3 spike and uninstall.** On the farm, `valleyopus_spike S3 build`, sleep, then `valleyopus_spike S3 check` should PASS. Then do §2c: prepare for removal, save, quit, move the folders out. Load the farm: **no red errors** and no Lab. Sleep to save, quit, move the folders back, load and `valleyopus_spike S3 check`: PASS, with the Lab's contents in chests beside the farmhouse.
 
 ### VO-2 · your full mod list with SVE (farm `VO2-b3`)
@@ -176,7 +180,7 @@ Earlier builds' rows stay as the record; this build adds rows for the redesign.
 | S3 Lab removal (fix) | alpha.2 → 0.1.0 | On save, our buildings and their interiors move into our own save data and come back right after; after a save played without the mod, reinstalling leaves the Lab gone and puts its contents beside the farmhouse. | | |
 | S16 Blacksmith on our metal bars (fix) | alpha.2 | A small patch gives ×1.5 to items tagged `valleyopus_metal_bar` with Blacksmith. No metal bars in this slice, so first testable when they arrive. | | |
 | S9 performance, 50 machines | 0.1.0 | Expected fine: no chaining any more; blocks are cached per location and rebuilt only when objects change. | | |
-| S15 custom buffs, fertilizer | alpha.2 → 0.1.0 | Expected PASS: the Data/Buffs row names our handler; fertilizer reads our numbers through three small patches. | | |
+| S15 custom buffs, fertilizer | alpha.2 → 0.1.1 | Expected PASS: the Ros Maialis Elixir starts Undine's Gift in the elixir slot; fertilizer reads our numbers through three small patches. | | |
 | S2 Automate runs our machines, with tasks | 0.1.0 | Automate's generic handler still loads our machines; our auto-load prefix now refuses a recipe that isn't one of the machine's tasks. | | |
 | S21 a Bench inside an Automate group | 0.1.0 | The Bench isn't a `Data/Machines` object, so Automate ignores it; whether it splits an Automate group is what the check finds out. | | fallback: the guide says to place the Bench at a block's edge |
 | S23 patch 10 (input chests, end chest) | 0.1.0 | Prefixes on Automate's machine input (our auto-load) and its private `TryPushOutput` (found by name). | | fallback: Automate's own "don't store items here" setting on input chests |
@@ -191,6 +195,7 @@ This build was written in the cloud and compiles for the first time on your PC, 
 - **Blocks.** Which machines count as one block (touching, diagonals, Automate connectors).
 - **The world.** The workshop map, events, NPCs and bundle board are ported from the sos.3 trial and cut down; the scene scripts are drafts (PL7).
 - **Satchel auto-collect**, **S3 Lab strip on save**, **Undine's Gift (Ros Maialis)**: as in alpha.2.
+- **Vials.** About 80 vials and 48 effect handlers, all new and none played yet. Each patch and handler turns itself off with one red line if it fails, so a vial that does nothing is worth a note with the log. The likeliest to misbehave: coatings' on-hit effects on unusual monsters (SVE's), Smokescreen and Choking (some monsters keep chasing), and the buff timers when several vials run at once.
 - **Co-op** isn't tested: chest use by the Bench has no lock against another player using the chest at the same moment.
 
 ---
@@ -199,7 +204,7 @@ This build was written in the cloud and compiles for the first time on your PC, 
 Paste this into the thread, filled in:
 ```
 Configuration: VO-1 / VO-2 / VO-3
-Build: 0.1.0
+Build: 0.1.1
 Save day: (e.g. Spring 3, Year 1)
 What I did:
 What happened:

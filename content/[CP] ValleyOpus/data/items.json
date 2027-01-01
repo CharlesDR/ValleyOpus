@@ -737,44 +737,42 @@
             "valleyopus_container_potion"
           ]
         },
-        "CharlesDR.ValleyOpus_SalVolatileElixir": {
-          "Name": "CharlesDR.ValleyOpus_3100_SalVolatileElixir",
-          "DisplayName": "{{i18n:item.SalVolatileElixir.name}}",
-          "Description": "{{i18n:item.SalVolatileElixir.desc}}",
+        "CharlesDR.ValleyOpus_EmptyCoatingAmpule": {
+          "Name": "CharlesDR.ValleyOpus_3002_EmptyCoatingAmpule",
+          "DisplayName": "{{i18n:item.EmptyCoatingAmpule.name}}",
+          "Description": "{{i18n:item.EmptyCoatingAmpule.desc}}",
           "Type": "Basic",
-          "Category": -26,
-          "Price": 1,
+          "Category": -8,
+          "Price": 10,
           "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
           "SpriteIndex": 48,
-          "Edibility": 10,
+          "Edibility": -300,
           "ContextTags": [
-            "valleyopus_product",
-            "valleyopus_vial",
-            "valleyopus_vial_elixir"
-          ],
-          "IsDrink": true
+            "valleyopus_container",
+            "valleyopus_container_coating"
+          ]
         },
-        "CharlesDR.ValleyOpus_VigorElixir": {
-          "Name": "CharlesDR.ValleyOpus_3101_VigorElixir",
-          "DisplayName": "{{i18n:item.VigorElixir.name}}",
-          "Description": "{{i18n:item.VigorElixir.desc}}",
+        "CharlesDR.ValleyOpus_RosMaialisPotion": {
+          "Name": "CharlesDR.ValleyOpus_3100_RosMaialisPotion",
+          "DisplayName": "{{i18n:item.RosMaialisPotion.name}}",
+          "Description": "{{i18n:item.RosMaialisPotion.desc}}",
           "Type": "Basic",
           "Category": -26,
           "Price": 1,
           "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
           "SpriteIndex": 49,
-          "Edibility": 30,
+          "Edibility": 1,
           "ContextTags": [
             "valleyopus_product",
             "valleyopus_vial",
-            "valleyopus_vial_elixir"
+            "valleyopus_vial_potion"
           ],
           "IsDrink": true
         },
-        "CharlesDR.ValleyOpus_RosMaialisPotion": {
-          "Name": "CharlesDR.ValleyOpus_3102_RosMaialisPotion",
-          "DisplayName": "{{i18n:item.RosMaialisPotion.name}}",
-          "Description": "{{i18n:item.RosMaialisPotion.desc}}",
+        "CharlesDR.ValleyOpus_RosMaialisElixir": {
+          "Name": "CharlesDR.ValleyOpus_3101_RosMaialisElixir",
+          "DisplayName": "{{i18n:item.RosMaialisElixir.name}}",
+          "Description": "{{i18n:item.RosMaialisElixir.desc}}",
           "Type": "Basic",
           "Category": -26,
           "Price": 1,
@@ -784,16 +782,1310 @@
           "ContextTags": [
             "valleyopus_product",
             "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SaxumPotion": {
+          "Name": "CharlesDR.ValleyOpus_3102_SaxumPotion",
+          "DisplayName": "{{i18n:item.SaxumPotion.name}}",
+          "Description": "{{i18n:item.SaxumPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 51,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
             "valleyopus_vial_potion"
           ],
-          "IsDrink": true,
-          "Buffs": [
-            {
-              "Id": "CharlesDR.ValleyOpus_UndinesGift",
-              "BuffId": "CharlesDR.ValleyOpus_UndinesGift",
-              "Duration": 240
-            }
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SaxumElixir": {
+          "Name": "CharlesDR.ValleyOpus_3103_SaxumElixir",
+          "DisplayName": "{{i18n:item.SaxumElixir.name}}",
+          "Description": "{{i18n:item.SaxumElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 52,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SaxumCoating": {
+          "Name": "CharlesDR.ValleyOpus_3104_SaxumCoating",
+          "DisplayName": "{{i18n:item.SaxumCoating.name}}",
+          "Description": "{{i18n:item.SaxumCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 53,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
           ]
+        },
+        "CharlesDR.ValleyOpus_PneumaPotion": {
+          "Name": "CharlesDR.ValleyOpus_3105_PneumaPotion",
+          "DisplayName": "{{i18n:item.PneumaPotion.name}}",
+          "Description": "{{i18n:item.PneumaPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 54,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_PneumaElixir": {
+          "Name": "CharlesDR.ValleyOpus_3106_PneumaElixir",
+          "DisplayName": "{{i18n:item.PneumaElixir.name}}",
+          "Description": "{{i18n:item.PneumaElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 55,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_PneumaCoating": {
+          "Name": "CharlesDR.ValleyOpus_3107_PneumaCoating",
+          "DisplayName": "{{i18n:item.PneumaCoating.name}}",
+          "Description": "{{i18n:item.PneumaCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 56,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_SalFixumPotion": {
+          "Name": "CharlesDR.ValleyOpus_3108_SalFixumPotion",
+          "DisplayName": "{{i18n:item.SalFixumPotion.name}}",
+          "Description": "{{i18n:item.SalFixumPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 57,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SalFixumElixir": {
+          "Name": "CharlesDR.ValleyOpus_3109_SalFixumElixir",
+          "DisplayName": "{{i18n:item.SalFixumElixir.name}}",
+          "Description": "{{i18n:item.SalFixumElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 58,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SalFixumCoating": {
+          "Name": "CharlesDR.ValleyOpus_3110_SalFixumCoating",
+          "DisplayName": "{{i18n:item.SalFixumCoating.name}}",
+          "Description": "{{i18n:item.SalFixumCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 59,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_SulphurVivumPotion": {
+          "Name": "CharlesDR.ValleyOpus_3111_SulphurVivumPotion",
+          "DisplayName": "{{i18n:item.SulphurVivumPotion.name}}",
+          "Description": "{{i18n:item.SulphurVivumPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 60,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SulphurVivumElixir": {
+          "Name": "CharlesDR.ValleyOpus_3112_SulphurVivumElixir",
+          "DisplayName": "{{i18n:item.SulphurVivumElixir.name}}",
+          "Description": "{{i18n:item.SulphurVivumElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 61,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SulphurVivumCoating": {
+          "Name": "CharlesDR.ValleyOpus_3113_SulphurVivumCoating",
+          "DisplayName": "{{i18n:item.SulphurVivumCoating.name}}",
+          "Description": "{{i18n:item.SulphurVivumCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 62,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_MercuriusCurrensPotion": {
+          "Name": "CharlesDR.ValleyOpus_3114_MercuriusCurrensPotion",
+          "DisplayName": "{{i18n:item.MercuriusCurrensPotion.name}}",
+          "Description": "{{i18n:item.MercuriusCurrensPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 63,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MercuriusCurrensElixir": {
+          "Name": "CharlesDR.ValleyOpus_3115_MercuriusCurrensElixir",
+          "DisplayName": "{{i18n:item.MercuriusCurrensElixir.name}}",
+          "Description": "{{i18n:item.MercuriusCurrensElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 64,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MercuriusCurrensCoating": {
+          "Name": "CharlesDR.ValleyOpus_3116_MercuriusCurrensCoating",
+          "DisplayName": "{{i18n:item.MercuriusCurrensCoating.name}}",
+          "Description": "{{i18n:item.MercuriusCurrensCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 65,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_QuintaEssentiaPotion": {
+          "Name": "CharlesDR.ValleyOpus_3117_QuintaEssentiaPotion",
+          "DisplayName": "{{i18n:item.QuintaEssentiaPotion.name}}",
+          "Description": "{{i18n:item.QuintaEssentiaPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 66,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_QuintaEssentiaElixir": {
+          "Name": "CharlesDR.ValleyOpus_3118_QuintaEssentiaElixir",
+          "DisplayName": "{{i18n:item.QuintaEssentiaElixir.name}}",
+          "Description": "{{i18n:item.QuintaEssentiaElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 67,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_QuintaEssentiaCoating": {
+          "Name": "CharlesDR.ValleyOpus_3119_QuintaEssentiaCoating",
+          "DisplayName": "{{i18n:item.QuintaEssentiaCoating.name}}",
+          "Description": "{{i18n:item.QuintaEssentiaCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 68,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_MagmaPotion": {
+          "Name": "CharlesDR.ValleyOpus_3120_MagmaPotion",
+          "DisplayName": "{{i18n:item.MagmaPotion.name}}",
+          "Description": "{{i18n:item.MagmaPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 69,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MagmaElixir": {
+          "Name": "CharlesDR.ValleyOpus_3121_MagmaElixir",
+          "DisplayName": "{{i18n:item.MagmaElixir.name}}",
+          "Description": "{{i18n:item.MagmaElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 70,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MagmaCoating": {
+          "Name": "CharlesDR.ValleyOpus_3122_MagmaCoating",
+          "DisplayName": "{{i18n:item.MagmaCoating.name}}",
+          "Description": "{{i18n:item.MagmaCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 71,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_LimusElixir": {
+          "Name": "CharlesDR.ValleyOpus_3123_LimusElixir",
+          "DisplayName": "{{i18n:item.LimusElixir.name}}",
+          "Description": "{{i18n:item.LimusElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 72,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_LimusCoating": {
+          "Name": "CharlesDR.ValleyOpus_3124_LimusCoating",
+          "DisplayName": "{{i18n:item.LimusCoating.name}}",
+          "Description": "{{i18n:item.LimusCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 73,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_TempestasPotion": {
+          "Name": "CharlesDR.ValleyOpus_3125_TempestasPotion",
+          "DisplayName": "{{i18n:item.TempestasPotion.name}}",
+          "Description": "{{i18n:item.TempestasPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 74,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_TempestasElixir": {
+          "Name": "CharlesDR.ValleyOpus_3126_TempestasElixir",
+          "DisplayName": "{{i18n:item.TempestasElixir.name}}",
+          "Description": "{{i18n:item.TempestasElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 75,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_TempestasCoating": {
+          "Name": "CharlesDR.ValleyOpus_3127_TempestasCoating",
+          "DisplayName": "{{i18n:item.TempestasCoating.name}}",
+          "Description": "{{i18n:item.TempestasCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 76,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_PulvisElixir": {
+          "Name": "CharlesDR.ValleyOpus_3128_PulvisElixir",
+          "DisplayName": "{{i18n:item.PulvisElixir.name}}",
+          "Description": "{{i18n:item.PulvisElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 77,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_PulvisCoating": {
+          "Name": "CharlesDR.ValleyOpus_3129_PulvisCoating",
+          "DisplayName": "{{i18n:item.PulvisCoating.name}}",
+          "Description": "{{i18n:item.PulvisCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 78,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_CalxElixir": {
+          "Name": "CharlesDR.ValleyOpus_3130_CalxElixir",
+          "DisplayName": "{{i18n:item.CalxElixir.name}}",
+          "Description": "{{i18n:item.CalxElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 79,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_CalxCoating": {
+          "Name": "CharlesDR.ValleyOpus_3131_CalxCoating",
+          "DisplayName": "{{i18n:item.CalxCoating.name}}",
+          "Description": "{{i18n:item.CalxCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 80,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_QuebrithPotion": {
+          "Name": "CharlesDR.ValleyOpus_3132_QuebrithPotion",
+          "DisplayName": "{{i18n:item.QuebrithPotion.name}}",
+          "Description": "{{i18n:item.QuebrithPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 81,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_QuebrithElixir": {
+          "Name": "CharlesDR.ValleyOpus_3133_QuebrithElixir",
+          "DisplayName": "{{i18n:item.QuebrithElixir.name}}",
+          "Description": "{{i18n:item.QuebrithElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 82,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_QuebrithCoating": {
+          "Name": "CharlesDR.ValleyOpus_3134_QuebrithCoating",
+          "DisplayName": "{{i18n:item.QuebrithCoating.name}}",
+          "Description": "{{i18n:item.QuebrithCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 83,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_PhlogistonPotion": {
+          "Name": "CharlesDR.ValleyOpus_3135_PhlogistonPotion",
+          "DisplayName": "{{i18n:item.PhlogistonPotion.name}}",
+          "Description": "{{i18n:item.PhlogistonPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 84,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_PhlogistonElixir": {
+          "Name": "CharlesDR.ValleyOpus_3136_PhlogistonElixir",
+          "DisplayName": "{{i18n:item.PhlogistonElixir.name}}",
+          "Description": "{{i18n:item.PhlogistonElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 85,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_PhlogistonCoating": {
+          "Name": "CharlesDR.ValleyOpus_3137_PhlogistonCoating",
+          "DisplayName": "{{i18n:item.PhlogistonCoating.name}}",
+          "Description": "{{i18n:item.PhlogistonCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 86,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_SalMarinumPotion": {
+          "Name": "CharlesDR.ValleyOpus_3138_SalMarinumPotion",
+          "DisplayName": "{{i18n:item.SalMarinumPotion.name}}",
+          "Description": "{{i18n:item.SalMarinumPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 87,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SalMarinumElixir": {
+          "Name": "CharlesDR.ValleyOpus_3139_SalMarinumElixir",
+          "DisplayName": "{{i18n:item.SalMarinumElixir.name}}",
+          "Description": "{{i18n:item.SalMarinumElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 88,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SalMarinumCoating": {
+          "Name": "CharlesDR.ValleyOpus_3140_SalMarinumCoating",
+          "DisplayName": "{{i18n:item.SalMarinumCoating.name}}",
+          "Description": "{{i18n:item.SalMarinumCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 89,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_AquaFortisPotion": {
+          "Name": "CharlesDR.ValleyOpus_3141_AquaFortisPotion",
+          "DisplayName": "{{i18n:item.AquaFortisPotion.name}}",
+          "Description": "{{i18n:item.AquaFortisPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 90,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_AquaFortisCoating": {
+          "Name": "CharlesDR.ValleyOpus_3142_AquaFortisCoating",
+          "DisplayName": "{{i18n:item.AquaFortisCoating.name}}",
+          "Description": "{{i18n:item.AquaFortisCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 91,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_HydragenumElixir": {
+          "Name": "CharlesDR.ValleyOpus_3143_HydragenumElixir",
+          "DisplayName": "{{i18n:item.HydragenumElixir.name}}",
+          "Description": "{{i18n:item.HydragenumElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 92,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_VitreusPotion": {
+          "Name": "CharlesDR.ValleyOpus_3144_VitreusPotion",
+          "DisplayName": "{{i18n:item.VitreusPotion.name}}",
+          "Description": "{{i18n:item.VitreusPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 93,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_VitreusElixir": {
+          "Name": "CharlesDR.ValleyOpus_3145_VitreusElixir",
+          "DisplayName": "{{i18n:item.VitreusElixir.name}}",
+          "Description": "{{i18n:item.VitreusElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 94,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_BitumenElixir": {
+          "Name": "CharlesDR.ValleyOpus_3146_BitumenElixir",
+          "DisplayName": "{{i18n:item.BitumenElixir.name}}",
+          "Description": "{{i18n:item.BitumenElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 95,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_BitumenCoating": {
+          "Name": "CharlesDR.ValleyOpus_3147_BitumenCoating",
+          "DisplayName": "{{i18n:item.BitumenCoating.name}}",
+          "Description": "{{i18n:item.BitumenCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 96,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_MetallumElixir": {
+          "Name": "CharlesDR.ValleyOpus_3148_MetallumElixir",
+          "DisplayName": "{{i18n:item.MetallumElixir.name}}",
+          "Description": "{{i18n:item.MetallumElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 97,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MetallumCoating": {
+          "Name": "CharlesDR.ValleyOpus_3149_MetallumCoating",
+          "DisplayName": "{{i18n:item.MetallumCoating.name}}",
+          "Description": "{{i18n:item.MetallumCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 98,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_SalVolatilePotion": {
+          "Name": "CharlesDR.ValleyOpus_3150_SalVolatilePotion",
+          "DisplayName": "{{i18n:item.SalVolatilePotion.name}}",
+          "Description": "{{i18n:item.SalVolatilePotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 99,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SalVolatileElixir": {
+          "Name": "CharlesDR.ValleyOpus_3151_SalVolatileElixir",
+          "DisplayName": "{{i18n:item.SalVolatileElixir.name}}",
+          "Description": "{{i18n:item.SalVolatileElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 100,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MiasmaPotion": {
+          "Name": "CharlesDR.ValleyOpus_3152_MiasmaPotion",
+          "DisplayName": "{{i18n:item.MiasmaPotion.name}}",
+          "Description": "{{i18n:item.MiasmaPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 101,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MiasmaCoating": {
+          "Name": "CharlesDR.ValleyOpus_3153_MiasmaCoating",
+          "DisplayName": "{{i18n:item.MiasmaCoating.name}}",
+          "Description": "{{i18n:item.MiasmaCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 102,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_MotusPotion": {
+          "Name": "CharlesDR.ValleyOpus_3154_MotusPotion",
+          "DisplayName": "{{i18n:item.MotusPotion.name}}",
+          "Description": "{{i18n:item.MotusPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 103,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MotusElixir": {
+          "Name": "CharlesDR.ValleyOpus_3155_MotusElixir",
+          "DisplayName": "{{i18n:item.MotusElixir.name}}",
+          "Description": "{{i18n:item.MotusElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 104,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_MotusCoating": {
+          "Name": "CharlesDR.ValleyOpus_3156_MotusCoating",
+          "DisplayName": "{{i18n:item.MotusCoating.name}}",
+          "Description": "{{i18n:item.MotusCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 105,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_SolPotion": {
+          "Name": "CharlesDR.ValleyOpus_3157_SolPotion",
+          "DisplayName": "{{i18n:item.SolPotion.name}}",
+          "Description": "{{i18n:item.SolPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 106,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SolElixir": {
+          "Name": "CharlesDR.ValleyOpus_3158_SolElixir",
+          "DisplayName": "{{i18n:item.SolElixir.name}}",
+          "Description": "{{i18n:item.SolElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 107,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SolCoating": {
+          "Name": "CharlesDR.ValleyOpus_3159_SolCoating",
+          "DisplayName": "{{i18n:item.SolCoating.name}}",
+          "Description": "{{i18n:item.SolCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 108,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_LunaPotion": {
+          "Name": "CharlesDR.ValleyOpus_3160_LunaPotion",
+          "DisplayName": "{{i18n:item.LunaPotion.name}}",
+          "Description": "{{i18n:item.LunaPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 109,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_LunaElixir": {
+          "Name": "CharlesDR.ValleyOpus_3161_LunaElixir",
+          "DisplayName": "{{i18n:item.LunaElixir.name}}",
+          "Description": "{{i18n:item.LunaElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 110,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_LunaCoating": {
+          "Name": "CharlesDR.ValleyOpus_3162_LunaCoating",
+          "DisplayName": "{{i18n:item.LunaCoating.name}}",
+          "Description": "{{i18n:item.LunaCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 111,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_VitaePotion": {
+          "Name": "CharlesDR.ValleyOpus_3163_VitaePotion",
+          "DisplayName": "{{i18n:item.VitaePotion.name}}",
+          "Description": "{{i18n:item.VitaePotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 112,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_VitaeElixir": {
+          "Name": "CharlesDR.ValleyOpus_3164_VitaeElixir",
+          "DisplayName": "{{i18n:item.VitaeElixir.name}}",
+          "Description": "{{i18n:item.VitaeElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 113,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SpiritusPotion": {
+          "Name": "CharlesDR.ValleyOpus_3165_SpiritusPotion",
+          "DisplayName": "{{i18n:item.SpiritusPotion.name}}",
+          "Description": "{{i18n:item.SpiritusPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 114,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SpiritusElixir": {
+          "Name": "CharlesDR.ValleyOpus_3166_SpiritusElixir",
+          "DisplayName": "{{i18n:item.SpiritusElixir.name}}",
+          "Description": "{{i18n:item.SpiritusElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 115,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_SpiritusCoating": {
+          "Name": "CharlesDR.ValleyOpus_3167_SpiritusCoating",
+          "DisplayName": "{{i18n:item.SpiritusCoating.name}}",
+          "Description": "{{i18n:item.SpiritusCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 116,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_VitriolCoating": {
+          "Name": "CharlesDR.ValleyOpus_3168_VitriolCoating",
+          "DisplayName": "{{i18n:item.VitriolCoating.name}}",
+          "Description": "{{i18n:item.VitriolCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 117,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_MercuriusFixusElixir": {
+          "Name": "CharlesDR.ValleyOpus_3169_MercuriusFixusElixir",
+          "DisplayName": "{{i18n:item.MercuriusFixusElixir.name}}",
+          "Description": "{{i18n:item.MercuriusFixusElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 118,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_CinnabarisPotion": {
+          "Name": "CharlesDR.ValleyOpus_3170_CinnabarisPotion",
+          "DisplayName": "{{i18n:item.CinnabarisPotion.name}}",
+          "Description": "{{i18n:item.CinnabarisPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 119,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_CinnabarisCoating": {
+          "Name": "CharlesDR.ValleyOpus_3171_CinnabarisCoating",
+          "DisplayName": "{{i18n:item.CinnabarisCoating.name}}",
+          "Description": "{{i18n:item.CinnabarisCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 120,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_OrdoPotion": {
+          "Name": "CharlesDR.ValleyOpus_3172_OrdoPotion",
+          "DisplayName": "{{i18n:item.OrdoPotion.name}}",
+          "Description": "{{i18n:item.OrdoPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 121,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_OrdoElixir": {
+          "Name": "CharlesDR.ValleyOpus_3173_OrdoElixir",
+          "DisplayName": "{{i18n:item.OrdoElixir.name}}",
+          "Description": "{{i18n:item.OrdoElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 122,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_AnimaPotion": {
+          "Name": "CharlesDR.ValleyOpus_3174_AnimaPotion",
+          "DisplayName": "{{i18n:item.AnimaPotion.name}}",
+          "Description": "{{i18n:item.AnimaPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 123,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_AnimaCoating": {
+          "Name": "CharlesDR.ValleyOpus_3175_AnimaCoating",
+          "DisplayName": "{{i18n:item.AnimaCoating.name}}",
+          "Description": "{{i18n:item.AnimaCoating.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 124,
+          "Edibility": -300,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_coating"
+          ]
+        },
+        "CharlesDR.ValleyOpus_MercuriusPhilosophorumElixir": {
+          "Name": "CharlesDR.ValleyOpus_3176_MercuriusPhilosophorumElixir",
+          "DisplayName": "{{i18n:item.MercuriusPhilosophorumElixir.name}}",
+          "Description": "{{i18n:item.MercuriusPhilosophorumElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 125,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_VigorPotion": {
+          "Name": "CharlesDR.ValleyOpus_3177_VigorPotion",
+          "DisplayName": "{{i18n:item.VigorPotion.name}}",
+          "Description": "{{i18n:item.VigorPotion.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 126,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_potion"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_VigorElixir": {
+          "Name": "CharlesDR.ValleyOpus_3178_VigorElixir",
+          "DisplayName": "{{i18n:item.VigorElixir.name}}",
+          "Description": "{{i18n:item.VigorElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 127,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
+        },
+        "CharlesDR.ValleyOpus_TerraVivaElixir": {
+          "Name": "CharlesDR.ValleyOpus_3179_TerraVivaElixir",
+          "DisplayName": "{{i18n:item.TerraVivaElixir.name}}",
+          "Description": "{{i18n:item.TerraVivaElixir.desc}}",
+          "Type": "Basic",
+          "Category": -26,
+          "Price": 1,
+          "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
+          "SpriteIndex": 128,
+          "Edibility": 1,
+          "ContextTags": [
+            "valleyopus_product",
+            "valleyopus_vial",
+            "valleyopus_vial_elixir"
+          ],
+          "IsDrink": true
         },
         "CharlesDR.ValleyOpus_AshFertilizer": {
           "Name": "CharlesDR.ValleyOpus_3200_AshFertilizer",
@@ -803,7 +2095,7 @@
           "Category": -19,
           "Price": 1,
           "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
-          "SpriteIndex": 51,
+          "SpriteIndex": 129,
           "Edibility": -300,
           "ContextTags": [
             "valleyopus_product",
@@ -818,7 +2110,7 @@
           "Category": -19,
           "Price": 1,
           "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
-          "SpriteIndex": 52,
+          "SpriteIndex": 130,
           "Edibility": -300,
           "ContextTags": [
             "valleyopus_product",
@@ -833,7 +2125,7 @@
           "Category": 0,
           "Price": 0,
           "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
-          "SpriteIndex": 53,
+          "SpriteIndex": 131,
           "Edibility": -300,
           "ExcludeFromShippingCollection": true,
           "ExcludeFromFishingCollection": true,
@@ -852,7 +2144,7 @@
           "Category": 0,
           "Price": 0,
           "Texture": "Mods/CharlesDR.ValleyOpus/Objects",
-          "SpriteIndex": 54,
+          "SpriteIndex": 132,
           "Edibility": -300,
           "ExcludeFromShippingCollection": true,
           "ExcludeFromFishingCollection": true,
@@ -989,6 +2281,7 @@
         "CharlesDR.ValleyOpus_AlchemyBench": "388 30 390 20/Home/CharlesDR.ValleyOpus_AlchemyBench/true/none/",
         "CharlesDR.ValleyOpus_EmptyElixirFlask": "338 1/Home/CharlesDR.ValleyOpus_EmptyElixirFlask 5/false/none/",
         "CharlesDR.ValleyOpus_EmptyPotionVial": "338 1/Home/CharlesDR.ValleyOpus_EmptyPotionVial 5/false/none/",
+        "CharlesDR.ValleyOpus_EmptyCoatingAmpule": "338 1/Home/CharlesDR.ValleyOpus_EmptyCoatingAmpule 5/false/none/",
         "CharlesDR.ValleyOpus_Athanor": "390 40 334 2 330 10/Home/CharlesDR.ValleyOpus_Athanor/true/none/",
         "CharlesDR.ValleyOpus_Alembic": "338 2 388 10/Home/CharlesDR.ValleyOpus_Alembic/true/none/",
         "CharlesDR.ValleyOpus_Retort": "338 2 390 10/Home/CharlesDR.ValleyOpus_Retort/true/none/",

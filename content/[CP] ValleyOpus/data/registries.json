@@ -2598,40 +2598,28 @@
       "Action": "EditData",
       "Target": "CharlesDR.ValleyOpus/Products",
       "Entries": {
-        "(O)CharlesDR.ValleyOpus_SalVolatileElixir": {
-          "Family": "Consumable",
-          "Uses": [
-            {
-              "Kind": "Edible",
-              "Energy": 25,
-              "Health": 11,
-              "IsDrink": true,
-              "Effects": []
-            }
-          ],
-          "Price": {
-            "Mode": "Derived"
-          },
-          "CategoryRole": "Artisan"
-        },
-        "(O)CharlesDR.ValleyOpus_VigorElixir": {
-          "Family": "Consumable",
-          "Uses": [
-            {
-              "Kind": "Edible",
-              "Energy": 75,
-              "Health": 34,
-              "IsDrink": true,
-              "Effects": []
-            }
-          ],
-          "Price": {
-            "Mode": "Derived"
-          },
-          "CategoryRole": "Artisan"
-        },
         "(O)CharlesDR.ValleyOpus_RosMaialisPotion": {
-          "Family": "Consumable",
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_MorningDew"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_RosMaialisElixir": {
+          "Family": "Vial",
           "Uses": [
             {
               "Kind": "Edible",
@@ -2640,7 +2628,1495 @@
               "IsDrink": true,
               "Effects": [
                 "CharlesDR.ValleyOpus_UndinesGift"
-              ]
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SaxumPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Bulwark"
+              ],
+              "Slot": "Potion",
+              "Seconds": 20
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SaxumElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Stonesense"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SaxumCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Stonebreaker"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PneumaPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_HeldBreath"
+              ],
+              "Slot": "Potion",
+              "Seconds": 20
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PneumaElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Tailwind"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PneumaCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Gale"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalFixumPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Preserve"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalFixumElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Fixative"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalFixumCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_SteadyEdge"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SulphurVivumPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_BrimstoneBurst"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SulphurVivumElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Eruption"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SulphurVivumCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Kindling"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MercuriusCurrensPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Volatile"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MercuriusCurrensElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_QuickStudy"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MercuriusCurrensCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_QuicksilverEdge"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_QuintaEssentiaPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_QuintessenceDraught"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_QuintaEssentiaElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Quintessence"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_QuintaEssentiaCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Aetherial"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MagmaPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_MagmaSkin"
+              ],
+              "Slot": "Potion",
+              "Seconds": 20
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MagmaElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Forgeheart"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MagmaCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_MoltenEdge"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_LimusElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_FertileHands"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_LimusCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Mired"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_TempestasPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Charged"
+              ],
+              "Slot": "Potion",
+              "Seconds": 20
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_TempestasElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Stormborn"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_TempestasCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_ChainLightning"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PulvisElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Digger"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PulvisCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Sandblast"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_CalxElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Potash"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_CalxCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Quicklime"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_QuebrithPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_ShortFuse"
+              ],
+              "Slot": "Potion",
+              "Seconds": 30
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_QuebrithElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Sapper"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_QuebrithCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Blasting"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PhlogistonPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_HeatSurge"
+              ],
+              "Slot": "Potion",
+              "Seconds": 20
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PhlogistonElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_InnerFireWarmth",
+                "CharlesDR.ValleyOpus_InnerFireSpeed"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_PhlogistonCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_SearingBrand"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalMarinumPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_BrineDraught"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalMarinumElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Savour"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalMarinumCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Brined"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_AquaFortisPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Etch"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_AquaFortisCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_AcidEdge"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_HydragenumElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Tidewise"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_VitreusPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_CrystalSkin"
+              ],
+              "Slot": "Potion",
+              "Seconds": 20
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_VitreusElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_LadderSense"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_BitumenElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Stoker"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_BitumenCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Tar"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MetallumElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Midas"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MetallumCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Lodestone"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalVolatilePotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_SmellingSalts"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SalVolatileElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Rousing"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MiasmaPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Smokescreen"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MiasmaCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Choking"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MotusPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Sprint"
+              ],
+              "Slot": "Potion",
+              "Seconds": 15
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MotusElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Swift"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MotusCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Momentum"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SolPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Sunburst"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SolElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Glow"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SolCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Radiant"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_LunaPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_TidalPull"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_LunaElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_LunarDream"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_LunaCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Moonlit"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_VitaePotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_VitalSurge"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_VitaeElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_GreenThumb"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SpiritusPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_SpiritSight"
+              ],
+              "Slot": "Potion",
+              "Seconds": 30
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SpiritusElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Attuned"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_SpiritusCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_Exorcise"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_VitriolCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_GreenLionsBite"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MercuriusFixusElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_FixativeStrong"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_CinnabarisPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Bloodlust"
+              ],
+              "Slot": "Potion",
+              "Seconds": 20
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_CinnabarisCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_VermilionEdge"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_OrdoPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Ward"
+              ],
+              "Slot": "Potion",
+              "Seconds": 30
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_OrdoElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Composure"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_AnimaPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Soulfire"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_AnimaCoating": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Apply",
+              "Effects": [
+                "CharlesDR.ValleyOpus_AnimateBlade"
+              ],
+              "Requires": "MeleeWeapon",
+              "Minutes": 360
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_MercuriusPhilosophorumElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_PhilosophersInsight"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 480
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_VigorPotion": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_VigorPotion"
+              ],
+              "Slot": "Potion",
+              "Seconds": 0
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_VigorElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Enduring"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 720
+            }
+          ],
+          "Price": {
+            "Mode": "Derived"
+          },
+          "CategoryRole": "Artisan"
+        },
+        "(O)CharlesDR.ValleyOpus_TerraVivaElixir": {
+          "Family": "Vial",
+          "Uses": [
+            {
+              "Kind": "Edible",
+              "Energy": 2,
+              "Health": 1,
+              "IsDrink": true,
+              "Effects": [
+                "CharlesDR.ValleyOpus_Earthbound"
+              ],
+              "Slot": "Elixir",
+              "Minutes": 720
             }
           ],
           "Price": {
@@ -2706,16 +4182,927 @@
       "Action": "EditData",
       "Target": "CharlesDR.ValleyOpus/Effects",
       "Entries": {
+        "CharlesDR.ValleyOpus_MorningDew": {
+          "Kind": "Custom",
+          "Handler": "Restore",
+          "Params": {
+            "Energy": "30",
+            "EarlyEnergy": "60",
+            "EarlyBefore": "900"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.MorningDew.name",
+          "DescKey": "effect.MorningDew.desc"
+        },
         "CharlesDR.ValleyOpus_UndinesGift": {
           "Kind": "Custom",
           "Handler": "UndinesGift",
           "Params": {
             "Chance": "0.5"
           },
-          "Duration": 240,
+          "Duration": 0,
           "Tier": "Weak",
           "NameKey": "effect.UndinesGift.name",
           "DescKey": "effect.UndinesGift.desc"
+        },
+        "CharlesDR.ValleyOpus_Bulwark": {
+          "Kind": "Custom",
+          "Stats": {
+            "Defense": 5
+          },
+          "Handler": "NoKnockback",
+          "Params": {},
+          "Duration": 29,
+          "Tier": "Weak",
+          "NameKey": "effect.Bulwark.name",
+          "DescKey": "effect.Bulwark.desc"
+        },
+        "CharlesDR.ValleyOpus_Stonesense": {
+          "Kind": "Custom",
+          "Handler": "Stonesense",
+          "Params": {
+            "Chance": "0.08"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Stonesense.name",
+          "DescKey": "effect.Stonesense.desc"
+        },
+        "CharlesDR.ValleyOpus_Stonebreaker": {
+          "Kind": "Custom",
+          "Handler": "VsNames",
+          "Params": {
+            "Bonus": "0.25",
+            "Names": "Rock Crab,Lava Crab,Iridium Crab,Stone Golem,Wilderness Golem,Duggy,Magma Duggy"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Stonebreaker.name",
+          "DescKey": "effect.Stonebreaker.desc"
+        },
+        "CharlesDR.ValleyOpus_HeldBreath": {
+          "Kind": "Custom",
+          "Handler": "Immune",
+          "Params": {
+            "Buffs": "darkness,nauseous,slimed"
+          },
+          "Duration": 29,
+          "Tier": "Weak",
+          "NameKey": "effect.HeldBreath.name",
+          "DescKey": "effect.HeldBreath.desc"
+        },
+        "CharlesDR.ValleyOpus_Tailwind": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "Speed": 0.5
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Tailwind.name",
+          "DescKey": "effect.Tailwind.desc"
+        },
+        "CharlesDR.ValleyOpus_Gale": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "KnockbackMultiplier": 0.5
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Gale.name",
+          "DescKey": "effect.Gale.desc"
+        },
+        "CharlesDR.ValleyOpus_Preserve": {
+          "Kind": "Custom",
+          "Handler": "ExtendFood",
+          "Params": {
+            "Minutes": "60"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Preserve.name",
+          "DescKey": "effect.Preserve.desc"
+        },
+        "CharlesDR.ValleyOpus_Fixative": {
+          "Kind": "Custom",
+          "Handler": "Fixative",
+          "Params": {
+            "Rate": "0.5"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Fixative.name",
+          "DescKey": "effect.Fixative.desc"
+        },
+        "CharlesDR.ValleyOpus_SteadyEdge": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "CriticalChanceMultiplier": 0.2
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.SteadyEdge.name",
+          "DescKey": "effect.SteadyEdge.desc"
+        },
+        "CharlesDR.ValleyOpus_BrimstoneBurst": {
+          "Kind": "Custom",
+          "Handler": "Burst",
+          "Params": {
+            "Radius": "2",
+            "Damage": "25",
+            "Look": "fire"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.BrimstoneBurst.name",
+          "DescKey": "effect.BrimstoneBurst.desc"
+        },
+        "CharlesDR.ValleyOpus_Eruption": {
+          "Kind": "Custom",
+          "Handler": "Eruption",
+          "Params": {
+            "Chance": "0.05",
+            "Radius": "1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Eruption.name",
+          "DescKey": "effect.Eruption.desc"
+        },
+        "CharlesDR.ValleyOpus_Kindling": {
+          "Kind": "Custom",
+          "Handler": "OnKillBurn",
+          "Params": {
+            "Radius": "1.5",
+            "Damage": "4",
+            "Seconds": "3"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Kindling.name",
+          "DescKey": "effect.Kindling.desc"
+        },
+        "CharlesDR.ValleyOpus_Volatile": {
+          "Kind": "Custom",
+          "Handler": "Volatile",
+          "Params": {
+            "Scale": "1.5",
+            "Time": "0.5"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Volatile.name",
+          "DescKey": "effect.Volatile.desc"
+        },
+        "CharlesDR.ValleyOpus_QuickStudy": {
+          "Kind": "Custom",
+          "Handler": "XpBoost",
+          "Params": {
+            "Bonus": "0.1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.QuickStudy.name",
+          "DescKey": "effect.QuickStudy.desc"
+        },
+        "CharlesDR.ValleyOpus_QuicksilverEdge": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "WeaponSpeedMultiplier": 0.15
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.QuicksilverEdge.name",
+          "DescKey": "effect.QuicksilverEdge.desc"
+        },
+        "CharlesDR.ValleyOpus_QuintessenceDraught": {
+          "Kind": "Custom",
+          "Handler": "Restore",
+          "Params": {
+            "Full": "true"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.QuintessenceDraught.name",
+          "DescKey": "effect.QuintessenceDraught.desc"
+        },
+        "CharlesDR.ValleyOpus_Quintessence": {
+          "Kind": "Custom",
+          "Handler": "Quintessence",
+          "Params": {
+            "Bonus": "0.1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Quintessence.name",
+          "DescKey": "effect.Quintessence.desc"
+        },
+        "CharlesDR.ValleyOpus_Aetherial": {
+          "Kind": "Custom",
+          "Handler": "IgnoreDefense",
+          "Params": {},
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Aetherial.name",
+          "DescKey": "effect.Aetherial.desc"
+        },
+        "CharlesDR.ValleyOpus_MagmaSkin": {
+          "Kind": "Custom",
+          "Stats": {
+            "Defense": 3
+          },
+          "Handler": "Thorns",
+          "Params": {
+            "Damage": "15"
+          },
+          "Duration": 29,
+          "Tier": "Weak",
+          "NameKey": "effect.MagmaSkin.name",
+          "DescKey": "effect.MagmaSkin.desc"
+        },
+        "CharlesDR.ValleyOpus_Forgeheart": {
+          "Kind": "Custom",
+          "Stats": {
+            "MiningLevel": 1
+          },
+          "Handler": "PickaxeThrift",
+          "Params": {
+            "Energy": "1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Forgeheart.name",
+          "DescKey": "effect.Forgeheart.desc"
+        },
+        "CharlesDR.ValleyOpus_MoltenEdge": {
+          "Kind": "Custom",
+          "Handler": "Burn",
+          "Params": {
+            "Chance": "0.15",
+            "Damage": "6",
+            "Seconds": "4",
+            "Spread": "1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.MoltenEdge.name",
+          "DescKey": "effect.MoltenEdge.desc"
+        },
+        "CharlesDR.ValleyOpus_FertileHands": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "FarmingLevel": 1
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.FertileHands.name",
+          "DescKey": "effect.FertileHands.desc"
+        },
+        "CharlesDR.ValleyOpus_Mired": {
+          "Kind": "Custom",
+          "Handler": "Root",
+          "Params": {
+            "Chance": "0.15",
+            "Ms": "1000"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Mired.name",
+          "DescKey": "effect.Mired.desc"
+        },
+        "CharlesDR.ValleyOpus_Charged": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "AttackMultiplier": 0.1,
+            "Speed": 1
+          },
+          "Duration": 29,
+          "Tier": "Weak",
+          "NameKey": "effect.Charged.name",
+          "DescKey": "effect.Charged.desc"
+        },
+        "CharlesDR.ValleyOpus_Stormborn": {
+          "Kind": "Custom",
+          "Stats": {
+            "FishingLevel": 1
+          },
+          "Handler": "WhenStats",
+          "Params": {
+            "When": "rain",
+            "Stats": "FishingLevel:1,LuckLevel:1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Stormborn.name",
+          "DescKey": "effect.Stormborn.desc"
+        },
+        "CharlesDR.ValleyOpus_ChainLightning": {
+          "Kind": "Custom",
+          "Handler": "Chain",
+          "Params": {
+            "Chance": "0.2",
+            "Targets": "2",
+            "Scale": "0.5",
+            "Radius": "3"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.ChainLightning.name",
+          "DescKey": "effect.ChainLightning.desc"
+        },
+        "CharlesDR.ValleyOpus_Digger": {
+          "Kind": "Custom",
+          "Handler": "Digger",
+          "Params": {
+            "Chance": "0.25"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Digger.name",
+          "DescKey": "effect.Digger.desc"
+        },
+        "CharlesDR.ValleyOpus_Sandblast": {
+          "Kind": "Custom",
+          "Handler": "Blind",
+          "Params": {
+            "Chance": "0.2"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Sandblast.name",
+          "DescKey": "effect.Sandblast.desc"
+        },
+        "CharlesDR.ValleyOpus_Potash": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "ForagingLevel": 1
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Potash.name",
+          "DescKey": "effect.Potash.desc"
+        },
+        "CharlesDR.ValleyOpus_Quicklime": {
+          "Kind": "Custom",
+          "Handler": "Dot",
+          "Params": {
+            "Damage": "2",
+            "Seconds": "3",
+            "Stacks": "3"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Quicklime.name",
+          "DescKey": "effect.Quicklime.desc"
+        },
+        "CharlesDR.ValleyOpus_ShortFuse": {
+          "Kind": "Custom",
+          "Handler": "ShortFuse",
+          "Params": {
+            "Fuse": "0.6",
+            "Radius": "1"
+          },
+          "Duration": 43,
+          "Tier": "Weak",
+          "NameKey": "effect.ShortFuse.name",
+          "DescKey": "effect.ShortFuse.desc"
+        },
+        "CharlesDR.ValleyOpus_Sapper": {
+          "Kind": "Custom",
+          "Handler": "Sapper",
+          "Params": {
+            "OreChance": "0.1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Sapper.name",
+          "DescKey": "effect.Sapper.desc"
+        },
+        "CharlesDR.ValleyOpus_Blasting": {
+          "Kind": "Custom",
+          "Handler": "Explode",
+          "Params": {
+            "Chance": "0.1",
+            "Radius": "1",
+            "Scale": "0.5"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Blasting.name",
+          "DescKey": "effect.Blasting.desc"
+        },
+        "CharlesDR.ValleyOpus_HeatSurge": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "WeaponSpeedMultiplier": 0.2
+          },
+          "Duration": 29,
+          "Tier": "Weak",
+          "NameKey": "effect.HeatSurge.name",
+          "DescKey": "effect.HeatSurge.desc"
+        },
+        "CharlesDR.ValleyOpus_InnerFireWarmth": {
+          "Kind": "Custom",
+          "Handler": "Immune",
+          "Params": {
+            "Buffs": "frozen"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.InnerFireWarmth.name",
+          "DescKey": "effect.InnerFireWarmth.desc"
+        },
+        "CharlesDR.ValleyOpus_InnerFireSpeed": {
+          "Kind": "Custom",
+          "Handler": "WhenStats",
+          "Params": {
+            "When": "cold",
+            "Stats": "Speed:0.5"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.InnerFireSpeed.name",
+          "DescKey": "effect.InnerFireSpeed.desc"
+        },
+        "CharlesDR.ValleyOpus_SearingBrand": {
+          "Kind": "Custom",
+          "Handler": "Searing",
+          "Params": {
+            "Scale": "2"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.SearingBrand.name",
+          "DescKey": "effect.SearingBrand.desc"
+        },
+        "CharlesDR.ValleyOpus_BrineDraught": {
+          "Kind": "Custom",
+          "Handler": "Restore",
+          "Params": {
+            "Energy": "20",
+            "Cleanse": "nauseous"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.BrineDraught.name",
+          "DescKey": "effect.BrineDraught.desc"
+        },
+        "CharlesDR.ValleyOpus_Savour": {
+          "Kind": "Custom",
+          "Handler": "Savour",
+          "Params": {
+            "Bonus": "0.15"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Savour.name",
+          "DescKey": "effect.Savour.desc"
+        },
+        "CharlesDR.ValleyOpus_Brined": {
+          "Kind": "Custom",
+          "Handler": "VsNames",
+          "Params": {
+            "Bonus": "0.25",
+            "Names": "Green Slime,Frost Jelly,Sludge,Tiger Slime,Big Slime,Grub,Mutant Grub,Cave Fly"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Brined.name",
+          "DescKey": "effect.Brined.desc"
+        },
+        "CharlesDR.ValleyOpus_Etch": {
+          "Kind": "Custom",
+          "Handler": "ShredArea",
+          "Params": {
+            "Radius": "2",
+            "Amount": "2",
+            "Ms": "10000"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Etch.name",
+          "DescKey": "effect.Etch.desc"
+        },
+        "CharlesDR.ValleyOpus_AcidEdge": {
+          "Kind": "Custom",
+          "Handler": "VsArmoured",
+          "Params": {
+            "Bonus": "0.2",
+            "MinDefense": "2"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.AcidEdge.name",
+          "DescKey": "effect.AcidEdge.desc"
+        },
+        "CharlesDR.ValleyOpus_Tidewise": {
+          "Kind": "Custom",
+          "Handler": "Tidewise",
+          "Params": {
+            "Bonus": "0.15"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Tidewise.name",
+          "DescKey": "effect.Tidewise.desc"
+        },
+        "CharlesDR.ValleyOpus_CrystalSkin": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "Defense": 6,
+            "Speed": -1
+          },
+          "Duration": 29,
+          "Tier": "Weak",
+          "NameKey": "effect.CrystalSkin.name",
+          "DescKey": "effect.CrystalSkin.desc"
+        },
+        "CharlesDR.ValleyOpus_LadderSense": {
+          "Kind": "Custom",
+          "Handler": "LadderSense",
+          "Params": {},
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.LadderSense.name",
+          "DescKey": "effect.LadderSense.desc"
+        },
+        "CharlesDR.ValleyOpus_Stoker": {
+          "Kind": "Custom",
+          "Handler": "Stoker",
+          "Params": {
+            "Bonus": "0.1",
+            "Machines": "(BC)13,(BC)114,(BC)HeavyFurnace,(BC)CharlesDR.ValleyOpus_Athanor"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Stoker.name",
+          "DescKey": "effect.Stoker.desc"
+        },
+        "CharlesDR.ValleyOpus_Tar": {
+          "Kind": "Custom",
+          "Handler": "Slow",
+          "Params": {
+            "Scale": "0.3",
+            "Ms": "2000"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Tar.name",
+          "DescKey": "effect.Tar.desc"
+        },
+        "CharlesDR.ValleyOpus_Midas": {
+          "Kind": "Custom",
+          "Handler": "Midas",
+          "Params": {
+            "Chance": "0.05"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Midas.name",
+          "DescKey": "effect.Midas.desc"
+        },
+        "CharlesDR.ValleyOpus_Lodestone": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "MagneticRadius": 192
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Lodestone.name",
+          "DescKey": "effect.Lodestone.desc"
+        },
+        "CharlesDR.ValleyOpus_SmellingSalts": {
+          "Kind": "Custom",
+          "Handler": "Restore",
+          "Params": {
+            "Energy": "40",
+            "Cleanse": "darkness"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.SmellingSalts.name",
+          "DescKey": "effect.SmellingSalts.desc"
+        },
+        "CharlesDR.ValleyOpus_Rousing": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "MaxStamina": 30
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Rousing.name",
+          "DescKey": "effect.Rousing.desc"
+        },
+        "CharlesDR.ValleyOpus_Smokescreen": {
+          "Kind": "Custom",
+          "Handler": "Smoke",
+          "Params": {
+            "Radius": "4",
+            "Ms": "5000"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Smokescreen.name",
+          "DescKey": "effect.Smokescreen.desc"
+        },
+        "CharlesDR.ValleyOpus_Choking": {
+          "Kind": "Custom",
+          "Handler": "Confuse",
+          "Params": {
+            "Chance": "0.15",
+            "Ms": "2000"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Choking.name",
+          "DescKey": "effect.Choking.desc"
+        },
+        "CharlesDR.ValleyOpus_Sprint": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "Speed": 3
+          },
+          "Duration": 21,
+          "Tier": "Weak",
+          "NameKey": "effect.Sprint.name",
+          "DescKey": "effect.Sprint.desc"
+        },
+        "CharlesDR.ValleyOpus_Swift": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "Speed": 2
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Swift.name",
+          "DescKey": "effect.Swift.desc"
+        },
+        "CharlesDR.ValleyOpus_Momentum": {
+          "Kind": "Custom",
+          "Handler": "Momentum",
+          "Params": {
+            "Step": "0.03",
+            "Max": "0.15",
+            "Window": "2000"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Momentum.name",
+          "DescKey": "effect.Momentum.desc"
+        },
+        "CharlesDR.ValleyOpus_Sunburst": {
+          "Kind": "Custom",
+          "Handler": "Stun",
+          "Params": {
+            "Radius": "3",
+            "Ms": "1500"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Sunburst.name",
+          "DescKey": "effect.Sunburst.desc"
+        },
+        "CharlesDR.ValleyOpus_Glow": {
+          "Kind": "Custom",
+          "Handler": "Glow",
+          "Params": {
+            "Radius": "10"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Glow.name",
+          "DescKey": "effect.Glow.desc"
+        },
+        "CharlesDR.ValleyOpus_Radiant": {
+          "Kind": "Custom",
+          "Handler": "VsNames",
+          "Params": {
+            "Bonus": "0.25",
+            "Names": "Shadow Brute,Shadow Shaman,Shadow Sniper,Shadow Girl,Shadow Guy"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Radiant.name",
+          "DescKey": "effect.Radiant.desc"
+        },
+        "CharlesDR.ValleyOpus_TidalPull": {
+          "Kind": "Custom",
+          "Handler": "Pull",
+          "Params": {
+            "Radius": "8"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.TidalPull.name",
+          "DescKey": "effect.TidalPull.desc"
+        },
+        "CharlesDR.ValleyOpus_LunarDream": {
+          "Kind": "Custom",
+          "Handler": "LunarDream",
+          "Params": {},
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.LunarDream.name",
+          "DescKey": "effect.LunarDream.desc"
+        },
+        "CharlesDR.ValleyOpus_Moonlit": {
+          "Kind": "Custom",
+          "Handler": "AfterTime",
+          "Params": {
+            "Bonus": "0.2",
+            "Time": "1800"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Moonlit.name",
+          "DescKey": "effect.Moonlit.desc"
+        },
+        "CharlesDR.ValleyOpus_VitalSurge": {
+          "Kind": "Custom",
+          "Handler": "Restore",
+          "Params": {
+            "Health": "50"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.VitalSurge.name",
+          "DescKey": "effect.VitalSurge.desc"
+        },
+        "CharlesDR.ValleyOpus_GreenThumb": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "FarmingLevel": 1,
+            "ForagingLevel": 1
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.GreenThumb.name",
+          "DescKey": "effect.GreenThumb.desc"
+        },
+        "CharlesDR.ValleyOpus_SpiritSight": {
+          "Kind": "Custom",
+          "Handler": "SpiritSight",
+          "Params": {},
+          "Duration": 43,
+          "Tier": "Weak",
+          "NameKey": "effect.SpiritSight.name",
+          "DescKey": "effect.SpiritSight.desc"
+        },
+        "CharlesDR.ValleyOpus_Attuned": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "LuckLevel": 1
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Attuned.name",
+          "DescKey": "effect.Attuned.desc"
+        },
+        "CharlesDR.ValleyOpus_Exorcise": {
+          "Kind": "Custom",
+          "Handler": "VsNames",
+          "Params": {
+            "Bonus": "0.25",
+            "Names": "Ghost,Carbon Ghost,Putrid Ghost,Haunted Skull"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Exorcise.name",
+          "DescKey": "effect.Exorcise.desc"
+        },
+        "CharlesDR.ValleyOpus_GreenLionsBite": {
+          "Kind": "Custom",
+          "Handler": "ShredHit",
+          "Params": {
+            "Amount": "2",
+            "Max": "4",
+            "Ms": "5000"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.GreenLionsBite.name",
+          "DescKey": "effect.GreenLionsBite.desc"
+        },
+        "CharlesDR.ValleyOpus_FixativeStrong": {
+          "Kind": "Custom",
+          "Handler": "Fixative",
+          "Params": {
+            "Rate": "0",
+            "DebuffRate": "2"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.FixativeStrong.name",
+          "DescKey": "effect.FixativeStrong.desc"
+        },
+        "CharlesDR.ValleyOpus_Bloodlust": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "CriticalChanceMultiplier": 1.0
+          },
+          "Duration": 29,
+          "Tier": "Weak",
+          "NameKey": "effect.Bloodlust.name",
+          "DescKey": "effect.Bloodlust.desc"
+        },
+        "CharlesDR.ValleyOpus_VermilionEdge": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "CriticalPowerMultiplier": 0.3
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.VermilionEdge.name",
+          "DescKey": "effect.VermilionEdge.desc"
+        },
+        "CharlesDR.ValleyOpus_Ward": {
+          "Kind": "Custom",
+          "Handler": "Ward",
+          "Params": {},
+          "Duration": 43,
+          "Tier": "Weak",
+          "NameKey": "effect.Ward.name",
+          "DescKey": "effect.Ward.desc"
+        },
+        "CharlesDR.ValleyOpus_Composure": {
+          "Kind": "Custom",
+          "Stats": {
+            "Defense": 1
+          },
+          "Handler": "Immune",
+          "Params": {
+            "Buffs": "tipsy,nauseous"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Composure.name",
+          "DescKey": "effect.Composure.desc"
+        },
+        "CharlesDR.ValleyOpus_Soulfire": {
+          "Kind": "Custom",
+          "Handler": "Restore",
+          "Params": {
+            "Energy": "40",
+            "Health": "20"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.Soulfire.name",
+          "DescKey": "effect.Soulfire.desc"
+        },
+        "CharlesDR.ValleyOpus_AnimateBlade": {
+          "Kind": "Custom",
+          "Handler": "Twice",
+          "Params": {
+            "Chance": "0.1"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.AnimateBlade.name",
+          "DescKey": "effect.AnimateBlade.desc"
+        },
+        "CharlesDR.ValleyOpus_PhilosophersInsight": {
+          "Kind": "Custom",
+          "Handler": "XpBoost",
+          "Params": {
+            "Bonus": "0.2"
+          },
+          "Duration": 0,
+          "Tier": "Weak",
+          "NameKey": "effect.PhilosophersInsight.name",
+          "DescKey": "effect.PhilosophersInsight.desc"
+        },
+        "CharlesDR.ValleyOpus_VigorPotion": {
+          "Kind": "Custom",
+          "Handler": "Restore",
+          "Params": {
+            "Energy": "120"
+          },
+          "Duration": 0,
+          "Tier": "Strong",
+          "NameKey": "effect.VigorPotion.name",
+          "DescKey": "effect.VigorPotion.desc"
+        },
+        "CharlesDR.ValleyOpus_Enduring": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "MaxStamina": 60
+          },
+          "Duration": 0,
+          "Tier": "Strong",
+          "NameKey": "effect.Enduring.name",
+          "DescKey": "effect.Enduring.desc"
+        },
+        "CharlesDR.ValleyOpus_Earthbound": {
+          "Kind": "VanillaStats",
+          "Stats": {
+            "FarmingLevel": 2,
+            "ForagingLevel": 1
+          },
+          "Duration": 0,
+          "Tier": "Strong",
+          "NameKey": "effect.Earthbound.name",
+          "DescKey": "effect.Earthbound.desc"
         }
       }
     },
@@ -2864,26 +5251,645 @@
       "Action": "EditData",
       "Target": "CharlesDR.ValleyOpus/Vials",
       "Entries": {
-        "CharlesDR.ValleyOpus_SalVolatile": {
+        "CharlesDR.ValleyOpus_RosMaialisPotion": {
+          "Element": "CharlesDR.ValleyOpus_RosMaialis",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_RosMaialisPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.RosMaialisPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_RosMaialisElixir": {
+          "Element": "CharlesDR.ValleyOpus_RosMaialis",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_RosMaialisElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.RosMaialisElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SaxumPotion": {
+          "Element": "CharlesDR.ValleyOpus_Saxum",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_SaxumPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.SaxumPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_SaxumElixir": {
+          "Element": "CharlesDR.ValleyOpus_Saxum",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_SaxumElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.SaxumElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SaxumCoating": {
+          "Element": "CharlesDR.ValleyOpus_Saxum",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_SaxumCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.SaxumCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_PneumaPotion": {
+          "Element": "CharlesDR.ValleyOpus_Pneuma",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_PneumaPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.PneumaPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_PneumaElixir": {
+          "Element": "CharlesDR.ValleyOpus_Pneuma",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_PneumaElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.PneumaElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_PneumaCoating": {
+          "Element": "CharlesDR.ValleyOpus_Pneuma",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_PneumaCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.PneumaCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_SalFixumPotion": {
+          "Element": "CharlesDR.ValleyOpus_SalFixum",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_SalFixumPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.SalFixumPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_SalFixumElixir": {
+          "Element": "CharlesDR.ValleyOpus_SalFixum",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_SalFixumElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.SalFixumElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SalFixumCoating": {
+          "Element": "CharlesDR.ValleyOpus_SalFixum",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_SalFixumCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.SalFixumCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_SulphurVivumPotion": {
+          "Element": "CharlesDR.ValleyOpus_SulphurVivum",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_SulphurVivumPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.SulphurVivumPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_SulphurVivumElixir": {
+          "Element": "CharlesDR.ValleyOpus_SulphurVivum",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_SulphurVivumElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.SulphurVivumElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SulphurVivumCoating": {
+          "Element": "CharlesDR.ValleyOpus_SulphurVivum",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_SulphurVivumCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.SulphurVivumCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_MercuriusCurrensPotion": {
+          "Element": "CharlesDR.ValleyOpus_MercuriusCurrens",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_MercuriusCurrensPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.MercuriusCurrensPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_MercuriusCurrensElixir": {
+          "Element": "CharlesDR.ValleyOpus_MercuriusCurrens",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_MercuriusCurrensElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.MercuriusCurrensElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_MercuriusCurrensCoating": {
+          "Element": "CharlesDR.ValleyOpus_MercuriusCurrens",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_MercuriusCurrensCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.MercuriusCurrensCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_QuintaEssentiaPotion": {
+          "Element": "CharlesDR.ValleyOpus_QuintaEssentia",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_QuintaEssentiaPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.QuintaEssentiaPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_QuintaEssentiaElixir": {
+          "Element": "CharlesDR.ValleyOpus_QuintaEssentia",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_QuintaEssentiaElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.QuintaEssentiaElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_QuintaEssentiaCoating": {
+          "Element": "CharlesDR.ValleyOpus_QuintaEssentia",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_QuintaEssentiaCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.QuintaEssentiaCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_MagmaPotion": {
+          "Element": "CharlesDR.ValleyOpus_Magma",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_MagmaPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.MagmaPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_MagmaElixir": {
+          "Element": "CharlesDR.ValleyOpus_Magma",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_MagmaElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.MagmaElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_MagmaCoating": {
+          "Element": "CharlesDR.ValleyOpus_Magma",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_MagmaCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.MagmaCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_LimusElixir": {
+          "Element": "CharlesDR.ValleyOpus_Limus",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_LimusElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.LimusElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_LimusCoating": {
+          "Element": "CharlesDR.ValleyOpus_Limus",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_LimusCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.LimusCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_TempestasPotion": {
+          "Element": "CharlesDR.ValleyOpus_Tempestas",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_TempestasPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.TempestasPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_TempestasElixir": {
+          "Element": "CharlesDR.ValleyOpus_Tempestas",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_TempestasElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.TempestasElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_TempestasCoating": {
+          "Element": "CharlesDR.ValleyOpus_Tempestas",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_TempestasCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.TempestasCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_PulvisElixir": {
+          "Element": "CharlesDR.ValleyOpus_Pulvis",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_PulvisElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.PulvisElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_PulvisCoating": {
+          "Element": "CharlesDR.ValleyOpus_Pulvis",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_PulvisCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.PulvisCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_CalxElixir": {
+          "Element": "CharlesDR.ValleyOpus_Calx",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_CalxElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.CalxElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_CalxCoating": {
+          "Element": "CharlesDR.ValleyOpus_Calx",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_CalxCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.CalxCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_QuebrithPotion": {
+          "Element": "CharlesDR.ValleyOpus_Quebrith",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_QuebrithPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.QuebrithPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_QuebrithElixir": {
+          "Element": "CharlesDR.ValleyOpus_Quebrith",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_QuebrithElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.QuebrithElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_QuebrithCoating": {
+          "Element": "CharlesDR.ValleyOpus_Quebrith",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_QuebrithCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.QuebrithCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_PhlogistonPotion": {
+          "Element": "CharlesDR.ValleyOpus_Phlogiston",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_PhlogistonPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.PhlogistonPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_PhlogistonElixir": {
+          "Element": "CharlesDR.ValleyOpus_Phlogiston",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_PhlogistonElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.PhlogistonElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_PhlogistonCoating": {
+          "Element": "CharlesDR.ValleyOpus_Phlogiston",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_PhlogistonCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.PhlogistonCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_SalMarinumPotion": {
+          "Element": "CharlesDR.ValleyOpus_SalMarinum",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_SalMarinumPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.SalMarinumPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_SalMarinumElixir": {
+          "Element": "CharlesDR.ValleyOpus_SalMarinum",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_SalMarinumElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.SalMarinumElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SalMarinumCoating": {
+          "Element": "CharlesDR.ValleyOpus_SalMarinum",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_SalMarinumCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.SalMarinumCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_AquaFortisPotion": {
+          "Element": "CharlesDR.ValleyOpus_AquaFortis",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_AquaFortisPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.AquaFortisPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_AquaFortisCoating": {
+          "Element": "CharlesDR.ValleyOpus_AquaFortis",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_AquaFortisCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.AquaFortisCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_HydragenumElixir": {
+          "Element": "CharlesDR.ValleyOpus_Hydragenum",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_HydragenumElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.HydragenumElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_VitreusPotion": {
+          "Element": "CharlesDR.ValleyOpus_Vitreus",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_VitreusPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.VitreusPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_VitreusElixir": {
+          "Element": "CharlesDR.ValleyOpus_Vitreus",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_VitreusElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.VitreusElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_BitumenElixir": {
+          "Element": "CharlesDR.ValleyOpus_Bitumen",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_BitumenElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.BitumenElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_BitumenCoating": {
+          "Element": "CharlesDR.ValleyOpus_Bitumen",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_BitumenCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.BitumenCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_MetallumElixir": {
+          "Element": "CharlesDR.ValleyOpus_Metallum",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_MetallumElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.MetallumElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_MetallumCoating": {
+          "Element": "CharlesDR.ValleyOpus_Metallum",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_MetallumCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.MetallumCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_SalVolatilePotion": {
+          "Element": "CharlesDR.ValleyOpus_SalVolatile",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_SalVolatilePotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.SalVolatilePotion.uses"
+        },
+        "CharlesDR.ValleyOpus_SalVolatileElixir": {
+          "Element": "CharlesDR.ValleyOpus_SalVolatile",
           "Form": "Elixir",
           "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
           "Vial": "(O)CharlesDR.ValleyOpus_SalVolatileElixir",
           "ElementCount": 1,
           "UsesKey": "vial.SalVolatileElixir.uses"
         },
-        "CharlesDR.ValleyOpus_Vigor": {
+        "CharlesDR.ValleyOpus_MiasmaPotion": {
+          "Element": "CharlesDR.ValleyOpus_Miasma",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_MiasmaPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.MiasmaPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_MiasmaCoating": {
+          "Element": "CharlesDR.ValleyOpus_Miasma",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_MiasmaCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.MiasmaCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_MotusPotion": {
+          "Element": "CharlesDR.ValleyOpus_Motus",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_MotusPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.MotusPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_MotusElixir": {
+          "Element": "CharlesDR.ValleyOpus_Motus",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_MotusElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.MotusElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_MotusCoating": {
+          "Element": "CharlesDR.ValleyOpus_Motus",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_MotusCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.MotusCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_SolPotion": {
+          "Element": "CharlesDR.ValleyOpus_Sol",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_SolPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.SolPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_SolElixir": {
+          "Element": "CharlesDR.ValleyOpus_Sol",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_SolElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.SolElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SolCoating": {
+          "Element": "CharlesDR.ValleyOpus_Sol",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_SolCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.SolCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_LunaPotion": {
+          "Element": "CharlesDR.ValleyOpus_Luna",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_LunaPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.LunaPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_LunaElixir": {
+          "Element": "CharlesDR.ValleyOpus_Luna",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_LunaElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.LunaElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_LunaCoating": {
+          "Element": "CharlesDR.ValleyOpus_Luna",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_LunaCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.LunaCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_VitaePotion": {
+          "Element": "CharlesDR.ValleyOpus_Vitae",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_VitaePotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.VitaePotion.uses"
+        },
+        "CharlesDR.ValleyOpus_VitaeElixir": {
+          "Element": "CharlesDR.ValleyOpus_Vitae",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_VitaeElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.VitaeElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SpiritusPotion": {
+          "Element": "CharlesDR.ValleyOpus_Spiritus",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_SpiritusPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.SpiritusPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_SpiritusElixir": {
+          "Element": "CharlesDR.ValleyOpus_Spiritus",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_SpiritusElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.SpiritusElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_SpiritusCoating": {
+          "Element": "CharlesDR.ValleyOpus_Spiritus",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_SpiritusCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.SpiritusCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_VitriolCoating": {
+          "Element": "CharlesDR.ValleyOpus_Vitriol",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_VitriolCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.VitriolCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_MercuriusFixusElixir": {
+          "Element": "CharlesDR.ValleyOpus_MercuriusFixus",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_MercuriusFixusElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.MercuriusFixusElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_CinnabarisPotion": {
+          "Element": "CharlesDR.ValleyOpus_Cinnabaris",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_CinnabarisPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.CinnabarisPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_CinnabarisCoating": {
+          "Element": "CharlesDR.ValleyOpus_Cinnabaris",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_CinnabarisCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.CinnabarisCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_OrdoPotion": {
+          "Element": "CharlesDR.ValleyOpus_Ordo",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_OrdoPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.OrdoPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_OrdoElixir": {
+          "Element": "CharlesDR.ValleyOpus_Ordo",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_OrdoElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.OrdoElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_AnimaPotion": {
+          "Element": "CharlesDR.ValleyOpus_Anima",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_AnimaPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.AnimaPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_AnimaCoating": {
+          "Element": "CharlesDR.ValleyOpus_Anima",
+          "Form": "Coating",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyCoatingAmpule",
+          "Vial": "(O)CharlesDR.ValleyOpus_AnimaCoating",
+          "ElementCount": 1,
+          "UsesKey": "vial.AnimaCoating.uses"
+        },
+        "CharlesDR.ValleyOpus_MercuriusPhilosophorumElixir": {
+          "Element": "CharlesDR.ValleyOpus_MercuriusPhilosophorum",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_MercuriusPhilosophorumElixir",
+          "ElementCount": 1,
+          "UsesKey": "vial.MercuriusPhilosophorumElixir.uses"
+        },
+        "CharlesDR.ValleyOpus_VigorPotion": {
+          "Element": "CharlesDR.ValleyOpus_Vigor",
+          "Form": "Potion",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
+          "Vial": "(O)CharlesDR.ValleyOpus_VigorPotion",
+          "ElementCount": 1,
+          "UsesKey": "vial.VigorPotion.uses"
+        },
+        "CharlesDR.ValleyOpus_VigorElixir": {
+          "Element": "CharlesDR.ValleyOpus_Vigor",
           "Form": "Elixir",
           "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
           "Vial": "(O)CharlesDR.ValleyOpus_VigorElixir",
           "ElementCount": 1,
           "UsesKey": "vial.VigorElixir.uses"
         },
-        "CharlesDR.ValleyOpus_RosMaialis": {
-          "Form": "Potion",
-          "Container": "(O)CharlesDR.ValleyOpus_EmptyPotionVial",
-          "Vial": "(O)CharlesDR.ValleyOpus_RosMaialisPotion",
+        "CharlesDR.ValleyOpus_TerraVivaElixir": {
+          "Element": "CharlesDR.ValleyOpus_TerraViva",
+          "Form": "Elixir",
+          "Container": "(O)CharlesDR.ValleyOpus_EmptyElixirFlask",
+          "Vial": "(O)CharlesDR.ValleyOpus_TerraVivaElixir",
           "ElementCount": 1,
-          "UsesKey": "vial.RosMaialisPotion.uses"
+          "UsesKey": "vial.TerraVivaElixir.uses"
         }
       }
     },
@@ -2935,6 +5941,10 @@
             {
               "Type": "CraftingRecipe",
               "Ref": "CharlesDR.ValleyOpus_EmptyPotionVial"
+            },
+            {
+              "Type": "CraftingRecipe",
+              "Ref": "CharlesDR.ValleyOpus_EmptyCoatingAmpule"
             },
             {
               "Type": "CraftingRecipe",

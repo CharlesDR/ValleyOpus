@@ -10,9 +10,9 @@ using SObject = StardewValley.Object;
 namespace ValleyOpus.Effects;
 
 /// <summary>
-/// The <c>Effects</c> module (doc 15): the one custom buff handler in the slice (Undine's Gift), our fertilizers
-/// through vanilla's fertilizer queries, and the Blacksmith bonus on our metal bars (Charles, option A). Energy
-/// drinks and the Smaltum dye need no code: they are plain <c>Data/Objects</c> fields and tags.
+/// The <c>Effects</c> module (doc 15): Undine's Gift on the watering can, our fertilizers through vanilla's fertilizer
+/// queries, and the Blacksmith bonus on our metal bars (Charles, option A). The vials' own effects are in
+/// <see cref="VialService"/>; the Smaltum dye needs no code (plain <c>Data/Objects</c> tags).
 /// </summary>
 internal sealed class EffectService
 {
@@ -46,7 +46,8 @@ internal sealed class EffectService
     /// <summary>The chance of a free watering from an active custom buff with this handler, or 0.</summary>
     public static double HandlerChance(Farmer who, string handler)
     {
-        double best = 0;
+        // A vial's effect (doc 15a), then any Data/Buffs row that names the handler (a pack's kitchen drink).
+        double best = VialService.Best(who, handler, "Chance") * VialService.Strength(who);
         IDictionary<string, BuffData> data = DataLoader.Buffs(Game1.content);
         foreach (string id in who.buffs.AppliedBuffs.Keys)
         {

@@ -56,17 +56,47 @@ def hex_rgb(colour):
     return tuple(int(colour[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def draw_ascii(rows):
+def draw_ascii(rows, palette=None):
+    palette = palette or PALETTE
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
-            if ch in PALETTE:
-                img.putpixel((x, y), PALETTE[ch])
+            if ch in palette:
+                img.putpixel((x, y), palette[ch])
     return img
+
+
+AMPULE = [
+    "................",
+    ".......#........",
+    "......#g#.......",
+    "......#g#.......",
+    "......###.......",
+    ".....#cwc#......",
+    ".....#cLc#......",
+    ".....#LLL#......",
+    ".....#LLL#......",
+    ".....#LLL#......",
+    ".....#LLL#......",
+    ".....#LLL#......",
+    ".....#LLL#......",
+    "......#L#.......",
+    ".......#........",
+    "................",
+]
+
+
+def ampule(colour):
+    """The coating's slim sealed ampule (doc 15 §2a), its liquid in the Element's colour; pale glass when empty."""
+    palette = dict(PALETTE)
+    palette["L"] = hex_rgb(colour) + (255,)
+    return draw_ascii(AMPULE, palette)
 
 
 def flask(sheet, row, colour):
     """Recolour the blue potion (column 0) of a row: liquid pixels (blue-dominant) take the target hue."""
+    if row == "ampule":
+        return ampule(colour)
     src = sheet.crop((0, row * 16, 16, row * 16 + 16)).convert("RGBA")
     target = hex_rgb(colour)
     out = src.copy()

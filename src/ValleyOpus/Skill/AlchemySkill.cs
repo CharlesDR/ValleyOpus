@@ -64,7 +64,7 @@ internal sealed class AlchemySkill
                 who.modData[XpKeysKey] = string.Join("|", keys);
             }
 
-            double total = grant.Amount + this.fractions.GetValueOrDefault(who.UniqueMultiplayerID);
+            double total = grant.Amount * (1 + Effects.VialService.XpBonus(who)) + this.fractions.GetValueOrDefault(who.UniqueMultiplayerID);
             int whole = (int)Math.Floor(total);
             this.fractions[who.UniqueMultiplayerID] = total - whole;
             if (whole > 0)

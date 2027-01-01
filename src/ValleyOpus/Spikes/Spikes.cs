@@ -137,14 +137,13 @@ internal sealed class EffectsSpike : ISpike
     public void Run(SpikeLog log, string[] args)
     {
         Farmer who = Game1.player;
-        var ros = (SObject)ItemRegistry.Create("(O)" + Ids.RowPrefix + "RosMaialis");
-        foreach (Buff buff in ros.GetFoodOrDrinkBuffs())
-            who.applyBuff(buff);
+        var ros = (SObject)ItemRegistry.Create("(O)" + Ids.RowPrefix + "RosMaialisElixir");
+        VialService.Drink(who, ros);
         double chance = EffectService.HandlerChance(who, "UndinesGift");
         if (chance > 0)
-            log.Pass($"drinking Ros Maialis applied a buff whose Data/Buffs row names the UndinesGift handler (chance {chance})");
+            log.Pass($"the Ros Maialis Elixir started Undine's Gift in the elixir slot (chance {chance})");
         else
-            log.Fail("the Ros Maialis buff isn't active or its Data/Buffs row has no handler field; fallback: per-tick buff checks");
+            log.Fail("the Ros Maialis Elixir's buff isn't active or the vial handlers don't see it (doc 15a Technical)");
 
         GameLocation location = who.currentLocation;
         Vector2 tile = who.GetGrabTile();
@@ -162,6 +161,6 @@ internal sealed class EffectsSpike : ISpike
             log.Pass(state);
         else
             log.Fail(state + " (expected at least 0.33 and 2)");
-        log.Look("by hand: hold Caput Mortuum and click tilled soil; it should be placed like vanilla fertilizer. Drink Ros Maialis and water crops: about half the waterings should use no water");
+        log.Look("by hand: hold Caput Mortuum and click tilled soil; it should be placed like vanilla fertilizer. Drink a Ros Maialis Elixir and water crops: about half the waterings should use no water");
     }
 }

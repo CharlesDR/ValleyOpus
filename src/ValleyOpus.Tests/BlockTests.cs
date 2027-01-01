@@ -168,11 +168,12 @@ public class BlockTests
     }
 
     [Fact]
-    public void Infuse_PreviewsVialsAndNamesTheRightContainer()
+    public void Infuse_TheContainerSetsTheForm()
     {
         (ContentPipeline pipeline, _, FarmCodex codex) = BasePack();
         var infusion = new Infusion(pipeline.Registry);
-        string vigor = "(O)" + P + "Vigor", flask = "(O)" + P + "EmptyElixirFlask", vial = "(O)" + P + "EmptyPotionVial";
+        string vigor = "(O)" + P + "Vigor", calx = "(O)" + P + "Calx";
+        string flask = "(O)" + P + "EmptyElixirFlask", vial = "(O)" + P + "EmptyPotionVial", ampule = "(O)" + P + "EmptyCoatingAmpule";
 
         // A vial is known once its Element's item: key is set (doc 15 §2a).
         Assert.Equal(InfuseProblem.NotKnown, infusion.Plan(vigor, 5, flask, 5, codex.Has).Problem);
@@ -183,18 +184,22 @@ public class BlockTests
         Assert.Equal(5, plan.Count);
         Assert.Equal("(O)" + P + "VigorElixir", plan.Vial!.Vial);
 
-        InfusePlan wrong = infusion.Plan(vigor, 5, vial, 5, codex.Has);
-        Assert.Equal(InfuseProblem.WrongContainer, wrong.Problem);
-        Assert.Equal(flask, wrong.RightContainer);
-        Assert.False(wrong.Stays);
+        // The same Element in another container makes that container's form (doc 15a: Vigor has a potion and an elixir).
+        InfusePlan potion = infusion.Plan(vigor, 5, vial, 5, codex.Has);
+        Assert.True(potion.Ready);
+        Assert.Equal("(O)" + P + "VigorPotion", potion.Vial!.Vial);
+        Assert.Equal(VialForms.Potion, potion.Vial.Form);
+        Assert.Equal(InfuseProblem.NoVialForm, infusion.Plan(vigor, 5, ampule, 5, codex.Has).Problem);
+        Assert.Equal(2, infusion.VialsFor(vigor).Count);
 
         InfusePlan shortOf = infusion.Plan(vigor, 3, flask, 5, codex.Has);
         Assert.Equal(InfuseProblem.Short, shortOf.Problem);
         Assert.Equal(2, shortOf.Short); // "Needs 2 more Vigor", and it waits
         Assert.True(shortOf.Stays);
 
-        codex.Record(CodexKeys.Item("(O)" + P + "Calx"), 1, 1);
-        Assert.Equal(InfuseProblem.NoVialForm, infusion.Plan("(O)" + P + "Calx", 5, flask, 5, codex.Has).Problem);
-        Assert.Equal(InfuseProblem.NotInfusable, infusion.Plan("(O)" + P + "Calx", 5, "(O)390", 5, codex.Has).Problem);
+        codex.Record(CodexKeys.Item(calx), 1, 1);
+        Assert.Equal(InfuseProblem.NoVialForm, infusion.Plan(calx, 5, vial, 5, codex.Has).Problem);
+        Assert.Equal("(O)" + P + "CalxCoating", infusion.Plan(calx, 5, ampule, 5, codex.Has).Vial!.Vial);
+        Assert.Equal(InfuseProblem.NotInfusable, infusion.Plan(calx, 5, "(O)390", 5, codex.Has).Problem);
     }
 }

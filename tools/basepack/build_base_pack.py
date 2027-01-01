@@ -11,6 +11,7 @@ import os
 from collections import OrderedDict
 
 import slice_data as D
+import infusions as I
 import world_data as W
 
 P = D.P
@@ -223,24 +224,57 @@ def build(art_root):
         container_of[form] = q(local)
         add_object(local, display, gloss, D.SORT_CONTAINER + n, -8, 10,
                    ["valleyopus_container", "valleyopus_container_" + form.lower()], colour, None, VIAL_ROW[form], empty=True)
-    for n, (element, local, display, form, edible, gloss) in enumerate(D.VIALS):
-        colour = prime_colour.get(element, "#6E6A66")
-        extra = OrderedDict([("Edibility", edible["Edibility"]), ("IsDrink", edible.get("IsDrink", False))])
-        if edible.get("Effects"):
-            extra["Buffs"] = [{"Id": P + eff, "BuffId": P + eff, "Duration": 240} for eff in edible["Effects"]]
-        add_object(local, display, gloss, D.SORT_VIAL + n, -26, 1,
-                   ["valleyopus_product", "valleyopus_vial", "valleyopus_vial_" + form.lower()], colour, None, VIAL_ROW[form], extra)
-        registries["Vials"][P + element] = OrderedDict([
-            ("Form", form), ("Container", container_of[form]), ("Vial", q(local)), ("ElementCount", 1),
-            ("UsesKey", "vial." + local + ".uses")])
-        e = edible
-        uses = [OrderedDict([("Kind", "Edible"), ("Energy", round(e["Edibility"] * 2.5)),
-                             ("Health", round(e["Edibility"] * 1.125)), ("IsDrink", e.get("IsDrink", False)),
-                             ("Effects", [P + x for x in e.get("Effects", [])])])]
-        registries["Products"][q(local)] = OrderedDict([
-            ("Family", "Consumable"), ("Uses", uses), ("Price", {"Mode": "Derived"}), ("CategoryRole", "Artisan")])
-        effect = " and Undine's Gift, 4h" if e.get("Effects") else ""
-        i18n["vial." + local + ".uses"] = f"Drink: energy +{round(e['Edibility'] * 2.5)}{effect}"
+    # One vial per Element and form (doc 15a): the container sets the kind of effect, the Element the bonus.
+    element_name = {t[0]: t[1] for t in D.TIER1}
+    element_name.update({t[0]: t[1] for t in D.TIER2})
+    element_tier = {t[0]: 1 for t in D.TIER1}
+    element_tier.update({t[0]: 2 for t in D.TIER2})
+    n = 0
+    for element, forms in I.VIALS.items():
+        for form in ("Potion", "Elixir", "Coating"):
+            if form not in forms:
+                continue
+            bonus, desc, effects = forms[form]
+            local = element + form
+            display = I.NAMES.get((element, form), element_name[element] + " " + form)
+            colour = prime_colour.get(element, "#6E6A66")
+            gloss = bonus + ": " + desc
+            tags = ["valleyopus_product", "valleyopus_vial", "valleyopus_vial_" + form.lower()]
+            if form == "Coating":
+                extra = None
+                use = OrderedDict([("Kind", "Apply"), ("Effects", [P + e["Id"] for e in effects]),
+                                   ("Requires", "MeleeWeapon"), ("Minutes", I.COATING_MINUTES)])
+            else:
+                extra = OrderedDict([("Edibility", 1), ("IsDrink", True)])
+                use = OrderedDict([("Kind", "Edible"), ("Energy", 2), ("Health", 1), ("IsDrink", True),
+                                   ("Effects", [P + e["Id"] for e in effects]), ("Slot", form)])
+                if form == "Potion":
+                    use["Seconds"] = max([e.get("Seconds", 0) for e in effects] + [0])
+                else:
+                    use["Minutes"] = I.ELIXIR_MINUTES[element_tier[element]]
+            add_object(local, display, gloss, D.SORT_VIAL + n, -26, 1, tags, colour, None, VIAL_ROW[form], extra)
+            n += 1
+            registries["Vials"][P + local] = OrderedDict([
+                ("Element", P + element), ("Form", form), ("Container", container_of[form]), ("Vial", q(local)),
+                ("ElementCount", 1), ("UsesKey", "vial." + local + ".uses")])
+            registries["Products"][q(local)] = OrderedDict([
+                ("Family", "Vial"), ("Uses", [use]), ("Price", {"Mode": "Derived"}), ("CategoryRole", "Artisan")])
+            i18n["vial." + local + ".uses"] = gloss
+            for e in effects:
+                key = P + e["Id"]
+                row = OrderedDict([("Kind", "Custom" if e.get("Handler") else "VanillaStats")])
+                if e.get("Stats"):
+                    row["Stats"] = e["Stats"]
+                if e.get("Handler"):
+                    row["Handler"] = e["Handler"]
+                    row["Params"] = e["Params"]
+                row["Duration"] = max(1, round(e.get("Seconds", 0) / 0.7)) if e.get("Seconds") else 0
+                row["Tier"] = "Weak" if element_tier[element] == 1 else "Strong"
+                row["NameKey"] = "effect." + e["Id"] + ".name"
+                row["DescKey"] = "effect." + e["Id"] + ".desc"
+                i18n["effect." + e["Id"] + ".name"] = bonus
+                i18n["effect." + e["Id"] + ".desc"] = desc
+                registries["Effects"][key] = row
 
     # Fertilizers (doc 15 §4): Hermetic Vessel recipes with a vanilla base, taught at Alchemy levels (D42).
     for n, (local, display, inputs, op, level, fert, gloss) in enumerate(D.FERTILIZERS):
@@ -305,12 +339,6 @@ def build(art_root):
         registries["Products"][P + local] = OrderedDict([
             ("Family", prod["Family"]), ("Uses", uses), ("Price", price),
             ("CategoryRole", "Artisan" if prod["Category"] == -26 else "Fertilizer")])
-    registries["Effects"][P + "UndinesGift"] = OrderedDict([
-        ("Kind", "Custom"), ("Handler", "UndinesGift"), ("Params", {"Chance": "0.5"}), ("Duration", 240), ("Tier", "Weak"),
-        ("NameKey", "effect.UndinesGift.name"), ("DescKey", "effect.UndinesGift.desc")])
-    i18n["effect.UndinesGift.name"] = "Undine's Gift"
-    i18n["effect.UndinesGift.desc"] = "Half of your waterings use no water."
-
     # XP sources (doc 05)
     for key, row in [
             ("Discovery", {"Event": "Discovery", "Amount": 100, "TierScale": True, "OncePer": "Recipe"}),
@@ -360,7 +388,7 @@ def build(art_root):
 D_REAGENT = "valleyopus_reagent"
 
 # Which row of the CC0 potion sheet each vial form uses: a round flask for elixirs, a tall bottle for potions (doc 15 §2a).
-VIAL_ROW = {"Elixir": 0, "Potion": 2, "Coating": 0}
+VIAL_ROW = {"Elixir": 2, "Potion": 0, "Coating": "ampule"}  # round flask, tall vial, slim sealed ampule (doc 15 §2a)
 
 
 def blend(colours):
