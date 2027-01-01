@@ -16,7 +16,7 @@ using ValleyOpus.UI;
 namespace ValleyOpus;
 
 /// <summary>
-/// The SMAPI entry point. Build 0.1.0 (batch B3, the Spring playtest): the adapter modules of doc 09 §3 behind the
+/// The SMAPI entry point. Build 0.1.1 (batch B3, the Spring playtest): the adapter modules of doc 09 §3 behind the
 /// engine, built around the Alchemy Bench and its block, with the Spring workshop and the remaining spike commands.
 /// </summary>
 public sealed class ModEntry : Mod
@@ -41,6 +41,7 @@ public sealed class ModEntry : Mod
         ModServices.Machines = new MachineService(helper, log);
         ModServices.Satchel = new SatchelService(helper, log);
         ModServices.Effects = new EffectService(log);
+        _ = new VialService(helper, log);
         ModServices.World = new World.WorldService(helper, log);
         _ = new HudOverlay(helper);
         _ = new Commands(helper, this.Monitor);
@@ -51,6 +52,7 @@ public sealed class ModEntry : Mod
         AutomatePatch.Patch(harmony, helper, log);
         SatchelService.Patch(harmony);
         EffectService.Patch(harmony);
+        VialService.Patch(harmony, log);
         ProfileTooltip.Patch(harmony);
         World.Npcs.Patch(harmony);
         World.Workshop.Register(helper);
@@ -81,7 +83,7 @@ public sealed class ModEntry : Mod
         ModServices.Skill.GrantLevelRecipes(who);
         if (who.craftingRecipes.ContainsKey(Engine.Model.Ids.RowPrefix + "AlchemyBench"))
         {
-            foreach (string local in new[] { "EmptyElixirFlask", "EmptyPotionVial" })
+            foreach (string local in new[] { "EmptyElixirFlask", "EmptyPotionVial", "EmptyCoatingAmpule" })
                 if (!who.craftingRecipes.ContainsKey(Engine.Model.Ids.RowPrefix + local))
                     who.craftingRecipes.Add(Engine.Model.Ids.RowPrefix + local, 0);
         }

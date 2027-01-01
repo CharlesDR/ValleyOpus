@@ -768,7 +768,7 @@ internal sealed class BenchMenu : IClickableMenu
             this.infuseCount = 0;
             return;
         }
-        int per = this.stagedElement != null && ModServices.Content.Infusion.VialFor(this.stagedElement.Id) is VialRow vial ? Math.Max(1, vial.ElementCount) : 1;
+        int per = this.stagedElement != null && ModServices.Content.Infusion.VialFor(this.stagedElement.Id, this.stagedContainer.Id) is VialRow vial ? Math.Max(1, vial.ElementCount) : 1;
         int covered = this.stagedElement != null ? this.stagedElement.Total / per : 1;
         this.infuseCount = Math.Clamp(covered, 1, this.stagedContainer.Total);
     }
@@ -823,6 +823,15 @@ internal sealed class BenchMenu : IClickableMenu
         }
     }
 
+    /// <summary>"No effect", naming the containers this Element does fill (doc 15a: not every Element fills every one).</summary>
+    private string NoEffectLine()
+    {
+        if (this.stagedElement is null)
+            return ModServices.T("infuse.no-effect");
+        var forms = ModServices.Content.Infusion.VialsFor(this.stagedElement.Id).Select(v => MenuKit.ItemName(Ids.QualifyItem(v.Container))).Distinct().ToList();
+        return forms.Count == 0 ? ModServices.T("infuse.no-effect") : ModServices.T("infuse.no-effect-forms", new { forms = string.Join(", ", forms) });
+    }
+
     private string InfuseLine(InfusePlan? plan)
     {
         if (this.stagedElement is null && this.stagedContainer is null)
@@ -831,9 +840,9 @@ internal sealed class BenchMenu : IClickableMenu
             return ModServices.T(this.stagedElement is null ? "ui.bench.infuse-need-element" : "ui.bench.infuse-need-container");
         return plan.Problem switch
         {
-            InfuseProblem.None => ModServices.T("ui.bench.infuse-preview", new { count = plan.Count, name = MenuKit.ItemName(plan.Vial!.Vial), elements = plan.ElementsUsed, containers = plan.ContainersUsed }),
-            InfuseProblem.NoVialForm => ModServices.T("infuse.no-effect"),
-            InfuseProblem.WrongContainer => ModServices.T("infuse.wrong-container", new { name = MenuKit.ItemName(plan.RightContainer!) }),
+            InfuseProblem.None => ModServices.T("ui.bench.infuse-preview", new { count = plan.Count, name = MenuKit.ItemName(plan.Vial!.Vial), elements = plan.ElementsUsed, containers = plan.ContainersUsed })
+                + (MenuKit.ItemDescription(plan.Vial.Vial) is string uses ? " " + uses : ""),
+            InfuseProblem.NoVialForm => this.NoEffectLine(),
             InfuseProblem.Short => ModServices.T("infuse.short", new { count = plan.Short, name = this.stagedElement!.Sample.DisplayName }),
             InfuseProblem.NotKnown => ModServices.T("infuse.not-known"),
             _ => ModServices.T("infuse.not-infusable"),

@@ -99,15 +99,10 @@ PRODUCTS = {
 CONTAINERS = [
     ("EmptyElixirFlask", "Empty Elixir Flask", "Elixir", "#CFE0E6", "A round flask. Fill it with an Element on the Bench's Infuse tab to make an elixir."),
     ("EmptyPotionVial", "Empty Potion Vial", "Potion", "#D8E4EA", "A tall glass vial. Fill it with an Element on the Bench's Infuse tab to make a potion."),
+    ("EmptyCoatingAmpule", "Empty Coating Ampule", "Coating", "#DDE6D8", "A slim sealed ampule. Fill it with an Element on the Bench's Infuse tab to make a weapon coating."),
 ]
 
-# Vials (doc 15 §2a): Element, vial id, display, form, edible, gloss. One Element and one container make one vial;
-# the vial's quality is the Element's. Energy and health follow vanilla's edibility formula (doc 15 §2).
-VIALS = [
-    ("SalVolatile", "SalVolatileElixir", "Sal Volatile Elixir", "Elixir", {"Edibility": 10, "IsDrink": True}, "Smelling salts in a flask. A quick, small lift of energy."),
-    ("Vigor", "VigorElixir", "Vigor Elixir", "Elixir", {"Edibility": 30, "IsDrink": True}, "A strong tonic. A large lift of energy."),
-    ("RosMaialis", "RosMaialisPotion", "Ros Maialis Potion", "Potion", {"Edibility": 1, "IsDrink": True, "Effects": ["UndinesGift"]}, "May dew, bottled. Drink it and your watering can goes further."),
-]
+# Vials: one per Element and form, in infusions.py (doc 15a).
 
 # Fertilizers (doc 15 §4): machine recipes with a vanilla base, learned at Alchemy levels (D42), never at the Bench.
 # id, display, inputs [(Element id or "(O)" item, count)], operation, level, fertilizer use, gloss
@@ -139,6 +134,7 @@ CRAFTING = {
     "AlchemyBench": ("388 30 390 20", True),
     "EmptyElixirFlask": ("338 1", False, 5),
     "EmptyPotionVial": ("338 1", False, 5),
+    "EmptyCoatingAmpule": ("338 1", False, 5),
     "Athanor": ("390 40 334 2 330 10", True),
     "Alembic": ("338 2 388 10", True),
     "Retort": ("338 2 390 10", True),

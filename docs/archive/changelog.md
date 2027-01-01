@@ -2,6 +2,10 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-01 · Vials for the Spring playtest, build 0.1.1 (D53, PL24)
+
+- The Infuse tab makes every doc 15a vial of the slice's 35 Elements (80 vials) and the Empty Coating Ampule; 48 effect handlers and doc 09 patches 11 and 13–19. Doc 15a Technical, doc 15 tech hooks and doc 09's patch list describe the build; Status marks the vials Partial; PL24 narrowed to the remaining Elements and Alembic filling; Q49 added.
+
 ## 2027-01-01 · Breakdown time setting (D52)
 
 - Decomposition time is a GMCM setting (doc 16 §15). The Bench keeps the clock stopped solo, as doc 16 §8 already says; a TESTING.md step checks it.

@@ -2,8 +2,8 @@
 
 What exists today, compared with the [design](design/README.md). This is a snapshot: it is overwritten, never kept as a log.
 
-**Latest version on `main`:** `0.1.0`, batch B3 (the Spring playtest, build 1), once its PR merges; before that, `0.1.0-alpha.2`.
-**Last checked:** 2027-01-01, against the B3 code: 87 engine and base-pack tests pass and the validator reports zero findings. The mod project itself compiles only on Charles's PC, and **no in-game run of 0.1.0 is recorded yet**, so every in-game behaviour newer than alpha.1 is "not verified". In game, alpha.1's spikes were run on 2026-10-19; alpha.2 never had its test pass.
+**Latest version on `main`:** `0.1.1`, batch B3 (the Spring playtest, build 2: build 1's `0.1.0` plus the breakdown-time setting and the doc 15a vials), once its PR merges; before that, `0.1.0`.
+**Last checked:** 2027-01-01, against the B3 build 2 code: 88 engine and base-pack tests pass and the validator reports zero findings. The mod project itself compiles only on Charles's PC, and **no in-game run of 0.1.x is recorded yet**, so every in-game behaviour newer than alpha.1 is "not verified". In game, alpha.1's spikes were run on 2026-10-19; alpha.2 never had its test pass.
 
 ## Live trials
 
@@ -70,9 +70,9 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Products and economy (docs 06, 15)
 | Section | State |
 |---|---|
-| 15 §1, §2, §2a Families, consumables and vials; doc 15a | Differs (not verified in game): vials are infused at the Bench from an Element and an Empty Elixir Flask or Potion Vial, but each Element has one form (Sal Volatile and Vigor elixirs restore energy, the Ros Maialis potion gives Undine's Gift) where doc 15 §2a now lets the container set the form, with elixirs in their own slot; none of doc 15a's other vials, no coatings, Alembic filling or kitchen recipes yet ([PL24](plan.md#pl24)) |
-| 15 §3 The effect system | Partial: one custom buff handler (Undine's Gift, weak tier); S15 not run |
-| 15 §3a Tiered effects | Not started, beyond Undine's Gift |
+| 15 §1, §2, §2a Families, consumables and vials; doc 15a | Partial (not verified in game): the Bench's Infuse tab makes every doc 15a vial of the Elements the slice has (25 potions, 30 elixirs and 25 coatings from 35 Elements) from the Empty Potion Vial, Elixir Flask and Coating Ampule, all three taught by the Bench recipe. Potions stack, the elixir has its own slot, and coatings go on a melee weapon from the inventory or a chest menu for 6 in-game hours. Differs: Ladder Sense, Lodestone and Lunar Dream as noted in [Q49](plan.md#q49). Not yet: the other Elements' vials, Alembic "Fill vials", kitchen recipes and the combat-cap sweep ([PL24](plan.md#pl24)) |
+| 15 §3 The effect system | Partial (not verified in game): vanilla-stat effects ride on each vial's own buff, and 48 custom handlers run doc 15a's bonuses (doc 15a Technical), including the weak tiers of the Prime signatures Undine's Gift, Stonesense, Tailwind, Fixative, Eruption, Volatile and Quintessence, plus Midas, Savour, Glow and Lunar Dream; S15 not run |
+| 15 §3a Tiered effects | Partial: the weak tiers above and Fixative's strong tier (Mercurius Fixus); no other strong tiers yet |
 | 15 §4 Fertilizers | Built (not verified in game): Ash Fertilizer and Living Humus as Hermetic Vessel recipes; S15 not run |
 | 15 §5 Combat, trinkets and rings | Not started |
 | 15 §6 Sellables and prices | Partial: prices derived from inputs (engine tests); the Blacksmith patch can't be checked until metal bars ship |
@@ -119,7 +119,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 - **Co-op:** the Bench takes Elements from block chests without the chest's mutex, and a farmhand's drawn processes are saved on that farmhand's screen. Both wait for the co-op runs.
 
 ## Known defects
-- None confirmed: 0.1.0 has had no recorded in-game run, and its first compile on Charles's PC may need fixes.
+- None confirmed: 0.1.x has had no recorded in-game run. 0.1.1 compiled on Charles's PC on 2027-01-01 (one missing using) and reached the title screen with no errors, every vial patch installed.
 
 ## Checks
 The latest result of each check. A pass stands until something it covers changes.
@@ -142,7 +142,8 @@ The latest result of each check. A pass stands until something it covers changes
 | S16 categories and professions; dye tags | Pass except Blacksmith (alpha.1); the Blacksmith patch is in alpha.2, not testable until metal bars ship |
 | S17 Robin's menu with SVE | Pass: the Lab is listed last (alpha.1) |
 | S9 frame time with 50 apparatus | Not run (0.1.0) |
-| S15 custom buffs and fertilizer | Not run (0.1.0) |
+| S15 custom buffs and fertilizer | Not run (0.1.1: the spike now drinks a Ros Maialis Elixir) |
+| Vial patches 11 and 13–19 (doc 09) and the doc 15a handlers | Not run: TESTING.md VO-1's Potions, Elixirs, Coatings and field steps |
 | S6, S7 codex snapping, split-screen viewport | Deferred with the controller and split-screen runs |
 | S4, S8, S10, S18, S20 | Wait for the builds that hold them; S8 is settled by D20 |
 | Supported versions (doc 09 §15) | Stardew 1.6.15, SMAPI 4.x, Content Patcher 2.4.0, SpaceCore 1.25.0, Automate 2.6.1: checked in alpha.1's runs. Stardew 1.7 is not out (news reports expect 2027) and SMAPI's current 4.5 line is still 4.x (both checked 2026-12-30) |

@@ -301,10 +301,17 @@ Every platform question below is a spike, run in the first build that needs it a
 8. unused (patch numbers are never reused);
 9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (doc 15). Build 1 ships no metal bars.
 10. a prefix on Automate's machine input and output steps, for our machines only: a machine whose task is a process's first step sees only that process's input chests, a process's last machine stores in its end chest, and other outputs skip every input chest (doc 13 §7; spike S23).
-11. a postfix on monster damage (`GameLocation.damageMonster`), only when the hitting weapon carries a coating: runs the coating's on-hit and on-kill effects (doc 15 §2a, doc 15a) and leaves the weapon's enchantments untouched;
-12. postfixes on the tool attach checks (`Tool.canThisBeAttached`, `Tool.attach`), for melee weapons and our coatings only, so a coating goes on a weapon the way bait goes on a rod; fallback if Better Crafting or an inventory mod breaks it: our own click handler in the inventory menu.
+11. a prefix and finalizer on monster damage (`GameLocation.damageMonster`, its longest overload): before the hit, a coating's per-monster bonus and any Defense our effects lowered are applied by changing that monster's Defense for the one call; after it, the Defense is restored and a coating's on-hit and on-kill effects run on the monsters whose health dropped. Bombs, slingshots and our own follow-up hits never trigger coatings. The weapon's enchantments are untouched (doc 15 §2a, doc 15a);
+12. unused: coatings go on through our own click handler in the inventory and chest menus, so vanilla's attach path needs no patch;
+13. a prefix and postfix on `Farmer.doneEating`, for our vials and cooked food: a vial applies its own potion or elixir buff and instant effects, and Savour adds to cooked food (doc 15a);
+14. a prefix and postfix on `Farmer.takeDamage`, for the local player with a vial active: Ward and a blinded monster's attack skip the hit, Magma Skin returns damage, Bulwark clears knockback;
+15. a prefix on `Farmer.gainExperience`, only while Quick Study or Philosopher's Insight is active (the H effect of doc 15a);
+16. a postfix on `Pickaxe.DoFunction`, only while Forgeheart is active;
+17. a postfix on object drop-in (`Object.performObjectDropInAction`), only while Stoker is active, for Furnaces, Charcoal Kilns and Athanors;
+18. a prefix on `GameLocation.explode`: notes the local player's blasts (Sapper's ore, Eruption's own bursts) and, while Sapper is active, stops the player's bombs hurting the player;
+19. a postfix on the melee weapon's description, which adds the coating and its time left.
 
-Each effect marked H in doc 15a adds its own patch here when it is built.
+Each effect marked H in doc 15a adds its own patch here when it is built; Short Fuse, Ladder Sense, Smokescreen and Choking needed none (they change the bomb, stone or monster directly each tick).
 
 A new patch is added to this list before it is written.
 

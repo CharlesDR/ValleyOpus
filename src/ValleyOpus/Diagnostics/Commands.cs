@@ -37,7 +37,7 @@ internal sealed class Commands
         helper.ConsoleCommands.Add("valleyopus_inspect", "Prints the faced or hovered machine's tray, recipe memory, pin, neighbour state, lock, fuel and kindling.", this.Inspect);
         helper.ConsoleCommands.Add("valleyopus_report", "Prints this farm's codex, skill, Satchel and world numbers. 'valleyopus_report csv' writes the slice report (doc 11 §4) to slice-report.csv in the mod's folder.", this.Report);
         helper.ConsoleCommands.Add("valleyopus_prepare_removal", "Host only: moves Satchels, machine trays and Lab contents into labelled chests beside the farmhouse, so the mod can be removed with nothing stranded (doc 17 §6). Type it twice to confirm.", this.PrepareRemoval);
-        helper.ConsoleCommands.Add("valleyopus_dev", "Developer commands for test builds. 'valleyopus_dev on', then: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | off", this.Dev);
+        helper.ConsoleCommands.Add("valleyopus_dev", "Developer commands for test builds. 'valleyopus_dev on', then: kit | give <name> [count] | vials <Element> | discover all | xp <amount> | place50 | prices | off", this.Dev);
     }
 
     private void Info(string message) => this.monitor.Log(message, LogLevel.Info);
@@ -182,10 +182,19 @@ internal sealed class Commands
                 LearnRecipe(who, Ids.RowPrefix + "Lens");
                 LearnRecipe(who, Ids.RowPrefix + "EmptyElixirFlask");
                 LearnRecipe(who, Ids.RowPrefix + "EmptyPotionVial");
+                LearnRecipe(who, Ids.RowPrefix + "EmptyCoatingAmpule");
                 who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)" + Ids.RowPrefix + "Ignis", 4));
                 who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)" + Ids.RowPrefix + "EmptyPotionVial", 5));
                 who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)382", 10));
                 this.Info("Gave the slice kit: Satchel, Lens, the Alchemy Bench and five apparatus (recipes learned), 4 Ignis, 5 Empty Potion Vials and 10 Coal.");
+                break;
+
+            case "vials" when args.Length >= 2:
+                string element = Ids.RowPrefix + args[1];
+                var vials = ModServices.Content.Registry.Vials.All.Where(v => v.ElementId.Equals(element, StringComparison.OrdinalIgnoreCase)).ToList();
+                foreach (var vial in vials)
+                    who.addItemByMenuIfNecessary(ItemRegistry.Create(vial.Vial, 3));
+                this.Info(vials.Count == 0 ? $"{args[1]} makes no vials." : $"Gave 3 of each of {args[1]}'s {vials.Count} vial(s).");
                 break;
 
             case "give" when args.Length >= 2:
@@ -259,7 +268,7 @@ internal sealed class Commands
                 break;
 
             default:
-                this.Info("Unknown dev command. Try: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | unlock <id|all> | room <id|all> | workshop | worldreset | off");
+                this.Info("Unknown dev command. Try: kit | give <name> [count] | vials <Element> | discover all | xp <amount> | place50 | prices | unlock <id|all> | room <id|all> | workshop | worldreset | off");
                 break;
         }
     }

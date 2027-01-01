@@ -10,6 +10,9 @@ public static class ProductFamilies
     public const string Fertilizer = "Fertilizer";
     public const string Sellable = "Sellable";
     public const string Reagent = "Reagent";
+
+    /// <summary>A potion, elixir or coating made from one Element and one empty container (doc 15 §2a).</summary>
+    public const string Vial = "Vial";
 }
 
 public static class UseKinds
@@ -50,6 +53,20 @@ public sealed class ProductUse
     public int Health { get; init; }
     public bool IsDrink { get; init; }
     public List<string> Effects { get; init; } = new();
+
+    /// <summary>Edible vials: Potion (its own buff, stacks with everything) or Elixir (the one shared elixir slot).</summary>
+    public string? Slot { get; init; }
+
+    /// <summary>A potion's burst in real seconds (0 = instant, at most 30).</summary>
+    public int Seconds { get; init; }
+
+    /// <summary>An elixir's or a coating's length in game minutes (doc 15 §2a: 480 or 720 for elixirs, 360 for coatings).</summary>
+    public int Minutes { get; init; }
+
+    // Apply (coatings)
+
+    /// <summary>What the item goes on: MeleeWeapon.</summary>
+    public string? Requires { get; init; }
 
     // Fertilizer
     public int QualityLevel { get; init; }
@@ -165,11 +182,17 @@ public static class VialForms
 }
 
 /// <summary>
-/// A vial (doc 15 §2a): one Element and one empty container make it, on the Bench's Infuse tab. Keyed by the
-/// Element (a substance ID); a vial is known once the Element's <c>item:</c> key is set.
+/// A vial (doc 15 §2a): one Element and one empty container make it, on the Bench's Infuse tab. Keyed by the vial
+/// (one row per Element and form, doc 15a); a vial is known once the Element's <c>item:</c> key is set.
 /// </summary>
 public sealed class VialRow : RowBase
 {
+    /// <summary>The Element (a substance or Prime ID). Empty = the row's key, the one-vial-per-Element shape of 0.1.0.</summary>
+    public string Element { get; init; } = "";
+
+    [JsonIgnore]
+    public string ElementId => string.IsNullOrEmpty(this.Element) ? this.Id : this.Element;
+
     /// <summary>Elixir, Potion or Coating.</summary>
     public string Form { get; init; } = VialForms.Potion;
 

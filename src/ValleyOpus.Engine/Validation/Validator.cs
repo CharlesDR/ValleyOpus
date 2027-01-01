@@ -283,11 +283,13 @@ public static class Validator
                 registry.Warn(RegistryNames.Products, product.Id, $"reference recipe '{reference}' is unknown; the cheapest route is used");
         }
 
-        // Vials (doc 15 §2a): one per Element, a known Element, a known container and a vial item.
+        // Vials (doc 15 §2a, doc 15a): one per Element and form, a known Element, a known container and a vial item
+        // whose Products row has the form's use (Edible for potions and elixirs, Apply for coatings).
+        var forms = new HashSet<string>();
         foreach (VialRow vial in registry.Vials.All.ToList())
         {
-            if (!registry.Substances.Contains(vial.Id) && !registry.Primes.Contains(vial.Id))
-                registry.Disable(registry.Vials, vial.Id, "the key is not an Element");
+            if (!registry.Substances.Contains(vial.ElementId) && !registry.Primes.Contains(vial.ElementId))
+                registry.Disable(registry.Vials, vial.Id, "the Element is unknown");
             else if (vial.Form is not (VialForms.Elixir or VialForms.Potion or VialForms.Coating))
                 registry.Disable(registry.Vials, vial.Id, $"unknown form '{vial.Form}'");
             else if (string.IsNullOrWhiteSpace(vial.Container) || string.IsNullOrWhiteSpace(vial.Vial))
@@ -296,11 +298,30 @@ public static class Validator
                 registry.Disable(registry.Vials, vial.Id, "the container or vial item is unknown");
             else if (vial.ElementCount < 1)
                 registry.Disable(registry.Vials, vial.Id, "ElementCount below 1");
+            else if (!forms.Add(vial.ElementId + "|" + vial.Form))
+                registry.Disable(registry.Vials, vial.Id, $"a second {vial.Form} for the same Element");
+            else if (registry.Vials.All.Any(o => o.Id != vial.Id && o.ElementId != vial.ElementId && o.Container == vial.Container && o.Form != vial.Form))
+                registry.Disable(registry.Vials, vial.Id, "its container makes another form elsewhere: each form has one container");
+            else if (registry.ProductForItem(Ids.QualifyItem(vial.Vial)) is ProductRow product)
+            {
+                string kind = vial.Form == VialForms.Coating ? UseKinds.Apply : UseKinds.Edible;
+                ProductUse? use = product.Use(kind);
+                if (use is null)
+                    registry.Warn(RegistryNames.Vials, vial.Id, $"the vial's product row has no {kind} use, so it does nothing");
+                else if (vial.Form == VialForms.Potion && use.Seconds > 30)
+                    registry.Warn(RegistryNames.Vials, vial.Id, "a potion lasts at most 30 seconds (doc 15 §2a)");
+            }
         }
 
         foreach (EffectRow effect in registry.Effects.All.ToList())
+        {
             if (effect.Kind == EffectKind.Custom && string.IsNullOrWhiteSpace(effect.Handler))
                 registry.Disable(registry.Effects, effect.Id, "custom effect with no Handler");
+            else if (effect.Handler != null && !EffectHandlers.All.Contains(effect.Handler))
+                registry.Warn(RegistryNames.Effects, effect.Id, $"unknown handler '{effect.Handler}': nothing runs it");
+            if (effect.Stats.Keys.FirstOrDefault(s => !EffectHandlers.Stats.Contains(s)) is string stat)
+                registry.Warn(RegistryNames.Effects, effect.Id, $"unknown buff stat '{stat}'");
+        }
     }
 
     private static void CheckSkillAndCodex(ContentRegistry registry)

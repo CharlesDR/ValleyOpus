@@ -9,11 +9,8 @@ public enum InfuseProblem
 {
     None,
 
-    /// <summary>The Element has no vial form: "No effect".</summary>
+    /// <summary>The Element has no vial of this container's form: "No effect" (doc 15 §2a, doc 15a).</summary>
     NoVialForm,
-
-    /// <summary>The Element makes a different form: the line names the right container.</summary>
-    WrongContainer,
 
     /// <summary>Too few Elements for the stack of containers: "Needs 2 more Motus"; it waits.</summary>
     Short,
@@ -31,8 +28,7 @@ public enum InfuseProblem
 /// <param name="ContainersUsed">Containers the pair uses.</param>
 /// <param name="Problem">Why it can't stay or can't be struck.</param>
 /// <param name="Short">Elements missing, for <see cref="InfuseProblem.Short"/>.</param>
-/// <param name="RightContainer">The container the Element wants, for <see cref="InfuseProblem.WrongContainer"/>.</param>
-public sealed record InfusePlan(VialRow? Vial, int Count, int ElementsUsed, int ContainersUsed, InfuseProblem Problem, int Short = 0, string? RightContainer = null)
+public sealed record InfusePlan(VialRow? Vial, int Count, int ElementsUsed, int ContainersUsed, InfuseProblem Problem, int Short = 0)
 {
     /// <summary>The pair stays on the worktop under a bell (it may still wait for more Elements).</summary>
     public bool Stays => this.Problem is InfuseProblem.None or InfuseProblem.Short;
@@ -42,9 +38,9 @@ public sealed record InfusePlan(VialRow? Vial, int Count, int ElementsUsed, int 
 }
 
 /// <summary>
-/// The Infuse tab's rules (doc 15 §2a, doc 16 §3a): one Element and one empty container make one vial; the Element
-/// decides the form, each form has its container, and the preview shows exactly what Infuse will use and make.
-/// There is no failure and no residue.
+/// The Infuse tab's rules (doc 15 §2a, doc 16 §3a): one Element and one empty container make one vial; the container
+/// sets the form, the Element the bonus (doc 15a), and the preview shows exactly what Infuse will use and make.
+/// A form the Element lacks shows "No effect". There is no failure and no residue.
 /// </summary>
 public sealed class Infusion
 {
@@ -52,12 +48,16 @@ public sealed class Infusion
 
     public Infusion(ContentRegistry registry) => this.registry = registry;
 
-    /// <summary>The vial an Element makes, by the Element's item ID.</summary>
-    public VialRow? VialFor(string elementItemId)
+    /// <summary>Every vial an Element makes (up to one per form), by the Element's item ID.</summary>
+    public IReadOnlyList<VialRow> VialsFor(string elementItemId)
     {
         string? id = this.registry.SubstanceForItem(elementItemId)?.Id ?? this.registry.PrimeForItem(elementItemId)?.Id;
-        return id != null && this.registry.Vials.TryGet(id, out VialRow vial) ? vial : null;
+        return id is null ? Array.Empty<VialRow>() : this.registry.Vials.All.Where(v => v.ElementId == id).ToList();
     }
+
+    /// <summary>The vial an Element makes in this container, or null ("No effect").</summary>
+    public VialRow? VialFor(string elementItemId, string containerItemId)
+        => this.VialsFor(elementItemId).FirstOrDefault(v => Ids.QualifyItem(v.Container).Equals(containerItemId, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Whether an item is an empty container some vial uses.</summary>
     public bool IsContainer(string qualifiedItemId)
@@ -79,11 +79,9 @@ public sealed class Infusion
         if (this.registry.SubstanceForItem(elementItemId) is null && this.registry.PrimeForItem(elementItemId) is null)
             return new InfusePlan(null, 0, 0, 0, InfuseProblem.NotInfusable);
 
-        VialRow? vial = this.VialFor(elementItemId);
+        VialRow? vial = this.VialFor(elementItemId, containerItemId);
         if (vial is null)
             return new InfusePlan(null, 0, 0, 0, InfuseProblem.NoVialForm);
-        if (!Ids.QualifyItem(vial.Container).Equals(containerItemId, StringComparison.OrdinalIgnoreCase))
-            return new InfusePlan(vial, 0, 0, 0, InfuseProblem.WrongContainer, RightContainer: Ids.QualifyItem(vial.Container));
         if (!Known(elementItemId, hasKey))
             return new InfusePlan(vial, 0, 0, 0, InfuseProblem.NotKnown);
 

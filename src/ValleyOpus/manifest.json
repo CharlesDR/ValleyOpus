@@ -1,8 +1,8 @@
 {
   "Name": "ValleyOpus",
   "Author": "CharlesDR",
-  "Version": "0.1.0",
-  "Description": "Alchemy and automation for the Valley. Build 0.1.0: the Spring playtest, built around the Alchemy Bench.",
+  "Version": "0.1.1",
+  "Description": "Alchemy and automation for the Valley. Build 0.1.1: the Spring playtest, built around the Alchemy Bench, with potions, elixirs and weapon coatings.",
   "UniqueID": "CharlesDR.ValleyOpus",
   "EntryDll": "ValleyOpus.dll",
   "MinimumApiVersion": "4.0.0",

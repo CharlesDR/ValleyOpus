@@ -44,6 +44,47 @@ public class BasePackTests
     }
 
     [Fact]
+    public void Vials_FollowDoc15SectionTwoA()
+    {
+        var r = this.pipeline.Registry;
+        Assert.All(r.Vials.All, vial =>
+        {
+            ProductRow product = r.ProductForItem(vial.Vial)!;
+            Assert.Equal(ProductFamilies.Vial, product.Family);
+            ProductUse use = Assert.Single(product.Uses);
+            Assert.NotEmpty(use.Effects);
+            Assert.All(use.Effects, e => Assert.True(r.Effects.Contains(e), e));
+            int tier = r.Substances.Get(vial.ElementId)!.Tier;
+            switch (vial.Form)
+            {
+                case VialForms.Potion: // instant or a burst of at most 30 s, its own buff
+                    Assert.Equal(UseKinds.Edible, use.Kind);
+                    Assert.Equal(VialForms.Potion, use.Slot);
+                    Assert.InRange(use.Seconds, 0, 30);
+                    break;
+                case VialForms.Elixir: // the elixir slot, 8 in-game hours at Tier 1, 12 at Tier 2
+                    Assert.Equal(UseKinds.Edible, use.Kind);
+                    Assert.Equal(VialForms.Elixir, use.Slot);
+                    Assert.Equal(tier == 1 ? 480 : 720, use.Minutes);
+                    break;
+                default: // a coating: on a melee weapon for 6 in-game hours
+                    Assert.Equal(UseKinds.Apply, use.Kind);
+                    Assert.Equal("MeleeWeapon", use.Requires);
+                    Assert.Equal(360, use.Minutes);
+                    break;
+            }
+        });
+        // Every effect names a handler the mod runs, or only vanilla buff stats.
+        Assert.All(r.Effects.All, e => Assert.True(e.Handler is null ? e.Stats.Count > 0 : EffectHandlers.All.Contains(e.Handler), e.Id));
+        // Power Elements and materials make no vials (doc 15a).
+        foreach (string none in new[] { "FlammaViva", "Vapor", "Fulgur", "Vitrum", "Smaltum" })
+            Assert.DoesNotContain(r.Vials.All, v => v.ElementId == P + none);
+        // The vials of 0.1.0 keep their item IDs, so old saves keep them.
+        foreach (string kept in new[] { "SalVolatileElixir", "VigorElixir", "RosMaialisPotion" })
+            Assert.Contains(r.Vials.All, v => v.Vial == "(O)" + P + kept);
+    }
+
+    [Fact]
     public void SliceCounts_MatchDoc11()
     {
         var r = this.pipeline.Registry;
@@ -52,9 +93,13 @@ public class BasePackTests
         Assert.Equal(46, this.read.Items.All.Count(i => i.QualifiedId.StartsWith("(O)" + P) && !i.HasTag("valleyopus_tool") && !i.HasTag("valleyopus_vial") && !i.HasTag("valleyopus_fertilizer") && !i.HasTag("valleyopus_container")));
         Assert.Equal(36, r.Recipes.All.Count(x => r.Substances.Get(x.Output.Id)?.Tier == 1));
         Assert.Equal(4, r.Recipes.All.Count(x => r.Substances.Get(x.Output.Id)?.Tier == 2));
-        // The slice's products (doc 11 §1): three vials, two containers, two fertilizers.
-        Assert.Equal(3, r.Vials.Count);
-        Assert.Equal(2, this.read.Items.All.Count(i => i.HasTag("valleyopus_container")));
+        // The slice's products: the doc 15a vials of every slice Element (25 potions, 30 elixirs, 25 coatings),
+        // three containers, two fertilizers.
+        Assert.Equal(80, r.Vials.Count);
+        Assert.Equal(25, r.Vials.All.Count(v => v.Form == VialForms.Potion));
+        Assert.Equal(30, r.Vials.All.Count(v => v.Form == VialForms.Elixir));
+        Assert.Equal(25, r.Vials.All.Count(v => v.Form == VialForms.Coating));
+        Assert.Equal(3, this.read.Items.All.Count(i => i.HasTag("valleyopus_container")));
         Assert.Equal(2, r.Recipes.All.Count(x => x.Discovery.AlchemyLevel != null));
         Assert.Equal(ApparatusKinds.Bench, App("AlchemyBench").Kind);
     }
