@@ -104,6 +104,35 @@ public class RegistryAndPackTests
     }
 
     [Fact]
+    public void PackReader_ReportsInvalidNpcEnums()
+    {
+        string dir = Path.Combine(Path.GetTempPath(), "vo-pack-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            File.WriteAllText(Path.Combine(dir, "manifest.json"), "{ \"UniqueID\": \"Test.Npc\" }");
+            File.WriteAllText(Path.Combine(dir, "content.json"), """
+            {
+              "Format": "2.4.0",
+              "Changes": [
+                { "Action": "EditData", "Target": "Data/Characters", "Entries": {
+                  "Good": { "Age": "Adult", "Gender": "Female", "HomeRegion": "Town" },
+                  "Bennet": { "Age": "Elder", "Manner": "Polite" } } }
+              ]
+            }
+            """);
+            PackReadResult read = ContentPackReader.Read(new[] { dir });
+            Finding finding = Assert.Single(read.Findings, f => f.Severity == Severity.Error);
+            Assert.Contains("Bennet", finding.Message);
+            Assert.Contains("Age", finding.Message);
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
+
+    [Fact]
     public void Ids_QualifyAndPrefix()
     {
         Assert.Equal("(O)74", Ids.QualifyItem("74"));

@@ -159,6 +159,11 @@ public static class ContentPackReader
 
         foreach (string target in targetList)
         {
+            if (target.Equals("Data/Characters", StringComparison.OrdinalIgnoreCase))
+            {
+                CheckCharacters(entries, where, context);
+                continue;
+            }
             bool isRegistry = RawRegistries.TryGetRegistryName(target, out string registry) && target.StartsWith(Ids.KeyPrefix, StringComparison.OrdinalIgnoreCase);
             bool isObjects = target.Equals("Data/Objects", StringComparison.OrdinalIgnoreCase);
             bool isBigCraftables = target.Equals("Data/BigCraftables", StringComparison.OrdinalIgnoreCase);
@@ -180,6 +185,35 @@ public static class ContentPackReader
                 {
                     context.Result.Items.Add(ToItemInfo((isObjects ? "(O)" : "(BC)") + key, item));
                 }
+            }
+        }
+    }
+
+    /// <summary>
+    /// The game's enum fields on an NPC's <c>Data/Characters</c> row (1.6). A wrong value makes the game drop the whole
+    /// NPC at load (an invalid Age dropped Bennet in a trial build), so the reader reports it as an error.
+    /// </summary>
+    private static readonly (string Field, string[] Allowed)[] CharacterEnums =
+    {
+        ("Age", new[] { "Adult", "Teen", "Child" }),
+        ("Gender", new[] { "Male", "Female", "Undefined" }),
+        ("Manner", new[] { "Neutral", "Polite", "Rude" }),
+        ("SocialAnxiety", new[] { "Outgoing", "Shy", "Neutral" }),
+        ("Optimism", new[] { "Positive", "Negative", "Neutral" }),
+        ("HomeRegion", new[] { "Town", "Desert", "Other" }),
+    };
+
+    private static void CheckCharacters(JsonObject entries, string where, PackContext context)
+    {
+        foreach ((string key, JsonNode? row) in entries)
+        {
+            if (row is not JsonObject npc)
+                continue;
+            foreach ((string field, string[] allowed) in CharacterEnums)
+            {
+                if (npc[field] is JsonValue value && value.TryGetValue(out string? text) && !text.Contains("{{", StringComparison.Ordinal)
+                    && !allowed.Contains(text, StringComparer.OrdinalIgnoreCase))
+                    context.Result.Findings.Add(new(Severity.Error, context.PackName, where, $"NPC {key}: {field} '{text}' isn't one of {string.Join(", ", allowed)}, so the game would drop this NPC"));
             }
         }
     }
