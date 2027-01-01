@@ -94,6 +94,12 @@ internal sealed class ModConfig
     /// <summary>Discovery toasts: All, FirstOnly, or None (doc 16 §15).</summary>
     public string Toasts { get; set; } = "All";
 
+    /// <summary>
+    /// How long breaking an item down takes, as a percent of each apparatus's own time (Athanor 120 minutes,
+    /// Calcinator 30): 50 halves it, 200 doubles it. 10 to 300; every run still takes at least 10 minutes.
+    /// </summary>
+    public int DecomposeTimePercent { get; set; } = 100;
+
     /// <summary>The Element row in item tooltips: Always, WithLens (only while holding the Assayer's Lens), or Never (doc 16 §11).</summary>
     public string ElementRow { get; set; } = "Always";
 }

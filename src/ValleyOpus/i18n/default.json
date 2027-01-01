@@ -210,6 +210,8 @@
   "config.toasts.desc": "All, FirstOnly (only first makes), or None.",
   "config.element-row": "Elements in tooltips",
   "config.element-row.desc": "Always, WithLens (only while holding the Assayer's Lens), or Never.",
+  "config.decompose-time": "Breakdown time",
+  "config.decompose-time.desc": "How long breaking an item into Elements takes, as a percent of the normal time (Athanor 2 hours, Calcinator 30 minutes). Applies to runs that start after the change.",
   "config.verbose": "Verbose logging",
   "config.verbose.desc": "Log every resolver decision, Bench attempt and Automate load. For bug reports."
 }

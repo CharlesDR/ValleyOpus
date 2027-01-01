@@ -8,6 +8,7 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2027-01-01** · **D49** · How long breaking an item into Elements takes is a setting: "Breakdown time", a percent of each apparatus's own minutes, 10% to 300% (Charles asked; Claude chose the percent form and range). Doc 16 §15.
 - **2027-01-01** · **D48** · The slice report's counters live in each farmer's `modData`, flushed at the end of each day, so each player's numbers save with the farm and the CSV has a player column (Claude, technical). Replaces doc 17 §1's "host save data" row.
 - **2027-01-01** · The tool was ChatGPT (Charles, project chat). OpenAI's terms of use (effective 2026-01-01) assign the output to the user and forbid presenting it as human-made, so the icons may ship with a credit line that says they are AI-generated. Closes Q48.
 - **2027-01-01** · The Element icon sheet was made by Charles with an AI image tool (Charles, card). Narrows Q48 to the tool and its terms.

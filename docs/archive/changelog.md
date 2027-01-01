@@ -2,6 +2,10 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-01 · Breakdown time setting (D49)
+
+- Decomposition time is a GMCM setting (doc 16 §15). The Bench keeps the clock stopped solo, as doc 16 §8 already says; a TESTING.md step checks it.
+
 ## 2027-01-01 · Build 1, the Spring playtest (`0.1.0`, batch B3)
 
 - Built on Charles's yes: the Bench redesign (PL23), the Spring workshop, Furnace Room, Tobin, Laboratory T1 and the starter chain (PL6), the tooltip Element row (PL5), GMCM page, slice report and "prepare for removal"; the Element icon styles (D46) merged in. In-game checks wait for Charles's PC.
