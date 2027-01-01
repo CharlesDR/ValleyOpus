@@ -16,6 +16,7 @@ using StardewValley.Tools;
 using ValleyOpus.Engine.Codex;
 using ValleyOpus.Engine.Model;
 using ValleyOpus.Framework;
+using ValleyOpus.UI;
 using SObject = StardewValley.Object;
 
 namespace ValleyOpus.Effects;
