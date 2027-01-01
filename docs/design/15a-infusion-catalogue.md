@@ -40,9 +40,9 @@ All three stay under the combat cap (doc 15 §5): a coating's or an elixir's who
 | **Sal Marinum** (Brine) | **Brine Draught:** restores 20 energy and removes Nauseous | **Savour**, weak | **Brined:** +25% damage to Slimes and Grubs |
 | **Aqua Fortis** (strong water) | **Etch:** acid splashes monsters within 2 tiles: Defense −2 for 10 s | – | **Acid Edge:** +20% damage to armoured monsters (Defense 2 or more) |
 | **Hydragenum** | – | **Tidewise:** fish bite 15% sooner | – |
-| **Vitreus** (Crystal) | **Crystal Skin:** 20 s: Defense +6, Speed −1 | **Ladder Sense:** in the Mines and Skull Cavern, a stone hiding the ladder shimmers (H) | – |
+| **Vitreus** (Crystal) | **Crystal Skin:** 20 s: Defense +6, Speed −1 | **Ladder Sense:** in the Mines and Skull Cavern, one stone on each floor shimmers when you arrive, and breaking it always opens a ladder (vanilla has no stone that hides the ladder; never on the Mines' floor 120 or the Quarry Mine) | – |
 | **Bitumen** (Earth-Fire) | – | **Stoker:** Furnaces, Charcoal Kilns and Athanors you load finish 10% faster (an indirect booster, doc 15 §3a: never stacks with another) | **Tar:** hit monsters move 30% slower for 2 s |
-| **Metallum** (Metal Seed) | – | the **Midas Draught**, weak | **Lodestone:** monster drops fly to you from 3 tiles further |
+| **Metallum** (Metal Seed) | – | the **Midas Draught**, weak | **Lodestone:** while you hold the coated weapon, items fly to you from 3 tiles further (the game's magnet can't single out monster drops) |
 | **Sal Volatile** (the White Eagle) | **Smelling Salts:** restores 40 energy and removes Darkness | **Rousing:** Max Energy +30 | – |
 | **Miasma** (Smoke) | **Smokescreen:** monsters within 4 tiles lose track of you for 5 s (H) | – | **Choking:** 15% of hits make the monster wander, confused, for 2 s (H) |
 | **Motus** (Motion) | **Sprint:** 15 s: Speed +3 | **Swift:** Speed +2 (Charles's example; the top of the speed line after Pneuma's Tailwind) | **Momentum:** each hit within 2 s of the last adds +3% damage, up to +15% |
