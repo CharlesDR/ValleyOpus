@@ -8,6 +8,8 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2027-01-01** · **D39** · Each vial form has its own empty container: an Empty Elixir Flask for elixirs, an Empty Potion Vial for potions, an Empty Coating Ampule for coatings (Charles: his message, and the card "Their own Empty Elixir Flask"). Replaces the single Empty Vial of D32. Claude's calls: all three cost 1 Refined Quartz for 5 and are taught by the Bench's recipe; an Element brought to the wrong container names the right one; Phiala Stellarum takes a Potion Vial.
+- **2027-01-01** · **D38** · The Infuse tab shows one tile per item with its total count, never split by source; it uses what the player carries before the block's chests (Charles).
 - **2027-01-01** · **D37** · Rituals are the exception to doc 05's guard 1: levels are their only source, and the pace report checks that each arrives before anything on the critical path needs it (Charles, card). Narrows Q46 to which level teaches each ritual.
 - **2027-01-01** · **D36** · Rituals are learned at Alchemy level-ups instead of at the Bench, to be adjusted if there end up being too many (Charles). Replaces the learning half of D26 and the altar icon on the canvas in D31 (the altar still works outside the block), and Claude's reading in D34 that rituals are learned at the Bench with their Elements. Q46 opened.
 - **2027-01-01** · **D35** · For 1.0 the Infuse tab fills Empty Vials only, which covers elixirs, potions and coatings (Charles). Infusing other items (gift bases, animal feed, gear, ammo, seeds, totems) is idea ID44. Claude's reading, shown in the docs PR: gifts and animal infusions stay in 1.0 on their hand-made vessel routes, each with a base.

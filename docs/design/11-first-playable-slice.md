@@ -45,7 +45,7 @@ The slice is "played through" when all of these are true. They are the slice's a
 | Run | load apparatus with the Satchel picker; build machines and a chest into the Bench's block and draw a process | the staging tray, blocks, processes and tasks, Automate |
 | Restore | fill the Furnace Room's bundles; watch the scene; Tobin arrives the next day | bundles, unlocks, mail flags, restoration scenes, NPC arrival |
 | Build | buy Laboratory T1 from Robin (with 10 Saxum) and move a line inside | `Data/Buildings`, the Lab interior, hearth and alcove tiles, Lab Bonus |
-| Use | fill Empty Vials with Sal Volatile, Vigor or Ros Maialis on the Bench's Infuse tab and drink them for energy or Undine's Gift; make Ash Fertilizer and Living Humus and spread them; ship Calx and Smaltum; dye with Smaltum | the Infuse tab, recipe sources, the effect registry (vanilla and one custom handler), fertilizer queries, derived prices |
+| Use | fill Empty Elixir Flasks with Sal Volatile or Vigor and Empty Potion Vials with Ros Maialis on the Bench's Infuse tab and drink them for energy or Undine's Gift; make Ash Fertilizer and Living Humus and spread them; ship Calx and Smaltum; dye with Smaltum | the Infuse tab, recipe sources, the effect registry (vanilla and one custom handler), fertilizer queries, derived prices |
 
 #### What the player sees at the edges of the slice
 - **The bundle board** shows only the Furnace Room's bundles: a room's bundles appear only once the room is open, and the slice has none for later rooms (doc 14 §2, doc 16 §10).

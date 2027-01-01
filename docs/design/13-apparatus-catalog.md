@@ -69,7 +69,7 @@ Kinds and caps follow doc 12 §5. Names are working names; unlock sources are se
 | Apparatus | Always on | Enabled by a neighbour | Notes | Unlock (doc 14) |
 |---|---|---|---|---|
 | **Athanor** | Calcination; **decomposition** | — | slow, better profile (top two Primes), little residue. Fed Ignis + Ignis it **kindles** (Flamma Viva) and stays lit for good, and is then an arcane **heat** source for up to 2 neighbours | one given by Oriel at the intro; recipe from the Furnace Room |
-| **Alembic** | Dissolution; Fill | **Distillation** with heat (a kindled Athanor or a Boiler) | starter glassware; fills Empty Vials as a task, the bulk route for vials (doc 15 §2a) | intro (recipe + one) |
+| **Alembic** | Dissolution; Fill | **Distillation** with heat (a kindled Athanor or a Boiler) | starter glassware; fills empty flasks, vials and ampules as a task, the bulk route for vials (doc 15 §2a) | intro (recipe + one) |
 | **Retort** | Separation; Coagulation | — | starter glassware; the neighbour-sensitive one (most adjacency Bonus effects target it) | intro (recipe + one) |
 | **Hermetic Vessel** (Vas Hermeticum) | Conjunction; Fermentation | — | the sealed egg of the Work: unions in the light, putrefaction in darkness (darkness is the Required condition of every putrefaction recipe) | Furnace Room |
 | **Pelican** | Distillation | — | Bennet's advanced shape: runs `Advance` recipes (doc 12 §5) up to gold, a slow arcane route to quality | Bennet, after the bus repair |

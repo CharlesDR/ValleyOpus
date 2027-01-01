@@ -70,7 +70,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Products and economy (docs 06, 15)
 | Section | State |
 |---|---|
-| 15 §1, §2, §2a Families, consumables and vials | Differs: the code has Sal Volatile and Vigor drunk straight, and the design fills them into vials first; no Empty Vial or kitchen recipes yet |
+| 15 §1, §2, §2a Families, consumables and vials | Differs: the code has Sal Volatile and Vigor drunk straight, and the design fills them into vials first; no empty containers or kitchen recipes yet |
 | 15 §3 The effect system | Partial: one custom buff handler (Undine's Gift, weak tier); S15 not run |
 | 15 §3a Tiered effects | Not started, beyond Undine's Gift |
 | 15 §4 Fertilizers | Differs: the code spreads Caput Mortuum and Terra Viva directly, and the design makes Ash Fertilizer and Living Humus from them; S15 not run |

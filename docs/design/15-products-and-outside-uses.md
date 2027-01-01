@@ -40,7 +40,7 @@ Every product has **Sell**. "Sellable compound" is the primary family of a produ
 
 | Family | Made at | Base | Learned |
 |---|---|---|---|
-| Vials: elixirs, potions, coatings (§2a) | the Bench's Infuse tab; an Alembic task in bulk | an Empty Vial | with its Element (its `item:` key) |
+| Vials: elixirs, potions, coatings (§2a) | the Bench's Infuse tab; an Alembic task in bulk | the empty container of its form: Elixir Flask, Potion Vial or Coating Ampule | with its Element (its `item:` key) |
 | Food and drinks (§2) | the kitchen, as vanilla cooking recipes | flour, rice, eggs, milk, juice, tea, coffee | a recipe source (doc 14 §1) |
 | Gear: trinkets, rings, the alternate Bomb and Rain Totem recipes, décor (§5, §8) | the crafting menu | bars, gems, quartz, Fiber, Coal, Hardwood | a recipe source |
 | Fertilizers and field treatments (§4) | machines, by tasks | Sap, Moss, Clay | a recipe source |
@@ -59,14 +59,14 @@ Every product has **Sell**. "Sellable compound" is the primary family of a produ
 Undecided: whether drinks share vanilla's one drink buff with Coffee or stack as separate buffs, see [Q4](../plan.md#q4).
 
 #### 2a · Vials
-- **One Element and one Empty Vial make a vial.** Every Element with a drink or Apply effect has exactly one **vial form**, so the Element decides which of three it makes: an **elixir** restores at once (Sal Volatile, Vigor, Balsamum), a **potion** gives a timed effect (Motus, Sol, Panacea and most others), and a **coating** goes on the weapon through Apply for a timed combat buff (Venenum). Where §3 says an effect is drunk from an Element, the drink is that Element's vial, or a kitchen drink made with it.
+- **One Element and one empty container make a vial.** Every Element with a drink or Apply effect has exactly one **vial form**, so the Element decides which of three it makes: an **elixir** restores at once (Sal Volatile, Vigor, Balsamum), a **potion** gives a timed effect (Motus, Sol, Panacea and most others), and a **coating** goes on the weapon through Apply for a timed combat buff (Venenum). Each form has its own container: an elixir fills an **Empty Elixir Flask**, a potion an **Empty Potion Vial**, a coating an **Empty Coating Ampule**. Where §3 says an effect is drunk from an Element, the drink is that Element's vial, or a kitchen drink made with it.
 - **Learned with the Element.** A vial needs no discovery of its own: it is known once its Element's `item:` key is set (doc 12 §10).
 - **Made** on the Bench's Infuse tab, which shows the result and its cost before anything is used (doc 16 §3a), or in bulk by an Alembic given "Fill vials" as a task (doc 13 §2), which makes exactly what the preview shows. Vials are consumables, so they are automatable, and contracts and bundles may ask for them.
 - **Quality:** the Element's quality sets the vial's.
 - **Names:** a vial takes its Element's name and its form (Motus Potion, Vigor Elixir, Venenum Coating), unless §3 names it (the Midas Draught, the Hourglass of Mercury).
 - **Vials and kitchen drinks.** A vial holds one Element's effect and nothing else. A kitchen drink mixes an Element into a real drink, so it also restores energy and health like food and usually lasts longer or adds a second effect. Both are drinks for vanilla's one-drink-buff rule (Q4).
-- **The Empty Vial** is a crafting-menu material (placeholder: 1 Refined Quartz makes 5), learned with the Alchemy Bench's own recipe. Drinking or applying a vial uses it up.
-- **Icons:** Element icons are stoppered vials, so each form has its own shape: a round flask for an elixir, a tall bottle for a potion, a squat jar with a brush for a coating.
+- **The three containers** are crafting-menu materials (placeholder: 1 Refined Quartz makes 5 of any one), all learned with the Alchemy Bench's own recipe. Drinking or applying a vial uses it up.
+- **Icons:** Element icons are stoppered vials, so each form has its own shape: a round flask for an elixir, a tall bottle for a potion, a slim sealed ampule for a coating. Each empty container has its form's shape.
 
 #### 3 · The effect system (P2)
 One registry, used by consumables, Apply items, trinkets, rings and any pack:
@@ -190,7 +190,7 @@ Undecided: how the weak-tier trinkets are worn before vanilla's trinket slot ope
 - **Gift products are hand-made** (✋): made by hand at an apparatus or altar, never automated or staged. Rosa Vitrea and Mel Vitae come from a recipe source (doc 14 §1). Three gift products (Undecided, see [Q35](../plan.md#q35)), all built from cheap, under-used inputs (the guiding star):
   - **Rosa Vitrea** (Glass Rose): Vitrum + any flower, Conjunction on a minor arcane vessel, ✋. Flavoured by its flower like vanilla honey ("Glass Tulip"). A broadly liked gift, loved by a few.
   - **Mel Vitae** (Living Honey): Vitae + any honey, Conjunction on a minor arcane vessel, ✋. A loved sweet for a few villagers, also edible (small health, Luck +1).
-  - **Phiala Stellarum** (Star Phial): Luna + Vitrum, with an Empty Vial set on the altar, a Ritual at night, ✋; learned at a level-up like any ritual (doc 07). Hesper, the Wizard, Emily and Abigail are natural fans.
+  - **Phiala Stellarum** (Star Phial): Luna + Vitrum, with an Empty Potion Vial set on the altar, a Ritual at night, ✋; learned at a level-up like any ritual (doc 07). Hesper, the Wizard, Emily and Abigail are natural fans.
   Each recipe has its own input set, so none collides with an existing recipe (doc 13 §1a). The night condition is allowed because the ritual is hand-triggered.
 - **Quest items** (Ectoplasm, and any story delivery doc 08 adds) are ✋ and are only asked for by story quests. Contracts, bounties and workshop bundles never ask for a ✋ item.
 
@@ -270,7 +270,7 @@ Working counts for 1.0 (Undecided: the names and numbers, see [Q36](../plan.md#q
 | **Placeable** | Radicula (✋, doc 03a): waters or nudges one small crop patch; never better than the sprinkler of its tier |
 | **Capstone** | Perpetuum Mobile, the four Tier 3 items: their outside effects belong to doc 19 |
 
-New items this doc adds to the census: the Empty Vial and about 17 vials (one per Element with a drink or Apply effect), the kitchen's food and drinks, 3 fertilizer and field products, 3 gifts, 2–3 décor Furniture pieces, and the trinkets and rings doc 03b already counts. Effects: 3 custom, about 10 vanilla-stat rows.
+New items this doc adds to the census: the three empty containers (Elixir Flask, Potion Vial, Coating Ampule) and about 17 vials (one per Element with a drink or Apply effect), the kitchen's food and drinks, 3 fertilizer and field products, 3 gifts, 2–3 décor Furniture pieces, and the trinkets and rings doc 03b already counts. Effects: 3 custom, about 10 vanilla-stat rows.
 
 **No dead ends:** ten substances whose only other use is sale (Pneuma, Sulphur Vivum, Hydragenum, Mercurius Currens, Magma, Phlogiston, Vitreus, Vitriol, Aqua Regia, Tenebrae) each carry an animal infusion (§7a), and Mercurius Currens also carries Volatile. They stay sellable, and doc 03a's content pass may still give them recipe downstreams.
 
@@ -289,7 +289,7 @@ All assets are public Content Patcher data under `CharlesDR.ValleyOpus/…`, wit
 | `Data/Buffs` entries | CP data (generated from `Effects`) | one row per effect; custom ones carry `CustomFields` naming the handler |
 | `Data/Objects` entries | CP data (generated from `Products` + doc 12 `Substances`) | `Price`, `Category`, `Edibility`, `IsDrink`, `Buffs`, `ContextTags` (color and dye tags, `valleyopus_reagent` or `valleyopus_product`) |
 | `Data/Trinkets` / ring data | CP data | one row per trinket; `TrinketEffectClass` = our passive-effect class; effect IDs in `CustomFields` |
-| `Data/CraftingRecipes` | CP data (compiled from doc 12 `Craft` recipes) | alternate recipes for vanilla Bombs, Mega Bombs and the Rain Totem; trinkets, rings, décor; the Empty Vial |
+| `Data/CraftingRecipes` | CP data (compiled from doc 12 `Craft` recipes) | alternate recipes for vanilla Bombs, Mega Bombs and the Rain Totem; trinkets, rings, décor; the three empty containers |
 | `Data/CookingRecipes` | CP data (compiled from doc 12 `Cook` recipes) | the kitchen's food and drinks |
 | `Data/Machines` appends | CP data | Furnace rules with Bitumen as fuel |
 | Contracts | CP data (`Data/SpecialOrders` entries) | `Id`, `ItemId` or tag, `Quality`, `Count`, `Price` (the reward money), `UnlockFlag` (a mail-flag reward), story key (doc 08 owns the arc) |

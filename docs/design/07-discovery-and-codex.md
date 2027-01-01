@@ -33,7 +33,7 @@ Undecided: which source teaches each recipe, see [Q45](../plan.md#q45).
 #### Rituals and hand-made recipes
 **Rituals**, the recipes performed at a Ritual Altar or Circle (putrefactions and capstones such as Tenebrae, Mors, Perditio, Prima Materia, Alkahest, Azoth and Lapis Philosophorum, and the other altar recipes), are **learned at Alchemy level-ups and performed at the altar**. A level-up names the rituals it teaches, with their inputs and conditions (doc 05); the altar is where the most powerful recipes are performed, by hand and under the right conditions (doc 04).
 - **Learning one** needs no altar and no Bench: the level grants it, with no discovery XP, and the codex shows its recipe card. Levels are the only source of rituals, so each one's level must arrive before anything on the critical path needs it (doc 05 §3 guard 1). Undecided: which level teaches each ritual, and what moves elsewhere if a level holds too many, see [Q46](../plan.md#q46).
-- **Performing one** takes its inputs on the altar, materials included (the Empty Vial of Phiala Stellarum), while its Required conditions hold; the trigger prompt names any condition that fails (doc 16 §12). The altar works anywhere, in a Bench's block or not (doc 13 §7).
+- **Performing one** takes its inputs on the altar, materials included (the Empty Potion Vial of Phiala Stellarum), while its Required conditions hold; the trigger prompt names any condition that fails (doc 16 §12). The altar works anywhere, in a Bench's block or not (doc 13 §7).
 - **Other hand-made-only recipes** are discovered at the Bench like any Element recipe: the Bench consumes nothing for one, plays the discovery and records the recipe (doc 12 §3), and the player makes it by hand.
 
 #### Discovery gates automation
