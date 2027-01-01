@@ -50,14 +50,12 @@ public sealed record RunPlan(
     int Quality,
     int Minutes,
     IReadOnlyList<(string ItemId, int Count)> Extras,
-    bool Locked,
     string? ProcessState,
     string? Bonus,
     int Tier);
 
 /// <summary>
-/// The staging layer's rules, free of the game (doc 13 §6, doc 09 §5a): every loader (hand, picker, chaining,
-/// Automate) offers items one at a time; this decides whether each is staged, starts a recipe, starts a
+/// The staging layer's rules, free of the game (doc 13 §6, doc 09 §5a): every loader (hand, picker, Automate) offers items one at a time; this decides whether each is staged, starts a recipe, starts a
 /// decomposition, waits for an empty-hand seal or is refused, and builds the run.
 /// </summary>
 public sealed class Stager
@@ -108,17 +106,21 @@ public sealed class Stager
 
         if (context.Automated)
         {
-            if (apparatus.Automation == AutomationMode.None || (context.Source == LoadSource.Chaining && !apparatus.Chaining))
+            if (apparatus.Automation == AutomationMode.None)
                 return StagePlan.Refuse(StageRefusal.NotAutomatable);
-            if (context.RecipeMemory == Ids.DecomposeRecipe)
-            {
-                if (tray.Count > 0 || !decomposable)
-                    return StagePlan.Refuse(StageRefusal.NotDecomposable);
-                return this.WithFuel(apparatus, state, new StagePlan(StageAction.Decompose, StageRefusal.None));
-            }
+            if (context.Tasks is not { Count: > 0 })
+                return StagePlan.Refuse(StageRefusal.NoTask);
         }
 
         StageDecision decision = this.resolver.CanExtend(context, tray, item, codex);
+
+        // Automate decomposes only for a machine whose task is taking things apart, and only what no recipe task takes.
+        if (context.Automated && !decision.Accepted)
+        {
+            if (tray.Count == 0 && decomposable && context.HasTask(Ids.DecomposeRecipe))
+                return this.WithFuel(apparatus, state, new StagePlan(StageAction.Decompose, StageRefusal.None));
+            return StagePlan.Refuse(decision.Refusal == StageRefusal.NoRecipe && context.HasTask(Ids.DecomposeRecipe) ? StageRefusal.NotDecomposable : decision.Refusal, decision.FailedConditions);
+        }
 
         if (!context.Automated && tray.Count == 0 && decomposable)
             return decision.Accepted
@@ -157,8 +159,6 @@ public sealed class Stager
     private StagePlan StartPlan(MachineContext context, MachineData state, MatchResult match)
     {
         CompiledRecipe recipe = match.Recipe!;
-        if (!context.Automated && state.Pinned && state.RecipeMemory != null && state.RecipeMemory != recipe.Id)
-            return StagePlan.Refuse(StageRefusal.Pinned);
         if (this.ProcessStateOf(recipe.Row) != null && context.Apparatus.Heat?.RequiresFlag == "Kindled" && state.Kindled)
             return StagePlan.Refuse(StageRefusal.AlreadyDone);
         return this.WithFuel(context.Apparatus, state, new StagePlan(StageAction.Start, StageRefusal.None, match));
@@ -169,7 +169,7 @@ public sealed class Stager
 
     /// <summary>
     /// The non-item substance a recipe makes, if any: a process state, or a Power substance (Flamma Viva made in an
-    /// Athanor kindles it, doc 13 §2; Vapor and Fulgur at the Table are reveals with a puff).
+    /// Athanor kindles it, doc 13 §2; Vapor and Fulgur at the Bench are reveals with a puff).
     /// </summary>
     public string? ProcessStateOf(RecipeRow recipe)
         => this.registry.Substances.TryGet(recipe.Output.Id, out SubstanceRow output) && output.Class is SubstanceClass.ProcessState or SubstanceClass.Power ? output.Id : null;
@@ -186,9 +186,9 @@ public sealed class Stager
             row.Quality,
             tray.SelectMany(t => Enumerable.Repeat(t.Quality, t.Count)),
             context.Apparatus,
-            new[] { conditions.BonusQualitySteps });
+            new[] { conditions.BonusQualitySteps, context.ExtraQualitySteps });
 
-        double speed = conditions.MetBonuses.Select(b => b.Effect?.SpeedMultiplier ?? 1).DefaultIfEmpty(1).Aggregate((a, b) => a * b);
+        double speed = conditions.MetBonuses.Select(b => b.Effect?.SpeedMultiplier ?? 1).DefaultIfEmpty(1).Aggregate((a, b) => a * b) * context.SpeedMultiplier;
         int minutes = Math.Max(10, (int)Math.Round((row.Minutes ?? DefaultMinutes(tier)) * speed));
 
         string? process = this.ProcessStateOf(row);
@@ -199,14 +199,13 @@ public sealed class Stager
             Quality: quality,
             Minutes: minutes,
             Extras: Array.Empty<(string, int)>(),
-            Locked: match.Locked && !context.Automated,
             ProcessState: process,
             Bonus: conditions.MetBonuses.FirstOrDefault()?.ConditionId,
             Tier: tier);
     }
 
     /// <summary>The run a decomposition makes: the first Prime is the held output, the rest and the residue are extras.</summary>
-    public RunPlan? BuildDecomposeRun(ApparatusRow apparatus, ItemStack item, SeededRandom? residueRoll)
+    public RunPlan? BuildDecomposeRun(ApparatusRow apparatus, ItemStack item, SeededRandom? residueRoll, double speedMultiplier = 1)
     {
         DecompositionResult result = this.decomposer.Decompose(item.Item, item.Quality, apparatus.Decompose, residueRoll);
         if (result.Refused || result.Total == 0)
@@ -229,9 +228,8 @@ public sealed class Stager
             OutputItemId: outputs[0].ItemId,
             Count: outputs[0].Count,
             Quality: 0,
-            Minutes: apparatus.Decompose?.Minutes ?? DefaultDecomposeMinutes,
+            Minutes: Math.Max(10, (int)Math.Round((apparatus.Decompose?.Minutes ?? DefaultDecomposeMinutes) * speedMultiplier)),
             Extras: outputs.Skip(1).ToList(),
-            Locked: false,
             ProcessState: null,
             Bonus: null,
             Tier: 0);

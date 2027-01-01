@@ -244,6 +244,7 @@ Grouped as the GMCM page shows them. **Per player** options are saved locally; *
 | | Task icons on machines: always / with the overlay / never | with the overlay | player | ✓ |
 | | Lab layout guide | off | player | — |
 | Controls | Codex key | unbound *(placeholder)* | player | ✓ |
+| Art | Element icon style: Stardew-inspired pixel / flat and minimal pixel / hand-drawn painterly pixel / bold and expressive / original placeholder vials. Only Elements change; an Element a style has no icon for keeps its placeholder. Shown on the content pack's own GMCM page | Stardew-inspired pixel | player | ✓ |
 | Accessibility | Reduced motion (no shimmer, shake or particles; still images instead) | off | player | ✓ |
 | Economy | `Decomposition/Settings` knobs: `k`, `e`, `QualityBonus`, `Threshold`, `ExchangeRatio`, default residue (doc 12) | the data's values | farm | ✓ |
 | | Later knobs from the sweep (prices, yields; doc 06) | the data's values | farm | — |

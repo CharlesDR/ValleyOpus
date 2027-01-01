@@ -134,7 +134,13 @@ public sealed class ResidueRule
 
 public sealed class DiscoveryRule
 {
-    public bool TableAttemptable { get; init; } = true;
+    public bool BenchAttemptable { get; init; } = true;
+
+    /// <summary>
+    /// The Alchemy level that teaches this recipe (doc 05 §3, doc 07 Learning product recipes): a recipe with a
+    /// non-Element ingredient is learned from a vanilla-style source, never at the Bench.
+    /// </summary>
+    public int? AlchemyLevel { get; init; }
     public bool Hidden { get; init; }
     public List<string> HintKeys { get; init; } = new();
 }
@@ -213,7 +219,7 @@ public static class ApparatusKinds
     public const string MinorArcane = "MinorArcane";
     public const string RitualAltar = "RitualAltar";
     public const string RitualCircle = "RitualCircle";
-    public const string Table = "Table";
+    public const string Bench = "Bench";
     public const string Specialist = "Specialist";
 
     /// <summary>Appended vanilla machine rules (Furnace, Keg); Automate drives them natively, so hand-made-only can't hold there.</summary>
@@ -279,7 +285,6 @@ public sealed class ApparatusRow : RowBase
     public int TrayCapacity { get; init; } = 2;
     public TriggerMode Trigger { get; init; } = TriggerMode.Auto;
     public AutomationMode Automation { get; init; } = AutomationMode.Full;
-    public bool Chaining { get; init; } = true;
     public PowerSpec? Power { get; init; }
     public FuelSpec? Fuel { get; init; }
     public HeatSpec? Heat { get; init; }

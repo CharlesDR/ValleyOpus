@@ -10,7 +10,7 @@ using static ValleyOpus.Tests.TestData;
 
 namespace ValleyOpus.Tests;
 
-/// <summary>The base pack's slice content (doc 11, doc 22 B2): the data test, prices and the slice's machine path.</summary>
+/// <summary>The base pack's slice content (doc 11): the data test, prices and the slice's machine path.</summary>
 public class BasePackTests
 {
     private const string P = Ids.RowPrefix;
@@ -24,14 +24,17 @@ public class BasePackTests
         this.read = ContentPackReader.Read(BasePack);
         this.catalog = new ItemCatalog(this.read.Items.All.Concat(VanillaLike).Append(ItemInfo.Create("(O)382", 15, -15, "id_o_382")));
         this.pipeline = ContentPipeline.Build(this.read.Registries, this.catalog, catalogIsComplete: false);
+        // Machines only run discovered recipes (doc 07), so the machine-path tests start with every recipe known.
+        foreach (RecipeRow recipe in this.pipeline.Registry.Recipes.All)
+            this.codex.Record(CodexKeys.Recipe(recipe.Id), 1, 1);
     }
 
     private ApparatusRow App(string name) => this.pipeline.Registry.Apparatus.Get(P + name)!;
 
     private ItemStack S(string name, int quality = 0) => new(this.catalog.Get("(O)" + P + name)!, quality);
 
-    private static MachineContext Ctx(ApparatusRow app, string state, LoadSource source = LoadSource.Hand, string? memory = null, params NeighbourFact[] neighbours)
-        => new(app, new ConditionSnapshot { NeighbourState = state, Neighbours = neighbours }, source, memory);
+    private static MachineContext Ctx(ApparatusRow app, string state, LoadSource source = LoadSource.Hand, string? task = null, params NeighbourFact[] neighbours)
+        => new(app, new ConditionSnapshot { NeighbourState = state, Neighbours = neighbours }, source, task is null ? null : new HashSet<string> { task });
 
     [Fact]
     public void DataTest_BasePackHasNoFindings()
@@ -46,9 +49,14 @@ public class BasePackTests
         var r = this.pipeline.Registry;
         Assert.Equal(8, r.Primes.Count);
         Assert.Equal(6, r.Apparatus.Count);
-        Assert.Equal(46, this.read.Items.All.Count(i => i.QualifiedId.StartsWith("(O)" + P) && !i.HasTag("valleyopus_tool")));
+        Assert.Equal(46, this.read.Items.All.Count(i => i.QualifiedId.StartsWith("(O)" + P) && !i.HasTag("valleyopus_tool") && !i.HasTag("valleyopus_vial") && !i.HasTag("valleyopus_fertilizer") && !i.HasTag("valleyopus_container")));
         Assert.Equal(36, r.Recipes.All.Count(x => r.Substances.Get(x.Output.Id)?.Tier == 1));
         Assert.Equal(4, r.Recipes.All.Count(x => r.Substances.Get(x.Output.Id)?.Tier == 2));
+        // The slice's products (doc 11 §1): three vials, two containers, two fertilizers.
+        Assert.Equal(3, r.Vials.Count);
+        Assert.Equal(2, this.read.Items.All.Count(i => i.HasTag("valleyopus_container")));
+        Assert.Equal(2, r.Recipes.All.Count(x => x.Discovery.AlchemyLevel != null));
+        Assert.Equal(ApparatusKinds.Bench, App("AlchemyBench").Kind);
     }
 
     [Fact]
@@ -129,6 +137,31 @@ public class BasePackTests
     }
 
     [Fact]
+    public void LabSpeed_ShortensDecompositionAndRecipeRuns()
+    {
+        var stager = new Stager(this.pipeline);
+        ItemInfo tuna = this.catalog.Get("(O)130")!;
+        int plain = stager.BuildDecomposeRun(App("Athanor"), new ItemStack(tuna), null)!.Minutes;
+        int lab = stager.BuildDecomposeRun(App("Athanor"), new ItemStack(tuna), null, speedMultiplier: 0.9)!.Minutes;
+        Assert.True(lab < plain);
+    }
+
+    [Fact]
+    public void Stirs_OnlyForAnUndiscoveredRecipeInThatZone()
+    {
+        var fresh = new FarmCodex();
+        ApparatusRow athanor = App("Athanor");
+        ApparatusRow bench = App("AlchemyBench");
+        // Ignis + Ignis (Flamma Viva) runs in the Athanor's zone and on the bare canvas (doc 13 §2).
+        Assert.True(this.pipeline.Resolver.Stirs(athanor, "Open", S("Ignis").Item, fresh));
+        Assert.True(this.pipeline.Resolver.Stirs(bench, "Bench", S("Ignis").Item, fresh));
+        // Once every recipe is known, nothing stirs.
+        Assert.False(this.pipeline.Resolver.Stirs(athanor, "Open", S("Ignis").Item, this.codex));
+        // The Athanor never stirs for a tile with no recipe there.
+        Assert.False(this.pipeline.Resolver.Stirs(athanor, "Open", S("Limus").Item, fresh));
+    }
+
+    [Fact]
     public void Calcinator_NeedsFuel()
     {
         var stager = new Stager(this.pipeline);
@@ -139,29 +172,45 @@ public class BasePackTests
     }
 
     [Fact]
-    public void Automated_LoadsOnlyTheRememberedDiscoveredRecipe()
+    public void Automated_LoadsOnlyTaskRecipes()
     {
         var stager = new Stager(this.pipeline);
-        var auto = Ctx(App("Retort"), "Open", LoadSource.Automate, memory: P + "Saxum");
-        // Undiscovered: refused even with memory set.
-        Assert.Equal(StageAction.Refuse, stager.Offer(auto, new MachineData(), Array.Empty<ItemStack>(), S("Terra"), this.codex).Action);
-        this.codex.Record(CodexKeys.Recipe(P + "Saxum"), 1, 1);
+        var fresh = new FarmCodex();
+        var auto = Ctx(App("Retort"), "Open", LoadSource.Automate, task: P + "Saxum");
+        // Undiscovered: refused even as a task (doc 07: discovery gates automation).
+        Assert.Equal(StageAction.Refuse, stager.Offer(auto, new MachineData(), Array.Empty<ItemStack>(), S("Terra"), fresh).Action);
         Assert.Equal(StageAction.Stage, stager.Offer(auto, new MachineData(), Array.Empty<ItemStack>(), S("Terra"), this.codex).Action);
-        // Another recipe's input is refused (memory is Saxum).
+        // Another recipe's input is refused (the task is Saxum).
         Assert.Equal(StageAction.Refuse, stager.Offer(auto, new MachineData(), Array.Empty<ItemStack>(), S("Sal"), this.codex).Action);
-        // A fresh machine takes nothing (D4).
-        var fresh = Ctx(App("Retort"), "Open", LoadSource.Automate);
-        Assert.Equal(StageRefusal.NoRecipeMemory, stager.Offer(fresh, new MachineData(), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
+        // No task, no automation (doc 13 §6a).
+        var none = Ctx(App("Retort"), "Open", LoadSource.Automate);
+        Assert.Equal(StageRefusal.NoTask, stager.Offer(none, new MachineData(), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
+        // Hand loading an undiscovered recipe is refused too: no machine starts an unknown recipe.
+        Assert.Equal(StageRefusal.NotDiscovered, stager.Offer(Ctx(App("Retort"), "Open"), new MachineData(), Array.Empty<ItemStack>(), S("Terra"), fresh).Refusal);
     }
 
     [Fact]
-    public void Pinned_MachineRefusesAnotherRecipeByHand()
+    public void Automated_DecomposesOnlyWithATakeApartTask()
     {
         var stager = new Stager(this.pipeline);
-        var ctx = Ctx(App("Retort"), "Open");
-        var pinned = new MachineData { RecipeMemory = P + "Saxum", Pinned = true };
-        Assert.Equal(StageRefusal.Pinned, stager.Offer(ctx, pinned, new[] { S("Sal") }, S("Sal"), this.codex).Refusal);
-        Assert.Equal(StageAction.Start, stager.Offer(ctx, pinned, new[] { S("Terra") }, S("Terra"), this.codex).Action);
+        ItemInfo tuna = this.catalog.Get("(O)130")!;
+        var apart = Ctx(App("Athanor"), "Open", LoadSource.Automate, task: Ids.DecomposeRecipe);
+        Assert.Equal(StageAction.Decompose, stager.Offer(apart, new MachineData(), Array.Empty<ItemStack>(), new ItemStack(tuna), this.codex).Action);
+        var calx = Ctx(App("Athanor"), "Open", LoadSource.Automate, task: P + "Calx");
+        Assert.Equal(StageAction.Refuse, stager.Offer(calx, new MachineData(), Array.Empty<ItemStack>(), new ItemStack(tuna), this.codex).Action);
+    }
+
+    [Fact]
+    public void Fertilizers_RunOnTheVessel_AndAreNeverBenchAttempts()
+    {
+        var stager = new Stager(this.pipeline);
+        var sap = ItemInfo.Create("(O)92", 2, -81, "id_o_92");
+        var ctx = Ctx(App("HermeticVessel"), "Open");
+        Assert.Equal(StageAction.Stage, stager.Offer(ctx, new MachineData(), Array.Empty<ItemStack>(), S("CaputMortuum"), this.codex).Action);
+        Assert.Equal(StageAction.Start, stager.Offer(ctx, new MachineData(), new[] { S("CaputMortuum") }, new ItemStack(sap), this.codex).Action);
+        Assert.False(this.pipeline.Registry.Recipes.Get(P + "AshFertilizer")!.Discovery.BenchAttemptable);
+        Assert.Equal(1, this.pipeline.Registry.Recipes.Get(P + "AshFertilizer")!.Discovery.AlchemyLevel);
+        Assert.Equal(2, this.pipeline.Registry.Recipes.Get(P + "LivingHumus")!.Discovery.AlchemyLevel);
     }
 
     [Fact]
@@ -174,33 +223,42 @@ public class BasePackTests
         RunPlan run = stager.BuildRecipeRun(ctx, plan.Match!, new[] { S("Terra"), S("Terra") });
         Assert.Equal(1, run.Quality);
         Assert.Equal(P + "Flowers", run.Bonus);
-        Assert.True(run.Locked); // a first, undiscovered make by hand is held back
     }
 
     [Fact]
-    public void Table_SucceedsOnTableOnlyRecipes()
+    public void Bench_SucceedsOnBenchOnlyRecipes_AndEveryCellIsOnTheBareCanvas()
     {
-        var table = App("ExperimentTable");
-        var ctx = Ctx(table, "Table");
-        TableOutcome outcome = this.pipeline.Resolver.AttemptAtTable(ctx, new[] { S("Aether"), S("Aether") }, this.codex);
-        Assert.Equal(TableOutcomeKind.Success, outcome.Kind);
+        var bench = App("AlchemyBench");
+        var bare = new ConditionSnapshot { NeighbourState = "Bench" };
+        var fresh = new FarmCodex();
+        BenchOutcome outcome = this.pipeline.Resolver.AttemptAtBench(bench, bare, new[] { S("Aether"), S("Aether") }, 2, fresh);
+        Assert.Equal(BenchOutcomeKind.Success, outcome.Kind);
         Assert.Equal(P + "QuintaEssentia", outcome.Recipe!.Id);
-        Assert.Equal(TableOutcomeKind.Undefined, this.pipeline.Resolver.AttemptAtTable(ctx, new[] { S("Calx"), S("Saxum") }, this.codex).Kind);
+        Assert.Equal(BenchOutcomeKind.Undefined, this.pipeline.Resolver.AttemptAtBench(bench, bare, new[] { S("Calx"), S("Saxum") }, 2, fresh).Kind);
+        // Ros Maialis is made on the bare canvas and in a heated Alembic's zone (doc 11 quest 3), not in a cold one.
+        Assert.Equal(BenchOutcomeKind.Success, this.pipeline.Resolver.AttemptAtBench(bench, bare, new[] { S("Aqua"), S("Aqua") }, 2, fresh).Kind);
+        Assert.Equal(BenchOutcomeKind.Success, this.pipeline.Resolver.AttemptAtBench(App("Alembic"), new ConditionSnapshot { NeighbourState = "Heated" }, new[] { S("Aqua"), S("Aqua") }, 2, fresh).Kind);
+        BenchOutcome cold = this.pipeline.Resolver.AttemptAtBench(App("Alembic"), new ConditionSnapshot { NeighbourState = "Cold" }, new[] { S("Aqua"), S("Aqua") }, 2, fresh);
+        Assert.Equal(BenchOutcomeKind.Blocked, cold.Kind);
+        // Every Tier 1 and Tier 2 row can be found on the bare canvas (doc 11 §1a: the 28 non-Aether cells need no equipment).
+        Assert.All(this.pipeline.Registry.Recipes.All.Where(r => this.pipeline.Registry.Substances.Contains(r.Output.Id)),
+            r => Assert.Contains(P + "AlchemyBench", r.ApparatusIds));
     }
 
     [Fact]
     public void CodexGrid_HasEveryPairAndWarmsNeighbours()
     {
         var grid = new CodexGrid(this.pipeline.Registry);
-        IReadOnlyList<GridCell> cells = grid.TierOne(this.codex);
+        var codex = new FarmCodex();
+        IReadOnlyList<GridCell> cells = grid.TierOne(codex);
         Assert.Equal(36, cells.Count);
         Assert.All(cells, c => Assert.NotNull(c.RecipeId));
 
-        this.codex.Record(CodexKeys.Recipe(P + "Saxum"), 1, 1); // Terra + Terra
-        cells = grid.TierOne(this.codex);
+        codex.Record(CodexKeys.Recipe(P + "Saxum"), 1, 1); // Terra + Terra
+        cells = grid.TierOne(codex);
         GridCell saxum = cells.Single(c => c.RecipeId == P + "Saxum");
         Assert.Equal(CellState.Known, saxum.State);
         Assert.Contains(cells, c => c.State == CellState.Warm && Math.Abs(c.Row - saxum.Row) + Math.Abs(c.Column - saxum.Column) == 1);
-        Assert.Contains(grid.NewMilestones(this.codex), m => m.Id == P + "FirstTier1");
+        Assert.Contains(grid.NewMilestones(codex), m => m.Id == P + "FirstTier1");
     }
 }

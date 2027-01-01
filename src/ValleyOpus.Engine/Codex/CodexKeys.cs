@@ -15,7 +15,7 @@ public static class CodexKeys
 
     public static string Recipe(string recipeId) => RecipePrefix + recipeId;
     public static string Item(string qualifiedItemId) => ItemPrefix + qualifiedItemId;
-    public static string Tried(IEnumerable<string> inputItemIds) => TriedPrefix + TriedSignature(inputItemIds);
+    public static string Tried(IEnumerable<string> inputItemIds, string? zone = null) => TriedPrefix + TriedSignature(inputItemIds, zone);
     public static string Assay(string qualifiedItemId) => AssayPrefix + qualifiedItemId;
     public static string Effect(string conditionId) => EffectPrefix + conditionId;
     public static string Count(string qualifiedItemId) => CountPrefix + qualifiedItemId;
@@ -27,6 +27,6 @@ public static class CodexKeys
     /// The sorted input item IDs, so "A + B" and "B + A" are one entry; duplicates stay ("A + A" differs from "A").
     /// Conditions never change the signature (doc 07).
     /// </summary>
-    public static string TriedSignature(IEnumerable<string> inputItemIds)
-        => string.Join("+", inputItemIds.OrderBy(id => id, StringComparer.Ordinal));
+    public static string TriedSignature(IEnumerable<string> inputItemIds, string? zone = null)
+        => string.Join("+", inputItemIds.OrderBy(id => id, StringComparer.Ordinal)) + (string.IsNullOrEmpty(zone) ? "" : "@" + zone);
 }

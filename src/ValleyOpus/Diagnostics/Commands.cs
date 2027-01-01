@@ -20,10 +20,13 @@ namespace ValleyOpus.Diagnostics;
 internal sealed class Commands
 {
     private readonly IMonitor monitor;
+    private readonly IModHelper helper;
+    private bool removalArmed;
     private bool devMode;
 
     public Commands(IModHelper helper, IMonitor monitor)
     {
+        this.helper = helper;
         this.monitor = monitor;
         helper.ConsoleCommands.Add("valleyopus_validate", "Prints the validator's report for every loaded ValleyOpus registry.", this.Validate);
         helper.ConsoleCommands.Add("valleyopus_verbose", "Toggles verbose logging (every resolver decision, chaining transfer and Automate load).", (_, _) =>
@@ -32,7 +35,8 @@ internal sealed class Commands
             this.Info($"Verbose logging {(ModServices.Log.Verbose ? "on" : "off")}.");
         });
         helper.ConsoleCommands.Add("valleyopus_inspect", "Prints the faced or hovered machine's tray, recipe memory, pin, neighbour state, lock, fuel and kindling.", this.Inspect);
-        helper.ConsoleCommands.Add("valleyopus_report", "Prints this farm's codex, skill and Satchel numbers.", this.Report);
+        helper.ConsoleCommands.Add("valleyopus_report", "Prints this farm's codex, skill, Satchel and world numbers. 'valleyopus_report csv' writes the slice report (doc 11 §4) to slice-report.csv in the mod's folder.", this.Report);
+        helper.ConsoleCommands.Add("valleyopus_prepare_removal", "Host only: moves Satchels, machine trays and Lab contents into labelled chests beside the farmhouse, so the mod can be removed with nothing stranded (doc 17 §6). Type it twice to confirm.", this.PrepareRemoval);
         helper.ConsoleCommands.Add("valleyopus_dev", "Developer commands for test builds. 'valleyopus_dev on', then: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | off", this.Dev);
     }
 
@@ -80,12 +84,40 @@ internal sealed class Commands
         var snapshot = Neighbours.Read(machine, apparatus, Game1.player);
         this.Info($"{machine.DisplayName} ({apparatus.Id}) at {machine.Location?.NameOrUniqueName} {machine.TileLocation}");
         this.Info($"  tray: {string.Join(", ", MachineService.TrayItems(machine).Select(i => $"{i.QualifiedItemId} x{i.Stack} q{i.Quality}"))}");
-        this.Info($"  recipe memory: {state.RecipeMemory ?? "(not set)"}; pinned: {state.Pinned}; owner: {state.Owner}");
-        this.Info($"  running: {state.Recipe ?? "nothing"}; locked: {state.Locked}; held in store: {MachineService.HasHeldOutput(machine)}; extras: {Engine.Machines.MachineData.FormatExtras(state.Extras)}");
+        this.Info($"  tasks: {(state.Tasks.Count == 0 ? "(none)" : Engine.Machines.MachineData.FormatTasks(state.Tasks))}; owner: {state.Owner}");
+        this.Info($"  running: {state.Recipe ?? "nothing"}; extras: {Engine.Machines.MachineData.FormatExtras(state.Extras)}");
+        (Engine.Blocks.PowerSource? fed, Engine.Blocks.PowerSource? cut) = ModServices.Blocks.PowerOf(machine);
+        Engine.Blocks.Block block = ModServices.Blocks.BlockOf(machine);
+        this.Info($"  block: {block.Machines.Count} machine(s), {block.Chests.Count} chest(s), {block.Benches.Count} bench(es); fed by: {(fed is null ? "nothing" : $"{fed.Kind} at {fed.Tile}")}; cut off by: {(cut is null ? "nothing" : $"{cut.Kind} at {cut.Tile}")}");
         this.Info($"  held: {machine.heldObject.Value?.QualifiedItemId ?? "nothing"}; ready: {machine.readyForHarvest.Value}; minutes left: {machine.MinutesUntilReady}");
         this.Info($"  neighbour state: {snapshot.NeighbourState ?? "(none)"}; kindled: {state.Kindled}; fuel: {state.Fuel}; neighbours with tags: {snapshot.Neighbours.Count}");
         foreach ((string query, bool value) in snapshot.Queries)
             this.Info($"  query {query}: {value}");
+    }
+
+    /// <summary>
+    /// "Prepare for removal" (doc 17 §6): the host moves every Satchel (offline farmhands' too), every machine tray and
+    /// every Lab's contents into labelled chests beside the farmhouse. It never deletes anything. Asks for a second
+    /// run as the confirmation. Worn items and fertilizer are left alone in this build.
+    /// </summary>
+    private void PrepareRemoval(string name, string[] args)
+    {
+        if (!Ready(this.monitor))
+            return;
+        if (!Context.IsMainPlayer)
+        {
+            this.Info("Only the host can prepare the farm for removal.");
+            return;
+        }
+        if (!this.removalArmed)
+        {
+            this.removalArmed = true;
+            this.Info("This moves every Satchel's contents, every machine tray and every Lab's contents into chests beside the farmhouse. Nothing is deleted. Type the command again to go ahead.");
+            return;
+        }
+        this.removalArmed = false;
+        int moved = State.RemovalPrep.Run(this.monitor);
+        this.Info($"Done: {moved} stack(s) moved into labelled chests beside the farmhouse. Save the game before removing the mod.");
     }
 
     private static void LearnRecipe(Farmer who, string id)
@@ -98,6 +130,11 @@ internal sealed class Commands
     {
         if (!Ready(this.monitor))
             return;
+        if (args.FirstOrDefault() == "csv")
+        {
+            this.Info($"Slice report written to {SliceReport.WriteCsv(this.helper)}.");
+            return;
+        }
         var codex = ModServices.Farm.Codex;
         var registry = ModServices.Content.Registry;
         int recipes = registry.Recipes.All.Count(r => codex.IsDiscovered(r.Id));
@@ -106,6 +143,11 @@ internal sealed class Commands
         this.Info($"Codex: {recipes} of {registry.Recipes.Count} recipes discovered, {tried} tried pairings, {codex.Data.Keys.Count} keys in all.");
         this.Info($"Alchemy: level {ModServices.Skill.Level(who)}, {SpaceCore.Skills.GetExperienceFor(who, AlchemySkill.SkillId)} XP.");
         this.Info($"Satchel: {ModServices.Satchel.Inventory(who).Count(i => i != null)} of {ModServices.Satchel.Capacity(who)} types.");
+        World.WorldData world = ModServices.World.View;
+        this.Info($"World: {registry.Unlocks.All.Count(u => ModServices.World.IsUnlocked(u.Id))} of {registry.Unlocks.Count} unlocks, {world.BundlesDone.Count} of {registry.Bundles.Count} bundles.");
+        foreach (WorkshopRoomRow room in registry.Rooms.All)
+            this.Info($"  {World.WorldService.Local(room.Id)}: {(ModServices.World.IsRestored(room.Id) ? "restored" : ModServices.World.IsOpen(room.Id) ? "open" : "sealed")}");
+        this.Info($"  unlocked: {string.Join(", ", registry.Unlocks.All.Where(u => ModServices.World.IsUnlocked(u.Id)).Select(u => World.WorldService.Local(u.Id)))}");
     }
 
     private void Dev(string name, string[] args)
@@ -131,16 +173,19 @@ internal sealed class Commands
             case "kit":
                 foreach (string itemId in new[] { SatchelService.SatchelItemId, SatchelService.LensItemId })
                     who.addItemByMenuIfNecessary(ItemRegistry.Create(itemId));
-                foreach (string local in new[] { "ExperimentTable", "Athanor", "Alembic", "Retort", "HermeticVessel", "Calcinator" })
+                foreach (string local in new[] { "AlchemyBench", "Athanor", "Alembic", "Retort", "HermeticVessel", "Calcinator" })
                 {
                     who.addItemByMenuIfNecessary(ItemRegistry.Create("(BC)" + Ids.RowPrefix + local));
                     LearnRecipe(who, Ids.RowPrefix + local);
                 }
                 LearnRecipe(who, Ids.RowPrefix + "Satchel");
                 LearnRecipe(who, Ids.RowPrefix + "Lens");
+                LearnRecipe(who, Ids.RowPrefix + "EmptyElixirFlask");
+                LearnRecipe(who, Ids.RowPrefix + "EmptyPotionVial");
                 who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)" + Ids.RowPrefix + "Ignis", 4));
+                who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)" + Ids.RowPrefix + "EmptyPotionVial", 5));
                 who.addItemByMenuIfNecessary(ItemRegistry.Create("(O)382", 10));
-                this.Info("Gave the slice kit: Satchel, Lens, the six apparatus (recipes learned), 4 Ignis and 10 Coal.");
+                this.Info("Gave the slice kit: Satchel, Lens, the Alchemy Bench and five apparatus (recipes learned), 4 Ignis, 5 Empty Potion Vials and 10 Coal.");
                 break;
 
             case "give" when args.Length >= 2:
@@ -175,15 +220,53 @@ internal sealed class Commands
                     this.Info($"  {itemId}: {price}g");
                 break;
 
+            case "unlock" when args.Length >= 2:
+                if (!Context.IsMainPlayer)
+                {
+                    this.Info("Only the host can grant unlocks.");
+                    break;
+                }
+                IEnumerable<string> ids = args[1] == "all" ? ModServices.Content.Registry.Unlocks.All.Select(u => u.Id).ToList() : new[] { World.WorldService.Full(args[1]) };
+                int granted = ids.Count(u => ModServices.World.Grant(u, "dev command"));
+                this.Info($"Granted {granted} unlock(s).");
+                break;
+
+            case "room" when args.Length >= 2:
+                if (!Context.IsMainPlayer)
+                {
+                    this.Info("Only the host can restore rooms.");
+                    break;
+                }
+                ModServices.World.Grant(World.WorldService.IntroUnlock, "dev command");
+                foreach (WorkshopRoomRow room in ModServices.Content.Registry.Rooms.All.Where(r => args[1] == "all" || World.WorldService.Local(r.Id).Equals(args[1], StringComparison.OrdinalIgnoreCase)).ToList())
+                {
+                    ModServices.World.DevRestore(room.Id);
+                    this.Info($"Restored {World.WorldService.Local(room.Id)}.");
+                }
+                break;
+
+            case "workshop":
+                ModServices.World.Grant(World.WorldService.IntroUnlock, "dev command");
+                World.Workshop.Enter(who);
+                break;
+
+            case "worldreset":
+                if (Context.IsMainPlayer)
+                {
+                    ModServices.World.DevReset();
+                    this.Info("World progress cleared (unlocks and bundles). Items and recipes you hold stay.");
+                }
+                break;
+
             default:
-                this.Info("Unknown dev command. Try: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | off");
+                this.Info("Unknown dev command. Try: kit | give <name> [count] | discover all | xp <amount> | place50 | prices | unlock <id|all> | room <id|all> | workshop | worldreset | off");
                 break;
         }
     }
 
     /// <summary>
-    /// Places up to 50 Retorts in rows near the player, each with a chest of Terra below it and its recipe memory
-    /// set to Saxum (discovered), so chaining or Automate keeps them busy (S9, doc 09 §8).
+    /// Places up to 50 Retorts in rows near the player, each with a chest of Terra below it and a Saxum task
+    /// (discovered), so Automate keeps them busy (S9, doc 09 §8).
     /// </summary>
     public static int PlaceFifty(Farmer who)
     {
@@ -205,7 +288,7 @@ internal sealed class Commands
                 machine.TileLocation = tile;
                 location.objects.Add(tile, machine);
                 var state = MachineService.State(machine);
-                state.RecipeMemory = saxum;
+                state.Tasks.Add((saxum, "perf"));
                 state.Owner = who.UniqueMultiplayerID;
                 MachineService.Save(machine, state);
                 var chest = new Chest(playerChest: true, below);

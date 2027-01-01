@@ -1,4 +1,4 @@
-// The alpha.2 spike pack: only the placeholder Lab building for the S3 strip-and-restore test (doc 22 §4).
+// The spike pack: only the placeholder Lab building for the S3 strip-and-restore test (doc 09 §14, doc 17 §6).
 // Test builds only; never shipped to players. alpha.1's S11/S16 items, the spike apparatus and the warp are gone.
 {
   "Format": "2.4.0",

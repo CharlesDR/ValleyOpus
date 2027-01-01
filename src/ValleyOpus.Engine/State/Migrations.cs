@@ -39,8 +39,28 @@ public sealed record LoadResult(FarmEnvelope Envelope, LoadMode Mode, int FromVe
 /// <summary>Applies every migration step from the save's version to the current one, in order (doc 17 §5b).</summary>
 public sealed class MigrationRunner
 {
-    /// <summary>The steps this build ships. Empty: schema 1 is the first.</summary>
-    public static readonly IReadOnlyList<MigrationStep> Steps = Array.Empty<MigrationStep>();
+    /// <summary>The steps this build ships (doc 17 §5).</summary>
+    public static readonly IReadOnlyList<MigrationStep> Steps = new[]
+    {
+        // 17 §5h, the Bench redesign: the Table's slot count becomes the Bench's group size. The world half of the step
+        // (Tables become Benches, recipe memory and pins dropped, held outputs returned) runs in the object sweep,
+        // because ObjectsMigratedTo stays at 1 until the adapter has walked every location.
+        new MigrationStep(1, "the Experiment Table's capacity becomes the Bench's group size", BenchRedesign),
+    };
+
+    private static int BenchRedesign(JsonObject envelope)
+    {
+        if (envelope["Codex"] is not JsonObject codex)
+            return 0;
+        int changed = 0;
+        if (codex["TableCapacity"] is JsonNode capacity)
+        {
+            codex.Remove("TableCapacity");
+            codex["BenchGroupSize"] = capacity; // detached by the Remove above, so it can move
+            changed++;
+        }
+        return changed;
+    }
 
     private readonly IReadOnlyList<MigrationStep> steps;
     private readonly int current;

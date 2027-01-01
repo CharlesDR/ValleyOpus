@@ -157,6 +157,35 @@ public sealed class MilestoneRow : RowBase
     public string? TextKey { get; init; }
 }
 
+public static class VialForms
+{
+    public const string Elixir = "Elixir";
+    public const string Potion = "Potion";
+    public const string Coating = "Coating";
+}
+
+/// <summary>
+/// A vial (doc 15 §2a): one Element and one empty container make it, on the Bench's Infuse tab. Keyed by the
+/// Element (a substance ID); a vial is known once the Element's <c>item:</c> key is set.
+/// </summary>
+public sealed class VialRow : RowBase
+{
+    /// <summary>Elixir, Potion or Coating.</summary>
+    public string Form { get; init; } = VialForms.Potion;
+
+    /// <summary>The empty container's qualified item ID, e.g. <c>(O)CharlesDR.ValleyOpus_EmptyPotionVial</c>.</summary>
+    public string Container { get; init; } = "";
+
+    /// <summary>The vial's qualified item ID.</summary>
+    public string Vial { get; init; } = "";
+
+    /// <summary>Elements per vial (placeholder 1).</summary>
+    public int ElementCount { get; init; } = 1;
+
+    /// <summary>The one-line Uses text on the preview card ("Drink: energy +25").</summary>
+    public string? UsesKey { get; init; }
+}
+
 /// <summary>An apparatus's fuel slot (doc 13): any loader can top it up; each run burns <see cref="PerRun"/>.</summary>
 public sealed class FuelSpec
 {

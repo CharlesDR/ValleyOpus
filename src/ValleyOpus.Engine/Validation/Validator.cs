@@ -30,6 +30,7 @@ public static class Validator
         CheckSettings(registry);
         CheckProducts(registry, options);
         CheckSkillAndCodex(registry);
+        CheckWorld(registry, options);
 
         return registry.Findings.Skip(before).ToList();
     }
@@ -282,6 +283,21 @@ public static class Validator
                 registry.Warn(RegistryNames.Products, product.Id, $"reference recipe '{reference}' is unknown; the cheapest route is used");
         }
 
+        // Vials (doc 15 §2a): one per Element, a known Element, a known container and a vial item.
+        foreach (VialRow vial in registry.Vials.All.ToList())
+        {
+            if (!registry.Substances.Contains(vial.Id) && !registry.Primes.Contains(vial.Id))
+                registry.Disable(registry.Vials, vial.Id, "the key is not an Element");
+            else if (vial.Form is not (VialForms.Elixir or VialForms.Potion or VialForms.Coating))
+                registry.Disable(registry.Vials, vial.Id, $"unknown form '{vial.Form}'");
+            else if (string.IsNullOrWhiteSpace(vial.Container) || string.IsNullOrWhiteSpace(vial.Vial))
+                registry.Disable(registry.Vials, vial.Id, "no Container or Vial item");
+            else if (!KnownItem(options, Ids.QualifyItem(vial.Container)) || !KnownItem(options, Ids.QualifyItem(vial.Vial)))
+                registry.Disable(registry.Vials, vial.Id, "the container or vial item is unknown");
+            else if (vial.ElementCount < 1)
+                registry.Disable(registry.Vials, vial.Id, "ElementCount below 1");
+        }
+
         foreach (EffectRow effect in registry.Effects.All.ToList())
             if (effect.Kind == EffectKind.Custom && string.IsNullOrWhiteSpace(effect.Handler))
                 registry.Disable(registry.Effects, effect.Id, "custom effect with no Handler");
@@ -299,6 +315,50 @@ public static class Validator
             if (kind is not ("FirstOfTier" or "TierComplete" or "RowComplete" or "Process"))
                 registry.Disable(registry.Milestones, row.Id, $"unknown trigger '{row.Trigger}'");
         }
+    }
+
+    /// <summary>Unlocks, rooms, bundles and hints point at rows that exist (doc 14, doc 07).</summary>
+    private static void CheckWorld(ContentRegistry registry, ValidationOptions options)
+    {
+        foreach (UnlockRow row in registry.Unlocks.All.ToList())
+        {
+            string? missing = row.Requires.FirstOrDefault(r => r.StartsWith(Ids.RowPrefix, StringComparison.Ordinal) && !registry.Unlocks.Contains(r));
+            if (missing != null)
+                registry.Warn(RegistryNames.Unlocks, row.Id, $"requires unknown unlock '{missing}'; it can never fire");
+            if (row.Source.Type == UnlockSources.WorkshopRoom && !registry.Rooms.Contains(Ids.RowPrefix + row.Source.Ref))
+                registry.Warn(RegistryNames.Unlocks, row.Id, $"source room '{row.Source.Ref}' is unknown");
+            foreach (UnlockGrant grant in row.Grants.Where(g => g.Type is GrantTypes.Item or GrantTypes.Place))
+                if (!KnownItem(options, grant.Ref) && !grant.Ref.Contains(Ids.RowPrefix, StringComparison.Ordinal))
+                    registry.Warn(RegistryNames.Unlocks, row.Id, $"grants unknown item '{grant.Ref}'");
+        }
+
+        foreach (WorkshopRoomRow room in registry.Rooms.All.ToList())
+        {
+            string? bundle = room.Bundles.FirstOrDefault(b => !registry.Bundles.Contains(b));
+            if (bundle != null)
+                registry.Disable(registry.Rooms, room.Id, $"unknown bundle '{bundle}'");
+            string? opener = (room.Opens.AllOf ?? new()).Concat(room.Opens.AnyOf ?? new()).FirstOrDefault(r => !registry.Rooms.Contains(r));
+            if (opener != null)
+                registry.Disable(registry.Rooms, room.Id, $"opens after unknown room '{opener}'");
+        }
+
+        foreach (WorkshopBundleRow bundle in registry.Bundles.All.ToList())
+        {
+            if (!registry.Rooms.Contains(bundle.Room))
+                registry.Disable(registry.Bundles, bundle.Id, $"unknown room '{bundle.Room}'");
+            else if (bundle.Slots.Count == 0)
+                registry.Disable(registry.Bundles, bundle.Id, "no slots");
+            foreach (IngredientSpec slot in bundle.Slots.Where(s => s.Item != null))
+            {
+                string? item = registry.ResolveItemId(slot.Item!);
+                if (item is null || (!registry.Substances.Contains(slot.Item!) && !KnownItem(options, item) && !item.Contains(Ids.RowPrefix, StringComparison.Ordinal)))
+                    registry.Warn(RegistryNames.WorkshopBundles, bundle.Id, $"slot item '{slot.Item}' is unknown");
+            }
+        }
+
+        foreach (HintRow hint in registry.Hints.All.ToList())
+            if (!registry.Recipes.Contains(hint.Target) && !registry.Substances.Contains(hint.Target) && !registry.Conditions.Contains(hint.Target))
+                registry.Disable(registry.Hints, hint.Id, $"unknown target '{hint.Target}'");
     }
 
     private static void CheckSettings(ContentRegistry registry)

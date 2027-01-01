@@ -13,7 +13,7 @@ using SObject = StardewValley.Object;
 namespace ValleyOpus.UI;
 
 /// <summary>
-/// One panel for an apparatus (doc 16 §4–5): its hover lines, the tray with take-back, Seal, the pin toggle, and the
+/// One panel for an apparatus (doc 16 §4–5): its hover lines, the tray with take-back, Seal, a button to its block's Processes tab, and the
 /// recipes it can run now with how many loads the player carries. The picker opens with the recipe list focused.
 /// </summary>
 internal sealed class ApparatusPanel : IClickableMenu
@@ -40,7 +40,6 @@ internal sealed class ApparatusPanel : IClickableMenu
     private List<string> lines = new();
     private IReadOnlyList<Item> tray = Array.Empty<Item>();
     private List<(CompiledRecipe Recipe, int Loads)> recipes = new();
-    private bool pinned;
     private string? message;
     private string? hoverText;
     private int scroll;
@@ -56,12 +55,6 @@ internal sealed class ApparatusPanel : IClickableMenu
         this.machine = machine;
         this.pickerMode = pickerMode;
         this.Refresh();
-        if (pickerMode && MachineService.State(machine).RecipeMemory is string memory)
-        {
-            int index = this.recipes.FindIndex(r => r.Recipe.Id == memory);
-            if (index >= this.visibleRows)
-                this.scroll = Math.Min(index, Math.Max(0, this.recipes.Count - this.visibleRows));
-        }
         if (Game1.options.SnappyMenus)
             this.snapToDefaultClickableComponent();
     }
@@ -80,7 +73,6 @@ internal sealed class ApparatusPanel : IClickableMenu
     {
         this.lines = ModServices.Machines.Describe(this.machine, this.Who);
         this.tray = MachineService.TrayItems(this.machine);
-        this.pinned = MachineService.State(this.machine).Pinned;
         this.recipes = ModServices.Machines.Runnable(this.machine, this.Who)
             .Select(r => (Recipe: r, Loads: ModServices.Machines.Loads(r, this.Who)))
             .ToList();
@@ -172,9 +164,7 @@ internal sealed class ApparatusPanel : IClickableMenu
         int id;
         if (this.pickerMode && this.recipes.Count > 0)
         {
-            string? memory = MachineService.State(this.machine).RecipeMemory;
-            int index = this.recipes.FindIndex(r => r.Recipe.Id == memory) - this.scroll;
-            id = RowBaseId + (index >= 0 && index < this.rowButtons.Count ? index : 0);
+            id = RowBaseId;
         }
         else
             id = this.tray.Count > 0 ? TrayBaseId : PinId;
@@ -238,10 +228,17 @@ internal sealed class ApparatusPanel : IClickableMenu
 
         if (this.pinButton.containsPoint(x, y))
         {
-            ModServices.Machines.SetPinned(this.machine, !this.pinned);
-            Game1.playSound("drumkit6");
-            this.Refresh();
-            this.Resnap(PinId);
+            // Tasks are set by drawing a process at the block's Bench (doc 16 §3c, D30).
+            if (this.machine.Location is GameLocation location
+                && ModServices.Blocks.BlockOf(this.machine).Benches is { Count: > 0 } benches
+                && Blocks.BlockService.ObjectAt(location, benches[0]) is SObject bench)
+            {
+                this.exitThisMenu(playSound: false);
+                BenchMenu.Open(bench, BenchTab.Processes);
+                return;
+            }
+            Game1.playSound("cancel");
+            this.message = ModServices.T("ui.panel.no-bench");
             return;
         }
 
@@ -362,7 +359,7 @@ internal sealed class ApparatusPanel : IClickableMenu
 
         if (this.tray.Count > 0)
             MenuKit.DrawButton(b, this.sealButton, ModServices.T("ui.panel.seal"));
-        MenuKit.DrawButton(b, this.pinButton, ModServices.T(this.pinned ? "ui.panel.pinned" : "ui.panel.unpinned"));
+        MenuKit.DrawButton(b, this.pinButton, ModServices.T("ui.panel.processes"));
 
         if (this.message != null)
             MenuKit.DrawText(b, MenuKit.Fit(this.message, innerWidth), left, this.messageTop, Color.DarkRed);

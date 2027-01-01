@@ -25,6 +25,11 @@ public sealed class ContentRegistry
     public RowSet<CodexPageRow> CodexPages { get; } = new(RegistryNames.CodexPages);
     public RowSet<LoreRow> Lore { get; } = new(RegistryNames.CodexLore);
     public RowSet<MilestoneRow> Milestones { get; } = new(RegistryNames.Milestones);
+    public RowSet<UnlockRow> Unlocks { get; } = new(RegistryNames.Unlocks);
+    public RowSet<WorkshopRoomRow> Rooms { get; } = new(RegistryNames.WorkshopRooms);
+    public RowSet<WorkshopBundleRow> Bundles { get; } = new(RegistryNames.WorkshopBundles);
+    public RowSet<HintRow> Hints { get; } = new(RegistryNames.Hints);
+    public RowSet<VialRow> Vials { get; } = new(RegistryNames.Vials);
     public DecompositionSettingsRow Settings { get; internal set; } = new() { Id = "Default" };
 
     /// <summary>Loader and validator findings so far.</summary>

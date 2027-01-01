@@ -22,7 +22,8 @@ public sealed class PackReadResult
 /// A small reader for our Content Patcher packs, so CI validates the same rows the game loads (doc 09 §4d). It
 /// understands <c>EditData</c> with <c>Entries</c>, <c>Include</c>, and the two tokens base-pack rows may use,
 /// <c>{{ModId}}</c> and <c>{{i18n:…}}</c>. <c>When</c> is only understood for <c>HasMod</c>, which integration
-/// packs use; anything else is reported, never guessed.
+/// packs use; anything else is reported, never guessed. Asset patches (<c>Load</c>, <c>EditImage</c>, <c>EditMap</c>) aren't
+/// read, so their <c>When</c> may use the pack's own config.
 /// </summary>
 public static class ContentPackReader
 {
@@ -87,10 +88,14 @@ public static class ContentPackReader
             string where = $"{fileName} change #{index++}";
             if (node is not JsonObject change)
                 continue;
+            string action = change["Action"]?.GetValue<string>() ?? "";
+            // Asset patches may depend on the pack's own config (the Element icon style, doc 16 §15): the reader
+            // doesn't read them, so their When isn't checked. Registry rows stay unconditional (doc 09 §4d).
+            if (action is "Load" or "EditImage" or "EditMap")
+                continue;
             if (!WhenHolds(change, where, context))
                 continue;
 
-            string action = change["Action"]?.GetValue<string>() ?? "";
             switch (action)
             {
                 case "Include":
@@ -137,18 +142,33 @@ public static class ContentPackReader
         return true;
     }
 
+    private static bool IsReadTarget(string target)
+        => (RawRegistries.TryGetRegistryName(target, out _) && target.StartsWith(Ids.KeyPrefix, StringComparison.OrdinalIgnoreCase))
+           || target.Equals("Data/Objects", StringComparison.OrdinalIgnoreCase)
+           || target.Equals("Data/BigCraftables", StringComparison.OrdinalIgnoreCase);
+
     private static void ReadEditData(JsonObject change, string where, PackContext context)
     {
-        foreach (string unsupported in new[] { "Fields", "TargetField", "MoveEntries", "TextOperations" })
-            if (change.ContainsKey(unsupported))
-                context.Result.Findings.Add(new(Severity.Warning, context.PackName, where, $"'{unsupported}' isn't read by the CI reader"));
-
         string targets = Resolve(change["Target"]?.GetValue<string>() ?? "", where, context);
+        string[] targetList = targets.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+        // Edits to assets the reader skips (the world's Data/Characters, say) may use any CP feature; only warn where rows are read.
+        if (targetList.Any(IsReadTarget))
+        {
+            foreach (string unsupported in new[] { "Fields", "TargetField", "MoveEntries", "TextOperations" })
+                if (change.ContainsKey(unsupported))
+                    context.Result.Findings.Add(new(Severity.Warning, context.PackName, where, $"'{unsupported}' isn't read by the CI reader"));
+        }
         if (change["Entries"] is not JsonObject entries)
             return;
 
-        foreach (string target in targets.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        foreach (string target in targetList)
         {
+            if (target.Equals("Data/Characters", StringComparison.OrdinalIgnoreCase))
+            {
+                CheckCharacters(entries, where, context);
+                continue;
+            }
             bool isRegistry = RawRegistries.TryGetRegistryName(target, out string registry) && target.StartsWith(Ids.KeyPrefix, StringComparison.OrdinalIgnoreCase);
             bool isObjects = target.Equals("Data/Objects", StringComparison.OrdinalIgnoreCase);
             bool isBigCraftables = target.Equals("Data/BigCraftables", StringComparison.OrdinalIgnoreCase);
@@ -170,6 +190,35 @@ public static class ContentPackReader
                 {
                     context.Result.Items.Add(ToItemInfo((isObjects ? "(O)" : "(BC)") + key, item));
                 }
+            }
+        }
+    }
+
+    /// <summary>
+    /// The game's enum fields on an NPC's <c>Data/Characters</c> row (1.6). A wrong value makes the game drop the whole
+    /// NPC at load (an invalid Age dropped Bennet in a trial build), so the reader reports it as an error.
+    /// </summary>
+    private static readonly (string Field, string[] Allowed)[] CharacterEnums =
+    {
+        ("Age", new[] { "Adult", "Teen", "Child" }),
+        ("Gender", new[] { "Male", "Female", "Undefined" }),
+        ("Manner", new[] { "Neutral", "Polite", "Rude" }),
+        ("SocialAnxiety", new[] { "Outgoing", "Shy", "Neutral" }),
+        ("Optimism", new[] { "Positive", "Negative", "Neutral" }),
+        ("HomeRegion", new[] { "Town", "Desert", "Other" }),
+    };
+
+    private static void CheckCharacters(JsonObject entries, string where, PackContext context)
+    {
+        foreach ((string key, JsonNode? row) in entries)
+        {
+            if (row is not JsonObject npc)
+                continue;
+            foreach ((string field, string[] allowed) in CharacterEnums)
+            {
+                if (npc[field] is JsonValue value && value.TryGetValue(out string? text) && !text.Contains("{{", StringComparison.Ordinal)
+                    && !allowed.Contains(text, StringComparer.OrdinalIgnoreCase))
+                    context.Result.Findings.Add(new(Severity.Error, context.PackName, where, $"NPC {key}: {field} '{text}' isn't one of {string.Join(", ", allowed)}, so the game would drop this NPC"));
             }
         }
     }

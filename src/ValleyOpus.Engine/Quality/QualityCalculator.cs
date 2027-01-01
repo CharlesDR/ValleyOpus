@@ -26,7 +26,7 @@ public static class QualityStages
     /// <summary>The default cap of an apparatus kind (doc 13 §3); unknown kinds are uncapped and the validator warns.</summary>
     public static int DefaultCap(string kind) => kind switch
     {
-        ApparatusKinds.Table => 0,
+        ApparatusKinds.Bench => 0,
         ApparatusKinds.Engineered => 1,
         ApparatusKinds.MinorArcane => 2,
         ApparatusKinds.Specialist => 2,
@@ -35,7 +35,7 @@ public static class QualityStages
         _ => 4,
     };
 
-    public static bool HasDefaultCap(string kind) => kind is ApparatusKinds.Table or ApparatusKinds.Engineered or ApparatusKinds.MinorArcane
+    public static bool HasDefaultCap(string kind) => kind is ApparatusKinds.Bench or ApparatusKinds.Engineered or ApparatusKinds.MinorArcane
         or ApparatusKinds.Specialist or ApparatusKinds.RitualAltar or ApparatusKinds.RitualCircle;
 }
 

@@ -6,23 +6,24 @@ using StardewModdingAPI.Utilities;
 using StardewValley;
 using StardewValley.Menus;
 using ValleyOpus.Framework;
-using ValleyOpus.Routes;
+using ValleyOpus.Blocks;
+using ValleyOpus.Engine.Blocks;
 using ValleyOpus.Satchel;
 using SObject = StardewValley.Object;
 
 namespace ValleyOpus.UI;
 
 /// <summary>
-/// In-world aids (doc 16 §5–6): the apparatus hover tooltip, and while the Satchel is held the light chain overlay
-/// with each apparatus's West intake and East spout marked. State is per screen; links refresh once a second.
+/// In-world aids (doc 16 §5–6): the apparatus hover tooltip, and while the Satchel is held a light outline of each
+/// Bench's block with its drawn processes (chest → machine → … → chest) and any machine its power can't reach.
+/// State is per screen; the outline refreshes once a second.
 /// </summary>
 internal sealed class HudOverlay
 {
     private const int LinkRefreshTicks = 60;
     private const int TooltipRefreshTicks = 15;
 
-    private static readonly Color IntakeColor = Color.CornflowerBlue;
-    private static readonly Color SpoutColor = Color.Orange;
+    private static readonly Color BlockColor = Color.Gold;
 
     private readonly PerScreen<ScreenState> state = new(() => new ScreenState());
     private bool loggedError;
@@ -32,8 +33,9 @@ internal sealed class HudOverlay
     {
         public GameLocation? LinksLocation;
         public int LinksTick = int.MinValue;
-        public List<ChainLink> Links = new();
-        public List<Vector2> Apparatus = new();
+        public List<(Vector2 From, Vector2 To, bool Ok)> Links = new();
+        public HashSet<(int X, int Y)> Walked = new();
+        public List<Vector2> CutOff = new();
 
         public SObject? TooltipObject;
         public int TooltipTick = int.MinValue;
@@ -88,7 +90,7 @@ internal sealed class HudOverlay
         return null;
     }
 
-    // ── Chain overlay ───────────────────────────────────────────────────────────
+    // ── Block overlay ───────────────────────────────────────────────────────────
 
     private void OnRenderedWorld(object? sender, RenderedWorldEventArgs e)
     {
@@ -104,22 +106,23 @@ internal sealed class HudOverlay
             {
                 screen.LinksLocation = location;
                 screen.LinksTick = Game1.ticks;
-                screen.Links = ChainService.Links(location).ToList();
-                screen.Apparatus = location.objects.Pairs
-                    .Where(p => ModServices.Content.ApparatusOf(p.Value) != null)
-                    .Select(p => p.Key)
-                    .ToList();
+                Refresh(screen, location);
             }
 
             SpriteBatch b = e.SpriteBatch;
-            foreach (Vector2 tile in screen.Apparatus)
+            foreach ((int x, int y) in screen.Walked)
+            {
+                Vector2 origin = Game1.GlobalToLocal(Game1.viewport, new Vector2(x, y) * 64f);
+                b.Draw(Game1.staminaRect, new Rectangle((int)origin.X, (int)origin.Y, 64, 64), null, BlockColor * 0.12f, 0f, Vector2.Zero, SpriteEffects.None, 0.98f);
+            }
+            foreach (Vector2 tile in screen.CutOff)
             {
                 Vector2 origin = Game1.GlobalToLocal(Game1.viewport, tile * 64f);
-                b.Draw(Game1.staminaRect, new Rectangle((int)origin.X, (int)origin.Y + 20, 8, 24), null, IntakeColor * 0.85f, 0f, Vector2.Zero, SpriteEffects.None, 0.99f);
-                b.Draw(Game1.staminaRect, new Rectangle((int)origin.X + 56, (int)origin.Y + 20, 8, 24), null, SpoutColor * 0.85f, 0f, Vector2.Zero, SpriteEffects.None, 0.99f);
+                DrawLine(b, origin + new Vector2(12, 12), origin + new Vector2(52, 52), Color.Red * 0.8f, 4f);
+                DrawLine(b, origin + new Vector2(12, 52), origin + new Vector2(52, 12), Color.Red * 0.8f, 4f);
             }
-            foreach (ChainLink link in screen.Links)
-                DrawLink(b, link);
+            foreach ((Vector2 from, Vector2 to, bool ok) in screen.Links)
+                DrawLink(b, from, to, ok);
         }
         catch (Exception ex)
         {
@@ -127,11 +130,48 @@ internal sealed class HudOverlay
         }
     }
 
-    private static void DrawLink(SpriteBatch b, ChainLink link)
+    /// <summary>Every Bench's block in the location, its processes and its cut-off machines.</summary>
+    private static void Refresh(ScreenState screen, GameLocation location)
     {
-        Vector2 from = Game1.GlobalToLocal(Game1.viewport, link.From * 64f + new Vector2(32, 32));
-        Vector2 to = Game1.GlobalToLocal(Game1.viewport, link.To * 64f + new Vector2(32, 32));
-        Color color = link.Accepts ? Color.LimeGreen : Color.Red;
+        screen.Walked.Clear();
+        screen.Links.Clear();
+        screen.CutOff.Clear();
+        var seen = new HashSet<(int X, int Y)>();
+        foreach ((Vector2 tile, SObject obj) in location.objects.Pairs)
+        {
+            if (ModServices.Content.ApparatusOf(obj) is not { Kind: Engine.Model.ApparatusKinds.Bench } || seen.Contains(((int)tile.X, (int)tile.Y)))
+                continue;
+            Block block = ModServices.Blocks.BlockAt(location, ((int)tile.X, (int)tile.Y));
+            foreach ((int X, int Y) walked in block.Walked)
+            {
+                seen.Add(walked);
+                screen.Walked.Add(walked);
+            }
+            foreach ((int X, int Y) cut in ModServices.Blocks.PowerIn(location, block).CutOff.Keys)
+                screen.CutOff.Add(new Vector2(cut.X, cut.Y));
+        }
+
+        ProcessBook book = ModServices.Blocks.Processes(location);
+        foreach (ProcessRecord process in book.Processes)
+        {
+            if (process.Steps.Count == 0 || !screen.Walked.Contains((process.Steps[0].X, process.Steps[0].Y)))
+                continue;
+            Block block = ModServices.Blocks.BlockAt(location, (process.Steps[0].X, process.Steps[0].Y));
+            bool ok = ModServices.Content.ProcessRules.Check(process, book, ModServices.Blocks.World(location, block), ModServices.Farm.Codex).IsOk;
+            foreach (TilePoint from in process.From)
+                screen.Links.Add((new Vector2(from.X, from.Y), new Vector2(process.Steps[0].X, process.Steps[0].Y), ok));
+            for (int i = 1; i < process.Steps.Count; i++)
+                screen.Links.Add((new Vector2(process.Steps[i - 1].X, process.Steps[i - 1].Y), new Vector2(process.Steps[i].X, process.Steps[i].Y), ok));
+            if (process.To is TilePoint to)
+                screen.Links.Add((new Vector2(process.Steps[^1].X, process.Steps[^1].Y), new Vector2(to.X, to.Y), ok));
+        }
+    }
+
+    private static void DrawLink(SpriteBatch b, Vector2 fromTile, Vector2 toTile, bool ok)
+    {
+        Vector2 from = Game1.GlobalToLocal(Game1.viewport, fromTile * 64f + new Vector2(32, 32));
+        Vector2 to = Game1.GlobalToLocal(Game1.viewport, toTile * 64f + new Vector2(32, 32));
+        Color color = ok ? Color.LimeGreen : Color.Red;
         Vector2 direction = to - from;
         if (direction.LengthSquared() < 1f)
             return;
@@ -144,13 +184,6 @@ internal sealed class HudOverlay
         const float headLength = 14f, headAngle = 2.6f;
         DrawLine(b, end, end + new Vector2((float)Math.Cos(angle + headAngle), (float)Math.Sin(angle + headAngle)) * headLength, color, 4f);
         DrawLine(b, end, end + new Vector2((float)Math.Cos(angle - headAngle), (float)Math.Sin(angle - headAngle)) * headLength, color, 4f);
-
-        if (!link.Accepts)
-        {
-            Vector2 mid = (start + end) / 2f;
-            DrawLine(b, mid + new Vector2(-8, -8), mid + new Vector2(8, 8), Color.Red, 4f);
-            DrawLine(b, mid + new Vector2(-8, 8), mid + new Vector2(8, -8), Color.Red, 4f);
-        }
     }
 
     private static void DrawLine(SpriteBatch b, Vector2 start, Vector2 end, Color color, float thickness)

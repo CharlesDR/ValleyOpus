@@ -115,7 +115,7 @@ public class RuleTests
         Assert.Equal(0, QualityCalculator.Compute(rule, new[] { 0 }, Kind(ApparatusKinds.MinorArcane), new[] { 2, -2 }));
         Assert.Equal(1, QualityCalculator.Compute(new QualityRule { Mode = QualityMode.InheritMin, Floor = 1 }, new[] { 0 }, Kind(ApparatusKinds.MinorArcane), new[] { -3 }));
         Assert.Equal(1, QualityCalculator.Compute(new QualityRule { Mode = QualityMode.Fixed, Steps = 4, Cap = 1 }, Array.Empty<int>(), Kind(ApparatusKinds.RitualAltar)));
-        Assert.Equal(0, QualityCalculator.Compute(new QualityRule { Mode = QualityMode.Fixed, Steps = 4 }, Array.Empty<int>(), Kind(ApparatusKinds.Table)));
+        Assert.Equal(0, QualityCalculator.Compute(new QualityRule { Mode = QualityMode.Fixed, Steps = 4 }, Array.Empty<int>(), Kind(ApparatusKinds.Bench)));
         Assert.Equal(4, QualityCalculator.Compute(rule, new[] { 4 }, Kind(ApparatusKinds.Engineered, cap: 4), new[] { 5 }, capRaise: 3)); // never past iridium
     }
 

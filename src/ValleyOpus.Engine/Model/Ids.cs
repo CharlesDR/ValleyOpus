@@ -12,7 +12,7 @@ public static class Ids
     /// <summary>Prefix of every registry asset, <c>modData</c> key and save-data key.</summary>
     public const string KeyPrefix = ModId + "/";
 
-    /// <summary>The recipe memory a machine holds when it is set to decompose (doc 13 §6a).</summary>
+    /// <summary>The task a decomposer gets to take things apart (doc 13 §6a); recorded like a recipe.</summary>
     public const string DecomposeRecipe = RowPrefix + "Decompose";
 
     /// <summary>Context tag on every reagent the Satchel auto-collects (doc 15).</summary>
@@ -50,12 +50,18 @@ public static class RegistryNames
     public const string CodexPages = "Codex/Pages";
     public const string CodexLore = "Codex/Lore";
     public const string Milestones = "Milestones";
+    public const string Vials = "Vials";
+    public const string Unlocks = "Unlocks";
+    public const string WorkshopRooms = "WorkshopRooms";
+    public const string WorkshopBundles = "WorkshopBundles";
+    public const string Hints = "Hints";
 
     public static readonly IReadOnlyList<string> All = new[]
     {
         Primes, Substances, Recipes, Conditions, Operations, Apparatus, SecretPools,
         TagWeights, CategoryDefaults, Overrides, Settings,
-        Products, Effects, XpSources, CodexPages, CodexLore, Milestones
+        Products, Effects, XpSources, CodexPages, CodexLore, Milestones, Vials,
+        Unlocks, WorkshopRooms, WorkshopBundles, Hints
     };
 
     /// <summary>The full asset name, e.g. <c>CharlesDR.ValleyOpus/Recipes</c>.</summary>
