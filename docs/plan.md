@@ -43,8 +43,11 @@ Done when: the scripts in the build are his. Blocks: nothing in code.
 
 **Not ordered:**
 
-<a id="pl24"></a>**PL24 · Vials by container, the rest** (doc 15 §2a, doc 15a). Build 0.1.1 has the rules and the vials of every Element the slice has; still to do: the vials of each Element not yet in a build (Tenebrae, Mors, Perditio, Balsamum, Panacea, Cinis Phoenicis, Aqua Vitae, Ectoplasm, Gelum, Venenum, Pulvis Pyrius, Aqua Regia, Argentum) in the build that ships each, the Alembic's "Fill vials" task per form, the strong tiers that have a carrier, and Q49.
+<a id="pl24"></a>**PL24 · Vials by container, the rest** (doc 15 §2a, doc 15a). Build 0.1.1 has the rules and the vials of every Element the slice has; still to do: the vials of each Element not yet in a build (Tenebrae, Mors, Perditio, Balsamum, Panacea, Cinis Phoenicis, Aqua Vitae, Ectoplasm, Gelum, Venenum, Pulvis Pyrius, Aqua Regia, Argentum) in the build that ships each, the Alembic's "Fill vials" task per form, and the strong tiers that have a carrier.
 Done when: Status shows doc 15 §2a and doc 15a as Built for the Elements in a build, after the in-game vial steps pass, and the sweep reports each coating and elixir against the combat cap. Blocks: nothing else.
+
+<a id="pl25"></a>**PL25 · Lunar Dream keeps its hint in the codex** (doc 15 §3, doc 07 Hints). 0.1.1's Luna Elixir shows a morning message naming one undiscovered recipe's operation and apparatus, and the codex doesn't keep it (Charles: a fine workaround for now, fix it once codex hints exist). Once doc 07's hint pool is built, the dream draws its hint from that pool and the codex keeps it, never repeating.
+Done when: a Lunar Dream hint appears in the codex like any other hint, and Status drops its "Differs". Blocks: doc 07's hint pool (the Hints row's later column).
 
 <a id="pl12"></a>**PL12 · Content pass** (docs 19 and 20). Player-facing text names quality the vanilla way (doc 16 §2).
 - The six profession signature recipes, each with inputs and adjacency that overlap no existing recipe, and the odd-level conveniences at levels 1, 3, 7 and 9 (doc 05).
@@ -312,13 +315,6 @@ Recommendation: the content pass ([PL12](#pl12)) proposes five, each a convenien
 
 <a id="q45"></a>**Q45 · Which source teaches each product recipe.** Recipes with an ingredient that isn't an Element come from vanilla's recipe sources (D34). The slice's two are set: Ash Fertilizer at Alchemy level 1, Living Humus at level 2 (D42). Open: every other recipe.
 Recommendation: the content pass ([PL12](#pl12)) proposes a source for each, mostly Alchemy levels with letters from Oriel, Tobin and Ivo for their own lines. Settles it: Charles, with the content pass. Blocks: the content pass's recipe list. Marked in: doc 07, doc 14 §1.
-<a id="q49"></a>**Q49 · Three vials that can't work exactly as doc 15a says.** Build 0.1.1 ships each the closest way it could.
-- **Ladder Sense** (Vitreus Elixir): vanilla has no stone that hides the ladder; ladders appear by chance as stones break. Built as: one stone per floor is picked when you arrive, it shimmers, and breaking it always opens a ladder (never on the mines' floor 120 or the Quarry Mine).
-- **Lodestone** (Metallum Coating): the game's magnet radius can't tell monster drops from other items. Built as: while you hold the coated weapon, every item flies to you from 3 tiles further.
-- **Lunar Dream** (Luna Elixir): doc 07's hint pool isn't built yet. Built as: the morning after, a message names the operation and the apparatus of one recipe you haven't found, never repeating; the codex doesn't keep it.
-Options: (a) keep them as built and rewrite doc 15a to match; (b) keep them until the balance sweep, then revisit; (c) change one (say which).
-Recommendation: (a) for Ladder Sense and Lodestone, (b) for Lunar Dream until the hint pool exists. Settles it: Charles (on a card). Blocks: nothing; marked in Status, doc 15 §2a.
-
 <a id="q46"></a>**Q46 · Which level teaches each ritual.** Rituals are learned at Alchemy level-ups (D36), and levels are their only source, checked by the pace report (D37, doc 05 guard 1). Open: which level teaches each ritual, and what moves elsewhere if a level holds too many.
 Options: the content pass places them, about two per level, each at or after the level where its apparatus, inputs and conditions are reachable; if a level holds too many, some move to a later level or to Oriel's letters.
 Recommendation: the content pass proposes the list for Charles to approve. Settles it: Charles, with the content pass. Blocks: the content pass's ritual list. Marked in: doc 07.
