@@ -58,7 +58,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 ### Discovery, codex and hints (doc 07)
 | Section | State |
 |---|---|
-| Ways to discover | Partial (not verified in game): the Bench's Transmute canvas with equipment zones from its block, vials known with their Elements, and assaying. No rituals or workshop research yet. A lone tile can be tried anywhere on the canvas, where D47 (docs PR 35, open) has it dropped on an equipment icon |
+| Ways to discover | Partial (not verified in game): the Bench's Transmute canvas with equipment zones from its block, vials known with their Elements, and assaying. No rituals or workshop research yet. A lone tile can be tried anywhere on the canvas, where D47 has it dropped on an equipment icon (the bare canvas always takes a group) |
 | Rituals and hand-made recipes | Not started: no rituals or hand-made-only recipes in the slice yet |
 | Celebration | Built: three tiers with the clock frozen (S5 passed) |
 | Hints | Partial (not verified in game): the Bench's stir and near-miss cues, NPC hints (Oriel, Tobin, the Curator), Cyprian's four journal pages and the codex's warm cells; divination is in the board but no slice hint costs residue; no Lunar Dream or Finch hints |
