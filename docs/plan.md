@@ -9,25 +9,22 @@ Ids are stable and never reused: PL for plan items, Q for open questions, ID for
 <a id="pl3"></a>**PL3 · Trial: play through sos.3** (draft PR #25). Charles plays; Claude sorts the feedback into bugs, design changes, questions and ideas. The trial's `EASY_BUNDLES` setting stays on for trial rounds and must be off in any build meant for others.
 Done when: the feedback list is sorted and each part has a home. Blocked by: Charles's play-through.
 
-## Next
-
-<a id="pl4"></a>**PL4 · Bring alpha.2's deliberate differences in line.** Trace the "sealed run ignores speed-up modifiers" note to its design section and fix whichever side is wrong; Flamma Viva follows doc 11's kindling (Ignis + Ignis on the Athanor; doc 13 §3). Check each against the sos.3 code first; where the build's way should win, propose a docs change instead.
-Done when: Status has no "Differs" rows for these. Blocks: joins batch B3 by default (fixes first).
-
-<a id="pl5"></a>**PL5 · The tooltip Element row** (doc 16 §11): before an item is assayed, its tooltip shows the farm-discovered Elements as icons with no amounts, plus a "?"; assaying adds the units and clears the "?".
-Done when: Status shows doc 16 §11 as Built after B3's in-game check. Blocks: joins batch B3.
-
-<a id="pl23"></a>**PL23 · Build the Bench redesign.** Brings the code in line with doc 07 (Ways to discover, Rituals and hand-made recipes, Discovery gates automation), doc 12 §3, doc 13 §2, §3, §6, §6a and §7, doc 15 §2a, doc 16 §3, §3a, §5 and §6, doc 09 §14 (patch 10) and doc 17 §5h. In: the Alchemy Bench's three tabs (Transmute: the canvas, an Elements-only shelf from the inventory, Satchel and block chests, equipment zones from its block, the cues; Infuse: vials with a preview; Processes: drawing, tasks, input chests and no overlap, with patch 10), block-wide power and heat, the empty containers, the block finder, tasks, Automate as a required dependency, and the save step that turns Experiment Tables into Benches. Out: directional chaining and its route module, recipe memory and pinning, the locked-output store and its timer patch (doc 09 §13 patch 8).
-Done when: Status has no "Differs" rows from the redesign; S2 is re-run with tasks, S21 passes, and S23 passes or its fallback is taken; an `alpha.2` save loads with its Tables as Benches. Blocks: joins batch B3 by default, since build 1's finish line now runs through the Bench (doc 11).
-
 <a id="pl6"></a>**PL6 · Batch B3: the workshop = build 1 (`0.1.0`).** Delivers doc 11's finish line (through the Bench, [PL23](#pl23)), doc 14 §2 and §4 (the Entrance Hall, the Furnace Room, Tobin), doc 16 §10 and §15, doc 17 §6 and doc 18's Laboratory T1. Scope details are under [Build 1 scope](#build-1-scope).
 - `World`: the Town warp behind the CC (vanilla and SVE), the one-screen workshop map with the Entrance Hall and the Furnace Room's area in both states (doc 14 §2), Laboratory T1 at Robin's with hearth, alcove and the Lab Bonus.
 - The bundle board (our own, D20) in vanilla's bundle style, showing only open rooms' bundles (doc 16 §10), the Furnace Room's three bundles, `Unlocks` with mail flags and recipe grants.
 - Oriel, Tobin and the Curator, workshop-bound; the soft-start cutscene, the Furnace Room scene, Tobin's arrival, the Lab blueprint mail, the five-quest starter chain, the Cyprian journal pages and the slice hints. **Draft scripts** are written for this batch (Charles rewrites them, [PL7](#pl7); doc 20 replaces the rest later).
 - GMCM page, the slice report CSV, "prepare for removal", the full `TESTING.md` (setup per configuration, log locations, commands, low-confidence areas, bug template).
 - **Done when:** the doc 11 finish line is walked on configurations 1, 2 and 3 (CC route on 1 and 2, Joja late install on 3); the uninstall test passes on configuration 1; an `alpha.2` save carries into `0.1.0` (the first migration check); CI is green and the validator reports zero findings; the spike table has every build-1 spike filled.
-- Also in this batch: verify the CC-opening event ID and the Quarry bridge and bus repair flags on both routes (doc 14 §5); validator checks of the NPC data enums (Age, Gender, Manner, SocialAnxiety, Optimism, HomeRegion), since an invalid Age dropped Bennet in a trial build; the checks alpha.2 never ran (the S3 fix, S9 with 50 apparatus, S15); the doc 22 comments in `Spikes.cs`, `SpikeRunner.cs`, `BasePackTests.cs` and the Spikes pack's `content.json`; PL4, PL5 and PL23.
-Blocked by: Charles's yes on the batch card (the build gate).
+- Also in this batch: verify the CC-opening event ID and the Quarry bridge and bus repair flags on both routes (doc 14 §5); the checks alpha.2 never ran (the S3 fix, S9 with 50 apparatus, S15); PL5 and PL23.
+Built on branch `claude/project-thread-bhrkyw` (Charles's yes, 2027-01-01). Blocked by: the first compile on Charles's PC, then his runs of `TESTING.md` configurations VO-1 to VO-3. Not in it yet: worn items, fertilizer and the GMCM button for "prepare for removal" (doc 17 §6), and Tobin's Satchel upgrades (doc 03b).
+
+<a id="pl23"></a>**PL23 · Build the Bench redesign.** Brings the code in line with doc 07 (Ways to discover, Rituals and hand-made recipes, Discovery gates automation), doc 12 §3, doc 13 §2, §3, §6, §6a and §7, doc 15 §2a, doc 16 §3, §3a, §5 and §6, doc 09 §14 (patch 10) and doc 17 §5h. In: the Alchemy Bench's three tabs (Transmute: the canvas, an Elements-only shelf from the inventory, Satchel and block chests, equipment zones from its block, the cues; Infuse: vials with a preview; Processes: drawing, tasks, input chests and no overlap, with patch 10), block-wide power and heat, the empty containers, the block finder, tasks, Automate as a required dependency, and the save step that turns Experiment Tables into Benches. Out: directional chaining and its route module, recipe memory and pinning, the locked-output store and its timer patch (doc 09 §13 patch 8).
+Done when: Status has no "Differs" rows from the redesign; S2 is re-run with tasks, S21 passes, and S23 passes or its fallback is taken; an `alpha.2` save loads with its Tables as Benches. Built in B3; waits for those in-game checks. A lone-tile try goes on the equipment icon once D47 (docs PR 35) merges; B3 accepts one anywhere on the canvas.
+
+<a id="pl5"></a>**PL5 · The tooltip Element row** (doc 16 §11): before an item is assayed, its tooltip shows the farm-discovered Elements as icons with no amounts, plus a "?"; assaying adds the units and clears the "?".
+Done when: Status shows doc 16 §11 as Built after B3's in-game check. Built in B3; waits for its in-game check.
+
+## Next
 
 <a id="pl7"></a>**PL7 · Charles rewrites the cutscene scripts** (the soft start, the Furnace Room scene, Tobin's arrival); the draft dialogue is awkward. Owner: Charles. B3 ships drafts until then, and doc 20 replaces the rest later.
 Done when: the scripts in the build are his. Blocks: nothing in code.

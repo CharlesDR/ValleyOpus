@@ -2,6 +2,12 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-01 · Build 1, the Spring playtest (`0.1.0`, batch B3)
+
+- Built on Charles's yes: the Bench redesign (PL23), the Spring workshop, Furnace Room, Tobin, Laboratory T1 and the starter chain (PL6), the tooltip Element row (PL5), GMCM page, slice report and "prepare for removal"; the Element icon styles (D46) merged in. In-game checks wait for Charles's PC.
+- PL4 finished: sealed runs now apply speed and quality modifiers like every other load (the Lab's speed reaches decomposition too), and Flamma Viva is found on the Bench in the Athanor's zone and kindles only the Athanor. No design change.
+- The validator reports invalid NPC enum values; the retired doc 22 citations are gone from the code. Slice report counters move to farmer `modData` (D48, doc 17 §1). Status rewritten for 0.1.0.
+
 ## 2027-01-01 · Element icon styles (D46)
 
 - Four Element icon styles from Charles's sheet, cut to 16x16, with an Element icon style option (doc 16 §15; doc 15 §2a, the plan's Build 1 Art line). Status adds the §15 row; PL13 updated; Q48 opened (the sheet's source).

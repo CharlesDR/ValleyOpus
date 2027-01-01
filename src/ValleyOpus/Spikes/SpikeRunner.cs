@@ -33,7 +33,7 @@ internal sealed class SpikeLog
     public void Error(string message) => this.monitor.Log($"[{this.id}] ERROR {message}", LogLevel.Error);
 }
 
-/// <summary>The <c>valleyopus_spike</c> console command (doc 22 §3, spike build only).</summary>
+/// <summary>The <c>valleyopus_spike</c> console command (doc 09 §14 spikes; test builds only).</summary>
 internal sealed class SpikeRunner
 {
     private readonly IMonitor monitor;

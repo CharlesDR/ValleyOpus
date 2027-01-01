@@ -10,7 +10,7 @@ using static ValleyOpus.Tests.TestData;
 
 namespace ValleyOpus.Tests;
 
-/// <summary>The base pack's slice content (doc 11, doc 22 B2): the data test, prices and the slice's machine path.</summary>
+/// <summary>The base pack's slice content (doc 11): the data test, prices and the slice's machine path.</summary>
 public class BasePackTests
 {
     private const string P = Ids.RowPrefix;

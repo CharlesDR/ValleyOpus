@@ -130,7 +130,7 @@ Every piece of ValleyOpus state, in one table. *Host save data* means SMAPI's `W
 | Labs | 18 | vanilla `Data/Buildings` entries on the farm; on each save, stripped into the envelope's `StrippedBuildings` and restored after saving and on load (§6) | anyone, as with Sheds | vanilla | absent from the saved farm, so no crash or Error building; contents return to chests on reinstall (§6) |
 | The workshop | 08, 14 | a Content Patcher location | nobody places items there (§2f) | vanilla | location gone; its entrance does nothing |
 | Schema version, migration markers, backups | 17 §5 | host save data envelope | host | not synced | ignored |
-| Slice report counters | 11 | host save data | host | not synced | ignored |
+| Slice report counters | 11 | each farmer's `modData`, written at the end of each day | that player's client | vanilla farmer sync | ignored |
 | Personal preferences (toasts, HUD notices, celebration skip) | 07 | GMCM config file per install | the local player | never synced | the file stays on disk |
 | Economy settings (prices, yields, caps) | 06 | GMCM config, **host's values rule** (§3c) | host | config message on connect | n/a |
 

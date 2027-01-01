@@ -127,7 +127,7 @@ internal sealed class PerfSpike : ISpike
     }
 }
 
-/// <summary>S15: the custom buff handler and our fertilizers through vanilla's queries (doc 22 §4).</summary>
+/// <summary>S15: the custom buff handler and our fertilizers through vanilla's queries (doc 09 §14, doc 15 §3).</summary>
 internal sealed class EffectsSpike : ISpike
 {
     public string Id => "S15";
