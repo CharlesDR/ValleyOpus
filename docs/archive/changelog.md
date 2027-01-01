@@ -2,6 +2,10 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-01 · Infusion bonuses by container (D49–D51)
+
+- Doc 15 §2a rewritten: the container sets the form, with the stacking and duration rules for potions, elixirs and coatings. New doc 15a lists the Tier 1 and Tier 2 vials. Docs 03b, 07, 09 (patches 11 and 12), 11, 12 and 16 §3a follow; Status marks the vials "Differs"; PL24 added; Q4 narrowed to kitchen drinks.
+
 ## 2027-01-01 · Build 1, the Spring playtest (`0.1.0`, batch B3)
 
 - Built on Charles's yes: the Bench redesign (PL23), the Spring workshop, Furnace Room, Tobin, Laboratory T1 and the starter chain (PL6), the tooltip Element row (PL5), GMCM page, slice report and "prepare for removal"; the Element icon styles (D46) merged in. In-game checks wait for Charles's PC.

@@ -301,6 +301,11 @@ Every platform question below is a spike, run in the first build that needs it a
 8. unused (patch numbers are never reused);
 9. a postfix on the sell-price path that applies the Blacksmith ×1.5 to items tagged `valleyopus_metal_bar` (doc 15). Build 1 ships no metal bars.
 10. a prefix on Automate's machine input and output steps, for our machines only: a machine whose task is a process's first step sees only that process's input chests, a process's last machine stores in its end chest, and other outputs skip every input chest (doc 13 §7; spike S23).
+11. a postfix on monster damage (`GameLocation.damageMonster`), only when the hitting weapon carries a coating: runs the coating's on-hit and on-kill effects (doc 15 §2a, doc 15a) and leaves the weapon's enchantments untouched;
+12. postfixes on the tool attach checks (`Tool.canThisBeAttached`, `Tool.attach`), for melee weapons and our coatings only, so a coating goes on a weapon the way bait goes on a rod; fallback if Better Crafting or an inventory mod breaks it: our own click handler in the inventory menu.
+
+Each effect marked H in doc 15a adds its own patch here when it is built.
+
 A new patch is added to this list before it is written.
 
 #### 15 · Dependencies and compatibility targets
