@@ -10,7 +10,7 @@ Version notes for the design docs, finished work and retired docs. Git history a
 
 ## 2027-01-01 · Element icon styles (D46)
 
-- Four Element icon styles from Charles's sheet, cut to 16x16, with an Element icon style option (doc 16 §15; doc 15 §2a, the plan's Build 1 Art line). Status adds the §15 row; PL13 updated; Q48 opened (the sheet's source).
+- Four Element icon styles from Charles's sheet, cut to 16x16, with an Element icon style option (doc 16 §15; doc 15 §2a, the plan's Build 1 Art line). Status adds the §15 row; PL13 updated; Q48 opened and closed the same day (made with ChatGPT; its terms allow shipping with an AI-generated credit line).
 
 ## 2027-01-01 · Power by block and process chests (D40 to D45)
 
