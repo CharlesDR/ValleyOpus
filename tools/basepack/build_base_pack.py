@@ -28,7 +28,7 @@ def build(art_root):
     registries = OrderedDict((name, OrderedDict()) for name in [
         "Primes", "Operations", "Conditions", "Apparatus", "Substances", "Recipes",
         "Decomposition/TagWeights", "Decomposition/CategoryDefaults", "Decomposition/Overrides", "Decomposition/Settings",
-        "Products", "Effects", "XpSources", "Codex/Pages", "Codex/Lore", "Milestones"])
+        "Products", "Effects", "XpSources", "Codex/Pages", "Codex/Lore", "Milestones", "Vials"])
     sprites = []  # (local id, kind, colour, rune, flask row)
     prime_colour = {p[0]: p[3] for p in D.PRIMES}
     used_runes = set()
@@ -47,9 +47,9 @@ def build(art_root):
     for p in D.PRIMES:
         used_runes.add(p[5])
 
-    def add_object(local, display, gloss, sort, category, price, tags, colour, rune, flask_row, extra=None):
+    def add_object(local, display, gloss, sort, category, price, tags, colour, rune, flask_row, extra=None, empty=False):
         index = len(sprites)
-        sprites.append((local, colour, rune, flask_row))
+        sprites.append((local, ("empty:" + colour) if empty else colour, rune, flask_row))
         i18n[f"item.{local}.name"] = display
         i18n[f"item.{local}.desc"] = gloss
         row = OrderedDict([
@@ -91,10 +91,11 @@ def build(art_root):
     # Apparatus
     for local, display, kind, sprite, desc in D.APPARATUS:
         row = OrderedDict([("ItemId", "(BC)" + P + local), ("Kind", kind)])
-        if local == "ExperimentTable":
-            row.update([("NeighbourStates", [{"Id": "Table", "Test": {}}]),
-                        ("Operations", [{"Operation": P + op, "States": ["Table"]} for op in D.OPERATIONS]),
-                        ("TrayCapacity", 2), ("Trigger", "Hand"), ("Automation", "None"), ("Chaining", False)])
+        if local == "AlchemyBench":
+            # The bare canvas: the Bench's own kind in its one state (doc 12 One recipe, many places).
+            row.update([("NeighbourStates", [{"Id": "Bench", "Test": {}}]),
+                        ("Operations", [{"Operation": P + op, "States": ["Bench"]} for op in D.OPERATIONS]),
+                        ("TrayCapacity", 2), ("Trigger", "Hand"), ("Automation", "None")])
         elif local == "Alembic":
             row.update([("NeighbourStates", [{"Id": "Cold", "Test": {"Heat": False}}, {"Id": "Heated", "Test": {"Heat": True}}]),
                         ("Operations", [{"Operation": P + "Dissolution", "States": ["Cold"]}, {"Operation": P + "Distillation", "States": ["Heated"]}])])
@@ -104,7 +105,7 @@ def build(art_root):
                         ("Operations", [{"Operation": P + op, "States": ["Open"]} for op in ops])])
         if local == "Athanor":
             row["Decompose"] = {"Concentration": 2, "ResidueRate": {"Count": 1, "Chance": 0.1}, "Minutes": 120}
-            row["Heat"] = {"RequiresFlag": "Kindled", "MaxConsumers": 2}
+            row["Heat"] = {"RequiresFlag": "Kindled", "MaxConsumers": 2}  # reaches its whole block, nearest first (D40)
         if local == "Calcinator":
             row["Decompose"] = {"ResidueRate": {"Count": 1, "Chance": 0.35}, "Minutes": 30}
             row["Fuel"] = {"Item": "(O)382", "Capacity": 10, "PerRun": 1}
@@ -133,8 +134,8 @@ def build(art_root):
         return OrderedDict([
             ("Inputs", [OrderedDict([("Item", P + k)] + ([("Count", n)] if n > 1 else [])) for k, n in counts.items()]),
             ("Operation", P + op),
-            ("ApparatusIds", [P + "ExperimentTable"] + [P + a for a, _ in places]),
-            ("NeighbourStates", ["Table"] + sorted({s for _, s in places})),
+            ("ApparatusIds", [P + "AlchemyBench"] + [P + a for a, _ in places]),
+            ("NeighbourStates", ["Bench"] + sorted({s for _, s in places})),
             ("Conditions", conditions),
             ("Output", {"Id": P + (output or local)}),
             ("Quality", {"Mode": "InheritMin"}),
@@ -155,8 +156,8 @@ def build(art_root):
                 extra["Buffs"] = [{"Id": P + eff, "BuffId": P + eff, "Duration": 240} for eff in e["Effects"]]
         if "Dye" in prod:
             tags += ["color_" + prod["Dye"], "dye_strong"]
-        if local in ("RosMaialis",):
-            tags.append(D_REAGENT)  # also a Vigor input
+        if prod["Family"] == "Reagent":
+            tags.append(D_REAGENT)
         return extra, prod["Category"], tags
 
     def add_substance(local, display, inputs, op, cls, table_only, rune, gloss, tier, sort):
@@ -202,6 +203,62 @@ def build(art_root):
     add_substance(cm_local, cm_display, [], None, "Item", False, (4, 14), cm_gloss, 1, D.SORT_RESIDUE)
     for n, (local, display, inputs, op, rune, gloss) in enumerate(D.TIER2):
         add_substance(local, display, inputs, op, "Item", False, rune, gloss, 2, D.SORT_T2 + n)
+
+    # The legacy Experiment Table: defined so old saves load, swapped for a Bench by the save step (doc 17 §5h).
+    for local, display, sprite, desc in D.LEGACY_BIG:
+        i18n["apparatus." + local + ".name"] = display
+        i18n["apparatus." + local + ".desc"] = desc
+        big[P + local] = OrderedDict([
+            ("Name", P + local), ("DisplayName", "{{i18n:apparatus." + local + ".name}}"),
+            ("Description", "{{i18n:apparatus." + local + ".desc}}"), ("Price", 0), ("Fragility", 0),
+            ("CanBePlacedOutdoors", True), ("CanBePlacedIndoors", True), ("IsLamp", False),
+            ("Texture", "TileSheets/Craftables"), ("SpriteIndex", sprite),
+            ("ContextTags", ["valleyopus_legacy"])])
+
+    # Empty containers and vials (doc 15 §2a): the Element decides the form; each form has its container.
+    container_of = {}
+    for n, (local, display, form, colour, gloss) in enumerate(D.CONTAINERS):
+        container_of[form] = q(local)
+        add_object(local, display, gloss, D.SORT_CONTAINER + n, -8, 10,
+                   ["valleyopus_container", "valleyopus_container_" + form.lower()], colour, None, VIAL_ROW[form], empty=True)
+    for n, (element, local, display, form, edible, gloss) in enumerate(D.VIALS):
+        colour = prime_colour.get(element, "#6E6A66")
+        extra = OrderedDict([("Edibility", edible["Edibility"]), ("IsDrink", edible.get("IsDrink", False))])
+        if edible.get("Effects"):
+            extra["Buffs"] = [{"Id": P + eff, "BuffId": P + eff, "Duration": 240} for eff in edible["Effects"]]
+        add_object(local, display, gloss, D.SORT_VIAL + n, -26, 1,
+                   ["valleyopus_product", "valleyopus_vial", "valleyopus_vial_" + form.lower()], colour, None, VIAL_ROW[form], extra)
+        registries["Vials"][P + element] = OrderedDict([
+            ("Form", form), ("Container", container_of[form]), ("Vial", q(local)), ("ElementCount", 1),
+            ("UsesKey", "vial." + local + ".uses")])
+        e = edible
+        uses = [OrderedDict([("Kind", "Edible"), ("Energy", round(e["Edibility"] * 2.5)),
+                             ("Health", round(e["Edibility"] * 1.125)), ("IsDrink", e.get("IsDrink", False)),
+                             ("Effects", [P + x for x in e.get("Effects", [])])])]
+        registries["Products"][q(local)] = OrderedDict([
+            ("Family", "Consumable"), ("Uses", uses), ("Price", {"Mode": "Derived"}), ("CategoryRole", "Artisan")])
+        effect = " and Undine's Gift, 4h" if e.get("Effects") else ""
+        i18n["vial." + local + ".uses"] = f"Drink: energy +{round(e['Edibility'] * 2.5)}{effect}"
+
+    # Fertilizers (doc 15 §4): Hermetic Vessel recipes with a vanilla base, taught at Alchemy levels (D42).
+    for n, (local, display, inputs, op, level, fert, gloss) in enumerate(D.FERTILIZERS):
+        add_object(local, display, gloss, D.SORT_PRODUCT + n, -19, 1,
+                   ["valleyopus_product", "valleyopus_fertilizer"], "#6B5A3A", None, 2)
+        places = D.OP_APPARATUS[op]
+        registries["Recipes"][P + local] = OrderedDict([
+            ("Inputs", [OrderedDict([("Item", i if i.startswith("(") else P + i)] + ([("Count", c)] if c > 1 else [])) for i, c in inputs]),
+            ("Operation", P + op),
+            ("ApparatusIds", [P + a for a, _ in places]),
+            ("NeighbourStates", sorted({st for _, st in places})),
+            ("Conditions", []),
+            ("Output", {"Id": q(local), "Count": 2}),
+            ("Quality", {"Mode": "Fixed"}),
+            ("Minutes", 60),
+            ("Discovery", {"BenchAttemptable": False, "AlchemyLevel": level}),
+        ])
+        registries["Products"][q(local)] = OrderedDict([
+            ("Family", "Fertilizer"), ("Uses", [OrderedDict([("Kind", "Fertilizer")] + list(fert.items()))]),
+            ("Price", {"Mode": "Derived"}), ("CategoryRole", "Fertilizer")])
 
     # Tools (doc 11: Satchel and Lens; Data/Objects items, not tools)
     for local, display, desc, sprite_kind in [
@@ -290,13 +347,17 @@ def build(art_root):
         i18n["milestone." + key] = text
 
     # Crafting recipes (1.6 format: ingredients/unused/yield/big craftable/unlock/display name)
-    for local, (ingredients, is_big) in D.CRAFTING.items():
-        crafting[P + local] = f"{ingredients}/Home/{P}{local}/{'true' if is_big else 'false'}/none/"
+    for local, (ingredients, is_big, *count) in D.CRAFTING.items():
+        made = f"{P}{local}" + (f" {count[0]}" if count else "")
+        crafting[P + local] = f"{ingredients}/Home/{made}/{'true' if is_big else 'false'}/none/"
 
     return registries, objects, big, crafting, i18n, sprites
 
 
 D_REAGENT = "valleyopus_reagent"
+
+# Which row of the CC0 potion sheet each vial form uses: a round flask for elixirs, a tall bottle for potions (doc 15 §2a).
+VIAL_ROW = {"Elixir": 0, "Potion": 2, "Coating": 0}
 
 
 def blend(colours):

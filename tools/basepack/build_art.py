@@ -104,6 +104,9 @@ def build(art_root, sprites, out_path):
             icon = draw_ascii(SATCHEL)
         elif colour == "lens":
             icon = draw_ascii(LENS)
+        elif rune is None:
+            # Vials, empty containers and products: the form's flask, no rune (an empty one is pale glass).
+            icon = flask(sheet, flask_row, colour.split(":", 1)[1] if colour.startswith("empty:") else colour)
         else:
             icon = flask(sheet, flask_row, colour)
             mask = small_rune(codex, rune)

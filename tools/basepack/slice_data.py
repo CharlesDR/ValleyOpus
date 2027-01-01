@@ -84,20 +84,43 @@ CAPUT_MORTUUM = ("CaputMortuum", "Caput Mortuum", "The dead head: what is left. 
 
 # Sort key blocks (doc 09 §11, spike S11): the internal Name sorts.
 SORT_PRIME, SORT_T1, SORT_T2, SORT_RESIDUE = 1000, 2100, 2200, 2500
+SORT_CONTAINER, SORT_VIAL, SORT_PRODUCT = 3000, 3100, 3200
 
-# Products (doc 15, doc 11 §2 "Use").
+# Products (doc 15, doc 11 §2 "Use"). Elements are reagents; what the player drinks is a vial (doc 15 §2a) and
+# what they spread is a fertilizer made from Elements plus a base (doc 15 §4, D32).
 PRODUCTS = {
-    "SalVolatile": {"Family": "Consumable", "Edible": {"Edibility": 10, "IsDrink": True}, "Category": -26},
-    "Vigor": {"Family": "Consumable", "Edible": {"Edibility": 30, "IsDrink": True}, "Category": -26},
-    "RosMaialis": {"Family": "Consumable", "Edible": {"Edibility": 1, "IsDrink": True, "Effects": ["UndinesGift"]}, "Category": -26},
     "Smaltum": {"Family": "Sellable", "Dye": "blue", "Category": -26},
-    "CaputMortuum": {"Family": "Fertilizer", "Fertilizer": {"QualityLevel": 1, "QualityChance": 0.5}, "Category": -19, "FixedPrice": 2},
-    "TerraViva": {"Family": "Fertilizer", "Fertilizer": {"QualityLevel": 2, "QualityChance": 1.0, "WaterRetention": 0.33}, "Category": -19},
+    "CaputMortuum": {"Family": "Reagent", "Category": -16, "FixedPrice": 2},
 }
+
+# Empty containers (doc 15 §2a, D39): crafting materials, 1 Refined Quartz makes 5, learned with the Bench's recipe.
+# The slice has no coating Element, so the Empty Coating Ampule waits for the build that brings one.
+# id, display, form, glass colour, gloss
+CONTAINERS = [
+    ("EmptyElixirFlask", "Empty Elixir Flask", "Elixir", "#CFE0E6", "A round flask. Fill it with an Element on the Bench's Infuse tab to make an elixir."),
+    ("EmptyPotionVial", "Empty Potion Vial", "Potion", "#D8E4EA", "A tall glass vial. Fill it with an Element on the Bench's Infuse tab to make a potion."),
+]
+
+# Vials (doc 15 §2a): Element, vial id, display, form, edible, gloss. One Element and one container make one vial;
+# the vial's quality is the Element's. Energy and health follow vanilla's edibility formula (doc 15 §2).
+VIALS = [
+    ("SalVolatile", "SalVolatileElixir", "Sal Volatile Elixir", "Elixir", {"Edibility": 10, "IsDrink": True}, "Smelling salts in a flask. A quick, small lift of energy."),
+    ("Vigor", "VigorElixir", "Vigor Elixir", "Elixir", {"Edibility": 30, "IsDrink": True}, "A strong tonic. A large lift of energy."),
+    ("RosMaialis", "RosMaialisPotion", "Ros Maialis Potion", "Potion", {"Edibility": 1, "IsDrink": True, "Effects": ["UndinesGift"]}, "May dew, bottled. Drink it and your watering can goes further."),
+]
+
+# Fertilizers (doc 15 §4): machine recipes with a vanilla base, learned at Alchemy levels (D42), never at the Bench.
+# id, display, inputs [(Element id or "(O)" item, count)], operation, level, fertilizer use, gloss
+FERTILIZERS = [
+    ("AshFertilizer", "Ash Fertilizer", [("CaputMortuum", 1), ("(O)92", 1)], "Conjunction", 1,
+     {"QualityLevel": 1, "QualityChance": 0.5}, "Residue bound with sap. A weak fertilizer: now and then, a better crop."),
+    ("LivingHumus", "Living Humus", [("TerraViva", 1), ("(O)Moss", 2)], "Fermentation", 2,
+     {"QualityLevel": 2, "QualityChance": 1.0, "WaterRetention": 0.33}, "Living earth worked into moss. Better crops, and the soil stays damp."),
+]
 
 # Apparatus (doc 13): id, display, kind, vanilla Craftables sprite index (placeholder), description
 APPARATUS = [
-    ("ExperimentTable", "Experiment Table", "Table", 208, "Try any two things together. Nothing is wasted that teaches you something."),
+    ("AlchemyBench", "Alchemy Bench", "Bench", 208, "Where Elements are combined and recipes found. Machines and chests placed touching it join its block."),
     ("Athanor", "Athanor", "MinorArcane", 13, "A slow furnace. Takes things apart into their Primes. Feed it Ignis and Ignis to kindle it."),
     ("Alembic", "Alembic", "MinorArcane", 12, "Dissolves when cold. Beside a kindled Athanor, it distills."),
     ("Retort", "Retort", "MinorArcane", 15, "Separates and coagulates. Flowers nearby improve its work."),
@@ -105,9 +128,17 @@ APPARATUS = [
     ("Calcinator", "Calcinator", "Engineered", 114, "A coal-fired furnace. Fast decomposition, with more residue."),
 ]
 
-# Crafting recipes for the apparatus and tools (placeholders until the workshop's unlocks, doc 14).
+# The Experiment Table of alpha.2 and the sos trials: still defined so those saves load, never craftable, and
+# turned into an Alchemy Bench on the same tile by the save step (doc 17 §5h). id, display, sprite, description
+LEGACY_BIG = [
+    ("ExperimentTable", "Experiment Table", 208, "An old Experiment Table. It becomes an Alchemy Bench when the world loads."),
+]
+
+# Crafting recipes (ingredients, big craftable, yield count). Placeholders until the workshop's unlocks (doc 14).
 CRAFTING = {
-    "ExperimentTable": ("388 30 390 20", True),
+    "AlchemyBench": ("388 30 390 20", True),
+    "EmptyElixirFlask": ("338 1", False, 5),
+    "EmptyPotionVial": ("338 1", False, 5),
     "Athanor": ("390 40 334 2 330 10", True),
     "Alembic": ("338 2 388 10", True),
     "Retort": ("338 2 390 10", True),

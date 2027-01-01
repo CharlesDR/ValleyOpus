@@ -61,6 +61,7 @@ public static class RegistryLoader
         Read(raw, formats, RegistryNames.CodexPages, registry.CodexPages, findings);
         Read(raw, formats, RegistryNames.CodexLore, registry.Lore, findings);
         Read(raw, formats, RegistryNames.Milestones, registry.Milestones, findings);
+        Read(raw, formats, RegistryNames.Vials, registry.Vials, findings);
 
         var settings = new RowSet<DecompositionSettingsRow>(RegistryNames.Settings);
         Read(raw, formats, RegistryNames.Settings, settings, findings);

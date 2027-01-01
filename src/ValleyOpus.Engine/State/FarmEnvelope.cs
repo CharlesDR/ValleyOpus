@@ -12,8 +12,8 @@ namespace ValleyOpus.Engine.State;
 /// </summary>
 public sealed class FarmEnvelope
 {
-    /// <summary>The schema this build writes. Version 1 is the slice's envelope (doc 17 §5g).</summary>
-    public const int CurrentSchemaVersion = 1;
+    /// <summary>The schema this build writes. Version 1 was alpha.2's; 2 is the Bench redesign (doc 17 §5h).</summary>
+    public const int CurrentSchemaVersion = 2;
 
     public const string SaveKey = Ids.KeyPrefix + "Farm";
 

@@ -459,7 +459,7 @@
       "Target": "CharlesDR.ValleyOpus/Apparatus",
       "Entries": {
         "{{ModId}}_Table": {
-          "Kind": "Table",
+          "Kind": "Bench",
           "NeighbourStates": [
             {
               "Id": "Table",
@@ -476,8 +476,7 @@
           ],
           "TrayCapacity": 2,
           "Trigger": "Hand",
-          "Automation": "None",
-          "Chaining": false
+          "Automation": "None"
         },
         "{{ModId}}_Retort": {
           "Kind": "Engineered",
@@ -722,7 +721,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -750,7 +749,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -778,7 +777,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -806,7 +805,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -834,7 +833,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -860,7 +859,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -888,7 +887,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -916,7 +915,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -944,7 +943,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -970,7 +969,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -998,7 +997,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -1026,7 +1025,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -1052,7 +1051,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -1080,7 +1079,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table",
+            "Bench",
             "Engineered"
           ],
           "NeighbourStates": [
@@ -1189,7 +1188,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table"
+            "Bench"
           ],
           "NeighbourStates": [
             "Table"
@@ -1240,7 +1239,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table"
+            "Bench"
           ],
           "NeighbourStates": [
             "Table"
@@ -1265,7 +1264,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table"
+            "Bench"
           ],
           "NeighbourStates": [
             "Table"
@@ -1290,7 +1289,7 @@
           ],
           "Operation": "{{ModId}}_Combination",
           "ApparatusKinds": [
-            "Table"
+            "Bench"
           ],
           "NeighbourStates": [
             "Table"

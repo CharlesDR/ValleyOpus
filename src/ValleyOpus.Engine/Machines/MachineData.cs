@@ -12,11 +12,9 @@ namespace ValleyOpus.Engine.Machines;
 public sealed class MachineData
 {
     public const string TrayKey = Ids.KeyPrefix + "Tray";
-    public const string RecipeMemoryKey = Ids.KeyPrefix + "RecipeMemory";
-    public const string PinnedKey = Ids.KeyPrefix + "Pinned";
+    public const string TasksKey = Ids.KeyPrefix + "Tasks";
     public const string OwnerKey = Ids.KeyPrefix + "Owner";
     public const string RecipeKey = Ids.KeyPrefix + "Recipe";
-    public const string LockedKey = Ids.KeyPrefix + "Locked";
     public const string KindledKey = Ids.KeyPrefix + "Kindled";
     public const string FuelKey = Ids.KeyPrefix + "Fuel";
     public const string ExtrasKey = Ids.KeyPrefix + "Extras";
@@ -26,20 +24,19 @@ public sealed class MachineData
     /// <summary>The global inventory that holds this machine's tray, e.g. <c>CharlesDR.ValleyOpus_Tray_3f2a…</c>.</summary>
     public string? TrayId { get; set; }
 
-    /// <summary>The last recipe set by hand, or <see cref="Ids.DecomposeRecipe"/>; automated loaders only ever load it.</summary>
-    public string? RecipeMemory { get; set; }
-    public bool Pinned { get; set; }
+    /// <summary>
+    /// The machine's tasks (doc 13 §6a): each a recipe ID (or <see cref="Ids.DecomposeRecipe"/>) and the process that
+    /// gave it. Automate feeds the machine only these; a machine with none takes nothing from Automate.
+    /// </summary>
+    public List<(string RecipeId, string ProcessId)> Tasks { get; set; } = new();
 
-    /// <summary>The multiplayer ID of the player who last set it by hand; automated XP and perks go to them.</summary>
+    /// <summary>The multiplayer ID of the player who last loaded it by hand or drew its process; automated XP goes to them.</summary>
     public long Owner { get; set; }
 
     /// <summary>The recipe running now (or <see cref="Ids.DecomposeRecipe"/>).</summary>
     public string? Recipe { get; set; }
 
-    /// <summary>The running output is a first, undiscovered make: held back until collected by hand (doc 13 §6.5).</summary>
-    public bool Locked { get; set; }
-
-    /// <summary>The run was loaded by hand or the picker (full XP), not by chaining or Automate.</summary>
+    /// <summary>The run was loaded by hand or the picker (full XP), not by Automate.</summary>
     public bool HandLoaded { get; set; }
 
     /// <summary>A Bonus condition that applied to the running recipe, for the <c>effect:</c> key.</summary>
@@ -55,11 +52,9 @@ public sealed class MachineData
         var state = new MachineData
         {
             TrayId = Get(data, TrayKey),
-            RecipeMemory = Get(data, RecipeMemoryKey),
-            Pinned = Get(data, PinnedKey) == "1",
+            Tasks = ParseTasks(Get(data, TasksKey)),
             Owner = long.TryParse(Get(data, OwnerKey), NumberStyles.Integer, CultureInfo.InvariantCulture, out long owner) ? owner : 0,
             Recipe = Get(data, RecipeKey),
-            Locked = Get(data, LockedKey) == "1",
             HandLoaded = Get(data, HandLoadedKey) == "1",
             Bonus = Get(data, BonusKey),
             Kindled = Get(data, KindledKey) == "1",
@@ -72,11 +67,9 @@ public sealed class MachineData
     public void Write(IDictionary<string, string> data)
     {
         Set(data, TrayKey, this.TrayId);
-        Set(data, RecipeMemoryKey, this.RecipeMemory);
-        Set(data, PinnedKey, this.Pinned ? "1" : null);
+        Set(data, TasksKey, this.Tasks.Count > 0 ? FormatTasks(this.Tasks) : null);
         Set(data, OwnerKey, this.Owner != 0 ? this.Owner.ToString(CultureInfo.InvariantCulture) : null);
         Set(data, RecipeKey, this.Recipe);
-        Set(data, LockedKey, this.Locked ? "1" : null);
         Set(data, HandLoadedKey, this.HandLoaded ? "1" : null);
         Set(data, BonusKey, this.Bonus);
         Set(data, KindledKey, this.Kindled ? "1" : null);
@@ -85,11 +78,10 @@ public sealed class MachineData
         data[ObjectData.SchemaKey] = ObjectData.CurrentSchemaVersion.ToString(CultureInfo.InvariantCulture);
     }
 
-    /// <summary>Clears what belongs to one run, keeping memory, pin, owner, kindling, fuel and the tray ID.</summary>
+    /// <summary>Clears what belongs to one run, keeping tasks, owner, kindling, fuel and the tray ID.</summary>
     public void EndRun()
     {
         this.Recipe = null;
-        this.Locked = false;
         this.HandLoaded = false;
         this.Bonus = null;
         this.Extras.Clear();
@@ -103,6 +95,25 @@ public sealed class MachineData
         var next = this.Extras[0];
         this.Extras.RemoveAt(0);
         return next;
+    }
+
+    /// <summary>The recipe IDs of the machine's tasks.</summary>
+    public IReadOnlySet<string> TaskRecipes => new HashSet<string>(this.Tasks.Select(t => t.RecipeId), StringComparer.Ordinal);
+
+    public static string FormatTasks(IEnumerable<(string RecipeId, string ProcessId)> tasks)
+        => string.Join(";", tasks.Select(t => t.RecipeId + "@" + t.ProcessId));
+
+    public static List<(string RecipeId, string ProcessId)> ParseTasks(string? raw)
+    {
+        var list = new List<(string, string)>();
+        if (string.IsNullOrWhiteSpace(raw))
+            return list;
+        foreach (string part in raw.Split(';', StringSplitOptions.RemoveEmptyEntries))
+        {
+            int at = part.LastIndexOf('@');
+            list.Add(at > 0 ? (part[..at], part[(at + 1)..]) : (part, ""));
+        }
+        return list;
     }
 
     public static string FormatExtras(IEnumerable<(string ItemId, int Count)> extras)

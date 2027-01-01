@@ -24,13 +24,16 @@ public class ResolverTests
 
     private ItemStack S(string name, int quality = 0, int count = 1) => new(Item(this.catalog, name), quality, count);
 
-    private static MachineContext Ctx(ApparatusRow app, string? state, LoadSource source = LoadSource.Hand, string? memory = null, params (string Query, bool Value)[] queries)
-        => new(app, new ConditionSnapshot { NeighbourState = state, Queries = queries.ToDictionary(q => q.Query, q => q.Value) }, source, memory);
+    private static MachineContext Ctx(ApparatusRow app, string? state, LoadSource source = LoadSource.Hand, string? task = null, params (string Query, bool Value)[] queries)
+        => new(app, new ConditionSnapshot { NeighbourState = state, Queries = queries.ToDictionary(q => q.Query, q => q.Value) }, source, task is null ? null : new HashSet<string> { task });
+
+    private static ConditionSnapshot Snap(string? state) => new() { NeighbourState = state };
 
     [Fact]
     public void Match_IsOrderInsensitiveAndExact()
     {
         RecipeResolver r = this.pipeline.Resolver;
+        this.codex.Record(CodexKeys.Recipe(F + "IgnisTerra"), 1, 1);
         MatchResult m = r.Match(Ctx(App("Retort"), "Cold"), new[] { S("Terra"), S("Ignis") }, this.codex);
         Assert.Equal(MatchKind.Matched, m.Kind);
         Assert.Equal(F + "IgnisTerra", m.Recipe!.Id);
@@ -40,23 +43,26 @@ public class ResolverTests
     }
 
     [Fact]
-    public void Match_ByHandUndiscovered_IsLocked_AndAutomationCantRunIt()
+    public void Match_MachinesRunOnlyDiscoveredRecipes_AndAutomateOnlyTasks()
     {
         RecipeResolver r = this.pipeline.Resolver;
         var tray = new[] { S("Terra"), S("Ignis") };
-        Assert.True(r.Match(Ctx(App("Retort"), "Cold"), tray, this.codex).Locked);
+        // Discovery gates automation and hand loading alike (doc 07): undiscovered never matches on a machine.
+        Assert.Equal(MatchKind.None, r.Match(Ctx(App("Retort"), "Cold"), tray, this.codex).Kind);
         Assert.Equal(MatchKind.None, r.Match(Ctx(App("Retort"), "Cold", LoadSource.Automate, F + "IgnisTerra"), tray, this.codex).Kind);
 
         this.codex.Record(CodexKeys.Recipe(F + "IgnisTerra"), 1, 1);
-        MatchResult automated = r.Match(Ctx(App("Retort"), "Cold", LoadSource.Automate, F + "IgnisTerra"), tray, this.codex);
-        Assert.Equal(MatchKind.Matched, automated.Kind);
-        Assert.False(automated.Locked);
+        Assert.Equal(MatchKind.Matched, r.Match(Ctx(App("Retort"), "Cold"), tray, this.codex).Kind);
+        Assert.Equal(MatchKind.Matched, r.Match(Ctx(App("Retort"), "Cold", LoadSource.Automate, F + "IgnisTerra"), tray, this.codex).Kind);
+        Assert.Equal(MatchKind.None, r.Match(Ctx(App("Retort"), "Cold", LoadSource.Automate, F + "Mud"), tray, this.codex).Kind);
     }
 
     [Fact]
     public void ModeSwitch_SameInputsDifferByNeighbourState()
     {
         RecipeResolver r = this.pipeline.Resolver;
+        this.codex.Record(CodexKeys.Recipe(F + "Mud"), 1, 1);
+        this.codex.Record(CodexKeys.Recipe(F + "Spirit"), 1, 1);
         var tray = new[] { S("AquaAqua"), S("Terra") };
         Assert.Equal(F + "Mud", r.Match(Ctx(App("Alembic"), "Cold"), tray, this.codex).Recipe!.Id);
         Assert.Equal(F + "Spirit", r.Match(Ctx(App("Alembic"), "Heated"), tray, this.codex).Recipe!.Id);
@@ -68,6 +74,8 @@ public class ResolverTests
     {
         RecipeResolver r = this.pipeline.Resolver;
         MachineContext cold = Ctx(App("Alembic"), "Cold");
+        Assert.Equal(StageRefusal.NotDiscovered, r.CanExtend(cold, Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
+        this.codex.Record(CodexKeys.Recipe(F + "Mud"), 1, 1);
         Assert.True(r.CanExtend(cold, Array.Empty<ItemStack>(), S("Terra"), this.codex).Accepted);
         Assert.True(r.CanExtend(cold, new[] { S("Terra") }, S("AquaAqua"), this.codex).Accepted);
         Assert.Equal(StageRefusal.NoRecipe, r.CanExtend(cold, new[] { S("Terra") }, S("Terra"), this.codex).Refusal);
@@ -77,15 +85,16 @@ public class ResolverTests
     }
 
     [Fact]
-    public void CanExtend_AutomatedLoadsOnlyTheRememberedDiscoveredRecipe()
+    public void CanExtend_AutomatedLoadsOnlyTaskRecipes()
     {
         RecipeResolver r = this.pipeline.Resolver;
         ApparatusRow alembic = App("Alembic");
-        Assert.Equal(StageRefusal.NoRecipeMemory, r.CanExtend(Ctx(alembic, "Cold", LoadSource.Automate), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
-        Assert.Equal(StageRefusal.NotDiscovered, r.CanExtend(Ctx(alembic, "Cold", LoadSource.Chaining, F + "Mud"), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
+        Assert.Equal(StageRefusal.NoTask, r.CanExtend(Ctx(alembic, "Cold", LoadSource.Automate), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
+        Assert.Equal(StageRefusal.NotDiscovered, r.CanExtend(Ctx(alembic, "Cold", LoadSource.Automate, F + "Mud"), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
         this.codex.Record(CodexKeys.Recipe(F + "Mud"), 1, 1);
-        Assert.True(r.CanExtend(Ctx(alembic, "Cold", LoadSource.Chaining, F + "Mud"), Array.Empty<ItemStack>(), S("Terra"), this.codex).Accepted);
-        Assert.Equal(StageRefusal.NoRecipe, r.CanExtend(Ctx(alembic, "Cold", LoadSource.Chaining, F + "Spirit"), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
+        this.codex.Record(CodexKeys.Recipe(F + "Spirit"), 1, 1);
+        Assert.True(r.CanExtend(Ctx(alembic, "Cold", LoadSource.Automate, F + "Mud"), Array.Empty<ItemStack>(), S("Terra"), this.codex).Accepted);
+        Assert.Equal(StageRefusal.NoTask, r.CanExtend(Ctx(alembic, "Cold", LoadSource.Automate, F + "Spirit"), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
         Assert.Equal(StageRefusal.NotAutomatable, r.CanExtend(Ctx(App("Table"), "Table", LoadSource.Automate, F + "IgnisTerra"), Array.Empty<ItemStack>(), S("Terra"), this.codex).Refusal);
     }
 
@@ -94,6 +103,7 @@ public class ResolverTests
     {
         RecipeResolver r = this.pipeline.Resolver;
         ApparatusRow retort = App("Retort");
+        this.codex.Record(CodexKeys.Recipe(F + "Shade"), 1, 1);
         var tray = new[] { S("TerraTerra") };
         StageDecision dark = r.CanExtend(Ctx(retort, "Cold", queries: ("CharlesDR.ValleyOpus_DARKNESS", true)), tray, S("Mud"), this.codex);
         Assert.True(dark.Accepted);
@@ -103,36 +113,43 @@ public class ResolverTests
     }
 
     [Fact]
-    public void Table_SuccessBlockedAndUndefined()
+    public void Bench_SuccessBlockedAndUndefined_ByZone()
     {
         RecipeResolver r = this.pipeline.Resolver;
-        MachineContext table = Ctx(App("Table"), "Table");
+        ApparatusRow bench = App("Table");
+        ConditionSnapshot bare = Snap("Table");
 
-        TableOutcome success = r.AttemptAtTable(table, new[] { S("Aqua"), S("Ignis") }, this.codex);
-        Assert.Equal(TableOutcomeKind.Success, success.Kind);
+        BenchOutcome success = r.AttemptAtBench(bench, bare, new[] { S("Aqua"), S("Ignis") }, 2, this.codex);
+        Assert.Equal(BenchOutcomeKind.Success, success.Kind);
         Assert.Equal(SubstanceClass.Power, this.pipeline.Registry.Substances.Get(success.Recipe!.Row.Output.Id)!.Class); // revealed with a puff
 
-        TableOutcome doubled = r.AttemptAtTable(table, new[] { S("Ignis", count: 2) }, this.codex);
+        BenchOutcome doubled = r.AttemptAtBench(bench, bare, new[] { S("Ignis", count: 2) }, 2, this.codex);
         Assert.Equal(F + "IgnisIgnis", doubled.Recipe!.Id);
 
-        // Terra + Aqua-Aqua is an Alembic recipe: the Table names the missing apparatus and consumes nothing.
-        TableOutcome blocked = r.AttemptAtTable(table, new[] { S("Terra"), S("AquaAqua") }, this.codex);
-        Assert.Equal(TableOutcomeKind.Blocked, blocked.Kind);
+        // Terra + Aqua-Aqua is an Alembic recipe: the bare canvas names the missing equipment and consumes nothing...
+        BenchOutcome blocked = r.AttemptAtBench(bench, bare, new[] { S("Terra"), S("AquaAqua") }, 2, this.codex);
+        Assert.Equal(BenchOutcomeKind.Blocked, blocked.Kind);
+        Assert.NotEmpty(blocked.MissingKinds);
+        // ...and in the Alembic's zone it is made: cold dissolves, heated distils (doc 12 One recipe, many places).
+        Assert.Equal(F + "Mud", r.AttemptAtBench(App("Alembic"), Snap("Cold"), new[] { S("Terra"), S("AquaAqua") }, 2, this.codex).Recipe!.Id);
+        Assert.Equal(F + "Spirit", r.AttemptAtBench(App("Alembic"), Snap("Heated"), new[] { S("Terra"), S("AquaAqua") }, 2, this.codex).Recipe!.Id);
 
-        TableOutcome undefined = r.AttemptAtTable(table, new[] { S("Ember"), S("Puddle") }, this.codex);
-        Assert.Equal(TableOutcomeKind.Undefined, undefined.Kind);
-        Assert.Equal(r.AttemptAtTable(table, new[] { S("Puddle"), S("Ember") }, this.codex).TriedSignature, undefined.TriedSignature);
+        BenchOutcome undefined = r.AttemptAtBench(bench, bare, new[] { S("Ember"), S("Puddle") }, 2, this.codex);
+        Assert.Equal(BenchOutcomeKind.Undefined, undefined.Kind);
+        Assert.Equal(r.AttemptAtBench(bench, bare, new[] { S("Puddle"), S("Ember") }, 2, this.codex).TriedSignature, undefined.TriedSignature);
+        // The same pair in a zone is a separate try (doc 07 tried signatures).
+        Assert.NotEqual(undefined.TriedSignature, r.AttemptAtBench(App("Alembic"), Snap("Cold"), new[] { S("Ember"), S("Puddle") }, 2, this.codex).TriedSignature);
 
-        // Three inputs on a two-slot Table aren't attemptable (doc 12 R2); with the third slot they are.
-        Assert.Equal(TableOutcomeKind.TooManyInputs, r.AttemptAtTable(table, new[] { S("Ignis"), S("Aqua"), S("Terra") }, this.codex).Kind);
-        Assert.Equal(TableOutcomeKind.Success, r.AttemptAtTable(table with { Capacity = 3 }, new[] { S("Ignis"), S("Aqua"), S("Terra") }, this.codex).Kind);
+        // Three tiles on a two-tile Bench aren't attemptable (doc 12 §3); with three-tile groups they are.
+        Assert.Equal(BenchOutcomeKind.TooManyInputs, r.AttemptAtBench(bench, bare, new[] { S("Ignis"), S("Aqua"), S("Terra") }, 2, this.codex).Kind);
+        Assert.Equal(BenchOutcomeKind.Success, r.AttemptAtBench(bench, bare, new[] { S("Ignis"), S("Aqua"), S("Terra") }, 3, this.codex).Kind);
     }
 
     [Fact]
     public void Secret_UnpickedCandidatesAreUndefined()
     {
         RecipeResolver r = this.pipeline.Resolver;
-        MachineContext table = Ctx(App("Table"), "Table");
+        ApparatusRow bench = App("Table");
         string picked = Assert.Single(this.codex.Data.SecretPicks[F + "Pool"]);
         var trays = new Dictionary<string, ItemStack[]>
         {
@@ -141,7 +158,7 @@ public class ResolverTests
             [F + "SecretC"] = new[] { S("AquaAqua"), S("TerraTerra") },
         };
         foreach ((string id, ItemStack[] tray) in trays)
-            Assert.Equal(id == picked ? TableOutcomeKind.Success : TableOutcomeKind.Undefined, r.AttemptAtTable(table, tray, this.codex).Kind);
+            Assert.Equal(id == picked ? BenchOutcomeKind.Success : BenchOutcomeKind.Undefined, r.AttemptAtBench(bench, Snap("Table"), tray, 2, this.codex).Kind);
     }
 
     [Fact]

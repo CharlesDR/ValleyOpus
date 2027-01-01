@@ -19,7 +19,9 @@ public sealed class CodexData
     public Dictionary<string, int> Counts { get; set; } = new(StringComparer.Ordinal);
     public Dictionary<string, List<string>> SecretPicks { get; set; } = new(StringComparer.Ordinal);
     public int RerollCount { get; set; }
-    public int TableCapacity { get; set; } = 2;
+
+    /// <summary>How many tiles the Bench combines at once: 2, then 3 after the Library (doc 12 §3).</summary>
+    public int BenchGroupSize { get; set; } = 2;
 }
 
 /// <summary>

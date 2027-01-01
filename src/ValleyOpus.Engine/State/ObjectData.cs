@@ -11,10 +11,20 @@ public sealed record ObjectMigrationStep(int From, Func<IDictionary<string, stri
 /// </summary>
 public static class ObjectData
 {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
     public const string SchemaKey = Ids.KeyPrefix + "Schema";
 
-    public static readonly IReadOnlyList<ObjectMigrationStep> Steps = Array.Empty<ObjectMigrationStep>();
+    public static readonly IReadOnlyList<ObjectMigrationStep> Steps = new[]
+    {
+        // doc 17 §5h: recipe memory, pins and the locked flag go, so every machine starts with no task.
+        new ObjectMigrationStep(1, data =>
+        {
+            bool changed = false;
+            foreach (string name in new[] { "RecipeMemory", "Pinned", "Locked" })
+                changed |= data.Remove(Key(name));
+            return changed;
+        }),
+    };
 
     public static string Key(string name) => Ids.KeyPrefix + name;
 

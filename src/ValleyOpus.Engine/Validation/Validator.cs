@@ -282,6 +282,21 @@ public static class Validator
                 registry.Warn(RegistryNames.Products, product.Id, $"reference recipe '{reference}' is unknown; the cheapest route is used");
         }
 
+        // Vials (doc 15 §2a): one per Element, a known Element, a known container and a vial item.
+        foreach (VialRow vial in registry.Vials.All.ToList())
+        {
+            if (!registry.Substances.Contains(vial.Id) && !registry.Primes.Contains(vial.Id))
+                registry.Disable(registry.Vials, vial.Id, "the key is not an Element");
+            else if (vial.Form is not (VialForms.Elixir or VialForms.Potion or VialForms.Coating))
+                registry.Disable(registry.Vials, vial.Id, $"unknown form '{vial.Form}'");
+            else if (string.IsNullOrWhiteSpace(vial.Container) || string.IsNullOrWhiteSpace(vial.Vial))
+                registry.Disable(registry.Vials, vial.Id, "no Container or Vial item");
+            else if (!KnownItem(options, Ids.QualifyItem(vial.Container)) || !KnownItem(options, Ids.QualifyItem(vial.Vial)))
+                registry.Disable(registry.Vials, vial.Id, "the container or vial item is unknown");
+            else if (vial.ElementCount < 1)
+                registry.Disable(registry.Vials, vial.Id, "ElementCount below 1");
+        }
+
         foreach (EffectRow effect in registry.Effects.All.ToList())
             if (effect.Kind == EffectKind.Custom && string.IsNullOrWhiteSpace(effect.Handler))
                 registry.Disable(registry.Effects, effect.Id, "custom effect with no Handler");

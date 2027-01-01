@@ -2,36 +2,38 @@ using ValleyOpus.Engine.Codex;
 using ValleyOpus.Engine.Machines;
 using ValleyOpus.Engine.Model;
 using ValleyOpus.Engine.Net;
-using ValleyOpus.Engine.Routes;
 using ValleyOpus.Engine.Skill;
 using ValleyOpus.Engine.State;
 using static ValleyOpus.Tests.TestData;
 
 namespace ValleyOpus.Tests;
 
-/// <summary>Machine state, skill, codex sync, chain geometry and the envelope's B2 sections.</summary>
+/// <summary>Machine state, skill, codex sync, and the envelope's B2 sections.</summary>
 public class SystemsTests
 {
     [Fact]
     public void MachineData_RoundTripsThroughModData()
     {
         var data = new Dictionary<string, string>();
-        var state = new MachineData { TrayId = "t1", RecipeMemory = "R", Pinned = true, Owner = 42, Recipe = "R", Locked = true, Kindled = true, Fuel = 3 };
+        var state = new MachineData { TrayId = "t1", Owner = 42, Recipe = "R", Kindled = true, Fuel = 3 };
+        state.Tasks.Add(("R", "P1"));
+        state.Tasks.Add((Ids.DecomposeRecipe, "P2"));
         state.Extras.Add(("(O)A", 2));
         state.Extras.Add(("(O)B", 1));
         state.Write(data);
-        Assert.Equal("1", data[ObjectData.SchemaKey]);
+        Assert.Equal("2", data[ObjectData.SchemaKey]);
 
         MachineData back = MachineData.Read(data);
         Assert.Equal(("(O)A", 2), back.TakeNextExtra());
         Assert.Single(back.Extras);
-        Assert.True(back.Pinned && back.Locked && back.Kindled);
+        Assert.True(back.Kindled);
+        Assert.Equal(new[] { ("R", "P1"), (Ids.DecomposeRecipe, "P2") }, back.Tasks);
         Assert.Equal(42, back.Owner);
 
         back.EndRun();
         back.Write(data);
         Assert.False(data.ContainsKey(MachineData.RecipeKey));
-        Assert.Equal("R", data[MachineData.RecipeMemoryKey]); // memory outlives a run
+        Assert.Contains("R@P1", data[MachineData.TasksKey]); // tasks outlive a run
     }
 
     [Fact]
@@ -74,18 +76,6 @@ public class SystemsTests
         var mirror = new FarmCodex();
         Assert.Equal(new[] { "recipe:B" }, CodexSync.ApplyDelta(mirror, delta));
         Assert.Empty(CodexSync.ApplyDelta(mirror, delta));
-    }
-
-    [Fact]
-    public void ChainGeometry_HeatGoesToTheFirstTwoCardinalConsumers()
-    {
-        var consumers = new HashSet<(int, int)> { (5, 4), (6, 5), (5, 6), (4, 5) };
-        bool Wants((int X, int Y) t) => consumers.Contains(t);
-        // Athanor at (5,5): N (5,4) and E (6,5) are served, S and W aren't.
-        Assert.True(ChainGeometry.ReceivesHeat((6, 5), new[] { (5, 5) }, Wants, 2));
-        Assert.False(ChainGeometry.ReceivesHeat((4, 5), new[] { (5, 5) }, Wants, 2));
-        Assert.Equal((6, 5), ChainGeometry.Step((5, 5), ChainGeometry.Spout));
-        Assert.Equal(24, ChainGeometry.Within((0, 0), 2).Count());
     }
 
     [Fact]

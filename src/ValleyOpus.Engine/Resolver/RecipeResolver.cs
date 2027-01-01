@@ -4,8 +4,8 @@ using ValleyOpus.Engine.Registry;
 
 namespace ValleyOpus.Engine.Resolver;
 
-/// <summary>Who is putting an item into a machine. Hand and the Satchel picker are manual; chaining and Automate are automated.</summary>
-public enum LoadSource { Hand, Picker, Chaining, Automate }
+/// <summary>Who is putting an item into a machine. Hand and the Satchel picker are manual; Automate is automated.</summary>
+public enum LoadSource { Hand, Picker, Automate }
 
 /// <summary>What the farm's codex says about a recipe (implemented by <see cref="Codex.FarmCodex"/>).</summary>
 public interface IRecipeAvailability
@@ -20,11 +20,13 @@ public interface IRecipeAvailability
 /// <param name="Apparatus">The apparatus row.</param>
 /// <param name="Snapshot">The condition snapshot, including the neighbour state.</param>
 /// <param name="Source">Who is loading.</param>
-/// <param name="RecipeMemory">The last recipe set by hand; automated loaders only ever load it (doc 13 §6a).</param>
-/// <param name="Capacity">The tray capacity if it differs from the row (the Table's third slot, doc 12 R2).</param>
-public sealed record MachineContext(ApparatusRow Apparatus, ConditionSnapshot Snapshot, LoadSource Source, string? RecipeMemory = null, int? Capacity = null)
+/// <param name="Tasks">The machine's task recipes; Automate only ever loads these (doc 13 §6a).</param>
+/// <param name="Capacity">The tray capacity if it differs from the row (the Bench's group size, doc 12 §3).</param>
+public sealed record MachineContext(ApparatusRow Apparatus, ConditionSnapshot Snapshot, LoadSource Source, IReadOnlySet<string>? Tasks = null, int? Capacity = null)
 {
-    public bool Automated => this.Source is LoadSource.Chaining or LoadSource.Automate;
+    public bool Automated => this.Source == LoadSource.Automate;
+
+    public bool HasTask(string recipeId) => this.Tasks?.Contains(recipeId) == true;
     public string? State => this.Snapshot.NeighbourState;
     public int TrayCapacity => this.Capacity ?? this.Apparatus.TrayCapacity;
 }
@@ -39,14 +41,13 @@ public enum StageRefusal
     HandMadeOnly,
     NotDiscovered,
     NotAutomatable,
-    NoRecipeMemory,
+
+    /// <summary>Automate offered something to a machine with no task (doc 13 §6a).</summary>
+    NoTask,
     WaitingForConditions,
 
     /// <summary>The machine is running or holds an output.</summary>
     Busy,
-
-    /// <summary>Pinned to another recipe; unpin in the picker first (doc 13 §6a).</summary>
-    Pinned,
 
     /// <summary>The fuel slot is empty (the Calcinator burns Coal).</summary>
     NoFuel,
@@ -72,28 +73,37 @@ public sealed record StageDecision(StageRefusal Refusal, IReadOnlyList<string> F
 
 public enum MatchKind { None, Matched, Ambiguous }
 
-/// <summary>The exact match for a full tray; <see cref="Locked"/> when a manual first attempt runs an undiscovered recipe.</summary>
-public sealed record MatchResult(MatchKind Kind, CompiledRecipe? Recipe, bool Locked, ConditionOutcome? Conditions)
+/// <summary>The exact match for a full tray. Machines only ever match discovered recipes (doc 12 §3).</summary>
+public sealed record MatchResult(MatchKind Kind, CompiledRecipe? Recipe, ConditionOutcome? Conditions)
 {
-    public static readonly MatchResult NoMatch = new(MatchKind.None, null, false, null);
+    public static readonly MatchResult NoMatch = new(MatchKind.None, null, null);
 }
 
-public enum TableOutcomeKind
+public enum BenchOutcomeKind
 {
-    /// <summary>A defined, Table-attemptable recipe whose Required conditions hold.</summary>
+    /// <summary>A defined recipe for that zone whose Required conditions hold (doc 07 outcome 1).</summary>
     Success,
 
-    /// <summary>A defined recipe that isn't Table-attemptable here, or whose conditions fail: nothing is consumed.</summary>
+    /// <summary>A hand-made-only recipe: learned, nothing consumed (doc 12 §3).</summary>
+    HandMade,
+
+    /// <summary>A defined recipe that can't be made in that zone, or whose conditions fail: nothing is consumed (outcome 2).</summary>
     Blocked,
 
-    /// <summary>No defined recipe: residue, a little XP and a <c>tried:</c> key.</summary>
+    /// <summary>No defined recipe: residue, a little XP and a <c>tried:</c> key (outcome 3).</summary>
     Undefined,
 
-    /// <summary>More items than the Table holds.</summary>
+    /// <summary>More tiles than the Bench's group size.</summary>
     TooManyInputs,
 }
 
-public sealed record TableOutcome(TableOutcomeKind Kind, CompiledRecipe? Recipe, ConditionOutcome? Conditions, string TriedSignature);
+/// <param name="Kind">The outcome.</param>
+/// <param name="Recipe">The recipe found, for success, hand-made and blocked.</param>
+/// <param name="Conditions">The condition check, when one ran.</param>
+/// <param name="TriedSignature">The inputs plus the zone, for the <c>tried:</c> key (doc 07).</param>
+/// <param name="MissingKinds">For a blocked attempt, the apparatus kinds or IDs that could make it (the reason line).</param>
+/// <param name="Crowded">A group of three holding a defined pair ("Something here is feeling crowded").</param>
+public sealed record BenchOutcome(BenchOutcomeKind Kind, CompiledRecipe? Recipe, ConditionOutcome? Conditions, string TriedSignature, IReadOnlyList<string> MissingKinds, bool Crowded = false);
 
 /// <summary>
 /// The one resolver (doc 09 §5a, doc 12 §3, doc 13 §6): every loader asks it whether an item extends a tray, and
@@ -124,17 +134,16 @@ public sealed class RecipeResolver
         if (tray.Sum(t => t.Count) + item.Count > context.TrayCapacity)
             return StageDecision.Refuse(StageRefusal.TrayFull);
 
+        if (apparatus.Kind == ApparatusKinds.Bench)
+            return StageDecision.Refuse(StageRefusal.NotAutomatable); // the Bench is a menu, never a machine (doc 13 §2)
+
         if (context.Automated)
         {
-            if (apparatus.Automation == AutomationMode.None || (context.Source == LoadSource.Chaining && !apparatus.Chaining))
+            if (apparatus.Automation == AutomationMode.None)
                 return StageDecision.Refuse(StageRefusal.NotAutomatable);
-            if (context.RecipeMemory is null)
-                return StageDecision.Refuse(StageRefusal.NoRecipeMemory); // a fresh machine waits for a hand set (doc 13 §6a)
+            if (context.Tasks is not { Count: > 0 })
+                return StageDecision.Refuse(StageRefusal.NoTask); // no task, no automation (doc 13 §6a)
         }
-
-        // The Table takes any combination by hand; undefined ones give residue (doc 12 §3).
-        if (apparatus.Kind == ApparatusKinds.Table && !context.Automated)
-            return StageDecision.Accept;
 
         if (context.State is null)
             return StageDecision.Refuse(StageRefusal.NoNeighbourState);
@@ -147,17 +156,18 @@ public sealed class RecipeResolver
         if (fits.Count == 0)
             return StageDecision.Refuse(StageRefusal.NoRecipe);
 
+        // Machines only ever run what the farm knows, by hand or from Automate (doc 07: discovery gates automation).
+        fits = fits.Where(r => !r.Row.HandMadeOnly).ToList();
+        if (fits.Count == 0)
+            return StageDecision.Refuse(StageRefusal.HandMadeOnly);
+        fits = fits.Where(r => codex.IsDiscovered(r.Id)).ToList();
+        if (fits.Count == 0)
+            return StageDecision.Refuse(StageRefusal.NotDiscovered);
         if (context.Automated)
         {
-            fits = fits.Where(r => r.Id == context.RecipeMemory).ToList();
+            fits = fits.Where(r => context.HasTask(r.Id)).ToList();
             if (fits.Count == 0)
-                return StageDecision.Refuse(StageRefusal.NoRecipe);
-            fits = fits.Where(r => !r.Row.HandMadeOnly).ToList();
-            if (fits.Count == 0)
-                return StageDecision.Refuse(StageRefusal.HandMadeOnly);
-            fits = fits.Where(r => codex.IsDiscovered(r.Id)).ToList();
-            if (fits.Count == 0)
-                return StageDecision.Refuse(StageRefusal.NotDiscovered);
+                return StageDecision.Refuse(StageRefusal.NoTask);
         }
 
         // Auto-trigger machines check Required conditions when loading, so a gated machine waits idle (doc 12 §4);
@@ -191,7 +201,7 @@ public sealed class RecipeResolver
                 continue;
             if (!InputMatcher.MatchesExactly(recipe.Specs, tray))
                 continue;
-            if (context.Automated && (recipe.Row.HandMadeOnly || !codex.IsDiscovered(recipe.Id) || recipe.Id != context.RecipeMemory))
+            if (recipe.Row.HandMadeOnly || !codex.IsDiscovered(recipe.Id) || (context.Automated && !context.HasTask(recipe.Id)))
                 continue;
             ConditionOutcome outcome = this.conditions.Check(recipe.Row, context.Snapshot);
             if (!outcome.Runnable)
@@ -202,37 +212,78 @@ public sealed class RecipeResolver
         if (survivors.Count == 0)
             return MatchResult.NoMatch;
         if (survivors.Count > 1)
-            return new MatchResult(MatchKind.Ambiguous, null, false, null); // the validator should make this impossible
+            return new MatchResult(MatchKind.Ambiguous, null, null); // the validator should make this impossible
 
         (CompiledRecipe match, ConditionOutcome conditions) = survivors[0];
-        return new MatchResult(MatchKind.Matched, match, !codex.IsDiscovered(match.Id), conditions);
+        return new MatchResult(MatchKind.Matched, match, conditions);
     }
 
-    /// <summary>An attempt at the Experiment Table, with doc 07's three outcomes.</summary>
-    public TableOutcome AttemptAtTable(MachineContext context, IReadOnlyList<ItemStack> tray, IRecipeAvailability codex)
+    /// <summary>
+    /// An attempt at the Bench (doc 07, doc 12 §3): the tiles in one zone, the bare canvas (the Bench's own row and
+    /// state) or an equipment icon's zone (that apparatus in the neighbour state the icon shows). The only time the
+    /// resolver considers an undiscovered recipe.
+    /// </summary>
+    /// <param name="zone">The zone's apparatus: the Bench for the bare canvas, or the equipment's row.</param>
+    /// <param name="snapshot">The Bench's conditions, with the zone's neighbour state.</param>
+    /// <param name="groupSize">The Bench's group size (2, then 3).</param>
+    public BenchOutcome AttemptAtBench(ApparatusRow zone, ConditionSnapshot snapshot, IReadOnlyList<ItemStack> tiles, int groupSize, IRecipeAvailability codex)
     {
-        string signature = Codex.CodexKeys.TriedSignature(tray.SelectMany(t => Enumerable.Repeat(t.Item.QualifiedId, t.Count)));
-        if (tray.Sum(t => t.Count) > context.TrayCapacity)
-            return new TableOutcome(TableOutcomeKind.TooManyInputs, null, null, signature);
-        if (tray.Count == 0)
-            return new TableOutcome(TableOutcomeKind.Undefined, null, null, signature);
+        string signature = Codex.CodexKeys.TriedSignature(tiles.SelectMany(t => Enumerable.Repeat(t.Item.QualifiedId, t.Count)), ZoneOf(zone, snapshot.NeighbourState));
+        if (tiles.Sum(t => t.Count) > groupSize)
+            return new BenchOutcome(BenchOutcomeKind.TooManyInputs, null, null, signature, Array.Empty<string>());
+        if (tiles.Count == 0)
+            return new BenchOutcome(BenchOutcomeKind.Undefined, null, null, signature, Array.Empty<string>());
 
-        List<CompiledRecipe> defined = this.index.Using(tray[0].Item)
-            .Where(r => !codex.IsDisabledOnFarm(r.Id) && InputMatcher.MatchesExactly(r.Specs, tray))
+        List<CompiledRecipe> defined = this.index.Using(tiles[0].Item)
+            .Where(r => !codex.IsDisabledOnFarm(r.Id) && InputMatcher.MatchesExactly(r.Specs, tiles) && !IsRitual(r))
             .ToList();
 
-        List<CompiledRecipe> atTable = defined
-            .Where(r => r.Row.Discovery.TableAttemptable && r.RunsOn(context.Apparatus, context.State))
+        List<CompiledRecipe> here = defined
+            .Where(r => r.Row.Discovery.BenchAttemptable && r.RunsOn(zone, snapshot.NeighbourState))
             .ToList();
-        if (atTable.Count == 1)
+        if (here.Count == 1)
         {
-            ConditionOutcome outcome = this.conditions.Check(atTable[0].Row, context.Snapshot);
-            return new TableOutcome(outcome.Runnable ? TableOutcomeKind.Success : TableOutcomeKind.Blocked, atTable[0], outcome, signature);
+            CompiledRecipe recipe = here[0];
+            ConditionOutcome outcome = this.conditions.Check(recipe.Row, snapshot);
+            if (!outcome.Runnable)
+                return new BenchOutcome(BenchOutcomeKind.Blocked, recipe, outcome, signature, Array.Empty<string>());
+            return new BenchOutcome(recipe.Row.HandMadeOnly ? BenchOutcomeKind.HandMade : BenchOutcomeKind.Success, recipe, outcome, signature, Array.Empty<string>());
         }
 
         if (defined.Count > 0)
-            return new TableOutcome(TableOutcomeKind.Blocked, defined[0], null, signature);
+        {
+            CompiledRecipe recipe = defined[0];
+            var kinds = recipe.Row.ApparatusIds.Concat(recipe.Row.ApparatusKinds)
+                .Where(k => k != zone.Id && k != zone.Kind && k != ApparatusKinds.Bench && this.Registry.Apparatus.Get(k)?.Kind != ApparatusKinds.Bench)
+                .Distinct()
+                .ToList();
+            return new BenchOutcome(BenchOutcomeKind.Blocked, recipe, null, signature, kinds);
+        }
 
-        return new TableOutcome(TableOutcomeKind.Undefined, null, null, signature);
+        bool crowded = tiles.Sum(t => t.Count) >= 3 && this.ContainsDefinedPair(tiles, codex);
+        return new BenchOutcome(BenchOutcomeKind.Undefined, null, null, signature, Array.Empty<string>(), crowded);
+    }
+
+    /// <summary>The zone part of a tried signature: empty for the bare canvas, else the apparatus and its state.</summary>
+    public static string? ZoneOf(ApparatusRow zone, string? state)
+        => zone.Kind == ApparatusKinds.Bench ? null : zone.Id + ":" + (state ?? "");
+
+    /// <summary>Rituals are learned at level-ups, never tried at the Bench (doc 07).</summary>
+    private bool IsRitual(CompiledRecipe recipe)
+        => recipe.Row.ApparatusKinds.Any(k => k is ApparatusKinds.RitualAltar or ApparatusKinds.RitualCircle)
+            && !recipe.Row.ApparatusKinds.Contains(ApparatusKinds.Bench)
+            && !recipe.Row.ApparatusIds.Any(id => this.Registry.Apparatus.Get(id)?.Kind == ApparatusKinds.Bench);
+
+    private bool ContainsDefinedPair(IReadOnlyList<ItemStack> tiles, IRecipeAvailability codex)
+    {
+        List<ItemStack> flat = tiles.SelectMany(t => Enumerable.Repeat(t with { Count = 1 }, t.Count)).ToList();
+        for (int i = 0; i < flat.Count; i++)
+            for (int j = i + 1; j < flat.Count; j++)
+            {
+                var pair = new List<ItemStack> { flat[i], flat[j] };
+                if (this.index.Using(flat[i].Item).Any(r => !codex.IsDisabledOnFarm(r.Id) && InputMatcher.MatchesExactly(r.Specs, pair)))
+                    return true;
+            }
+        return false;
     }
 }

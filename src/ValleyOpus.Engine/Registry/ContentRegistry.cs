@@ -25,6 +25,7 @@ public sealed class ContentRegistry
     public RowSet<CodexPageRow> CodexPages { get; } = new(RegistryNames.CodexPages);
     public RowSet<LoreRow> Lore { get; } = new(RegistryNames.CodexLore);
     public RowSet<MilestoneRow> Milestones { get; } = new(RegistryNames.Milestones);
+    public RowSet<VialRow> Vials { get; } = new(RegistryNames.Vials);
     public DecompositionSettingsRow Settings { get; internal set; } = new() { Id = "Default" };
 
     /// <summary>Loader and validator findings so far.</summary>

@@ -63,7 +63,7 @@ public class StateTests
 
         FarmEnvelope back = EnvelopeJson.Read(JsonNode.Parse(EnvelopeJson.Write(envelope))!.AsObject());
         Assert.Equal(EnvelopeJson.Write(envelope), EnvelopeJson.Write(back));
-        Assert.Equal(1, back.SchemaVersion);
+        Assert.Equal(FarmEnvelope.CurrentSchemaVersion, back.SchemaVersion);
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public class StateTests
                 return 1;
             }),
         };
-        var saved = EnvelopeJson.ToNode(new FarmEnvelope());
+        var saved = EnvelopeJson.ToNode(new FarmEnvelope { SchemaVersion = 1 });
         saved["Codex"]!["Keys"]!["item:(O)X"] = new JsonObject { ["Day"] = 1, ["Player"] = 7 };
 
         LoadResult result = new MigrationRunner(steps, currentVersion: 3).Load(saved, "0.1.0-alpha.3");
@@ -102,6 +102,31 @@ public class StateTests
     }
 
     [Fact]
+    public void Migration_BenchRedesign_CarriesAnAlpha2Envelope()
+    {
+        // An alpha.2 envelope: schema 1, the Table's capacity, a discovery (doc 17 §5h).
+        var saved = EnvelopeJson.ToNode(new FarmEnvelope { SchemaVersion = 1, ObjectsMigratedTo = 1 });
+        saved["Codex"]!.AsObject().Remove("BenchGroupSize");
+        saved["Codex"]!["TableCapacity"] = 3;
+        saved["Codex"]!["Keys"]!["recipe:CharlesDR.ValleyOpus_Saxum"] = new JsonObject { ["Day"] = 3, ["Player"] = 7 };
+
+        LoadResult result = new MigrationRunner().Load(saved, "0.1.0");
+        Assert.Equal(LoadMode.Migrated, result.Mode);
+        Assert.Equal(2, result.Envelope.SchemaVersion);
+        Assert.Equal(3, result.Envelope.Codex.BenchGroupSize);
+        Assert.True(result.Envelope.Codex.Keys.ContainsKey("recipe:CharlesDR.ValleyOpus_Saxum"));
+        Assert.Equal(1, result.Envelope.ObjectsMigratedTo); // the world half (Tables to Benches) still runs in the object sweep
+
+        // Machines lose recipe memory, pins and locks, so they start with no task.
+        var machine = new Dictionary<string, string>
+        {
+            [ObjectData.Key("RecipeMemory")] = "x", [ObjectData.Key("Pinned")] = "1", [ObjectData.Key("Locked")] = "1", [ObjectData.Key("Kindled")] = "1",
+        };
+        Assert.True(ObjectData.Migrate(machine));
+        Assert.Equal(new[] { ObjectData.Key("Kindled"), ObjectData.SchemaKey }.OrderBy(k => k), machine.Keys.OrderBy(k => k));
+    }
+
+    [Fact]
     public void Migration_NewerSaveIsReadOnly_AndMissingStepFailsSafely()
     {
         var newer = EnvelopeJson.ToNode(new FarmEnvelope { SchemaVersion = 9 });
@@ -109,7 +134,7 @@ public class StateTests
         Assert.Equal(LoadMode.ReadOnly, readOnly.Mode);
         Assert.False(readOnly.CanWrite);
 
-        LoadResult failed = new MigrationRunner(Array.Empty<MigrationStep>(), currentVersion: 2).Load(EnvelopeJson.ToNode(new FarmEnvelope()), "0.2.0");
+        LoadResult failed = new MigrationRunner(Array.Empty<MigrationStep>(), currentVersion: 3).Load(EnvelopeJson.ToNode(new FarmEnvelope { SchemaVersion = 1 }), "0.2.0");
         Assert.Equal(LoadMode.Failed, failed.Mode);
         Assert.False(failed.CanWrite);
 
