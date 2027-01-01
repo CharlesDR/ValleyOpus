@@ -66,7 +66,7 @@ Undecided: whether drinks share vanilla's one drink buff with Coffee or stack as
 - **Names:** a vial takes its Element's name and its form (Motus Potion, Vigor Elixir, Venenum Coating), unless §3 names it (the Midas Draught, the Hourglass of Mercury).
 - **Vials and kitchen drinks.** A vial holds one Element's effect and nothing else. A kitchen drink mixes an Element into a real drink, so it also restores energy and health like food and usually lasts longer or adds a second effect. Both are drinks for vanilla's one-drink-buff rule (Q4).
 - **The three containers** are crafting-menu materials (placeholder: 1 Refined Quartz makes 5 of any one), all learned with the Alchemy Bench's own recipe. Drinking or applying a vial uses it up.
-- **Icons:** Element icons are stoppered vials, so each form has its own shape: a round flask for an elixir, a tall bottle for a potion, a slim sealed ampule for a coating. Each empty container has its form's shape.
+- **Icons:** each vial form has its own shape: a round flask for an elixir, a tall bottle for a potion, a slim sealed ampule for a coating. Each empty container has its form's shape.
 
 #### 3 · The effect system (P2)
 One registry, used by consumables, Apply items, trinkets, rings and any pack:

@@ -1,6 +1,11 @@
 """Placeholder item art (art notes, doc 21): each Element is a CC0 flask (pixel-potion-set-16x16 by yafarida)
 recoloured to its Prime colour, with its CC0 Idylwild rune drawn small on the glass. The Satchel and Lens are
-simple hand-drawn 16x16 sprites."""
+simple hand-drawn 16x16 sprites.
+
+Element icon styles (doc 16 §15, the "Element icon style" setting): element_icons/<style>.png holds one 16x16 icon
+per Element in element_icons/order.txt order, 16 per row. build_styles writes one copy of the objects sheet per
+style with those icons pasted over the placeholders; an Element a style has no icon for (a transparent cell) keeps
+its placeholder, and every other object is the same in all styles."""
 
 import os
 from PIL import Image
@@ -116,3 +121,32 @@ def build(art_root, sprites, out_path):
         atlas.paste(icon, ((index % COLUMNS) * 16, (index // COLUMNS) * 16))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     atlas.save(out_path)
+
+
+ICON_DIR = os.path.join(os.path.dirname(__file__), "element_icons")
+# The setting's values, in menu order, and their sheets. "Original" is the placeholder sheet itself.
+ICON_STYLES = ["Stardew", "Flat", "Painterly", "Bold"]
+
+
+def build_styles(sprites, base_path, out_dir):
+    """Write objects-<style>.png for each style; returns {style: [Elements that kept the placeholder]}."""
+    order = [line.strip() for line in open(os.path.join(ICON_DIR, "order.txt")) if line.strip()]
+    base = Image.open(base_path).convert("RGBA")
+    kept = {}
+    for style in ICON_STYLES:
+        icons = Image.open(os.path.join(ICON_DIR, style.lower() + ".png")).convert("RGBA")
+        atlas = base.copy()
+        kept[style] = []
+        for index, (local, _, _, _) in enumerate(sprites):
+            if local not in order:
+                continue
+            i = order.index(local)
+            icon = icons.crop(((i % COLUMNS) * 16, (i // COLUMNS) * 16, (i % COLUMNS) * 16 + 16, (i // COLUMNS) * 16 + 16))
+            if icon.getbbox() is None:
+                kept[style].append(local)
+                continue
+            x, y = (index % COLUMNS) * 16, (index // COLUMNS) * 16
+            atlas.paste((0, 0, 0, 0), (x, y, x + 16, y + 16))
+            atlas.paste(icon, (x, y))
+        atlas.save(os.path.join(out_dir, "objects-" + style.lower() + ".png"))
+    return kept

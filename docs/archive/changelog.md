@@ -2,6 +2,10 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-01 · Element icon styles (D46)
+
+- Four Element icon styles from Charles's sheet, cut to 16x16, with an Element icon style option (doc 16 §15; doc 15 §2a, the plan's Build 1 Art line). Status adds the §15 row; PL13 updated; Q48 opened (the sheet's source).
+
 ## 2027-01-01 · Power by block and process chests (D40 to D45)
 
 - Power and heat reach the whole block, nearest first (D40; docs 01, 03a, 04, 05, 09, 11, 12, 13, 14, 16, 18); Q42 and Q24 closed, ID23 dropped. The nearer source wins and the *Crossed* state goes (D45, doc 13 §1a); Q47 opened and closed.

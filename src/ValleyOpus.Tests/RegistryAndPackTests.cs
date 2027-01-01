@@ -133,6 +133,35 @@ public class RegistryAndPackTests
     }
 
     [Fact]
+    public void PackReader_AllowsConfigWhenOnAssetPatchesOnly()
+    {
+        string dir = Path.Combine(Path.GetTempPath(), "vo-pack-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        try
+        {
+            File.WriteAllText(Path.Combine(dir, "manifest.json"), "{ \"UniqueID\": \"Test.Pack\" }");
+            File.WriteAllText(Path.Combine(dir, "content.json"), """
+            {
+              "Format": "2.4.0",
+              "ConfigSchema": { "ElementIconStyle": { "AllowValues": "Stardew, Original", "Default": "Stardew" } },
+              "Changes": [
+                { "Action": "Load", "Target": "Mods/Test/Objects", "FromFile": "assets/a.png", "When": { "ElementIconStyle": "Stardew" } },
+                { "Action": "EditData", "Target": "CharlesDR.ValleyOpus/Primes", "When": { "ElementIconStyle": "Stardew" }, "Entries": { "Styled": {} } }
+              ]
+            }
+            """);
+            PackReadResult read = ContentPackReader.Read(new[] { dir });
+            Assert.DoesNotContain(read.Findings, f => f.RowId.Contains("#0"));
+            Assert.Contains(read.Findings, f => f.RowId.Contains("#1") && f.Message.Contains("ElementIconStyle"));
+            Assert.Empty(read.Registries.Rows(RegistryNames.Primes));
+        }
+        finally
+        {
+            Directory.Delete(dir, recursive: true);
+        }
+    }
+
+    [Fact]
     public void Ids_QualifyAndPrefix()
     {
         Assert.Equal("(O)74", Ids.QualifyItem("74"));

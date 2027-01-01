@@ -104,6 +104,7 @@ What exists today, compared with the [design](design/README.md). This is a snaps
 | §16 Controller and split-screen | Partial: groundwork in every menu, checked by code review; in-game runs deferred until Charles can run them |
 | §17 The hand-action budget | Not verified: the slice report that measures it is batch B3 |
 | §18 Strings | Built: every string through i18n, English only |
+| §15 The Element icon style option | Built with the Spring playtest build: four styles plus the original, on the content pack's GMCM page; the Bold style has no icon for Anima, Mercurius Philosophorum, Caput Mortuum or Smaltum, which keep the original. In game: not verified |
 
 ### Saves and compatibility (doc 17)
 | Section | State |

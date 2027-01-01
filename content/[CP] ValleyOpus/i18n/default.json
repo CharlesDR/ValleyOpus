@@ -227,5 +227,12 @@
   "event.furnace.3": "Someone will have heard the flue draw. Someone who likes machines.#$b#Expect a visitor.",
   "event.tobin.1": "So you're the one who lit the old furnace. Name's Tobin. I fix things, and I build the things that fix things.",
   "event.tobin.2": "That Athanor's lovely, but it's slow. I've plans for a Calcinator: coal in, Primes out, twice as fast.#$b#I'll leave the plans with you.",
-  "event.tobin.3": "And you'll want a proper laboratory. Talk to Robin. Bring Saxum.#$b#Then draw your lines on that Bench and let Automate do the carrying."
+  "event.tobin.3": "And you'll want a proper laboratory. Talk to Robin. Bring Saxum.#$b#Then draw your lines on that Bench and let Automate do the carrying.",
+  "config.ElementIconStyle.name": "Element icon style",
+  "config.ElementIconStyle.description": "How Element icons look. Other items keep their icons. Best changed from the title screen.",
+  "config.ElementIconStyle.values.Stardew": "Stardew-inspired pixel",
+  "config.ElementIconStyle.values.Flat": "Flat and minimal pixel",
+  "config.ElementIconStyle.values.Painterly": "Hand-drawn painterly pixel",
+  "config.ElementIconStyle.values.Bold": "Bold and expressive",
+  "config.ElementIconStyle.values.Original": "Original placeholder vials"
 }
