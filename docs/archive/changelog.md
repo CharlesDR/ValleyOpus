@@ -2,6 +2,10 @@
 
 Version notes for the design docs, finished work and retired docs. Git history and the merged PRs hold every earlier version in full.
 
+## 2027-01-02 · Particle effects planned (D55, D56)
+
+- Doc 16 gains §8a and a Particles tech hook, doc 09 a `Vfx` adapter component; PL26 and Q50 (the effect list) added; effects ship with each feature.
+
 ## 2027-01-01 · Vials as built (D54)
 
 - Doc 15a's Ladder Sense and Lodestone rows match 0.1.1; Q49 closed; PL25 added for Lunar Dream's codex hint.
