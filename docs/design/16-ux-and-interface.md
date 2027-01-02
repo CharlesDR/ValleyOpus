@@ -197,7 +197,7 @@ Alchemy looks like alchemy: three kinds of moment get flashy, flavourful particl
 
 **Element variants.** An effect tied to an Element plays that Element's variant, in its own colour and motion. Variants are generated from the Element rather than drawn one by one, and a variant is made when an effect first needs it, so not every Element has one yet; an Element without one plays the effect's default look.
 
-Reduced motion (§15) turns every particle effect off. Undecided: the list of effects and when each is built, see [Q50](../plan.md#q50).
+Reduced motion (§15) turns every particle effect off. Undecided: the list of effects, see [Q50](../plan.md#q50).
 
 #### 9 · Finch's shop (enforces doc 07 layer 5)
 Finch's shop is the vanilla shop menu, so buying feels like any travelling merchant.

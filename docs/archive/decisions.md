@@ -8,6 +8,7 @@ Doc 00's scope-lock ids (S1–S5, R1–R5, A1–A2, P1–P4, U1–U3) are writte
 
 ## Log
 
+- **2027-01-02** · **D56** · Charles (card): particle effects are built with each feature: the `Vfx` service lands in the next build and each effect ships with what it decorates, not in a polish pass (PL26).
 - **2027-01-02** · **D55** · Charles: reactions, ring and trinket effects and certain in-world events get flashy, flavourful particle effects, made in code; effects tied to an Element have that Element's variant, generated from the Element when a need for one comes up, with no full coverage required now (doc 16 §8a, PL26, Q50).
 - **2027-01-01** · **D54** · Ladder Sense and Lodestone stay as built in 0.1.1 and doc 15a now says so (one shimmering stone per floor that always opens a ladder; every item, not only monster drops, while the coated weapon is held). Lunar Dream keeps its morning-message workaround until the codex hint pool exists, then moves into it (PL25). Closes Q49 (Charles).
 - **2027-01-01** · **D53** · How vials are built (Claude's technical calls, PL24): a vial applies its own buff when drunk (doc 09 patch 13) rather than through the `Buffs` field; coatings go on through our own click handler in the inventory and chest menus, so patch 12 is unused; a coating's per-monster bonus is a Defense change for the one damage call (patch 11), so it never touches other monsters or enchantments; Short Fuse, Ladder Sense, Smokescreen and Choking need no patch. Q49 holds the three vials built differently from doc 15a.

@@ -74,8 +74,8 @@ Done when: each row passes the validator and its doc's checks. Each part joins t
 
 <a id="pl20"></a>**PL20 · Celebration extras** (doc 16 §8): the codex flourish on milestones (it needs a safe moment to open, such as after the Bench closes), the Cauda Pavonis shimmer on the first quality raise (needs a hook for it), and a merged "3 new discoveries" toast that opens the codex; also the look of ley-node markers and Finch's wagon. Each joins the build that ships its system.
 
-<a id="pl26"></a>**PL26 · Particle effects** (doc 16 §8a). Once Q50 settles the list: the `Vfx` service first, then each effect joins the build of the feature it belongs to, and each Element variant is added when an effect needs it. The one-off sparkles already in 0.1.x (the bundle board, a machine finishing, the Bench, Powder Flash) move onto the service.
-Done when: every effect on the list plays in game, Reduced motion turns them all off, and S9's frame time holds with the cap. Blocked by: Q50.
+<a id="pl26"></a>**PL26 · Particle effects** (doc 16 §8a). The `Vfx` service goes into the next build, then each effect ships with the feature it decorates (Charles, D56), and each Element variant is added when an effect needs it. The one-off sparkles already in 0.1.x (the bundle board, a machine finishing, the Bench, Powder Flash) move onto the service.
+Done when: every effect on the list plays in game, Reduced motion turns them all off, and S9's frame time holds with the cap. Blocked by: Q50 for the list, not for the service.
 
 <a id="pl21"></a>**PL21 · 2.0.** Everything doc 01's Releases table puts in 2.0, planned once 1.0 is out.
 
@@ -322,8 +322,8 @@ Recommendation: the content pass ([PL12](#pl12)) proposes a source for each, mos
 Options: the content pass places them, about two per level, each at or after the level where its apparatus, inputs and conditions are reachable; if a level holds too many, some move to a later level or to Oriel's letters.
 Recommendation: the content pass proposes the list for Charles to approve. Settles it: Charles, with the content pass. Blocks: the content pass's ritual list. Marked in: doc 07.
 
-<a id="q50"></a>**Q50 · Which particle effects, and when** (doc 16 §8a). A starter list to react to: **reactions**: the Bench resolving (a burst in the result's Element colour), each apparatus finishing (Athanor embers, Alembic bubbles, Calcinator ash, engineered steam puffs), a ritual firing (the circle lighting ring by ring), a vial drunk (a swirl in its Element's colour) or thrown (a splash); **rings and trinkets**: the Censer's embers on each burn, the Ouroboros Ring's coil on a kill, the Rebis Amulet's sun or moon glint at dawn and dusk, the Vial Pendant's flash when it saves you; **in-world events**: a room restored, a Familiar arriving, a discovery's hold-up. Proposed rules: an effect never hides a monster, a crop or a status icon; world effects are seen by every player on the map.
-Options for when: (a) the `Vfx` service in the next build, then each effect ships with its feature; (b) one polish pass with the art (PL13) before build 5; (c) its own batch now. Recommendation: (a), so effects are tested alongside what they decorate. Settles it: Charles (on a card). Blocks: PL26.
+<a id="q50"></a>**Q50 · Which particle effects** (doc 16 §8a). A starter list to react to: **reactions**: the Bench resolving (a burst in the result's Element colour), each apparatus finishing (Athanor embers, Alembic bubbles, Calcinator ash, engineered steam puffs), a ritual firing (the circle lighting ring by ring), a vial drunk (a swirl in its Element's colour) or thrown (a splash); **rings and trinkets**: the Censer's embers on each burn, the Ouroboros Ring's coil on a kill, the Rebis Amulet's sun or moon glint at dawn and dusk, the Vial Pendant's flash when it saves you; **in-world events**: a room restored, a Familiar arriving, a discovery's hold-up. Proposed rules: an effect never hides a monster, a crop or a status icon; world effects are seen by every player on the map.
+Settles it: Charles, reacting to the list. Blocks: which effects PL26 builds; the `Vfx` service itself can start.
 
 ## Ideas
 
