@@ -120,6 +120,7 @@ ValleyOpus/
 | `Effects` | the effect-handler registry, buff handlers, fertilizer patches, trinket effect class, ring hooks, use actions | 15 |
 | `Rituals` | altar trigger, Circle Sigil detection, the batch animation, clock freeze in single player | 04, 07, 13 |
 | `World` | the workshop location and Town warp, Labs, Familiar sprites and interactions, ley nodes, hidden areas, the Gloam Lantern | 08, 14, 18 |
+| `Vfx` | particle effects and their per-Element variants, the per-screen cap, the multiplayer broadcast, Reduced motion | 16 §8a |
 | `Skill` | the SpaceCore skill, professions, level unlocks | 05 |
 | `UI` | every custom menu, tooltip, overlay and HUD notice of doc 16, with `PerScreen<T>` state | 16 |
 | `Integrations` | GMCM, Better Crafting, each optional and isolated; Automate, required, read only for its connector settings (§9) | §9 |

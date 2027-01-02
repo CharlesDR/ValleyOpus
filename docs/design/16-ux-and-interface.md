@@ -189,6 +189,16 @@ States use shape as well as colour: solid arrow (working), dashed (idle), ✕ (b
 
 **HUD notices** (non-celebratory) share one style and merge like toasts: the Satchel pickup notice, "Conjunction Altar is staged" (doc 04), "Learned: Calcinator" for crafting recipes (doc 14), "Your next level arrives in a later build" (slice, doc 11). Never more than three notices stack; older ones fold into "+2 more".
 
+#### 8a · Particle effects
+Alchemy looks like alchemy: three kinds of moment get flashy, flavourful particle effects.
+- **Reactions:** a Bench combination resolving, an apparatus finishing a cycle, a ritual firing, a vial drunk or thrown. They add to the anticipation beat (§3) and the feedback styles (§5).
+- **Ring and trinket effects:** a worn item shows its effect as it happens, such as the Smouldering Censer's burn (doc 15).
+- **In-world events:** rituals, room restorations and other scripted moments.
+
+**Element variants.** An effect tied to an Element plays that Element's variant, in its own colour and motion. Variants are generated from the Element rather than drawn one by one, and a variant is made when an effect first needs it, so not every Element has one yet; an Element without one plays the effect's default look.
+
+Reduced motion (§15) turns every particle effect off. Undecided: the list of effects and when each is built, see [Q50](../plan.md#q50).
+
 #### 9 · Finch's shop (enforces doc 07 layer 5)
 Finch's shop is the vanilla shop menu, so buying feels like any travelling merchant.
 - A curiosity's item **Description** is a generic line ("A curiosity from the road. Its secret is for its owner."). The **hint text** is a separate i18n key, never in the item data.
@@ -325,6 +335,7 @@ The UI adds no save data and no CP asset of its own; it reads the assets of docs
 - **Tooltips:** our machine tooltip draws on hover through a SMAPI render event; item tooltip lines (profiles, the Finch hint) are appended through a Harmony postfix on the item tooltip path. Block and power lines are computed when the hovered tile changes, from the per-location blocks (doc 13 §6.8) and power reach, cached and rebuilt on object placement, removal and location change (doc 13 and doc 18 both list hover cost as a risk).
 - **Overlay:** drawn on the rendered-world event from the cached blocks and processes.
 - **HUD:** toasts and notices extend vanilla HUD messages; the hold-up uses vanilla's hold-up path.
+- **Particles (§8a):** one `Vfx` service builds every effect from vanilla `TemporaryAnimatedSprite`s (vanilla's sparkle, smoke, fire and splash frames) with code-set tint, motion, scale, rotation and fade, plus a small particle sheet of our own (doc 21). An Element's variant comes from a per-Element style row (colour, motion such as rise, drip, swirl or fall, and which frames) that a preset fills from the Element's group, so a new variant is one data row. World effects go through vanilla's sprite broadcast so other players on the map see them; a per-screen cap drops the oldest; Reduced motion skips the service.
 - **SpaceCore** for the skill page; **GMCM** API for §15.
 - **Per-screen state** with SMAPI's per-screen wrapper for everything in the per-screen record.
 - **Risks to verify (doc 09 §14):** controller snapping in a triangular grid and the smallest split-screen viewport (S6, S7, run with the in-game controller and split-screen checks); tooltip postfixes alongside UI Info Suite 2 and Lookup Anything; overlay frame time in a full T3 Lab (S9). The hold-up pausing the clock passed in B1 (S5); the bundle menu is settled (D20).
